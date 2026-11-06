@@ -1,0 +1,7 @@
+
+'use strict';
+function content({kind,slot=0,heard,busy,state}){
+ const hint=kind==='creation'?'● — опорний звук. Послухай його, вибери другий звук на шкалі й порівняй свою пару.':kind==='mission'?'Утримай перший звук цього переходу в пам’яті. Послухай наступний і порівняй висоту. Можна спершу почути лише ці два звуки, а потім повернутися до цілого мотиву.':'Тихо наспівай перший звук, потім другий. Чи змінюється висота голосу? Порівнюй висоту, а не гучність.';
+ return `${kind==='mission'?`<label class="support-context" for="help-transition">Перехід<select id="help-transition">${[0,1,2].map(i=>`<option value="${i}" ${i===slot?'selected':''}>Звук ${i+1} → ${i+2}</option>`).join('')}</select></label>`:''}<p>${hint}</p>${kind==='mission'?`<button class="primary" data-action="play-transition" data-slot="${slot}" ${!heard||busy?'disabled':''}>${busy?'Звучить…':'Послухати цей перехід'}</button>`:''}${kind!=='creation'&&heard&&!state?.resolved?`<div class="panel-secondary"><button class="quiet" data-action="${kind==='mission'?'reveal-transition':'reveal'}" data-slot="${slot}" ${busy?'disabled':''}>Показати відповідь</button></div>`:''}${state?.revealed&&!state.correct?`<div class="panel-secondary"><button class="secondary" data-action="${kind==='mission'?'reinforce-transition':'reinforce'}" data-slot="${slot}" ${busy?'disabled':''}>Новий схожий приклад</button></div>`:''}`;
+}
+export { content };

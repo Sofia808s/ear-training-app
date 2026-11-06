@@ -1,0 +1,11 @@
+
+'use strict';
+function createPanels(dialog,audio){let opener=null,options=null;const listeners=[];function listen(type,fn){dialog.addEventListener(type,fn);listeners.push([type,fn]);}
+ function close(){if(!dialog.open)return;audio.stop();dialog.close();const previous=options;options=null;previous?.onClose?.();if(opener?.isConnected)opener.focus({preventScroll:true});}
+ function draw(body){const active=document.activeElement,action=active?.dataset?.action,field=active?.id;dialog.querySelector('.panel-body').innerHTML=body;if(action)dialog.querySelector(`[data-action="${action}"]:not(:disabled)`)?.focus({preventScroll:true});else if(field)dialog.querySelector(`[id="${field}"]`)?.focus({preventScroll:true});if(dialog.open&&!dialog.contains(document.activeElement))dialog.querySelector('[data-panel-close]')?.focus();}
+ function open(opts){if(dialog.open)close();opener=document.activeElement;audio.stop();options=opts;dialog.innerHTML='<div class="panel-heading"><h2 id="panel-title"></h2><button class="secondary" data-panel-close aria-label="Закрити панель">✕</button></div><div class="panel-body"></div>';dialog.querySelector('h2').textContent=opts.title;draw(opts.body);dialog.showModal();dialog.querySelector('[data-panel-close]').focus();}
+ listen('keydown',e=>{if(e.key!=='Tab')return;const items=[...dialog.querySelectorAll('button:not(:disabled),select:not(:disabled),input:not(:disabled),[href],[tabindex="0"]')].filter(el=>!el.hidden);if(!items.length)return;const first=items[0],last=items.at(-1);if(e.shiftKey&&(document.activeElement===first||!dialog.contains(document.activeElement))){e.preventDefault();last.focus();}else if(!e.shiftKey&&(document.activeElement===last||!dialog.contains(document.activeElement))){e.preventDefault();first.focus();}});
+ listen('cancel',e=>{e.preventDefault();close();});listen('click',e=>{if(e.target===dialog||e.target.closest('[data-panel-close]'))close();else options?.onClick?.(e);});listen('change',e=>options?.onChange?.(e));
+ return {open,close,dispose(){close();listeners.forEach(([type,fn])=>dialog.removeEventListener(type,fn));},update(body){if(options)draw(body);},isOpen:()=>Boolean(options),kind:()=>options?.kind};
+}
+export { createPanels };

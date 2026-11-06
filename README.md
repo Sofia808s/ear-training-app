@@ -1,57 +1,68 @@
-# Ear Training: тренажер музичного слуху
+# Ear Training
 
-Ear Training is a React + Vite app for practicing musical hearing step by step:
+Основний React/Vite-застосунок із одним завершеним уроком «Куди рухається звук?». Затверджена поведінка v1 інтегрована в цей репозиторій; окремий ізольований застосунок для наступних уроків не потрібен.
 
-1. Notes
-2. Intervals
-3. Chords
-4. Scales / modes
+## Запуск
 
-## Features
-
-- Choose a training level.
-- Press Play to hear generated tones.
-- Choose an answer.
-- See if the answer is correct.
-- Read a short theory explanation.
-- View progress on the Progress screen.
-
-## How to run
-
-First install Node.js from `https://nodejs.org` if it is not installed yet.
-
-Then run these commands in this app folder:
-
-```bash
-npm install
+```sh
+cd ~/Desktop/EarTrainingApp
 npm run dev
 ```
 
-Open the local link shown in the terminal. It is usually:
+Адреса буде у виводі Vite. Перевірений сервер цієї інтеграції:
 
-```text
-http://localhost:5173
+```sh
+npm run dev -- --host 127.0.0.1 --port 4191 --strictPort
 ```
 
-To make a production build:
+Відкрити http://localhost:4191/. `localhost` та `127.0.0.1`, різні порти й браузери мають окремі localStorage. Повне тестове проходження виконано на `127.0.0.1:4191`; `localhost:4191` залишено як чистий вхід.
 
-```bash
+```sh
+npm test
 npm run build
+npm run preview
 ```
 
-## Simple app structure
+Залежності під час інтеграції не встановлювалися й не оновлювалися. До package.json додано лише команду test; package-lock.json не змінено.
 
-```text
-src/
-  App.jsx                    Main app and screens
-  styles.css                 Dark neon UI styles
-  data/trainingLevels.js     Levels, answers, tones, theory text
-  utils/audio.js             Generated browser tones
-  utils/progress.js          Local progress saving
-```
+## Функції
 
-## How sounds work
+Головна, каталог рівнів/уроків, урок 1, скарбничка знань, єдині панелі допомоги/теорії, збереження результатів, відновлення незавершеної спроби, загальний підсумок і повторне проходження.
 
-The app does not use audio files. It uses the browser Web Audio API to generate clear training tones.
+Послідовність уроку: три демонстрації → явний початок практики → шість звукових пар → три створені пари → три переходи мелодії → один підсумок. Оцінювання C — за першою самостійною відповіддю; D та E у підсумку показують факт виконання. Постійне завершення не скидається під час повтору. Правило «Висота звуку» зберігається після демонстрацій і має три звукові приклади.
 
-Later, the data in `src/data/trainingLevels.js` can be replaced with smarter programmatic note, interval, chord, and scale generation.
+## Архітектура
+
+- `src/App.jsx` — React-оболонка, головна, каталог, скарбничка та один hash-router; підтримує історію браузера.
+- `src/components/LessonHost.jsx` — React-життєвий цикл музичної сцени. Контролер володіє лише вмістом цього host, не створює другого застосунку або навігації.
+- `src/core/catalog.js` — рівні, уроки, правила, фабрики контролерів та їхні валідатори.
+- `src/core/audio.js` — спільний Web Audio рушій; один екземпляр на застосунок.
+- `src/core/music.js` — чисті музичні функції, генерація, повторні спроби та облік прослуховувань.
+- `src/core/storage.js`, `progress.js` — єдине сховище за lessonId, checkpoint, знання та останній/найкращий результат.
+- `src/components/panels.js`, `KnowledgePanel.js`, `help.js`, `lesson-ui.js`, `summary.js` — доступні панелі, звукові приклади правила, допомога, відповіді та підсумок.
+- `src/lessons/pitch-direction/` — дані, валідатор і сценарій уроку 1.
+- `tests/` — автоматичні перевірки, включно з еталонними даними затвердженої v1.
+
+Наступний урок додається до каталогу зі своїми даними, контролером і validateCheckpoint. Контракт контролера: start, snapshot, stop, destroy. Він отримує спільні engine/store/panels та callbacks від React-оболонки. Новий тип музичної дії не потрібно додавати до контролера уроку 1. Доменно-специфічні пояснення, генератори та підсумок нового типу можна визначити окремо, повторно використовуючи загальні механізми.
+
+## Дані й сумісність
+
+Використовується затверджений ключ v1 `ear-training-app-v1` і її структура: lessons[lessonId].progress/checkpoint, knowledge[ruleId], preferences.helpSeen. Дані v1 з того самого origin читаються без міграції. Браузер не переносить localStorage між різними адресами або портами автоматично.
+
+Попередні ключі основного застосунку не видаляються і не домішуються до нових оцінок. Старий код збережений у `legacy/pre-v1/`, але не імпортується та не входить до production bundle.
+
+Попередній cache-first service worker виведений з використання, щоб він не повертав старі екрани чи Vite-модулі. Новий main не реєструє його; `public/sw.js` завершує роботу старого worker та очищає лише його кеші `ear-training-pwa-*`. localStorage не очищується. Гарантоване офлайн-кешування цієї версії не заявляється.
+
+## Перевірки та межі
+
+39/39 тестів, production build і повний сценарій у Chrome — докладніше в `INTEGRATION.md`. Web Audio запускається лише після дії користувача; тембр нейтральний синтезований, не семплове фортепіано. Підтримано клавіатуру, reduced motion, desktop і мобільне компонування. Фізичний телефон, Safari, екранний читач і суб’єктивну якість звуку цього етапу не перевіряли.
+
+## Точка відновлення
+
+До змін репозиторій був чистим, HEAD: `71ed3fd03dbccae546fc4740ddf88e53c1e2a697`.
+
+Захищена .git не дозволила створення резервної гілки. Замість неї підготовлено і перевірено Git bundle із повною історією та архів HEAD:
+
+`/Users/user/Documents/Codex/2026-11-05/desktop-eartrainingapp-macbook-git-3/outputs/integration-backup-2026-11-06/`
+
+Для відновлення в нову директорію можна використати `git clone /повний/шлях/EarTrainingApp.bundle /нова/папка`. Комітів, push і зміни Git HEAD під час інтеграції немає.

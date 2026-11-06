@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { generateSession, DEMOS, MOTIFS, frequency } from '../src/core/music.js';
+import { parseRoute, routeHash } from '../src/core/routing.js';
+import { createPanels } from '../src/components/panels.js';
+const fixture=JSON.parse(fs.readFileSync(new URL('./fixtures/v1-parity.json',import.meta.url),'utf8'));
+function rng(seed){return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};}
+test('musical data, 20 seeded sessions and frequencies match approved v1 exactly',()=>{assert.deepEqual(DEMOS,fixture.demos);assert.deepEqual(MOTIFS,fixture.motifs);for(const {seed,value} of fixture.sessions)assert.deepEqual(generateSession(rng(seed)),value);for(const {midi,hz} of fixture.frequencies)assert.equal(frequency(midi),hz);});
+test('one hash router supports all real screens and defaults safely',()=>{assert.deepEqual(parseRoute('#lesson/pitch-direction'),{name:'lesson',id:'pitch-direction'});for(const name of ['home','knowledge','course'])assert.equal(parseRoute(routeHash(name)).name,name);assert.equal(parseRoute('#old-blitz').name,'home');assert.equal(parseRoute('').name,'home');});
+test('dialog lifecycle disposes listeners before remounting under React StrictMode',()=>{const listeners=new Map(),dialog={open:false,addEventListener(k,v){listeners.set(k,[...(listeners.get(k)||[]),v]);},removeEventListener(k,v){listeners.set(k,listeners.get(k).filter(x=>x!==v));}};const audio={stop(){}};let panel=createPanels(dialog,audio);assert.equal([...listeners.values()].flat().length,4);panel.dispose();assert.equal([...listeners.values()].flat().length,0);panel=createPanels(dialog,audio);assert.equal([...listeners.values()].flat().length,4);panel.dispose();assert.equal([...listeners.values()].flat().length,0);});
+test('only current React entry is active; previous app is not imported and old worker cannot cache source',()=>{const app=fs.readFileSync(new URL('../src/App.jsx',import.meta.url),'utf8'),main=fs.readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8'),html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'),worker=fs.readFileSync(new URL('../public/sw.js',import.meta.url),'utf8');assert.ok(!app.includes('legacy/'));assert.ok(!app.includes('practiceHub'));assert.ok(main.includes('React.StrictMode'));assert.ok(!main.includes('serviceWorker.register('));assert.ok(!worker.includes("addEventListener('fetch'"));assert.equal((html.match(/<script /g)||[]).length,1);});

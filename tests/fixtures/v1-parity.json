@@ -1,0 +1,2278 @@
+{
+  "source": "approved outputs/ear-training-app-v1",
+  "demos": [
+    [
+      60,
+      67
+    ],
+    [
+      67,
+      60
+    ],
+    [
+      64,
+      64
+    ]
+  ],
+  "motifs": [
+    {
+      "notes": [
+        60,
+        62,
+        64,
+        65
+      ],
+      "directions": [
+        "up",
+        "up",
+        "up"
+      ]
+    },
+    {
+      "notes": [
+        60,
+        62,
+        64,
+        64
+      ],
+      "directions": [
+        "up",
+        "up",
+        "same"
+      ]
+    },
+    {
+      "notes": [
+        60,
+        62,
+        65,
+        64
+      ],
+      "directions": [
+        "up",
+        "up",
+        "down"
+      ]
+    },
+    {
+      "notes": [
+        60,
+        62,
+        62,
+        64
+      ],
+      "directions": [
+        "up",
+        "same",
+        "up"
+      ]
+    },
+    {
+      "notes": [
+        60,
+        64,
+        64,
+        64
+      ],
+      "directions": [
+        "up",
+        "same",
+        "same"
+      ]
+    },
+    {
+      "notes": [
+        64,
+        67,
+        67,
+        62
+      ],
+      "directions": [
+        "up",
+        "same",
+        "down"
+      ]
+    },
+    {
+      "notes": [
+        60,
+        64,
+        62,
+        65
+      ],
+      "directions": [
+        "up",
+        "down",
+        "up"
+      ]
+    },
+    {
+      "notes": [
+        60,
+        64,
+        62,
+        62
+      ],
+      "directions": [
+        "up",
+        "down",
+        "same"
+      ]
+    },
+    {
+      "notes": [
+        60,
+        65,
+        64,
+        62
+      ],
+      "directions": [
+        "up",
+        "down",
+        "down"
+      ]
+    },
+    {
+      "notes": [
+        64,
+        64,
+        65,
+        67
+      ],
+      "directions": [
+        "same",
+        "up",
+        "up"
+      ]
+    },
+    {
+      "notes": [
+        64,
+        64,
+        67,
+        67
+      ],
+      "directions": [
+        "same",
+        "up",
+        "same"
+      ]
+    },
+    {
+      "notes": [
+        62,
+        62,
+        67,
+        64
+      ],
+      "directions": [
+        "same",
+        "up",
+        "down"
+      ]
+    },
+    {
+      "notes": [
+        64,
+        64,
+        64,
+        67
+      ],
+      "directions": [
+        "same",
+        "same",
+        "up"
+      ]
+    },
+    {
+      "notes": [
+        64,
+        64,
+        64,
+        64
+      ],
+      "directions": [
+        "same",
+        "same",
+        "same"
+      ]
+    },
+    {
+      "notes": [
+        67,
+        67,
+        67,
+        64
+      ],
+      "directions": [
+        "same",
+        "same",
+        "down"
+      ]
+    },
+    {
+      "notes": [
+        67,
+        67,
+        64,
+        65
+      ],
+      "directions": [
+        "same",
+        "down",
+        "up"
+      ]
+    },
+    {
+      "notes": [
+        67,
+        67,
+        64,
+        64
+      ],
+      "directions": [
+        "same",
+        "down",
+        "same"
+      ]
+    },
+    {
+      "notes": [
+        67,
+        67,
+        65,
+        64
+      ],
+      "directions": [
+        "same",
+        "down",
+        "down"
+      ]
+    },
+    {
+      "notes": [
+        67,
+        62,
+        64,
+        65
+      ],
+      "directions": [
+        "down",
+        "up",
+        "up"
+      ]
+    },
+    {
+      "notes": [
+        65,
+        62,
+        67,
+        67
+      ],
+      "directions": [
+        "down",
+        "up",
+        "same"
+      ]
+    },
+    {
+      "notes": [
+        67,
+        64,
+        67,
+        65
+      ],
+      "directions": [
+        "down",
+        "up",
+        "down"
+      ]
+    },
+    {
+      "notes": [
+        67,
+        64,
+        64,
+        69
+      ],
+      "directions": [
+        "down",
+        "same",
+        "up"
+      ]
+    },
+    {
+      "notes": [
+        67,
+        64,
+        64,
+        64
+      ],
+      "directions": [
+        "down",
+        "same",
+        "same"
+      ]
+    },
+    {
+      "notes": [
+        67,
+        65,
+        65,
+        64
+      ],
+      "directions": [
+        "down",
+        "same",
+        "down"
+      ]
+    },
+    {
+      "notes": [
+        67,
+        65,
+        62,
+        64
+      ],
+      "directions": [
+        "down",
+        "down",
+        "up"
+      ]
+    },
+    {
+      "notes": [
+        67,
+        65,
+        64,
+        64
+      ],
+      "directions": [
+        "down",
+        "down",
+        "same"
+      ]
+    },
+    {
+      "notes": [
+        67,
+        65,
+        64,
+        62
+      ],
+      "directions": [
+        "down",
+        "down",
+        "down"
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "seed": 0,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              68,
+              68
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              65,
+              70
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              66,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              69,
+              68
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              70,
+              71
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              66,
+              66
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          }
+        ],
+        "creation": [
+          "same",
+          "down",
+          "up"
+        ],
+        "creationReferences": [
+          62,
+          67,
+          65
+        ],
+        "motif": [
+          60,
+          64,
+          62,
+          62
+        ]
+      }
+    },
+    {
+      "seed": 1,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              66,
+              61
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              63,
+              63
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              70,
+              71
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              66,
+              66
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              66,
+              71
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              70,
+              68
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          }
+        ],
+        "creation": [
+          "same",
+          "down",
+          "up"
+        ],
+        "creationReferences": [
+          62,
+          65,
+          67
+        ],
+        "motif": [
+          65,
+          62,
+          67,
+          67
+        ]
+      }
+    },
+    {
+      "seed": 2,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              65,
+              65
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              65,
+              70
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              68,
+              68
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              69,
+              67
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              66,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              62,
+              63
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          }
+        ],
+        "creation": [
+          "down",
+          "up",
+          "same"
+        ],
+        "creationReferences": [
+          65,
+          67,
+          62
+        ],
+        "motif": [
+          60,
+          64,
+          64,
+          64
+        ]
+      }
+    },
+    {
+      "seed": 3,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              70,
+              70
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              69,
+              72
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              66,
+              71
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              65,
+              65
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              62,
+              61
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              65,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          }
+        ],
+        "creation": [
+          "down",
+          "up",
+          "same"
+        ],
+        "creationReferences": [
+          62,
+          69,
+          67
+        ],
+        "motif": [
+          67,
+          67,
+          64,
+          65
+        ]
+      }
+    },
+    {
+      "seed": 4,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              63,
+              63
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              63,
+              62
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              66,
+              72
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              66,
+              66
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              65,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              69,
+              72
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          }
+        ],
+        "creation": [
+          "down",
+          "up",
+          "same"
+        ],
+        "creationReferences": [
+          62,
+          67,
+          69
+        ],
+        "motif": [
+          60,
+          62,
+          64,
+          65
+        ]
+      }
+    },
+    {
+      "seed": 5,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              62,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              66,
+              61
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              65,
+              70
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              69,
+              69
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              65,
+              65
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              68,
+              70
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          }
+        ],
+        "creation": [
+          "up",
+          "down",
+          "same"
+        ],
+        "creationReferences": [
+          67,
+          69,
+          62
+        ],
+        "motif": [
+          64,
+          64,
+          64,
+          67
+        ]
+      }
+    },
+    {
+      "seed": 6,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              68,
+              66
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              66,
+              61
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              68,
+              68
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              66,
+              66
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              65,
+              67
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              66,
+              72
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          }
+        ],
+        "creation": [
+          "up",
+          "same",
+          "down"
+        ],
+        "creationReferences": [
+          62,
+          69,
+          65
+        ],
+        "motif": [
+          67,
+          65,
+          62,
+          64
+        ]
+      }
+    },
+    {
+      "seed": 7,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              68,
+              68
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              65,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              68,
+              65
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              65,
+              65
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              69,
+              72
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              66,
+              72
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          }
+        ],
+        "creation": [
+          "up",
+          "same",
+          "down"
+        ],
+        "creationReferences": [
+          62,
+          65,
+          69
+        ],
+        "motif": [
+          64,
+          64,
+          65,
+          67
+        ]
+      }
+    },
+    {
+      "seed": 8,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              65,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              66,
+              66
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              70,
+              71
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              66,
+              72
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              68,
+              68
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              70,
+              69
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          }
+        ],
+        "creation": [
+          "up",
+          "same",
+          "down"
+        ],
+        "creationReferences": [
+          65,
+          69,
+          67
+        ],
+        "motif": [
+          67,
+          64,
+          64,
+          69
+        ]
+      }
+    },
+    {
+      "seed": 9,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              62,
+              64
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              62,
+              61
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              65,
+              70
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              66,
+              66
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              68,
+              68
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              65,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          }
+        ],
+        "creation": [
+          "same",
+          "up",
+          "down"
+        ],
+        "creationReferences": [
+          69,
+          67,
+          65
+        ],
+        "motif": [
+          60,
+          64,
+          62,
+          65
+        ]
+      }
+    },
+    {
+      "seed": 10,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              68,
+              66
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              62,
+              63
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              66,
+              66
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              66,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              68,
+              68
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              65,
+              70
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          }
+        ],
+        "creation": [
+          "same",
+          "up",
+          "down"
+        ],
+        "creationReferences": [
+          65,
+          67,
+          69
+        ],
+        "motif": [
+          67,
+          62,
+          64,
+          65
+        ]
+      }
+    },
+    {
+      "seed": 11,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              66,
+              66
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              66,
+              68
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              65,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              65,
+              70
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              65,
+              65
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              68,
+              65
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          }
+        ],
+        "creation": [
+          "same",
+          "down",
+          "up"
+        ],
+        "creationReferences": [
+          65,
+          62,
+          67
+        ],
+        "motif": [
+          60,
+          62,
+          62,
+          64
+        ]
+      }
+    },
+    {
+      "seed": 12,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              69,
+              70
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              65,
+              65
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              66,
+              72
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              63,
+              63
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              66,
+              61
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              68,
+              66
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          }
+        ],
+        "creation": [
+          "same",
+          "down",
+          "up"
+        ],
+        "creationReferences": [
+          67,
+          65,
+          62
+        ],
+        "motif": [
+          67,
+          67,
+          64,
+          65
+        ]
+      }
+    },
+    {
+      "seed": 13,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              68,
+              68
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              68,
+              71
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              63,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              65,
+              70
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              66,
+              66
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              66,
+              61
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          }
+        ],
+        "creation": [
+          "down",
+          "same",
+          "up"
+        ],
+        "creationReferences": [
+          67,
+          62,
+          65
+        ],
+        "motif": [
+          60,
+          62,
+          64,
+          65
+        ]
+      }
+    },
+    {
+      "seed": 14,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              70,
+              72
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              65,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              65,
+              70
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              63,
+              62
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              65,
+              65
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              63,
+              63
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          }
+        ],
+        "creation": [
+          "down",
+          "same",
+          "up"
+        ],
+        "creationReferences": [
+          67,
+          62,
+          69
+        ],
+        "motif": [
+          64,
+          64,
+          64,
+          67
+        ]
+      }
+    },
+    {
+      "seed": 15,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              65,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              66,
+              71
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              66,
+              66
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              62,
+              62
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              68,
+              65
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              62,
+              64
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          }
+        ],
+        "creation": [
+          "down",
+          "same",
+          "up"
+        ],
+        "creationReferences": [
+          69,
+          67,
+          62
+        ],
+        "motif": [
+          67,
+          65,
+          62,
+          64
+        ]
+      }
+    },
+    {
+      "seed": 16,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              62,
+              62
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              62,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              66,
+              66
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              66,
+              71
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              69,
+              72
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              65,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          }
+        ],
+        "creation": [
+          "up",
+          "down",
+          "same"
+        ],
+        "creationReferences": [
+          69,
+          62,
+          67
+        ],
+        "motif": [
+          64,
+          64,
+          65,
+          67
+        ]
+      }
+    },
+    {
+      "seed": 17,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              68,
+              68
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              68,
+              70
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              66,
+              66
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              65,
+              70
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              62,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              66,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          }
+        ],
+        "creation": [
+          "down",
+          "up",
+          "same"
+        ],
+        "creationReferences": [
+          65,
+          62,
+          69
+        ],
+        "motif": [
+          67,
+          64,
+          67,
+          65
+        ]
+      }
+    },
+    {
+      "seed": 18,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              66,
+              72
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              65,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              66,
+              66
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              68,
+              71
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              62,
+              62
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              62,
+              60
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          }
+        ],
+        "creation": [
+          "down",
+          "up",
+          "same"
+        ],
+        "creationReferences": [
+          69,
+          65,
+          62
+        ],
+        "motif": [
+          64,
+          67,
+          67,
+          62
+        ]
+      }
+    },
+    {
+      "seed": 19,
+      "value": {
+        "demos": [
+          {
+            "pair": [
+              60,
+              67
+            ],
+            "answer": "up"
+          },
+          {
+            "pair": [
+              67,
+              60
+            ],
+            "answer": "down"
+          },
+          {
+            "pair": [
+              64,
+              64
+            ],
+            "answer": "same"
+          }
+        ],
+        "assessment": [
+          {
+            "pair": [
+              65,
+              65
+            ],
+            "answer": "same",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              70,
+              70
+            ],
+            "answer": "same",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              69,
+              67
+            ],
+            "answer": "down",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              63,
+              65
+            ],
+            "answer": "up",
+            "difficulty": "narrow"
+          },
+          {
+            "pair": [
+              66,
+              71
+            ],
+            "answer": "up",
+            "difficulty": "wide"
+          },
+          {
+            "pair": [
+              66,
+              61
+            ],
+            "answer": "down",
+            "difficulty": "wide"
+          }
+        ],
+        "creation": [
+          "down",
+          "up",
+          "same"
+        ],
+        "creationReferences": [
+          69,
+          67,
+          65
+        ],
+        "motif": [
+          67,
+          67,
+          65,
+          64
+        ]
+      }
+    }
+  ],
+  "frequencies": [
+    {
+      "midi": 60,
+      "hz": 261.6255653005986
+    },
+    {
+      "midi": 62,
+      "hz": 293.6647679174076
+    },
+    {
+      "midi": 64,
+      "hz": 329.6275569128699
+    },
+    {
+      "midi": 67,
+      "hz": 391.99543598174927
+    },
+    {
+      "midi": 69,
+      "hz": 440
+    },
+    {
+      "midi": 72,
+      "hz": 523.2511306011972
+    }
+  ]
+}

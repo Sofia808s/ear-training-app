@@ -1,11 +1,11 @@
 {
   "name": "Ear Training",
   "short_name": "Ear Training",
-  "description": "A mobile ear-training app for notes, intervals, chords, and melody.",
+  "description": "Розвиток музичного слуху: навчання, звукова практика та скарбничка знань.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#020617",
-  "theme_color": "#0f172a",
+  "background_color": "#10191c",
+  "theme_color": "#10191c",
   "icons": [
     {
       "src": "/icons/icon.svg",

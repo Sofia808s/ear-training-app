@@ -27,7 +27,7 @@ class LessonAudio{
     gain.linearRampToValueAtTime(0,now+this.config.stopTailSeconds);
    }finally{try{node.osc.stop(now+this.config.stopTailSeconds);}catch{}}
   }
-  this.nodes.clear();this.busy=false;if(this.resolve){this.resolve(false);this.resolve=null;}
+  this.nodes.clear();this.liveVoices?.clear();this.busy=false;if(this.resolve){this.resolve(false);this.resolve=null;}
  }
  async playPulse({offsets,durationSeconds},onFrame=()=>{},onSchedule=()=>{}){
   if(!Array.isArray(offsets)||!offsets.length||offsets.some((x,i)=>!Number.isFinite(x)||x<0||(i&&x<=offsets[i-1]))||!Number.isFinite(durationSeconds)||durationSeconds<offsets.at(-1)+RHYTHM.clickSeconds)throw Error('Некоректний звуковий приклад.');
@@ -59,18 +59,34 @@ class LessonAudio{
   };tick();});
  }
  setInstrument(provider){if(provider!==null&&typeof provider!=='function')throw Error('Некоректний інструмент.');this.stop();this.instrumentProvider=provider;}
+ async noteOn(midi,voiceId=String(midi),{velocity=.85,duration=30,onEnded=()=>{}}={}){
+  if(!Number.isInteger(midi)||midi<21||midi>108)throw Error('Некоректна нота.');
+  if(this.busy)this.stop();this.liveVoices??=new Map();if(this.liveVoices.has(voiceId)||this.liveVoices.size>=16)return false;
+  const version=this.version,reservation={pending:true};this.liveVoices.set(voiceId,reservation);
+  try{const ctx=await this.prepare();if(version!==this.version||this.liveVoices.get(voiceId)!==reservation)return false;
+   const node=(this.instrumentProvider||synthNote)({context:ctx,output:this.output,midi,start:ctx.currentTime+.005,duration:Math.max(.1,Math.min(30,duration)),peak:.25*Math.max(0,Math.min(1,velocity))});
+   this.nodes.add(node);this.liveVoices.set(voiceId,node);node.osc.onended=()=>{this.nodes.delete(node);if(this.liveVoices.get(voiceId)===node)this.liveVoices.delete(voiceId);node.osc.disconnect();node.gain.disconnect();onEnded();};return true;
+  }catch(error){this.liveVoices.delete(voiceId);throw error;}
+ }
+ noteOff(voiceId){const node=this.liveVoices?.get(voiceId);this.liveVoices?.delete(voiceId);if(!node||node.pending)return;const now=this.context.currentTime,gain=node.gain.gain;
+  if(typeof gain.cancelAndHoldAtTime==='function')gain.cancelAndHoldAtTime(now);else{const held=envelopeValue(node.envelope,node.start,now);gain.cancelScheduledValues(now);gain.setValueAtTime(held,now);}gain.linearRampToValueAtTime(0,now+.09);try{node.osc.stop(now+.1);}catch{}
+ }
+ playLoop(score,onFrame=()=>{}){return this.playScore({...score,loop:true},onFrame);}
  async playScore(score,onFrame=()=>{},onSchedule=()=>{}){
   validateScore(score);this.stop();const version=this.version,ctx=await this.prepare();if(version!==this.version)return false;
   const start=ctx.currentTime+RHYTHM.startLeadSeconds,clock=outputClock(ctx),startTime=performanceAt(clock,start),end=performanceAt(clock,start+score.duration);
   const polyphony=Math.max(1,...score.events.map(e=>score.events.filter(x=>x.at<=e.at&&x.at+x.duration>e.at).reduce((sum,x)=>sum+x.notes.length,0)));
-  try{for(const event of score.events)for(const midi of event.notes){const node=(this.instrumentProvider||synthNote)({context:ctx,output:this.output,midi,start:start+event.at,duration:event.duration,peak:.65/polyphony*(event.gain??1),click:event.kind==='click'});this.nodes.add(node);node.osc.onended=()=>{this.nodes.delete(node);node.osc.disconnect();node.gain.disconnect();};}}
-  catch(error){this.stop();throw error;}
+  const scheduleCycle=cycle=>{for(const event of score.events)for(const midi of event.notes){const node=(this.instrumentProvider||synthNote)({context:ctx,output:this.output,midi,start:start+cycle*score.duration+event.at,duration:event.duration,peak:.65/polyphony*(event.gain??1),click:event.kind==='click'});this.nodes.add(node);node.osc.onended=()=>{this.nodes.delete(node);node.osc.disconnect();node.gain.disconnect();};}};
+  let scheduled=score.loop?3:1;try{for(let i=0;i<scheduled;i++)scheduleCycle(i);}catch(error){this.stop();throw error;}
   this.busy=true;onSchedule({startPerformanceTime:startTime,endPerformanceTime:end});
   return new Promise(resolve=>{this.resolve=resolve;let previous=performance.now();const tick=()=>{
    if(version!==this.version)return;if(ctx.state!=='running'){this.stop();return;}
-   const now=performance.now(),elapsed=(now-startTime)/1000,active=score.events.flatMap((e,i)=>elapsed>=e.at&&elapsed<e.at+e.duration?[i]:[]),gap=now-previous;previous=now;
-   onFrame({now,active,index:active[0]??-1,gap});if(version!==this.version)return;
-   if(now>=end){this.resolve=null;this.busy=false;onFrame({now,active:[],index:-1,gap:0});resolve(true);return;}this.frame=requestAnimationFrame(tick);
+   const now=performance.now(),totalElapsed=(now-startTime)/1000,gap=now-previous;previous=now;
+   if(score.loop&&gap>1000){this.stop();return;}
+   if(score.loop){const need=Math.floor(Math.max(0,totalElapsed)/score.duration)+3;try{while(scheduled<need)scheduleCycle(scheduled++);}catch{this.stop();return;}}
+   const elapsed=score.loop&&totalElapsed>=0?totalElapsed%score.duration:totalElapsed,active=score.events.flatMap((e,i)=>elapsed>=e.at&&elapsed<e.at+e.duration?[i]:[]);
+   onFrame({now,active,index:active[0]??-1,gap,elapsed,cycle:Math.max(0,Math.floor(totalElapsed/score.duration))});if(version!==this.version)return;
+   if(!score.loop&&now>=end){this.resolve=null;this.busy=false;onFrame({now,active:[],index:-1,gap:0,elapsed:score.duration});resolve(true);return;}this.frame=requestAnimationFrame(tick);
   };tick();});
  }
  async play(midis,onPosition=()=>{},onStarted=()=>{}){

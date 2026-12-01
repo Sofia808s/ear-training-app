@@ -16,6 +16,6 @@ export default function Home({store,catalog,start,navigate}) {
   <div className="home-support">
    <section className="home-knowledge" aria-labelledby="home-knowledge-title"><span className="home-knowledge-mark" aria-hidden="true">◇</span><h2 id="home-knowledge-title">Скарбничка знань</h2><p>{known?`Збережено правил: ${known}. Повертайся до пояснень і звукових прикладів.`:'Тут збиратимуться правила й звукові приклади з уроків.'}</p><button className="secondary" onClick={()=>navigate('knowledge')}>Відкрити скарбничку<span aria-hidden="true"> ↗</span></button></section>
    <section className="home-progress" aria-labelledby="home-progress-title"><h2 id="home-progress-title">Твій поступ</h2><p className="progress-percent">{percent}<span>%</span></p><p>Завершено <strong>{completed} із {total}</strong> доступних уроків.</p>{kind==='complete'&&<p className="progress-note">Можна закріпити почуте, повторивши урок.</p>}</section>
-  </div>
+  </div><div className="home-free-entry"><span>Музика поза маршрутом</span><button className="quiet" onClick={()=>navigate('practice')}>Вільна практика ↗</button><button className="quiet" onClick={()=>navigate('lab')}>Лабораторія ↗</button></div>
  </section>;
 }

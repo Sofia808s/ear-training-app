@@ -78,3 +78,35 @@ const planned=[
  [6,9,'final-mission','Фінальна місія','Застосовувати інтервальний, ладовий, ритмічний слух і пам’ять разом.','Слухай цілісно, а перевіряй окремі музичні зв’язки послідовно.','memory']
 ];
 for(const [level,number,id,title,goal,text,kind]of planned)add(level,number,id,title,goal,text,{kind},{ready:false,types:['demonstration',kind,'mission'],material:{register:'C4–C5, з подальшим транспонуванням',content:{kind,tempo:'72–108 ударів/хв',length:kind==='rhythm'||kind==='complete-rhythm'?'2–4 групи долей':kind==='echo'||kind==='memory'?'4–8 звуків':'короткі музичні фрази',special:id==='triplets'?'Три рівні частини однієї долі':id==='dotted-rhythm'?'Тривалості у співвідношенні 3:1':id==='two-voices'?'Дві одночасні незалежні мелодичні лінії':'Тональна опора та музичний контекст'}},completion:'Специфікація: демонстрація, підтримувана практика, самостійне застосування й один підсумок. До реалізації урок недоступний.'});
+
+// Advanced chapters use real transcription, performance and composition interactions.
+const advancedLessons={
+ 'motif-phrase':{main:{kind:'motif',length:6},checks:3,application:{kind:'phrase-creative',beats:4}},
+ 'melody-development':{main:{kind:'variation',length:3},checks:3,application:{kind:'motif',length:6}},
+ 'syncopation':{main:{kind:'advanced-rhythm',element:'syncopation',beats:4},checks:3,application:{kind:'rhythmic-dictation',element:'syncopation',beats:4}},
+ 'dotted-rhythm':{main:{kind:'advanced-rhythm',element:'dotted',beats:4},checks:3,application:{kind:'rhythmic-dictation',element:'dotted',beats:4}},
+ 'triplets':{main:{kind:'advanced-rhythm',element:'triplets',beats:4,bpm:72},checks:3,application:{kind:'rhythmic-dictation',element:'triplets',beats:4,bpm:72}},
+ 'melodic-dictation':{main:{kind:'melodic-dictation',length:5},checks:3,application:{kind:'melodic-dictation',length:6}},
+ 'rhythmic-dictation':{main:{kind:'rhythmic-dictation',element:'eighths',beats:8},checks:3,application:{kind:'advanced-rhythm',element:'eighths',beats:8}},
+ 'two-voices':{main:{kind:'two-voices',voice:'upper',length:4},checks:2,application:{kind:'two-voices',voice:'lower',length:4}},
+ 'language-mission':{main:{kind:'motif',length:6},checks:0,mixed:[{kind:'variation'},{kind:'advanced-rhythm',element:'syncopation'},{kind:'advanced-rhythm',element:'dotted'},{kind:'advanced-rhythm',element:'triplets',bpm:72},{kind:'melodic-dictation',length:5},{kind:'two-voices'}]},
+ 'musician-intervals':{main:{kind:'interval',pool:['m2','M2','m3','M3','P4','P5','tritone','m6','M6','m7','M7','octave'],direction:'random'},checks:12,guided:2,application:{kind:'variation'}},
+ 'musician-modes':{main:{kind:'mode',pool:['major','minor','dorian','mixolydian']},checks:8,guided:2,application:{kind:'melodic-dictation',length:6}},
+ 'musician-harmony':{main:{kind:'chord',pool:['major','minor','diminished','augmented','dominant7','major7','minor7']},checks:7,guided:2,application:{kind:'two-voices',voice:'lower'}},
+ 'rhythm-mastery':{main:{kind:'advanced-rhythm',element:'triplets',beats:8,bpm:84},checks:0,mixed:[{kind:'advanced-rhythm',element:'syncopation',beats:8},{kind:'advanced-rhythm',element:'dotted',beats:8},{kind:'advanced-rhythm',element:'triplets',beats:8}],application:{kind:'rhythmic-dictation',element:'eighths',beats:8}},
+ 'melody-mastery':{main:{kind:'melodic-dictation',length:7},checks:3,application:{kind:'two-voices',length:5}},
+ 'combined-dictation':{main:{kind:'combined-dictation',length:5},checks:3,application:{kind:'rhythmic-dictation',element:'eighths',beats:4}},
+ 'improvisation':{main:{kind:'phrase-creative',beats:4},checks:0,guided:0,application:{kind:'phrase-creative',beats:8,scale:'minor'}},
+ 'create-phrase':{main:{kind:'phrase-creative',beats:8},checks:0,guided:0,application:{kind:'combined-dictation',length:5}},
+ 'final-mission':{main:{kind:'combined-dictation',length:5},checks:0,mixed:[{kind:'interval',pool:['m3','M3','P4','P5','tritone'],direction:'random'},{kind:'mode',pool:['major','minor','dorian','mixolydian']},{kind:'chord',pool:['major','minor','dominant7','major7','minor7']},{kind:'progression'},{kind:'advanced-rhythm',element:'triplets',beats:4,bpm:72},{kind:'two-voices'},{kind:'combined-dictation',length:5}],application:{kind:'phrase-creative',beats:8}}
+};
+for(const definition of curriculum.filter(d=>d.level>=5)){
+ const spec=advancedLessons[definition.id];definition.ready=true;definition.spec={revision:1,guided:1,application:null,...spec};definition.exerciseTypes=[spec.main.kind,...(spec.mixed||[]).map(c=>c.kind),...(spec.application?[spec.application.kind]:[])];definition.material={register:'G2–G5',tuning:'A4 = 440 Hz',content:spec};definition.completion='Прослухати демонстрації нових взаємодій, виконати практику й усі незалежні спроби. Власні фрази створити на задану кількість долей і прослухати. Точність не блокує завершення.';
+}
+const rulesExtra={
+ 'dotted-rhythm':'Крапка додає половину тривалості: 1 доля стає 1½, а ½ — ¾. Тут довгий звук має ¾ долі, короткий — ¼: співвідношення 3:1.',
+ 'triplets':'Три рівні частини займають одну долю. На відміну від звичного поділу навпіл, тут рахуємо три рівні кроки всередині кожної долі.',
+ 'combined-dictation':'Спочатку почуй висоти, потім тривалості. У редакторі 1 доля — один крок пульсу, ½ долі вдвічі коротша, 2 долі вдвічі довші. Обирай тривалість перед кожною нотою.',
+ 'musician-modes':'Мажор: 0–2–4–5–7–9–11–12. Натуральний мінор: 0–2–3–5–7–8–10–12. Дорійський має підвищений шостий ступінь порівняно з натуральним мінором; міксолідійський — знижений сьомий порівняно з мажором.'
+};
+for(const [id,text]of Object.entries(rulesExtra))curriculum.find(d=>d.id===id).rule.text=text;

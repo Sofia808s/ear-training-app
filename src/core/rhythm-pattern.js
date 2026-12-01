@@ -28,16 +28,20 @@ export function patternSequence(patterns, bpm, reference = true) {
 
 // Match individual sound onsets, not the regular pulse: gaps may contain rests.
 export function comparePatternTaps(taps, pattern, start, step) {
- if(!validPattern(pattern)||!Number.isFinite(start)||!Number.isFinite(step)||step<=0)throw Error('Некоректне порівняння ритму.');
+ if(!validPattern(pattern))throw Error('Некоректне порівняння ритму.');
+ return compareTimedPatternTaps(taps,pattern,start,step);
+}
+export function compareTimedPatternTaps(taps,pattern,start,step){
+ if(!Array.isArray(pattern)||pattern.length<2||pattern.length>96||!pattern.every(n=>typeof n==='boolean')||!Number.isFinite(start)||!Number.isFinite(step)||step<=0)throw Error('Некоректне порівняння ритму.');
  const tolerance=Math.min(180,step*.42),actual=[...new Set(taps.filter(Number.isFinite))].sort((a,b)=>a-b),used=new Set();
  const cells=pattern.map((on,index)=>({planned:on,matched:false,extra:0}));
  const matches=[];
- for(let slot=0;slot<8;slot++)if(pattern[slot]){
+ for(let slot=0;slot<pattern.length;slot++)if(pattern[slot]){
   const target=start+slot*step;let best=-1,error=Infinity;
   for(let i=0;i<actual.length;i++)if(!used.has(i)&&Math.abs(actual[i]-target)<=tolerance&&Math.abs(actual[i]-target)<error){best=i;error=Math.abs(actual[i]-target);}
   if(best>=0){used.add(best);cells[slot].matched=true;matches.push({slot,offset:actual[best]-start,error:actual[best]-target});}
  }
- const extra=[];actual.forEach((time,i)=>{if(!used.has(i)){const slot=Math.max(0,Math.min(7,Math.round((time-start)/step)));cells[slot].extra++;extra.push({slot,offset:time-start});}});
+ const extra=[];actual.forEach((time,i)=>{if(!used.has(i)){const slot=Math.max(0,Math.min(pattern.length-1,Math.round((time-start)/step)));cells[slot].extra++;extra.push({slot,offset:time-start});}});
  return {cells,matches,extra,tapCount:actual.length,matched:matches.length,expected:pattern.filter(Boolean).length,missing:pattern.filter(Boolean).length-matches.length,tolerance,offsets:actual.map(t=>t-start)};
 }
 export function workshopFinished(w) {

@@ -1,3 +1,5 @@
+import { atlas } from '../pedagogy/atlas.js';
+import { pedagogyForLesson } from '../pedagogy/plans.js';
 import { DURATIONS } from '../core/music-material.js';
 import { validateScore } from '../core/score.js';
 import { makeTask,taskSeries,optionsFor,rng } from './generators.js';
@@ -14,7 +16,7 @@ export function buildLesson(definition,seed){
  if(spec.application){const application=makeTask(spec.application,r,Math.floor(r()*Math.max(1,optionsFor(spec.application).length)));add(application,'apply',application.kind!=='creative');}
  return tasks;
 }
-export const newRecord=()=>({heard:false,examples:[],first:null,lastCorrect:null,failures:0,resolved:false,revealed:false,assisted:false,input:[],durations:[],selectedDuration:.5,editIndex:null,edited:false,createdHeard:null,attempts:[]});
+export const newRecord=()=>({heard:false,examples:[],first:null,lastCorrect:null,failures:0,resolved:false,revealed:false,assisted:false,input:[],durations:[],selectedDuration:.5,editIndex:null,edited:false,createdHeard:null,attempts:[],answers:[],supportActions:[],replays:0});
 export function inputSignature(task,record){return task.notation?JSON.stringify({notes:record.input,durations:record.durations}):JSON.stringify(record.input);}
 export function creativeInputValid(task,record){return task.tool==='rhythm'?record.input.some(Boolean):task.tool==='duration'?record.input.length===1:task.tool==='phrase'?record.input.length>=3&&Math.abs(record.durations.reduce((a,b)=>a+b,0)-task.targetBeats)<.000001:record.input.length>=3;}
 export function initialInput(task){return task.kind==='rhythm-write'?task.pattern.map(()=>false): task.kind==='complete-rhythm'?task.pattern.map((on,i)=>i<6?on:false):task.kind==='creative'&&task.tool==='rhythm'?[true,false,true,false,true,false,true,false]:[];}
@@ -25,9 +27,19 @@ export function validCourseCheckpoint(v,lesson){
   const tasks=buildLesson(lesson,v.seed);if(!Number.isInteger(v.cursor)||v.cursor<0||v.cursor>=tasks.length||!Array.isArray(v.records)||v.records.length!==tasks.length)return false;
   if(!v.started&&v.cursor!==0)return false;
   if(v.phase!==(v.started?tasks[v.cursor].phase:'intro')||v.index!==(v.started?phaseIndex(tasks,v.cursor):0))return false;
-  if(!v.records.every((s,i)=>s&&['heard','resolved','revealed','assisted','edited'].every(k=>typeof s[k]==='boolean')&&(s.first===null||typeof s.first==='boolean')&&Number.isInteger(s.failures)&&s.failures>=0&&s.failures<=3&&Array.isArray(s.input)&&s.input.length<=64&&s.input.every(n=>typeof n==='boolean'||Number.isInteger(n)&&n>=21&&n<=108||tasks[i].tool==='duration'&&[.25,.95].includes(n))&&Array.isArray(s.examples)&&s.examples.every(x=>Number.isInteger(x)&&x>=0&&x<2)&&Array.isArray(s.attempts)&&s.attempts.length<=100&&(s.createdHeard===null||typeof s.createdHeard==='string')&&(tasks[i].kind!=='complete-rhythm'||s.input.length===8)))return false;
+  if(!validRecords(tasks,v.records))return false;
+  if(v.teaching!==undefined){const q=v.teaching,allowed=pedagogyForLesson(lesson).sequence;if(!q||!Array.isArray(q.ids)||q.ids.some(id=>!allowed.includes(id))||new Set(q.ids).size!==q.ids.length||!Number.isInteger(q.index)||q.index<0||q.index>q.ids.length||typeof q.heard!=='boolean'||q.index<q.ids.length&&(!Number.isInteger(q.example??0)||(q.example??0)<0||(q.example??0)>=atlas[q.ids[q.index]].demonstrations.length))return false;}
+  if(v.review!==undefined&&v.review!==null){const q=v.review;if(!q||q.origin!==v.cursor||!Number.isInteger(q.seed)||q.seed<0||q.seed>4294967295||!v.records[v.cursor].resolved||!validRecords([makeReviewTask(lesson,v.seed,q.origin,q.seed)],[q.record]))return false;}
+  if(v.records.slice(0,v.cursor).some((s,i)=>tasks[i].kind==='demo'?!(s.heard||s.skipped===true):!s.resolved))return false;
+  return true;
+ }catch{return false;}
+}
+
+export function makeReviewTask(lesson,seed,cursor,reviewSeed){const original=buildLesson(lesson,seed)[cursor],r=rng(reviewSeed),config=original.config;const index=Math.floor(r()*Math.max(1,optionsFor(config).length));return {...makeTask(config,r,index),phase:'apply',independent:false,id:'reinforcement'};}
+function validRecords(tasks,records){
+  if(!records.every((s,i)=>s&&['heard','resolved','revealed','assisted','edited'].every(k=>typeof s[k]==='boolean')&&(s.first===null||typeof s.first==='boolean')&&Number.isInteger(s.failures)&&s.failures>=0&&s.failures<=3&&Array.isArray(s.input)&&s.input.length<=64&&s.input.every(n=>typeof n==='boolean'||Number.isInteger(n)&&n>=21&&n<=108||tasks[i].tool==='duration'&&[.25,.95].includes(n))&&Array.isArray(s.examples)&&s.examples.every(x=>Number.isInteger(x)&&x>=0&&x<2)&&Array.isArray(s.attempts)&&s.attempts.length<=100&&(s.createdHeard===null||typeof s.createdHeard==='string')&&(tasks[i].kind!=='complete-rhythm'||s.input.length===8)))return false;
   for(let i=0;i<tasks.length;i++){
-   const t=tasks[i],s=v.records[i];
+   const t=tasks[i],s=records[i];
    if(['keyboard','complete-melody','notation'].includes(t.kind)&&(s.input.length>t.target.length||!s.input.every(n=>t.keys.includes(n))))return false;
    if(t.kind==='creative'&&(t.tool==='rhythm'?(s.input.length!==8||!s.input.every(n=>typeof n==='boolean')):t.tool==='duration'?(s.input.length>1||!s.input.every(n=>[.25,.95].includes(n))):(s.input.length>(t.maxNotes||8)||!s.input.every(n=>t.keys.includes(n)))))return false;
    if(['complete-rhythm','rhythm-write'].includes(t.kind)&&(s.input.length!==t.pattern.length||!s.input.every(n=>typeof n==='boolean')))return false;
@@ -36,7 +48,6 @@ export function validCourseCheckpoint(v,lesson){
    if(!s.attempts.every(a=>a&&Array.isArray(a.offsets)&&a.offsets.length<=64&&a.offsets.every(n=>Number.isFinite(n)&&n>=-1000&&n<=10000)))return false;
    if(s.resolved&&(t.kind==='creative'?(!s.edited||s.createdHeard!==inputSignature(t,s)):(!s.heard||typeof s.first!=='boolean')))return false;
   }
-  if(v.records.slice(0,v.cursor).some((s,i)=>tasks[i].kind==='demo'?!s.heard:!s.resolved))return false;
-  return true;
- }catch{return false;}
+  if(records.some(s=>s.answers!==undefined&&(!Array.isArray(s.answers)||s.answers.length>100||s.answers.some(a=>typeof a.value!=='string'||a.value.length>10000||typeof a.correct!=='boolean'))))return false;
+ return true;
 }

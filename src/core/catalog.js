@@ -1,3 +1,5 @@
+import { atlas } from '../pedagogy/atlas.js';
+import { pedagogyForLesson } from '../pedagogy/plans.js';
 import { courseLevels, curriculum } from '../course/curriculum.js';
 import { createCourseLesson } from '../learning/controller.js';
 import { buildLesson, validCourseCheckpoint } from '../learning/session.js';
@@ -21,6 +23,9 @@ for(const definition of curriculum.filter(item=>item.ready&&!item.existing)){
  const built=buildLesson(definition,1),stages=['demo','practice','check','apply'].flatMap(id=>{const count=built.filter(t=>t.phase===id).length;return count?[{id,title:{demo:'Знайомство',practice:'Практика',check:'Самостійно',apply:'Застосування'}[id],count}]:[]});
  lessons.push({...definition,description:definition.goal,ruleIds:[definition.rule.id],stages,validateCheckpoint:validCourseCheckpoint,create:createCourseLesson});
 }
+for(const lesson of lessons){lesson.pedagogy=pedagogyForLesson(lesson);if(rules[lesson.ruleIds[0]])rules[lesson.ruleIds[0]].conceptIds=lesson.pedagogy.concepts;}
+for(const l of lessons){const rule=rules[l.ruleIds[0]];if(/0[–-]\d/.test(rule.text)){const c=atlas[l.pedagogy.concepts[0]];rule.text=c.definition+' '+c.structure[0];}}
+const priorConceptsByRule=Object.fromEntries(lessons.flatMap(l=>l.ruleIds.map(id=>[id,l.pedagogy.concepts])));for(const l of lessons)l.pedagogy.priorConceptsByRule=priorConceptsByRule;
 for(const lesson of lessons)lesson.levelLessonIds=lessons.filter(other=>other.level===lesson.level).map(other=>other.id);
 const getLesson=id=>lessons.find(l=>l.id===id);
 export { levels, lessons, rules, getLesson, curriculum };

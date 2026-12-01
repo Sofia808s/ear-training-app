@@ -1,3 +1,4 @@
+import {harness,afterDemos} from './helpers/course-harness.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -16,19 +17,6 @@ import { outputClock,performanceAt } from '../src/core/audio-timing.js';
 import { RHYTHM } from '../src/core/rhythm.js';
 import { patternSequence } from '../src/core/rhythm-pattern.js';
 function memory(){const m=new Map();return {getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v)};}
-function harness(lesson,mem=memory()){
- let scheduled=null,panel=null,now=1000;const handlers={},events={},win={};
- const host={innerHTML:'',classList:{add(){},remove(){},toggle(){}},addEventListener(k,f){handlers[k]=f;},removeEventListener(){},querySelector:()=>null,querySelectorAll:()=>[],focus(){},append(p){this.message=p.textContent;}};
- globalThis.document={hidden:false,createElement:()=>({setAttribute(){}}),addEventListener(k,f){events[k]=f;},removeEventListener(){}};globalThis.window={scrollTo(){},addEventListener(k,f){win[k]=f;},removeEventListener(){}};globalThis.performance={now:()=>now};
- const engine={stop(){scheduled?.resolve(false);},async playScore(score,frame){validateScore(score);frame?.({now:1000,active:[0],index:0,gap:0});return true;},playPulse(config,frame,schedule){let resolve;const p=new Promise(r=>resolve=r);scheduled={config,frame,resolve};schedule({startPerformanceTime:1000});return p;}};
- const store=createStore(mem),panels={isOpen:()=>Boolean(panel),open(p){panel=p;},close(){const p=panel;panel=null;p?.onClose?.();}};
- const c=createCourseLesson({host,live:{},engine,store,lesson,panels,onExit(){},onRule:id=>store.unlockRule(id)});c.start();
- const h={c,mem,store,host,engine,win,events,panels,get scheduled(){return scheduled;},get panel(){return panel;},get task(){const v=c.snapshot();return buildLesson(lesson,v.seed)[v.cursor];},changeDuration(value){handlers.change({target:{id:'entry-duration',value:String(value)}});},click(action,extra={}){handlers.click({target:{closest:()=>({disabled:false,dataset:{action,...extra}})}});},async settle(){await new Promise(setImmediate);},async listen(){const t=this.task;if(t.kind==='compare'){this.click('example',{example:'0'});await this.settle();this.click('example',{example:'1'});await this.settle();}else{this.click('listen');await this.settle();}},key(time,repeat=false){now=time;events.keydown({code:'Space',key:' ',repeat,timeStamp:time,target:{tagName:'BUTTON'},preventDefault(){}});},pointer(time){now=time;handlers.pointerdown({button:0,timeStamp:time,preventDefault(){},target:{closest:()=>true}});},async perform(offsets=null){const t=this.task;this.click('perform');const beat=60000/t.bpm,start=1000+4*beat;for(const offset of offsets||t.pattern.flatMap((on,i)=>on?[i*beat/(t.subdivision||2)]:[]))this.key(start+offset);scheduled.resolve(true);await this.settle();},async completeTask(){const t=this.task;if(t.kind==='demo'){await this.listen();return;}
- if(t.kind==='creative'){if(t.tool==='rhythm')this.click('cell',{slot:'1'});else if(t.tool==='duration')this.click('duration',{duration:'.95'});else if(t.tool==='phrase'){const ds=t.targetBeats===8?[2,2,2,2]:[1,1,2];for(let i=0;i<ds.length;i++){this.changeDuration(ds[i]);this.click('key',{midi:String(t.keys[i])});await this.settle();}}else for(const n of t.keys.slice(0,3)){this.click('key',{midi:String(n)});await this.settle();}this.click('created-play');await this.settle();return;}
- await this.listen();if(t.kind==='choice'||t.kind==='compare')this.click('answer',{answer:t.answer});else if(t.kind==='keyboard'||t.kind==='complete-melody'||t.kind==='notation'){for(const [index,n] of t.target.entries()){if(t.notation)this.changeDuration(t.targetDurations[index]);this.click('key',{midi:String(n)});await this.settle();}this.click('check');}else if(t.kind==='complete-rhythm'||t.kind==='rhythm-write'){const input=c.snapshot().records[c.snapshot().cursor].input;for(let i=t.kind==='rhythm-write'?0:6;i<t.pattern.length;i++)if(input[i]!==t.pattern[i])this.click('cell',{slot:String(i)});this.click('check');}else if(t.kind==='rhythm')await this.perform();
- }};return h;
-}
-async function afterDemos(h){h.click('begin');while(h.task.kind==='demo'){await h.listen();h.click('next');}}
 test('programme has exactly 60 unique lessons in six ordered levels; all 60 implemented entries launch',()=>{
  assert.equal(curriculum.length,60);assert.equal(levels.length,6);assert.equal(lessons.length,60);assert.equal(new Set(curriculum.map(l=>l.id)).size,60);
  assert.deepEqual(levels.map(l=>curriculum.filter(x=>x.level===l.number).length),[12,10,10,10,9,9]);
@@ -53,7 +41,7 @@ test('starting pitch cannot force interval answer, and no visual event count giv
  const config={kind:'texture'},record=newRecord(),a=makeTask(config,rng(2),0),b=makeTask(config,rng(2),1);assert.equal(taskView({task:a,record,busy:false}),taskView({task:b,record,busy:false}));
 });
 test('all 58 shared lesson controllers can finish actual teaching, practice, assessment and application handlers',async()=>{
- for(const lesson of lessons.slice(2)){const h=harness(lesson);h.click('begin');let steps=0;while(!h.store.lesson(lesson.id).progress?.completed&&steps++<50){await h.completeTask();assert.equal(lesson.validateCheckpoint(h.c.snapshot(),lesson),true,lesson.id+' checkpoint');h.click('next');}
+ for(const lesson of lessons.slice(2)){const h=harness(lesson);h.click('begin');let steps=0;while(!h.store.lesson(lesson.id).progress?.completed&&steps++<120){await h.completeTask();assert.equal(lesson.validateCheckpoint(h.c.snapshot(),lesson),true,lesson.id+' checkpoint');h.click('next');}
   const progress=loadProgress(h.store.adapter(lesson.id));assert.ok(progress?.completed,lesson.id+' did not finish');assert.equal(progress.lastAttempt.correct,progress.lastAttempt.total,lesson.id+' first answers');assert.ok(h.store.read().knowledge[lesson.ruleIds[0]],lesson.id+' knowledge');assert.equal(h.store.lesson(lesson.id).checkpoint,undefined);assert.equal((h.host.innerHTML.match(/УРОК ЗАВЕРШЕНО/g)||[]).length,1);
  }
 });
@@ -88,7 +76,7 @@ test('new checkpoint validation rejects malformed instrument inputs and rhythm e
  const r=harness(getLesson('repeat-rhythm'));await afterDemos(r);cp=r.c.snapshot();cp.records[cp.cursor].attempts=[{}];assert.equal(getLesson('repeat-rhythm').validateCheckpoint(cp,getLesson('repeat-rhythm')),false);
 });
 test('keyboard reveal shows the concrete correct sequence only after resolution',async()=>{
- const h=harness(getLesson('melodic-echo'));await afterDemos(h);await h.listen();assert.ok(!h.host.innerHTML.includes('Потрібні клавіші'));h.click('help');assert.ok(!h.panel.body.includes('Потрібні клавіші'));h.panel.onClick({target:{closest:()=>true}});assert.ok(h.host.innerHTML.includes('Потрібні клавіші'));assert.equal(h.c.snapshot().records[h.c.snapshot().cursor].first,false);
+ const h=harness(getLesson('melodic-echo'));await afterDemos(h);await h.listen();assert.ok(!h.host.innerHTML.includes('Потрібні клавіші'));h.click('help');assert.ok(!h.panel.body.includes('Потрібні клавіші'));await h.panel.onClick({target:{closest:()=>({dataset:{action:'mentor-guided'}})}});assert.ok(h.host.innerHTML.includes('Потрібні клавіші'));assert.equal(h.c.snapshot().records[h.c.snapshot().cursor].first,false);
 });
 test('chord demonstrations really include a chord followed by an arpeggio; tests keep only the chord',()=>{const tasks=buildLesson(getLesson('major-minor-chords'),2),demo=tasks.find(t=>t.kind==='demo'),check=tasks.find(t=>t.phase==='check');assert.equal(demo.score.events[0].notes.length,3);assert.equal(demo.score.events.length,4);assert.equal(check.score.events.length,1);assert.ok(demo.score.events.slice(1).every(e=>e.notes.length===1));});
 test('adapted archived banks retain exact MIDI structures without importing the old application runtime',async()=>{const {adaptedBank}=await import('../src/course/adapted-bank.js');assert.equal(adaptedBank.chords.length,9);assert.deepEqual(adaptedBank.scales.find(s=>s.label==='Natural minor').offsets,MINOR);for(const item of adaptedBank.chords)assert.ok(Object.values(CHORDS).some(c=>JSON.stringify(c.steps)===JSON.stringify(item.offsets)));});

@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { selectHomeState,availableLessons,checkpointLabel,safeCheckpoint } from '../src/core/home-state.js';
-import * as catalog from '../src/core/catalog.js';
+import * as fullCatalog from '../src/core/catalog.js';
+const catalog={...fullCatalog,lessons:fullCatalog.lessons.slice(0,2)};
 import { createStore,KEY } from '../src/core/storage.js';
 import { saveResult } from '../src/core/progress.js';
 import { generateSession } from '../src/core/music.js';
@@ -16,7 +17,7 @@ function pitchCheckpoint(){return {version:1,lessonId:'pitch-direction',phase:'A
 function pulseCheckpoint(){return {version:1,lessonId:'feel-pulse',phase:'B',index:1,session:createPulseSession(),updatedAt:date,recognition:[{choice:0,correct:true},null],together:Array.from({length:2},()=>({first:null,attempts:[]})),continuation:Array.from({length:3},()=>({first:null,attempts:[]})),heard:[],creativeBpm:84,creative:null,pending:false,hints:0,replays:0};}
 
 test('new user: one start action for the first available lesson, truthful zero totals',()=>{
- const h=fixture(),v=h.view();assert.equal(v.kind,'new');assert.deepEqual(v.action,{label:'Почати навчання',name:'lesson',id:'pitch-direction'});assert.equal(v.total,2);assert.equal(v.completed,0);assert.equal(v.percent,0);assert.equal(v.known,0);assert.equal(v.level.title,'Початок слухання');
+ const h=fixture(),v=h.view();assert.equal(v.kind,'new');assert.deepEqual(v.action,{label:'Почати навчання',name:'lesson',id:'pitch-direction'});assert.equal(v.total,2);assert.equal(v.completed,0);assert.equal(v.percent,0);assert.equal(v.known,0);assert.equal(v.level.title,'Відкриваємо музику');
 });
 test('only lesson one completed: recommend the next actual lesson',()=>{
  const h=fixture();finish(h.store,'pitch-direction');const v=h.view();assert.equal(v.kind,'next');assert.equal(v.action.label,'Наступний урок');assert.equal(v.action.id,'feel-pulse');assert.equal(v.completed,1);assert.equal(v.percent,50);

@@ -1,3 +1,4 @@
+import { validateScore, synthNote } from './score.js';
 import { frequency } from './music.js';
 import { outputClock, performanceAt } from './audio-timing.js';
 import { RHYTHM } from './rhythm.js';
@@ -55,6 +56,21 @@ class LessonAudio{
    const sound=sequence.events.some(event=>elapsed>=event.offset&&elapsed<event.offset+.11);
    onFrame({now,index,sound});if(version!==this.version)return;
    if(now>=endTime){this.busy=false;this.resolve=null;resolve(true);return;}this.frame=requestAnimationFrame(tick);
+  };tick();});
+ }
+ setInstrument(provider){if(provider!==null&&typeof provider!=='function')throw Error('Некоректний інструмент.');this.stop();this.instrumentProvider=provider;}
+ async playScore(score,onFrame=()=>{},onSchedule=()=>{}){
+  validateScore(score);this.stop();const version=this.version,ctx=await this.prepare();if(version!==this.version)return false;
+  const start=ctx.currentTime+RHYTHM.startLeadSeconds,clock=outputClock(ctx),startTime=performanceAt(clock,start),end=performanceAt(clock,start+score.duration);
+  const polyphony=Math.max(1,...score.events.map(e=>score.events.filter(x=>x.at<=e.at&&x.at+x.duration>e.at).reduce((sum,x)=>sum+x.notes.length,0)));
+  try{for(const event of score.events)for(const midi of event.notes){const node=(this.instrumentProvider||synthNote)({context:ctx,output:this.output,midi,start:start+event.at,duration:event.duration,peak:.65/polyphony*(event.gain??1),click:event.kind==='click'});this.nodes.add(node);node.osc.onended=()=>{this.nodes.delete(node);node.osc.disconnect();node.gain.disconnect();};}}
+  catch(error){this.stop();throw error;}
+  this.busy=true;onSchedule({startPerformanceTime:startTime,endPerformanceTime:end});
+  return new Promise(resolve=>{this.resolve=resolve;let previous=performance.now();const tick=()=>{
+   if(version!==this.version)return;if(ctx.state!=='running'){this.stop();return;}
+   const now=performance.now(),elapsed=(now-startTime)/1000,active=score.events.flatMap((e,i)=>elapsed>=e.at&&elapsed<e.at+e.duration?[i]:[]),gap=now-previous;previous=now;
+   onFrame({now,active,index:active[0]??-1,gap});if(version!==this.version)return;
+   if(now>=end){this.resolve=null;this.busy=false;onFrame({now,active:[],index:-1,gap:0});resolve(true);return;}this.frame=requestAnimationFrame(tick);
   };tick();});
  }
  async play(midis,onPosition=()=>{},onStarted=()=>{}){

@@ -15,6 +15,7 @@ function createStore(storage){
   checkpoint(id,value){return write(data=>{data.lessons[id]??={};data.lessons[id].checkpoint=value;});},
   clearCheckpoint(id){return write(data=>{if(data.lessons[id])delete data.lessons[id].checkpoint;});},
   unlockRule(id){if(read().knowledge[id])return true;return write(data=>{data.knowledge[id]={unlockedAt:new Date().toISOString()};});},
+  setExplanationStyle(value){if(!['simple','extended'].includes(value))return false;return write(data=>{data.preferences.explanationStyle=value;});},
   seenHelp:()=>Boolean(read().preferences.helpSeen),markHelpSeen:()=>write(data=>{data.preferences.helpSeen=true;})};
 }
 export { KEY, createStore };

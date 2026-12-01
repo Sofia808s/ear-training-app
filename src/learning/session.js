@@ -1,3 +1,4 @@
+import {validExperience} from '../experience/pilots.js';
 import { atlas } from '../pedagogy/atlas.js';
 import { pedagogyForLesson } from '../pedagogy/plans.js';
 import { DURATIONS } from '../core/music-material.js';
@@ -18,7 +19,7 @@ export function buildLesson(definition,seed){
 }
 export const newRecord=()=>({heard:false,examples:[],first:null,firstAssisted:null,lastCorrect:null,failures:0,resolved:false,revealed:false,assisted:false,input:[],durations:[],selectedDuration:.5,editIndex:null,edited:false,createdHeard:null,attempts:[],answers:[],supportActions:[],replays:0});
 export function inputSignature(task,record){return task.notation?JSON.stringify({notes:record.input,durations:record.durations}):JSON.stringify(record.input);}
-export function creativeInputValid(task,record){return task.tool==='rhythm'?record.input.some(Boolean):task.tool==='duration'?record.input.length===1:task.tool==='phrase'?record.input.length>=3&&Math.abs(record.durations.reduce((a,b)=>a+b,0)-task.targetBeats)<.000001:record.input.length>=3;}
+export function creativeInputValid(task,record){return task.tool==='rhythm'?record.input.some(Boolean):task.tool==='duration'?[1,4].includes(record.input.length):task.tool==='phrase'?record.input.length>=3&&Math.abs(record.durations.reduce((a,b)=>a+b,0)-task.targetBeats)<.000001:record.input.length>=3;}
 export function initialInput(task){return task.kind==='rhythm-write'?task.pattern.map(()=>false): task.kind==='complete-rhythm'?task.pattern.map((on,i)=>i<6?on:false):task.kind==='creative'&&task.tool==='rhythm'?[true,false,true,false,true,false,true,false]:[];}
 export function phaseIndex(tasks,cursor){return tasks.slice(0,cursor).filter(t=>t.phase===tasks[cursor].phase).length;}
 export function validCourseCheckpoint(v,lesson){
@@ -27,6 +28,7 @@ export function validCourseCheckpoint(v,lesson){
   const tasks=buildLesson(lesson,v.seed);if(!Number.isInteger(v.cursor)||v.cursor<0||v.cursor>=tasks.length||!Array.isArray(v.records)||v.records.length!==tasks.length)return false;
   if(!v.started&&v.cursor!==0)return false;
   if(v.phase!==(v.started?tasks[v.cursor].phase:'intro')||v.index!==(v.started?phaseIndex(tasks,v.cursor):0))return false;
+  if(!validExperience(v.experience,lesson))return false;
   if(!validRecords(tasks,v.records))return false;
   if(v.teaching!==undefined){const q=v.teaching,allowed=pedagogyForLesson(lesson).sequence;if(!q||!Array.isArray(q.ids)||q.ids.some(id=>!allowed.includes(id))||new Set(q.ids).size!==q.ids.length||!Number.isInteger(q.index)||q.index<0||q.index>q.ids.length||typeof q.heard!=='boolean'||q.index<q.ids.length&&(!Number.isInteger(q.example??0)||(q.example??0)<0||(q.example??0)>=atlas[q.ids[q.index]].demonstrations.length))return false;}
   if(v.review!==undefined&&v.review!==null){const q=v.review;if(!q||q.origin!==v.cursor||!Number.isInteger(q.seed)||q.seed<0||q.seed>4294967295||!v.records[v.cursor].resolved||!validRecords([makeReviewTask(lesson,v.seed,q.origin,q.seed)],[q.record]))return false;}
@@ -41,7 +43,7 @@ function validRecords(tasks,records){
   for(let i=0;i<tasks.length;i++){
    const t=tasks[i],s=records[i];
    if(['keyboard','complete-melody','notation'].includes(t.kind)&&(s.input.length>t.target.length||!s.input.every(n=>t.keys.includes(n))))return false;
-   if(t.kind==='creative'&&(t.tool==='rhythm'?(s.input.length!==8||!s.input.every(n=>typeof n==='boolean')):t.tool==='duration'?(s.input.length>1||!s.input.every(n=>[.25,.95].includes(n))):(s.input.length>(t.maxNotes||8)||!s.input.every(n=>t.keys.includes(n)))))return false;
+   if(t.kind==='creative'&&(t.tool==='rhythm'?(s.input.length!==8||!s.input.every(n=>typeof n==='boolean')):t.tool==='duration'?(![0,1,4].includes(s.input.length)||!s.input.every(n=>[.25,.95].includes(n))):(s.input.length>(t.maxNotes||8)||!s.input.every(n=>t.keys.includes(n)))))return false;
    if(['complete-rhythm','rhythm-write'].includes(t.kind)&&(s.input.length!==t.pattern.length||!s.input.every(n=>typeof n==='boolean')))return false;
    if(t.notation&&(!Array.isArray(s.durations)||s.durations.length!==s.input.length||!s.durations.every(n=>DURATIONS.some(d=>Math.abs(d-n)<.00001))||!DURATIONS.some(d=>Math.abs(d-s.selectedDuration)<.00001)))return false;
    if(s.editIndex!==undefined&&s.editIndex!==null&&(!Number.isInteger(s.editIndex)||s.editIndex<0||s.editIndex>=s.input.length))return false;

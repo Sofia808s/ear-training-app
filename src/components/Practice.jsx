@@ -1,3 +1,5 @@
+import {seasonalEvent} from '../experience/season.js';
+import {t as tr} from '../i18n/index.js';
 import {musicalEvent,diagnosticSettings,EVENT_TYPES} from '../personal/events.js';
 import { useState,useEffect,useCallback } from 'react';
 import LessonHost from './LessonHost.jsx';
@@ -8,13 +10,14 @@ import { DEFAULT_PRACTICE,PRACTICE_CATEGORIES,RHYTHM_ELEMENTS,loadPracticeSettin
 const noop=()=>{};
 export default function Practice({services,panels,onState,live,pageRef,intent,navigate,catalog}){
  const {store}=services,[settings,setSettings]=useState(()=>loadPracticeSettings(store.read().preferences.practiceSettings)),[active,setActive]=useState(null),[message,setMessage]=useState('');
- const exit=useCallback(()=>{setActive(null);onState();if(intent==='diagnostic')navigate('onboarding');else if(EVENT_TYPES.includes(intent))navigate('profile','events');},[onState,intent,navigate]);
+ const exit=useCallback(()=>{setActive(null);onState();if(intent==='diagnostic')navigate('onboarding');else if(EVENT_TYPES.includes(intent)||intent==='winter')navigate('events');else if(['echo','rhythm-game'].includes(intent))navigate('play');},[onState,intent,navigate]);
+ useEffect(()=>{document.documentElement.toggleAttribute('data-practice-active',Boolean(active));return()=>document.documentElement.removeAttribute('data-practice-active');},[active]);
  useEffect(()=>{if(!active)pageRef?.current?.focus({preventScroll:true});},[active,pageRef]);
  function change(patch){const value={...settings,...patch};setSettings(value);setMessage('');if(validPracticeSettings(value)&&!store.savePracticeSettings(value))setMessage(store.error());}
  function start(value,resume=false){if(!validPracticeSettings(value))return;if(store.practiceState().invalid){setMessage('Не вдалося прочитати збережені тренування. Дані курсу не змінено.');return;}if(!resume)store.clearPracticeCheckpoint(value);if(!value.eventId&&!value.diagnostic)store.savePracticeSettings(value);setSettings(value);setActive({...createPracticeDefinition(value),create:createCourseLesson});}
- useEffect(()=>{if(!panels||!intent)return;let value;if(intent==='diagnostic')value=diagnosticSettings();else if(EVENT_TYPES.includes(intent))value=musicalEvent(intent,store.read(),catalog,new Date()).settings;else return;const p=store.practiceState(),cp=value.eventId?p.eventCheckpoints[value.eventId]:value.diagnostic?p.diagnosticCheckpoint:p.checkpoint;start(value,Boolean(cp));},[intent,panels]);
+ useEffect(()=>{if(!panels||!intent)return;let value;if(intent==='winter'){const season=seasonalEvent(store.read(),new Date());if(!season.active||season.completed){navigate('events');return;}value=season.settings;}else if(['echo','rhythm-game'].includes(intent))value={...DEFAULT_PRACTICE,count:6,category:intent==='echo'?'memory':'rhythm',memoryMode:'repeat',rhythmMode:'tap',eventType:'game',eventId:`game:${intent}`};else if(intent==='diagnostic')value=diagnosticSettings();else if(EVENT_TYPES.includes(intent))value=musicalEvent(intent,store.read(),catalog,new Date()).settings;else return;const p=store.practiceState(),cp=value.eventId?p.eventCheckpoints[value.eventId]:value.diagnostic?p.diagnosticCheckpoint:p.checkpoint;start(value,Boolean(cp));},[intent,panels]);
  function pool(key,items){return <fieldset className="practice-pool"><legend>Що тренуємо</legend>{Object.entries(items).map(([id,value])=><label key={id}><input type="checkbox" checked={settings[key].includes(id)} onChange={()=>change({[key]:settings[key].includes(id)?settings[key].filter(x=>x!==id):[...settings[key],id]})}/>{value.label||value}</label>)}</fieldset>;}
- if(active&&panels)return <LessonHost lesson={active} services={services} panels={panels} onExit={exit} onRule={noop} onState={onState} live={live}/>;
+ if(active&&panels)return <><div className="practice-session-exit"><button className="quiet" onClick={exit}>← {tr('ui.exitPractice')}</button></div><LessonHost lesson={active} services={services} panels={panels} onExit={exit} onRule={noop} onState={onState} live={live}/></>;
  const practice=store.practiceState(),saved=practice.checkpoint,canResume=saved&&validPracticeSettings(saved.settings),last=practice.sessions.filter(s=>!s.settings.diagnostic).at(-1);
  return <main id="main" className="app-screen" ref={pageRef} tabIndex={-1}><section className="practice-screen"><span className="eyebrow">СЛУХОВА ЛАБОРАТОРІЯ · ВІЛЬНА ПРАКТИКА</span><h1>Тренуй те, що хочеш чути.</h1><p>Обирай навичку й складність незалежно від проходження курсу.</p>
  {canResume&&<div className="resume-practice"><p>Є незавершене тренування.</p><button className="secondary" onClick={()=>start(saved.settings,true)}>Продовжити тренування</button></div>}

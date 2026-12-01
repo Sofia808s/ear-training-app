@@ -1,3 +1,4 @@
+import {t} from '../i18n/index.js';
 import {labelChord} from './spelling.js';
 import { melodyScore,chordScore,validateScore } from '../core/score.js';
 import { atlas,chordData } from './atlas.js';
@@ -76,14 +77,14 @@ export function localResponse({task,record,history},action,conceptId=null){
  const c=focusConcept(task),error=errorStrategy(task,record,history),specific=focusConcept(task,{specific:true});
  const base={action,title:c.title,text:[],examples:[],assisted:false};
  if(action==='simpler')return {...base,text:[c.definition,c.structure[0]]};
- if(action==='listen')return {...base,text:[...new Set([record.failures?error.text:c.cues[0],task.help,c.limits])]};
+ if(action==='listen'){const pool=task.config?.kind==='interval'?task.config.pool:[],key=pool?.length===2&&pool.includes('m3')&&pool.includes('M3')?'thirdsCue':pool?.length===2&&pool.includes('m6')&&pool.includes('M6')?'sixthsCue':pool?.length===2&&pool.includes('m7')&&pool.includes('M7')?'seventhsCue':null;return {...base,text:[...new Set([record.failures?error.text:key?t('mentor.'+key):c.cues[0],task.help,c.limits])]};}
  if(action==='association'){const prefix={interval:'interval',chord:'chord',mode:'mode',degree:'degree'}[task.config?.kind],pairImages=error.pair&&prefix?error.pair.pair.map(id=>atlas[`${prefix}:${id}`]).filter(Boolean).map(concept=>`${concept.title}: ${concept.associations[0]}`):[];return {...base,text:[...(pairImages.length?pairImages:c.associations),c.limits]};}
  if(action==='structure'){
   const prefix={interval:'interval',chord:'chord',mode:'mode',degree:'degree'}[task.config?.kind],concepts=prefix?(task.options||[]).map(o=>atlas[`${prefix}:${o.id}`]).filter(Boolean):[];
   const selected=concepts.find(item=>item.id===conceptId)||concepts[0]||c;
   return {...base,title:selected.title,text:[...selected.structure,selected.limits],examples:selected.demonstrations,assisted:true,selectedConcept:selected.id,conceptOptions:concepts.map(item=>({id:item.id,title:item.title}))};
  }
- if(action==='contrast')return {...base,text:['Послухай підписані приклади й порівняй їх. Це навчальна допомога, а не нова самостійна відповідь.',...c.comparisons],examples:contrast(task,record),assisted:true};
+ if(action==='contrast')return {...base,text:[t('mentor.contrastCue'),...c.comparisons],examples:contrast(task,record),assisted:true};
  if(action==='mistakes')return {...base,text:record.answers?.some(a=>!a.correct)||record.attempts?.length?[error.text,...c.mistakes]:['Ще немає відповіді для аналізу в цьому завданні.',c.cues[0]],examples:[]};
  if(action==='guided')return {...base,title:specific.title,text:[task.explanation,...specific.structure],examples:[{label:'Почутий зразок із поясненням',score:task.score},...specific.demonstrations.slice(0,2)],assisted:true,reveals:true};
  return {...base,text:[c.cues[0]]};

@@ -16,6 +16,7 @@ function envelopeValue(config,start,time){
 }
 class LessonAudio{
  constructor(config){this.config=config;this.context=null;this.nodes=new Set();this.version=0;this.frame=0;this.resolve=null;this.busy=false;}
+ setVolume(value){if(!Number.isFinite(value)||value<.05||value>.8)throw Error('Invalid volume');this.config={...this.config,volume:value};if(this.output){const g=this.output.gain,now=this.context.currentTime;if(g.setTargetAtTime)g.setTargetAtTime(value,now,.03);else g.setValueAtTime(value,now);}}
  async prepare(){if(!this.context||this.context.state==='closed'){const C=globalThis.AudioContext||globalThis.webkitAudioContext;if(!C)throw Error('Цей браузер не підтримує звук уроку.');this.context=new C();this.output=this.context.createGain();this.output.gain.value=this.config.volume;this.output.connect(this.context.destination);}if(this.context.state==='suspended')await this.context.resume();if(this.context.state!=='running')throw Error('Звук призупинено. Натисни «Послухати» ще раз.');return this.context;}
  stop(){
   this.version++;cancelAnimationFrame(this.frame);const ctx=this.context;

@@ -16,7 +16,7 @@ export function buildLesson(definition,seed){
  if(spec.application){const application=makeTask(spec.application,r,Math.floor(r()*Math.max(1,optionsFor(spec.application).length)));add(application,'apply',application.kind!=='creative');}
  return tasks;
 }
-export const newRecord=()=>({heard:false,examples:[],first:null,lastCorrect:null,failures:0,resolved:false,revealed:false,assisted:false,input:[],durations:[],selectedDuration:.5,editIndex:null,edited:false,createdHeard:null,attempts:[],answers:[],supportActions:[],replays:0});
+export const newRecord=()=>({heard:false,examples:[],first:null,firstAssisted:null,lastCorrect:null,failures:0,resolved:false,revealed:false,assisted:false,input:[],durations:[],selectedDuration:.5,editIndex:null,edited:false,createdHeard:null,attempts:[],answers:[],supportActions:[],replays:0});
 export function inputSignature(task,record){return task.notation?JSON.stringify({notes:record.input,durations:record.durations}):JSON.stringify(record.input);}
 export function creativeInputValid(task,record){return task.tool==='rhythm'?record.input.some(Boolean):task.tool==='duration'?record.input.length===1:task.tool==='phrase'?record.input.length>=3&&Math.abs(record.durations.reduce((a,b)=>a+b,0)-task.targetBeats)<.000001:record.input.length>=3;}
 export function initialInput(task){return task.kind==='rhythm-write'?task.pattern.map(()=>false): task.kind==='complete-rhythm'?task.pattern.map((on,i)=>i<6?on:false):task.kind==='creative'&&task.tool==='rhythm'?[true,false,true,false,true,false,true,false]:[];}
@@ -45,6 +45,7 @@ function validRecords(tasks,records){
    if(['complete-rhythm','rhythm-write'].includes(t.kind)&&(s.input.length!==t.pattern.length||!s.input.every(n=>typeof n==='boolean')))return false;
    if(t.notation&&(!Array.isArray(s.durations)||s.durations.length!==s.input.length||!s.durations.every(n=>DURATIONS.some(d=>Math.abs(d-n)<.00001))||!DURATIONS.some(d=>Math.abs(d-s.selectedDuration)<.00001)))return false;
    if(s.editIndex!==undefined&&s.editIndex!==null&&(!Number.isInteger(s.editIndex)||s.editIndex<0||s.editIndex>=s.input.length))return false;
+   if(s.firstAssisted!==undefined&&s.firstAssisted!==null&&typeof s.firstAssisted!=='boolean')return false;
    if(!s.attempts.every(a=>a&&Array.isArray(a.offsets)&&a.offsets.length<=64&&a.offsets.every(n=>Number.isFinite(n)&&n>=-1000&&n<=10000)))return false;
    if(s.resolved&&(t.kind==='creative'?(!s.edited||s.createdHeard!==inputSignature(t,s)):(!s.heard||typeof s.first!=='boolean')))return false;
   }

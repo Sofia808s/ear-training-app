@@ -1,0 +1,6 @@
+export const validDate=v=>typeof v==='string'&&Number.isFinite(Date.parse(v));
+export function localDay(value=new Date()){const d=new Date(value);if(!Number.isFinite(d.getTime()))return null;return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+export function dayNumber(day){if(!/^\d{4}-\d{2}-\d{2}$/.test(day||''))return NaN;const n=Date.parse(day+'T12:00:00Z'),d=new Date(n);if(!Number.isFinite(n))return NaN;return d.toISOString().slice(0,10)===day?Math.floor(n/86400000):NaN;}
+export const shiftDay=(day,n)=>new Date((dayNumber(day)+n)*86400000).toISOString().slice(0,10);
+export function weekKey(value=new Date()){const day=localDay(value),weekday=new Date(day+'T12:00:00Z').getUTCDay();return shiftDay(day,-((weekday+6)%7));}
+export function streaks(days,now=new Date()){const today=localDay(now),list=[...new Set(days)].filter(d=>Number.isFinite(dayNumber(d))&&d<=today).sort();let longest=0,run=0,last=null;for(const d of list){run=last&&dayNumber(d)-dayNumber(last)===1?run+1:1;longest=Math.max(longest,run);last=d;}let current=0,cursor=list.includes(today)?today:shiftDay(today,-1);const set=new Set(list);while(set.has(cursor)){current++;cursor=shiftDay(cursor,-1);}return {current,longest,days:list};}

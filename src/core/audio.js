@@ -1,4 +1,7 @@
 import { frequency } from './music.js';
+import { outputClock, performanceAt } from './audio-timing.js';
+import { RHYTHM } from './rhythm.js';
+import { patternSequence } from './rhythm-pattern.js';
 
 // The known linear envelope also provides a precise fallback for browsers without
 // cancelAndHoldAtTime. Its value is evaluated BEFORE replacing automation.
@@ -24,6 +27,35 @@ class LessonAudio{
    }finally{try{node.osc.stop(now+this.config.stopTailSeconds);}catch{}}
   }
   this.nodes.clear();this.busy=false;if(this.resolve){this.resolve(false);this.resolve=null;}
+ }
+ async playPulse({offsets,durationSeconds},onFrame=()=>{},onSchedule=()=>{}){
+  if(!Array.isArray(offsets)||!offsets.length||offsets.some((x,i)=>!Number.isFinite(x)||x<0||(i&&x<=offsets[i-1]))||!Number.isFinite(durationSeconds)||durationSeconds<offsets.at(-1)+RHYTHM.clickSeconds)throw Error('Некоректний звуковий приклад.');
+  this.stop();const version=this.version,ctx=await this.prepare();if(version!==this.version)return false;
+  const start=ctx.currentTime+RHYTHM.startLeadSeconds,clock=outputClock(ctx),audibleTimes=offsets.map(x=>performanceAt(clock,start+x)),end=performanceAt(clock,start+durationSeconds);
+  const envelope={toneSeconds:RHYTHM.clickSeconds,attackSeconds:.004,releaseSeconds:.06,toneGain:.36};
+  for(const offset of offsets){const t=start+offset,g=ctx.createGain(),osc=ctx.createOscillator();osc.type='sine';osc.frequency.setValueAtTime(900,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(envelope.toneGain,t+envelope.attackSeconds);g.gain.setValueAtTime(envelope.toneGain,t+envelope.toneSeconds-envelope.releaseSeconds);g.gain.linearRampToValueAtTime(0,t+envelope.toneSeconds);osc.connect(g);g.connect(this.output);const node={osc,gain:g,start:t,envelope};this.nodes.add(node);osc.onended=()=>{this.nodes.delete(node);osc.disconnect();g.disconnect();};osc.start(t);osc.stop(t+envelope.toneSeconds+.01);}
+  this.busy=true;onSchedule({startPerformanceTime:performanceAt(clock,start),audibleTimes,endPerformanceTime:end,clockSource:clock.source});
+  return new Promise(resolve=>{this.resolve=resolve;let previousFrame=performance.now();const tick=()=>{if(version!==this.version)return;if(ctx.state!=='running'){this.stop();return;}const now=performance.now();let index=-1;for(let i=0;i<audibleTimes.length;i++)if(now>=audibleTimes[i]&&now<audibleTimes[i]+RHYTHM.visualSeconds*1000)index=i;const gap=now-previousFrame;previousFrame=now;onFrame({now,index,gap});if(version!==this.version)return;if(now>=end){this.busy=false;this.resolve=null;onFrame({now,index:-1});resolve(true);return;}this.frame=requestAnimationFrame(tick);};tick();});
+ }
+ async playPattern({patterns,bpm,reference=true},onFrame=()=>{}){
+  const sequence=patternSequence(patterns,bpm,reference);
+  this.stop();const version=this.version,ctx=await this.prepare();if(version!==this.version)return false;
+  const start=ctx.currentTime+RHYTHM.startLeadSeconds,clock=outputClock(ctx),startTime=performanceAt(clock,start),endTime=performanceAt(clock,start+sequence.durationSeconds);
+  for(const event of sequence.events){
+   const t=start+event.offset,g=ctx.createGain(),osc=ctx.createOscillator();
+   const envelope=event.voice==='pulse'?{toneSeconds:.055,attackSeconds:.004,releaseSeconds:.04,toneGain:.18}:{toneSeconds:.12,attackSeconds:.006,releaseSeconds:.09,toneGain:.32};
+   osc.type=event.voice==='pulse'?'sine':'triangle';osc.frequency.setValueAtTime(event.voice==='pulse'?900:330,t);
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(envelope.toneGain,t+envelope.attackSeconds);g.gain.setValueAtTime(envelope.toneGain,t+envelope.toneSeconds-envelope.releaseSeconds);g.gain.linearRampToValueAtTime(0,t+envelope.toneSeconds);
+   osc.connect(g);g.connect(this.output);const node={osc,gain:g,start:t,envelope};this.nodes.add(node);osc.onended=()=>{this.nodes.delete(node);osc.disconnect();g.disconnect();};osc.start(t);osc.stop(t+envelope.toneSeconds+.01);
+  }
+  this.busy=true;
+  return new Promise(resolve=>{this.resolve=resolve;const tick=()=>{
+   if(version!==this.version)return;if(ctx.state!=='running'){this.stop();return;}
+   const now=performance.now(),elapsed=(now-startTime)/1000,index=elapsed<0||now>=endTime?-1:Math.min(sequence.positions-1,Math.floor(elapsed/sequence.stepSeconds));
+   const sound=sequence.events.some(event=>elapsed>=event.offset&&elapsed<event.offset+.11);
+   onFrame({now,index,sound});if(version!==this.version)return;
+   if(now>=endTime){this.busy=false;this.resolve=null;resolve(true);return;}this.frame=requestAnimationFrame(tick);
+  };tick();});
  }
  async play(midis,onPosition=()=>{},onStarted=()=>{}){
   this.stop();const version=this.version;const ctx=await this.prepare();if(version!==this.version)return false;

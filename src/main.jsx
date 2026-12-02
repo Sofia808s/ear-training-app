@@ -15,3 +15,5 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().the
 import './experience/experience.css';
 
 import './course-map/course-map.css';
+
+import './lesson-art/lesson-art.css';

@@ -1,6 +1,8 @@
+import {validPresentation} from '../../lesson-art/copy.js';
 
 'use strict';
 function valid(v,lesson){
+ if(!validPresentation(v?.presentation))return false;
  if(!v||v.version!==1||v.lessonId!==lesson.id||!['intro','A','bridge','C','D','E'].includes(v.phase)||!Number.isInteger(v.index)||v.index<0)return false;
  const limit={intro:1,A:3,bridge:1,C:6,D:3,E:1}[v.phase];if(v.index>=limit)return false;
  const s=v.session,notes=a=>Array.isArray(a)&&a.every(n=>Number.isInteger(n)&&n>=60&&n<=72),dirs=a=>Array.isArray(a)&&a.length===3&&a.every(d=>['up','down','same'].includes(d));

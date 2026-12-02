@@ -9,5 +9,5 @@ export default function LessonHost({ lesson, services, panels, onExit, onRule, o
     controller.start();
     return ()=>{controller.destroy();panels.close();if(services.controller===controller)services.controller=null;};
   },[lesson,services,panels,onExit,onRule,onState,live]);
-  return <main ref={host} id="main" className="lesson-screen" tabIndex={-1} />;
+  return <main ref={host} id="main" className={`lesson-screen ${lesson.id==='pitch-direction'?'pitch-art':''}`} tabIndex={-1} />;
 }

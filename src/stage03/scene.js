@@ -1,0 +1,6 @@
+import {displayNote} from '../i18n/index.js';
+import {sceneMarkup,applySceneFrame} from '../experience/scenes.js';
+let serial=0;
+// Artwork layers are independent of score data; event identities remain unchanged.
+export function storyScene(score,type){const id='stage-material-'+serial++,description=type==='meter'?'Часова послідовність: '+score.events.length+' позначок.':'Музичний приклад: '+score.events.map(e=>e.notes.map(n=>displayNote(n)).join(' + ')).join(' → ');return sceneMarkup(score,type,{labels:type!=='meter'&&type!=='syncopation'}).replace('role="img"', 'data-stage-scene role="img"').replace(/aria-label="[^"]*"/,`aria-label="${description}"`).replace(/(<svg[^>]*>)/,`$1<defs><radialGradient id="${id}" cx="30%" cy="24%" r="82%"><stop stop-color="#fff"/><stop offset=".35" stop-color="var(--course-secondary,#c6a46b)"/><stop offset=".72" stop-color="var(--course-accent,#8962b1)"/><stop offset="1" stop-color="var(--course-ink,#644581)"/></radialGradient></defs>`).replace(/class="scene-note"/g,`class="scene-note" style="fill:url(#${id})"`);}
+export function storySceneFrame(root,score,frame){applySceneFrame(root,score,frame);root.querySelectorAll('[data-scene-event]').forEach(el=>{const event=score.events[Number(el.dataset.sceneEvent)];el.classList.toggle('stage-sounded',frame.elapsed>0&&event.at<=frame.elapsed);});}

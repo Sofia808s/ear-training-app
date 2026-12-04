@@ -17,3 +17,5 @@ import './experience/experience.css';
 import './course-map/course-map.css';
 
 import './lesson-art/lesson-art.css';
+
+import './stage03/stage03.css';

@@ -1,4 +1,4 @@
-import { validateScore, synthNote } from './score.js';
+import { validateScore, synthNote, scheduleScore } from './score.js';
 import { frequency } from './music.js';
 import { outputClock, performanceAt } from './audio-timing.js';
 import { RHYTHM } from './rhythm.js';
@@ -14,21 +14,23 @@ function envelopeValue(config,start,time){
  if(elapsed<=releaseStart)return config.toneGain;
  return config.toneGain*(config.toneSeconds-elapsed)/config.releaseSeconds;
 }
+function linearRampValue(ramp,time,fallback=1){if(!ramp)return fallback;const t=Math.max(0,Math.min(1,(time-ramp.start)/(ramp.end-ramp.start)));return ramp.from+(ramp.to-ramp.from)*t;}
+function nodeGainAt(node,time){return node.releaseRamp?linearRampValue(node.releaseRamp,time,0):envelopeValue(node.envelope,node.start,time);}
 class LessonAudio{
  constructor(config){this.config=config;this.context=null;this.nodes=new Set();this.version=0;this.frame=0;this.resolve=null;this.busy=false;}
  setVolume(value){if(!Number.isFinite(value)||value<.05||value>.8)throw Error('Invalid volume');this.config={...this.config,volume:value};if(this.output){const g=this.output.gain,now=this.context.currentTime;if(g.setTargetAtTime)g.setTargetAtTime(value,now,.03);else g.setValueAtTime(value,now);}}
- async prepare(){if(!this.context||this.context.state==='closed'){const C=globalThis.AudioContext||globalThis.webkitAudioContext;if(!C)throw Error('Цей браузер не підтримує звук уроку.');this.context=new C();this.output=this.context.createGain();this.output.gain.value=this.config.volume;this.output.connect(this.context.destination);}if(this.context.state==='suspended')await this.context.resume();if(this.context.state!=='running')throw Error('Звук призупинено. Натисни «Послухати» ще раз.');return this.context;}
+ async prepare(){if(!this.context||this.context.state==='closed'){const C=globalThis.AudioContext||globalThis.webkitAudioContext;if(!C)throw Error('Цей браузер не підтримує звук уроку.');this.context=new C({latencyHint:'interactive'});this.liveBus=null;this.liveOutput=null;this.output=this.context.createGain();this.output.gain.value=this.config.volume;this.output.connect(this.context.destination);const owned=this.context;owned.addEventListener?.('statechange',()=>{if(owned===this.context&&owned.state!=='running')this.stop();});}if(['suspended','interrupted'].includes(this.context.state))await this.context.resume();if(this.context.state!=='running')throw Error('Звук призупинено. Натисни «Послухати» ще раз.');return this.context;}
  stop(){
   this.version++;cancelAnimationFrame(this.frame);const ctx=this.context;
   if(ctx)for(const node of this.nodes){
-   const now=ctx.currentTime,gain=node.gain.gain;
+   const now=ctx.currentTime,gain=node.gain.gain;this.stopUntil=Math.max(this.stopUntil||0,now+this.config.stopTailSeconds);
    try{
     if(typeof gain.cancelAndHoldAtTime==='function')gain.cancelAndHoldAtTime(now);
-    else{const held=envelopeValue(node.envelope,node.start,now);gain.cancelScheduledValues(now);gain.setValueAtTime(held,now);}
+    else{const held=nodeGainAt(node,now);gain.cancelScheduledValues(now);gain.setValueAtTime(held,now);}
     gain.linearRampToValueAtTime(0,now+this.config.stopTailSeconds);
    }finally{try{node.osc.stop(now+this.config.stopTailSeconds);}catch{}}
   }
-  this.nodes.clear();this.liveVoices?.clear();this.busy=false;if(this.resolve){this.resolve(false);this.resolve=null;}
+  if(this.liveBus){this.liveBus.retired=true;if(!this.liveBus.voices)this.liveBus.output.disconnect();this.liveBus=null;this.liveOutput=null;}this.nodes.clear();this.liveVoices?.clear();this.busy=false;if(this.resolve){this.resolve(false);this.resolve=null;}
  }
  async playPulse({offsets,durationSeconds},onFrame=()=>{},onSchedule=()=>{}){
   if(!Array.isArray(offsets)||!offsets.length||offsets.some((x,i)=>!Number.isFinite(x)||x<0||(i&&x<=offsets[i-1]))||!Number.isFinite(durationSeconds)||durationSeconds<offsets.at(-1)+RHYTHM.clickSeconds)throw Error('Некоректний звуковий приклад.');
@@ -59,25 +61,29 @@ class LessonAudio{
    if(now>=endTime){this.busy=false;this.resolve=null;resolve(true);return;}this.frame=requestAnimationFrame(tick);
   };tick();});
  }
+ async prepareInstrument(context,requests){const provider=this.instrumentProvider;return provider?.prepare?provider.prepare(context,requests):provider||synthNote;}
+ async preload(midis,{velocities=[.72]}={}){const ctx=await this.prepare();return this.prepareInstrument(ctx,midis.flatMap(midi=>velocities.map(velocity=>({midi,velocity}))));}
+ updateLiveMix(context){if(!this.liveOutput||context!==this.context)return;const bound=[...this.nodes].filter(n=>n.live).reduce((sum,n)=>sum+(n.maxAmplitude??n.envelope.toneGain),0),target=Math.min(1,1/Math.max(1,bound)),p=this.liveOutput.gain,now=context.currentTime,held=linearRampValue(this.liveRamp,now,this.liveMix??1);if(p.cancelAndHoldAtTime)p.cancelAndHoldAtTime(now);else{p.cancelScheduledValues(now);p.setValueAtTime(held,now);}p.linearRampToValueAtTime(target,now+.003);this.liveRamp={start:now,end:now+.003,from:held,to:target};this.liveMix=target;}
  setInstrument(provider){if(provider!==null&&typeof provider!=='function')throw Error('Некоректний інструмент.');this.stop();this.instrumentProvider=provider;}
  async noteOn(midi,voiceId=String(midi),{velocity=.85,duration=30,onEnded=()=>{}}={}){
+  if(!Number.isFinite(velocity)||velocity<0||velocity>1)throw Error('Некоректна динаміка.');
   if(!Number.isInteger(midi)||midi<21||midi>108)throw Error('Некоректна нота.');
   if(this.busy)this.stop();this.liveVoices??=new Map();if(this.liveVoices.has(voiceId)||this.liveVoices.size>=16)return false;
   const version=this.version,reservation={pending:true};this.liveVoices.set(voiceId,reservation);
   try{const ctx=await this.prepare();if(version!==this.version||this.liveVoices.get(voiceId)!==reservation)return false;
-   const node=(this.instrumentProvider||synthNote)({context:ctx,output:this.output,midi,start:ctx.currentTime+.005,duration:Math.max(.1,Math.min(30,duration)),peak:.25*Math.max(0,Math.min(1,velocity))});
-   this.nodes.add(node);this.liveVoices.set(voiceId,node);node.osc.onended=()=>{this.nodes.delete(node);if(this.liveVoices.get(voiceId)===node)this.liveVoices.delete(voiceId);node.osc.disconnect();node.gain.disconnect();onEnded();};return true;
-  }catch(error){this.liveVoices.delete(voiceId);throw error;}
+   const provider=await this.prepareInstrument(ctx,[{midi,velocity}]);if(version!==this.version||this.liveVoices.get(voiceId)!==reservation||ctx.state!=='running')return false;if(!this.liveOutput){this.liveOutput=ctx.createGain();this.liveOutput.gain.value=1;this.liveOutput.connect(this.output);this.liveMix=1;this.liveRamp=null;this.liveBus={output:this.liveOutput,voices:0,retired:false};}const node=provider({context:ctx,output:this.liveOutput,midi,start:Math.max(ctx.currentTime+.005,(this.stopUntil||0)+.003),duration:Math.max(.1,Math.min(30,duration)),peak:.25*Math.max(0,Math.min(1,velocity)),velocity});node.live=true;node.liveBus=this.liveBus;node.liveBus.voices++;
+   this.nodes.add(node);this.updateLiveMix(ctx);this.liveVoices.set(voiceId,node);node.osc.onended=()=>{this.nodes.delete(node);if(this.liveVoices.get(voiceId)===node)this.liveVoices.delete(voiceId);node.osc.disconnect();node.gain.disconnect();node.liveBus.voices--;if(node.liveBus.retired&&!node.liveBus.voices)node.liveBus.output.disconnect();this.updateLiveMix(ctx);onEnded();};return true;
+  }catch(error){if(this.liveVoices.get(voiceId)===reservation)this.liveVoices.delete(voiceId);throw error;}
  }
  noteOff(voiceId){const node=this.liveVoices?.get(voiceId);this.liveVoices?.delete(voiceId);if(!node||node.pending)return;const now=this.context.currentTime,gain=node.gain.gain;
-  if(typeof gain.cancelAndHoldAtTime==='function')gain.cancelAndHoldAtTime(now);else{const held=envelopeValue(node.envelope,node.start,now);gain.cancelScheduledValues(now);gain.setValueAtTime(held,now);}gain.linearRampToValueAtTime(0,now+.09);try{node.osc.stop(now+.1);}catch{}
+  const held=nodeGainAt(node,now);if(typeof gain.cancelAndHoldAtTime==='function')gain.cancelAndHoldAtTime(now);else{gain.cancelScheduledValues(now);gain.setValueAtTime(held,now);}gain.linearRampToValueAtTime(0,now+.09);node.releaseRamp={start:now,end:now+.09,from:held,to:0};try{node.osc.stop(now+.1);}catch{}
  }
  playLoop(score,onFrame=()=>{}){return this.playScore({...score,loop:true},onFrame);}
- async playScore(score,onFrame=()=>{},onSchedule=()=>{}){
-  validateScore(score);this.stop();const version=this.version,ctx=await this.prepare();if(version!==this.version)return false;
-  const start=ctx.currentTime+RHYTHM.startLeadSeconds,clock=outputClock(ctx),startTime=performanceAt(clock,start),end=performanceAt(clock,start+score.duration);
-  const polyphony=Math.max(1,...score.events.map(e=>score.events.filter(x=>x.at<=e.at&&x.at+x.duration>e.at).reduce((sum,x)=>sum+x.notes.length,0)));
-  const scheduleCycle=cycle=>{for(const event of score.events)for(const midi of event.notes){const node=(this.instrumentProvider||synthNote)({context:ctx,output:this.output,midi,start:start+cycle*score.duration+event.at,duration:event.duration,peak:.65/polyphony*(event.gain??1),click:event.kind==='click'});this.nodes.add(node);node.osc.onended=()=>{this.nodes.delete(node);node.osc.disconnect();node.gain.disconnect();};}};
+ async playScore(score,onFrame=()=>{},onSchedule=()=>{},{leadSeconds=RHYTHM.startLeadSeconds}={}){
+  if(!Number.isFinite(leadSeconds)||leadSeconds<.005||leadSeconds>1)throw Error('Некоректна затримка запуску.');
+  validateScore(score);this.stop();const version=this.version,ctx=await this.prepare();if(version!==this.version)return false;const provider=await this.prepareInstrument(ctx,score.events.flatMap(e=>e.notes.map(midi=>({midi,velocity:e.velocity??Math.sqrt(e.gain??1)*.72,click:e.kind==='click'}))));if(version!==this.version)return false;
+  const start=Math.max(ctx.currentTime+leadSeconds,(this.stopUntil||0)+.003),clock=outputClock(ctx),startTime=performanceAt(clock,start),end=performanceAt(clock,start+score.duration);
+  const scheduleCycle=cycle=>scheduleScore(ctx,this.output,score,{provider,start,cycle,onVoice:node=>{this.nodes.add(node);node.osc.onended=()=>{this.nodes.delete(node);node.osc.disconnect();node.gain.disconnect();};}});
   let scheduled=score.loop?3:1;try{for(let i=0;i<scheduled;i++)scheduleCycle(i);}catch(error){this.stop();throw error;}
   this.busy=true;onSchedule({startPerformanceTime:startTime,endPerformanceTime:end});
   return new Promise(resolve=>{this.resolve=resolve;let previous=performance.now();const tick=()=>{
@@ -90,8 +96,10 @@ class LessonAudio{
    if(!score.loop&&now>=end){this.resolve=null;this.busy=false;onFrame({now,active:[],index:-1,gap:0,elapsed:score.duration});resolve(true);return;}this.frame=requestAnimationFrame(tick);
   };tick();});
  }
- async play(midis,onPosition=()=>{},onStarted=()=>{}){
+ async play(midis,onPosition=()=>{},onStarted=()=>{},{leadSeconds}={}){
+  if(this.instrumentProvider){const c=this.config,spacing=c.toneSeconds+c.gapSeconds,score={events:midis.map((midi,i)=>({at:i*spacing,duration:c.toneSeconds,notes:[midi],velocity:.72})),duration:(midis.length-1)*spacing+c.toneSeconds};let began=false,previous=-2;return this.playScore(score,frame=>{if(frame.elapsed>=0&&!began){began=true;onStarted();}if(frame.index!==previous){onPosition(frame.index);previous=frame.index;}},undefined,{leadSeconds:leadSeconds??c.startLeadSeconds});}
   this.stop();const version=this.version;const ctx=await this.prepare();if(version!==this.version)return false;
+
   this.busy=true;const c={...this.config},start=ctx.currentTime+c.startLeadSeconds,spacing=c.toneSeconds+c.gapSeconds;
   midis.forEach((midi,i)=>{
    const t=start+i*spacing,g=ctx.createGain(),osc=ctx.createOscillator();
@@ -115,4 +123,4 @@ class LessonAudio{
   });
  }
 }
-export { LessonAudio, envelopeValue };
+export { LessonAudio, envelopeValue, linearRampValue };

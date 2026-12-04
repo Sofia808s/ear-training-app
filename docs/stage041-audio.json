@@ -1,0 +1,219 @@
+{
+  "stage": "04.1",
+  "date": "2026-12-04",
+  "timezone": "Europe/Kiev",
+  "repository": "/Users/user/Desktop/EarTrainingApp",
+  "branch": "main",
+  "head": "231389db69f0c468a1f61ed8d1b3fe2797049b4b",
+  "baseline": {
+    "tests": 235,
+    "build": "passed",
+    "status": "verification/stage041/baseline-status.txt",
+    "trackedPatch": "verification/stage041/baseline.patch",
+    "untrackedBackup": "verification/stage041/baseline-untracked.tar.gz",
+    "preexistingFilesRemoved": 0
+  },
+  "initialIssues": [
+    "Tonal audio was synthesized, not acoustic piano.",
+    "The pitch lesson play() path bypassed the instrument provider.",
+    "Provider preparation had no asynchronous bounded sample loading.",
+    "Story transport omitted sample offsets and restarted on an end seek.",
+    "Live polyphony lacked explicit headroom and fallback gain tracking for manual releases.",
+    "The old app SW is intentionally retired; no full offline app shell."
+  ],
+  "implementation": {
+    "default": "salamander",
+    "alternatives": [
+      "vcsl",
+      "legacy"
+    ],
+    "context": "One LessonAudio context per app page; the same engine implementation in Audio Lab; native OfflineAudioContext only for measurements.",
+    "npmDependenciesAdded": [],
+    "percussion": "Existing metronome and rhythmic reference synthesis retained. All pitched play/playScore/loops/live keys share the provider.",
+    "assetVersioning": "SHA256 audio filenames; content-addressed manifest URL.",
+    "load": "AAC-LC/M4A stereo 44.1 kHz, nominal 192 kbit/s. Only requested notes/layers; four parallel fetch/decode slots.",
+    "memory": "128 MiB per-context decoded LRU plus active score buffers. Keyboard warm-up uses current register/touch only.",
+    "offline": "Used compressed assets/metadata cached in CacheStorage; private/quota failures fall back to network, not a synthetic instrument. No full offline PWA promise.",
+    "timeline": "AudioContext schedule and existing output-clock mapping; epochs invalidate old loads/events. Resume retains source offset and decayed release gain. End seek does not reset.",
+    "keyLatency": "5 ms programmed warm lead plus intrinsic sample attack and hardware latency; cancellation protects the preceding short release tail.",
+    "voiceFuture": "Existing generic buffer repository, start/offset/output contract and clock support a future voice renderer; event validation/dispatch must be extended. No voice assets or narration implemented."
+  },
+  "banks": {
+    "salamander": {
+      "id": "salamander",
+      "label": "Salamander Grand Piano V3 — Yamaha C5",
+      "author": "Alexander Holm; retuning Markus Fiedler; SFZ remap kinwie",
+      "license": "CC-BY-3.0",
+      "source": "https://github.com/sfzinstruments/SalamanderGrandPiano/tree/3382bf9496bba2486f5ab0de55a264d1dfc38404",
+      "revision": "3382bf9496bba2486f5ab0de55a264d1dfc38404",
+      "layers": [
+        4,
+        8,
+        12
+      ],
+      "minMidi": 21,
+      "maxMidi": 108,
+      "gain": 2.757450529270176,
+      "maxAmplitude": 1.8,
+      "bytes": 30181982,
+      "sampleCount": 90,
+      "MiB": 28.784,
+      "maxRecordedSeconds": 25.704489795918366
+    },
+    "vcsl": {
+      "id": "vcsl",
+      "label": "VCSL — Steinway B, close / pedal up",
+      "author": "Versilian Studios / VCSL contributors; original JHPiano file identifiers retained",
+      "license": "CC0-1.0",
+      "source": "https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+      "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+      "layers": [
+        2,
+        3,
+        4
+      ],
+      "minMidi": 21,
+      "maxMidi": 108,
+      "gain": 1.8760158516189562,
+      "maxAmplitude": 1.8,
+      "bytes": 49383069,
+      "sampleCount": 126,
+      "MiB": 47.095,
+      "maxRecordedSeconds": 42.32997732426304
+    }
+  },
+  "resources": {
+    "sampleCount": 216,
+    "encodedSampleBytes": 79565051,
+    "startup": "No audio assets requested on app opening. Only required roots/layers load after sound interaction; persistent reuse thereafter.",
+    "tails": "Complete original recorded tails, final 20ms safety fade. Initial cropped experiment rejected after PCM tail measurements; only superseded task-created cropped files removed.",
+    "attribution": "public/audio-credits.html, app footer and pilot pause menus; full licenses and exact source URLs/hashes in public/audio/pianos/manifest.json"
+  },
+  "verification": {
+    "tests": 256,
+    "passed": 256,
+    "failed": 0,
+    "productionBuild": "passed, app and Audio Lab entries; vendor split removes large-chunk warning",
+    "gitDiffCheck": "passed",
+    "browser": "Chrome, isolated production QA origin 127.0.0.1:4203; no user 4193 progress used.",
+    "nativeRenderCases": 39,
+    "nativeClippedSamples": 0,
+    "nativePeakMax": 0.5192,
+    "referenceRMS": {
+      "salamander": 0.0569,
+      "vcsl": 0.0569,
+      "legacy": 0.0569
+    },
+    "pilots": "Full theory and first exercise heard in all six. Final full-tail files rechecked in the first exercise of all six. Full scored replays not repeated manually; existing controller/grading/progress regression tests retained.",
+    "consoleErrorsObserved": 0,
+    "keyboard": "Three simultaneous keys, preparation/release, rapid-event tests, visible focus.",
+    "viewport": "320×740: keys 52 px, no document horizontal overflow; desktop capture saved separately.",
+    "safari": "Native app automation timed out; not credited as tested.",
+    "subjectiveListening": {
+      "agentPerformed": false,
+      "ownerPerformed": true,
+      "ownerApprovedInstrument": "Salamander Yamaha C5",
+      "scope": "Owner approval of timbre in Audio Lab; not certification across browsers, devices or every edge case."
+    },
+    "waveformReport": "verification/stage041/signal-analysis.json",
+    "nativeCases": "verification/stage041/browser-renders-final.json"
+  },
+  "limits": [
+    "Owner personally auditioned and approved Salamander in Audio Lab. Agent did not subjectively audition; waveform checks do not certify absence of all audible artifacts on every device.",
+    "Safari and physical mobile devices require manual testing.",
+    "Three velocity layers, no SFZ pedal/resonance/hammer/release-trigger layers; not the full original SFZ instrument.",
+    "Live key safety cap remains 30 seconds.",
+    "Natural inharmonicity/beating remains: independent analysis windows vary up to ~10 cents in the highest VCSL register.",
+    "Full offline app shell, future-revision disk-cache cleanup and voice narration are out of scope."
+  ],
+  "preserved": [
+    "60-lesson curriculum and generators",
+    "grading, XP, progress schema and actual user localStorage",
+    "profile, Music, Playground and festivals",
+    "legacy and isolated outputs",
+    "package.json, package-lock.json and public/sw.js"
+  ],
+  "reproduction": [
+    "python3 -m venv /tmp/ear-stage041/tools",
+    "/tmp/ear-stage041/tools/bin/pip install numpy==2.0.2 imageio-ffmpeg==0.6.0",
+    "AUDIO_FFMPEG=$(/tmp/ear-stage041/tools/bin/python -c \"import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())\")",
+    "/tmp/ear-stage041/tools/bin/python scripts/prepare-piano-assets.py --ffmpeg \"$AUDIO_FFMPEG\"",
+    "/tmp/ear-stage041/tools/bin/python scripts/check-piano-signal.py --calibrate",
+    "/tmp/ear-stage041/tools/bin/python scripts/render-piano-checks.py",
+    "npm test",
+    "npm run build"
+  ],
+  "changedFiles": "verification/stage041/changed-files.json",
+  "gitStatus": "verification/stage041/git-status.txt",
+  "commitCreated": false,
+  "pushOrDeploy": false,
+  "reviewURLs": {
+    "app": "http://localhost:4203/",
+    "lab": "http://localhost:4203/audio-lab/",
+    "legacy": "http://localhost:4203/?audio=legacy#lesson/pitch-direction",
+    "vcsl": "http://localhost:4203/?audio=vcsl#lesson/pitch-direction",
+    "credits": "http://localhost:4203/audio-credits.html"
+  },
+  "finalScreenshots": [
+    "verification/stage041/audio-lab-desktop.jpg",
+    "verification/stage041/audio-lab-mobile-final.jpg"
+  ],
+  "finalViewportCheck": {
+    "desktop": [
+      900,
+      800
+    ],
+    "mobile": [
+      320,
+      740
+    ],
+    "mobileDocumentWidth": 320,
+    "consoleErrors": [],
+    "overrideReset": true
+  },
+  "approval": {
+    "status": "accepted",
+    "recordedDate": "2026-12-04",
+    "approvedBy": "project owner",
+    "humanListening": {
+      "performedBy": "project owner",
+      "location": "Audio Lab",
+      "result": "Salamander Yamaha C5 personally auditioned and approved as the primary piano timbre."
+    },
+    "primaryPiano": "salamander",
+    "audioLab": "Retained as internal development tool; no main navigation entry.",
+    "comparisonOnly": [
+      "vcsl",
+      "legacy"
+    ],
+    "nextStageAuthorized": false,
+    "pendingChecks": [
+      "Safari",
+      "physical mobile devices",
+      "full offline mode"
+    ]
+  },
+  "checkpointPlan": {
+    "commitPerformed": false,
+    "recommended": "After separate authorization, create two ordered local commits: reconstructed pre-audio Stage03 snapshot, then Stage04.1 delta including approval. Prepare via separate temporary worktree/index so the current working tree is not reset or partially reverted.",
+    "sharedFiles": [
+      "README.md",
+      "src/App.jsx",
+      "src/learning/controller.js",
+      "src/lessons/pitch-direction/controller.js",
+      "src/stage03/controller.js",
+      "src/stage03/transport.js"
+    ],
+    "stage03Snapshot": [
+      "verification/stage041/baseline.patch",
+      "verification/stage041/baseline-untracked.tar.gz"
+    ],
+    "currentSnapshot": "verification/stage041/accepted-checkpoint/",
+    "notes": [
+      "Do not blindly stage all files for a Stage04.1-only commit.",
+      "Do not infer stage ownership solely from directory names: two src/stage03 files contain audio integration changes.",
+      "Keep verification snapshots, generated builds and temporary conversion files outside future source commits.",
+      "No commit, push, deploy or next-stage implementation authorized now."
+    ]
+  }
+}

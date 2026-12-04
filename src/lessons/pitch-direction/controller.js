@@ -89,7 +89,7 @@ async function playback(midis,{id=taskId(),count=true,preview=false,focusAction=
  try{
   const completed=await engine.play(midis,position=>{
    if(destroyed||version!==epoch)return;main.querySelectorAll('[data-position]').forEach(el=>{const match=phase==='D'?Number(el.dataset.position)===midis[position]:Number(el.dataset.position)===position+positionOffset;el.classList.toggle('active',position>=0&&match);if(position>=0&&match&&(phase==='A'||phase==='C'&&responses.get(taskId())?.revealed)){el.classList.add('sounded');el.style?.setProperty('--played-offset',theoryOffset(midis,position)+'px');}});
-  },()=>{if(ticket&&version===epoch&&!destroyed)ledger.start(ticket);});
+  },()=>{if(ticket&&version===epoch&&!destroyed)ledger.start(ticket);},preview?{leadSeconds:.005}:undefined);
   if(ticket)ledger.finish(ticket,completed);if(activeTicket===ticket)activeTicket=null;
   if(destroyed||version!==epoch)return;busy=false;if(completed&&!preview)heard.add(id);render(false);
   if(document.activeElement===document.body||document.activeElement===main)main.querySelector(`[data-action="${focusAction}"]:not(:disabled)`)?.focus({preventScroll:true});

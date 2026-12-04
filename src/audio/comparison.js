@@ -1,0 +1,2 @@
+// A/B calibration is one constant per instrument, never per note, answer or dynamic layer.
+export function comparisonProvider(provider,gain){if(!Number.isFinite(gain)||gain<=0||gain>1)throw Error('Некоректний порівняльний рівень.');const adjusted=voice=>args=>voice({...args,peak:args.peak*gain}),result=adjusted(provider);if(provider.prepare)result.prepare=async(context,requests)=>adjusted(await provider.prepare(context,requests));result.id=provider.id;return result;}

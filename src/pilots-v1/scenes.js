@@ -1,6 +1,8 @@
 import {UI} from './copy.js';
 import {PACKAGES,KEYS,KEY_NAMES} from './material.js';
-import {neutralAudio,trajectory} from '../pitch-pilot/story-player.js';
+import {trajectory} from '../pitch-pilot/story-player.js';
+import {listeningStrip} from './flow.js';
+const neutralAudio=active=>listeningStrip({active});
 const staffY=(n,row=0)=>265-KEYS.indexOf(n)*9+row*155;
 const clamp=n=>Math.max(0,Math.min(1,n));
 const noteName=n=>['До','До♯','Ре','Мі♭','Мі','Фа','Фа♯','Соль','Ля♭','Ля','Сі♭','Сі'][n%12]+(Math.floor(n/12)-1);

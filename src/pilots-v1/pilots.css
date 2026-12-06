@@ -20,3 +20,146 @@
 .production-pilot .pilot-exercise:has(.production-slots) .production-art{height:90px;min-height:0;margin:0 auto}.production-pilot .pilot-exercise:has(.production-slots) .production-record-tools{display:grid;grid-template-columns:1fr 1fr;max-width:580px;margin:10px auto}.production-pilot .production-record-tools>button{min-width:0}
 @media(max-width:700px){.production-pilot .pilot-exercise:has(.production-slots) .production-art{height:48px}.production-pilot .pilot-exercise:has(.production-slots) .production-record-tools{gap:8px}.production-pilot .pilot-exercise:has(.production-slots) .production-record-tools button{min-height:48px;font-size:15px;padding:8px}.production-pilot .pilot-exercise:has(.production-slots)>h1{font-size:27px}}
 .production-pilot [data-production-graph]>svg{width:100%;height:100%;max-height:100%;min-height:0;overflow:hidden}
+
+/* ---- Stage 04.7 block A: shared listening, choice and slot elements ---- */
+
+/* Compact neutral listening strip: 64–96 px, never shows onsets. */
+.production-pilot .production-art:has(> .listening-strip) {
+  height: auto;
+  min-height: 72px;
+}
+.listening-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  width: min(520px, 100%);
+  min-height: 64px;
+  max-height: 96px;
+  margin: 8px auto;
+  padding: 12px 22px;
+  border: 1px solid #ddd0e8;
+  border-radius: 18px;
+  background: #f7f2ff;
+  color: #4a3263;
+  font-family: 'Pilot Nunito', system-ui, sans-serif;
+}
+.listening-strip .strip-wave {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+}
+.listening-strip .strip-wave i {
+  display: block;
+  width: 5px;
+  height: 12px;
+  border-radius: 3px;
+  background: #b08af7;
+}
+.listening-strip .strip-wave i:nth-child(2),
+.listening-strip .strip-wave i:nth-child(4) { height: 20px; }
+.listening-strip .strip-wave i:nth-child(3) { height: 28px; }
+.listening-strip .strip-label {
+  font-size: clamp(17px, 1.4vw, 21px);
+  font-weight: 700;
+}
+/* Playing state is static on purpose: a darker frame and text, not a pulse. */
+.listening-strip.is-active {
+  border-color: #8950db;
+  background: #efe4fa;
+  box-shadow: inset 4px 0 0 #8950db;
+}
+.listening-strip.is-active .strip-wave i { background: #8950db; }
+
+/* One-tap choices: stable position, disabled until the preview has sounded. */
+.production-choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  max-width: 1000px;
+  margin: 16px auto;
+}
+.production-choices .choice-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 200px;
+  max-width: 320px;
+  gap: 8px;
+}
+.production-choices .choice-card > svg {
+  width: 100%;
+  height: 96px;
+}
+.production-choices button {
+  width: 100%;
+  min-height: 60px;
+  padding: 14px 18px;
+  border: 2px solid #c7b7d6;
+  border-radius: 14px;
+  background: #fcfaf7;
+  color: #24123e;
+}
+.production-choices button:not(:disabled):hover {
+  border-color: #8950db;
+  background: #eee6f8;
+}
+.production-choices button:disabled { opacity: .55; }
+
+/* Numbered phrase slots for missions that complete a melody. */
+.phrase-slots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px auto;
+  padding: 0;
+  list-style: none;
+  flex-wrap: wrap;
+}
+.phrase-slot {
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  min-height: 64px;
+  padding: 6px 8px;
+  border: 1px solid #d8c8e7;
+  border-radius: 12px;
+  background: #fcfaf7;
+}
+.phrase-slot .slot-index {
+  font-size: 13px;
+  color: #7a6489;
+}
+.phrase-slot strong {
+  font-size: 18px;
+  min-height: 1.2em;
+  color: #2f1c45;
+}
+.phrase-slot.slot-gap {
+  border: 2px dashed #8950db;
+  background: #f7f2ff;
+}
+.phrase-slot.slot-filled {
+  border: 2px solid #8950db;
+  background: #efe4fa;
+}
+
+.production-pilot .production-note {
+  margin: 6px auto;
+  font-size: 16px;
+  color: #6a5578;
+}
+.production-pilot .pilot-feedback.conclusion {
+  border-left: 5px solid #8950db;
+  background: #f7f2ff;
+  color: #33204a;
+}
+
+@media (max-width: 700px) {
+  .production-choices { gap: 8px; }
+  .production-choices .choice-card { flex: 1 1 calc(50% - 8px); }
+  .production-choices button { min-height: 52px; padding: 10px; font-size: 17px; }
+  .phrase-slot { min-width: 46px; min-height: 54px; }
+  .listening-strip { min-height: 60px; padding: 10px 14px; }
+}

@@ -1,4 +1,5 @@
 import {createProductionPilot} from '../pilots-v1/controller.js';
+import {PILOT_IDS,isProductionCheckpoint} from '../pilots-v1/material.js';
 import '../pilots-v1/pilots.css';
 import {createPilotLesson} from '../pitch-pilot/controller.js';
 import '../pitch-pilot/pilot.css';
@@ -11,7 +12,7 @@ import { useLayoutEffect, useRef } from 'react';
 export default function LessonHost({ lesson, services, panels, onExit, onRule, onState, live, onStart }) {
   const host=useRef(null);
   const checkpoint=services.store.lesson(lesson.id).checkpoint;
-  const production=useRef(['feel-pulse','thirds','tonic','chord-inversions','melodic-dictation'].includes(lesson.id)&&(!checkpoint||checkpoint.version===5)).current;
+  const production=useRef(PILOT_IDS.includes(lesson.id)&&(!checkpoint||isProductionCheckpoint(checkpoint))).current;
   const pilot=useRef(lesson.id==='pitch-direction'&&(!checkpoint||checkpoint.version===4)).current;
   useLayoutEffect(()=>{
     const checkpoint=services.store.lesson(lesson.id).checkpoint;

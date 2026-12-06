@@ -1,0 +1,25 @@
+{
+  "stage": "04.4.2 closure",
+  "ownerApproved": "Full-screen scenes, stories, Yamaha C5, pace and artistic direction retained",
+  "finalRefinements": [
+    "New balanced six-pair material per new attempt; exact checkpoint on resume",
+    "Guided support fades: full trajectory, anchor, neutral sound indicator",
+    "Independent comparison has no pitch-revealing pre-answer geometry",
+    "Mission actions: Наступна пара / Завершити місію"
+  ],
+  "browserAcceptance": {
+    "resumedAt": "lab 1/3",
+    "lab": "3/3 real selected and heard pairs",
+    "guided": "3/3; each support level captured",
+    "independent": "6/6 completed; first score 2/6; retries did not correct first score",
+    "mission": "4/4; full melody and pair 3-4 playback",
+    "outro": "47 seconds; automatic transition",
+    "summary": "2/6 independent, separate 4/4 mission, +40 XP"
+  },
+  "technicalFixes": [
+    "Clear neutral sounding indicator on cancellation",
+    "Revealed downward feedback uses a downward sign"
+  ],
+  "scope": "pitch-direction only; approved stories and music unchanged",
+  "noCommitPushDeploy": true
+}

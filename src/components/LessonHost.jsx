@@ -1,3 +1,8 @@
+import {createProductionPilot} from '../pilots-v1/controller.js';
+import '../pilots-v1/pilots.css';
+import {createPilotLesson} from '../pitch-pilot/controller.js';
+import '../pitch-pilot/pilot.css';
+import '../pitch-pilot/learning-ux.css';
 import {createStagedLesson} from '../stage03/controller.js';
 import {isRepresentative,themeVars} from '../stage03/themes.js';
 import { useLayoutEffect, useRef } from 'react';
@@ -5,12 +10,19 @@ import { useLayoutEffect, useRef } from 'react';
 // React owns the shell. The verified controller owns only this musical canvas.
 export default function LessonHost({ lesson, services, panels, onExit, onRule, onState, live, onStart }) {
   const host=useRef(null);
+  const checkpoint=services.store.lesson(lesson.id).checkpoint;
+  const production=useRef(['feel-pulse','thirds','tonic','chord-inversions','melodic-dictation'].includes(lesson.id)&&(!checkpoint||checkpoint.version===5)).current;
+  const pilot=useRef(lesson.id==='pitch-direction'&&(!checkpoint||checkpoint.version===4)).current;
   useLayoutEffect(()=>{
-    const create=isRepresentative(lesson.id)?createStagedLesson:lesson.create;
+    const checkpoint=services.store.lesson(lesson.id).checkpoint;
+    // Preserve a previously interrupted Stage03 lesson; new starts use the approved pilot.
+    const legacyPitch=lesson.id==='pitch-direction'&&checkpoint&&checkpoint.version!==4;
+    const create=production?createProductionPilot:pilot?createPilotLesson:isRepresentative(lesson.id)?createStagedLesson:lesson.create;
     const controller=create({host:host.current,live:live.current,engine:services.audio,store:services.store,lesson,panels,onExit,onRule,onState,onNext:onStart});
     services.controller=controller;
+    if(pilot||production)document.documentElement.setAttribute('data-pilot-lesson','');
     controller.start();
-    return ()=>{controller.destroy();panels.close();if(services.controller===controller)services.controller=null;};
+    return ()=>{if(pilot||production)document.documentElement.removeAttribute('data-pilot-lesson');controller.destroy();panels.close();if(services.controller===controller)services.controller=null;};
   },[lesson,services,panels,onExit,onRule,onState,live,onStart]);
-  return <main ref={host} id="main" className={`lesson-screen ${isRepresentative(lesson.id)?'pitch-art':''}`} style={isRepresentative(lesson.id)?themeVars(lesson.level):undefined} tabIndex={-1} />;
+  return <main ref={host} id="main" className={`lesson-screen ${pilot||production?'pilot-screen':isRepresentative(lesson.id)?'pitch-art':''}`} style={isRepresentative(lesson.id)?themeVars(lesson.level):undefined} tabIndex={-1} />;
 }

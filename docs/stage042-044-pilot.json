@@ -1,0 +1,130 @@
+{
+  "stage": "04.2–04.4",
+  "date": "2026-12-04",
+  "base": "7a9343c21dfac2369eb6a86e7cde8be08c7265ef",
+  "branch": "main",
+  "scope": "pitch-direction only; old interrupted checkpoints continue their existing controller, new starts and replays use the new pilot.",
+  "providedPackage": "/Users/user/Downloads/EarTraining_Stage04_2-4_Pilot",
+  "readSpecifications": [
+    "README.md",
+    "SCENARIO.md",
+    "CODEX.md"
+  ],
+  "implementation": {
+    "sharedStoryView": "src/pitch-pilot/story-player.js",
+    "transport": "Existing src/audio/transport.js and Yamaha C5 engine; no second audio engine.",
+    "absoluteProjection": "Text, pitch points, attack highlights, rising/falling motion and progressively drawn paths derive from absolute AudioContext timeline position, including seek. No video or slide player.",
+    "firstStorySeconds": 75,
+    "finalStorySeconds": 62,
+    "pairToneSeconds": 0.65,
+    "pairGapSeconds": 0.15,
+    "sequence": [
+      "intro story",
+      "three exploration goals G3–G4 with C4 reference",
+      "three ungraded guided pairs",
+      "six balanced shuffled fixed pairs",
+      "five-note motif with four independent transition choices, confirmed together",
+      "Ode story",
+      "one final summary"
+    ],
+    "assessment": "6 first independent answers; pre-answer help marks assisted and cannot earn independent correctness. Later retries preserve first result. Mission stored separately with total 4 and help flag.",
+    "retry": "Immediate choices, correct response or third error reveals; voluntary reveal in hint panel; no added independent score for replays.",
+    "progress": "Existing saveResult/store/knowledge/XP policy retained. Permanent completion and best result unchanged by a new attempt. Schema version4 checkpoint, old checkpoint validator remains supported.",
+    "help": "Existing accessible panel, Escape, close cross, contextual transition playback; intentional closing cancels the epoch and stops audio without a spurious failure.",
+    "fonts": "Self-hosted Pilot Montserrat / Pilot Nunito aliases scoped to pilot; 6 WOFF2 Cyrillic/Latin resources, 169912 bytes; SIL OFL1.1 license files and source hashes included.",
+    "art": [
+      "studio-neutral.webp",
+      "ode-editorial.webp"
+    ],
+    "otherArt": "Optional piano/notebook inserts and four reserved illustrations not copied; no educational use of illustrated notes."
+  },
+  "scoreReference": {
+    "url": "https://s3.amazonaws.com/scschoolfiles/791/ode_to_joy.pdf",
+    "verified": "Downloaded and visually inspected the printed first four bars. G major educational score: B B C D | D C B A | G G A B | B(dotted quarter) A(eighth) A(half).",
+    "adaptation": "Transpose down 7 semitones to C major; 15 notes and 16 beats; 96 BPM. Original Beethoven composition, own Yamaha sampler rendering, no commercial recording.",
+    "sourcePdfSha256": "43694a36618378b1de3b8a7c5df67614b06c9c854238fba407d648fd6b660655"
+  },
+  "verification": {
+    "baselineTestsPassed": 256,
+    "baselineBuild": "passed",
+    "finalTestsPassed": 270,
+    "finalBuild": "passed",
+    "diffCheck": "passed",
+    "unchangedPriorTrackedFilesVerified": 391,
+    "allOriginalSamplesUnchanged": 216,
+    "browser": "Chrome; full lesson on 127.0.0.1:4204 QA origin, fresh localhost origin left at 0 seconds for owner. Production build checked after fixes.",
+    "observedResults": {
+      "firstRun": {
+        "independent": "2/6",
+        "completed": "6/6",
+        "mission": "4/4",
+        "xp": 40
+      },
+      "repeat": {
+        "independent": "2/6",
+        "mission": "4/4",
+        "xp": 10
+      }
+    },
+    "browserCases": [
+      "full intro and full outro playback",
+      "3 exploration goals and selection restoration after reload",
+      "guided and six independent questions",
+      "first/second/third error, voluntary reveal",
+      "Escape closes help and restores visible keyboard focus",
+      "transition help audio cancellation verified on final production build",
+      "pause, resume and seek at 10.5/12 seconds; paused active highlight count 0",
+      "return from theory to same mission",
+      "completion persistence; repeat opens independent practice",
+      "course route returns actual completed status",
+      "five other pilots launch existing stories; full scored replays not repeated",
+      "console errors observed: 0"
+    ],
+    "viewports": {
+      "desktop": [
+        1177,
+        874
+      ],
+      "laptop": [
+        1024,
+        768
+      ],
+      "tablet": [
+        768,
+        1024
+      ],
+      "phone": [
+        320,
+        740
+      ],
+      "horizontalOverflowObserved": false,
+      "phoneAnswerHeight": 58
+    },
+    "reducedMotion": "Programmatic instant-position test and CSS fallback tested; actual OS preference and physical device not manually switched.",
+    "subjectiveListening": "Not performed by agent; existing owner approval of Yamaha C5 remains the audio basis. Browser playback/visual state checked, no subjective timbre claim."
+  },
+  "deviationsAndLimits": [
+    "Unfinished pre-pilot checkpoints intentionally remain on the old verified controller instead of silently losing or remapping responses; after completion a new entry uses this pilot.",
+    "Fonts were absent in repository despite scenario assumption; licensed local subsets added without npm dependencies or runtime Google requests.",
+    "Repeated run goes directly to independent practice, then mission and concluding story; exploratory and guided introduction remain available for first run.",
+    "Safari, physical mobile devices, OS reduced-motion and full offline mode remain open.",
+    "Other five pilots checked for launch regression, not full manual replay."
+  ],
+  "localURL": "http://localhost:4204/#lesson/pitch-direction",
+  "launch": "npm run build && npm run preview -- --host 127.0.0.1 --port 4204 --strictPort",
+  "commit": false,
+  "push": false,
+  "deploy": false,
+  "screenshots": [
+    "intro-fonts-final.png",
+    "trajectory-fonts-final.png",
+    "laboratory.png",
+    "practice-desktop.png",
+    "practice-mobile.png",
+    "first-error.png",
+    "mission-final.png",
+    "ode-editorial-final.png",
+    "summary-final.png",
+    "intro-mobile-fonts-final.png"
+  ]
+}

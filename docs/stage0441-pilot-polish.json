@@ -1,0 +1,240 @@
+{
+  "stage": "04.4.1",
+  "status": "implemented; awaiting owner visual approval",
+  "date": "2026-12-04",
+  "branch": "main",
+  "baseCommit": "7a9343c21dfac2369eb6a86e7cde8be08c7265ef",
+  "approvedFoundation": "Owner personally approved the pedagogy, sound and direction of Stage04.2–04.4; that version is preserved in baseline.patch and baseline-untracked.tar.gz. This polish is not yet owner-approved.",
+  "specificationsRead": [
+    "/Users/user/Downloads/EarTraining_Stage04_2-4_Pilot/README.md",
+    "/Users/user/Downloads/EarTraining_Stage04_2-4_Pilot/SCENARIO.md",
+    "/Users/user/Downloads/EarTraining_Stage04_2-4_Pilot/CODEX.md",
+    "/Users/user/.codex/attachments/7d4d5087-6380-49d8-889c-9361423646db/Вставлений текст.txt"
+  ],
+  "rootCauses": [
+    "The new pilot inherited main.lesson-screen.pitch-art max-width:1300px, which outranked its sizing rules; its own margin:0 then left the constrained canvas at the left of the full lavender shell.",
+    "Story startup and every continuation were explicit buttons. The route click did not prime AudioContext, and no cancellable transition coordinator existed.",
+    "The story reused one large graph composition with explanatory text remote from the musical object; long non-musical holds kept the same completed picture on screen.",
+    "A full media row exposed volume, replay, next and a disabled completed-state button. The implicit live output element could announce time repeatedly.",
+    "During polishing, screenshot review caught a responsive specificity conflict: a :has selector overrode the phone column layout. Checking document width alone had masked internal clipping. The conflicting rule was removed and child bounds verified.",
+    "On 320px screens, already-selected mission answers and a three-row summary action stack pushed important actions below the viewport. The completed choice controls are now hidden and summary actions form a compact grid."
+  ],
+  "changes": {
+    "shell": "Only the new pilot receives pilot-screen instead of legacy pitch-art; the full app canvas is explicitly scoped by data-pilot-lesson, removed on exit. No fixed system fullscreen or sidebar reservation.",
+    "storyDirection": [
+      "opening editorial frame",
+      "ascent with an adjacent large concept",
+      "mirrored descent composition",
+      "equal-height comparison",
+      "three-direction combined model, columns on desktop / rows on phone",
+      "progressively built melodic ribbon",
+      "Beethoven opening, close-up, silent repetition/ascent/descent emphasis, full-melody reflection"
+    ],
+    "rendering": "MIDI-derived points, curved connecting paths, active turquoise notes, violet paths, quiet gold conceptual focus, integrated semantic text. Text and graphic projection use absolute audio time, not independently running animation timers. No voice, video or slide-player replacement.",
+    "autoplay": "The existing AudioContext is prepared by the pitch lesson route click. Story autoplay uses the existing transport; blocked activation freezes at the saved cursor and offers one activation action. Running contexts may keep loading samples without a false autoplay timeout. Stale play attempts cannot rewrite a newer play state.",
+    "controls": "One compact play/pause control, seek timeline and passive time display. No scene volume, separate replay button, disabled finished button or main-flow next button. The existing lesson menu provides current-story restart and one selector/action to review either completed story. Volume stays in the existing profile settings.",
+    "transitions": {
+      "introToLab": "automatic after full heard coverage and final reflection",
+      "lab": "2800ms after a fully heard pair matching the current goal; changing key/replaying/help/pause cancels it. Mismatches retain exploration and explicit continuation.",
+      "correctGuidedAndIndependent": "2400ms for feedback; first result remains immutable",
+      "unresolvedOrRevealedWrong": "no forced automatic transition; explicit continuation after disclosure",
+      "mission": "3400ms after an all-correct confirmation, 6000ms otherwise for reading; panels/pause block transition",
+      "outroToSummary": "automatic, exactly once after complete heard coverage"
+    },
+    "transitionSafety": "One keyed gate with cancellation and eligibility checks, no double next or XP call; help/pause/visibility loss stop pending transitions. The old storage, grading, rewards and sampled engine are reused.",
+    "timing": {
+      "intro": {
+        "beforeSeconds": 75,
+        "afterSeconds": 49
+      },
+      "outro": {
+        "beforeSeconds": 62,
+        "afterSeconds": 47
+      },
+      "music": "No global acceleration: melodic note spacing remains .8s, pair tones .65s and gap .15s; Ode remains 96BPM with the original 16-beat rhythm."
+    },
+    "resume": "Checkpoint version4 retained. timing:2 preserves the new cursor and coverage across reload. A partial story saved with old timing restarts just that story, preserving all exercise answers/results. Earlier pre-pilot checkpoints still use their existing controller.",
+    "mobile": "320px headings and each diagram are bounded; 54px answer areas, keyboard scrolling remains ordered, compact mission confirmation and summary, landscape listening composition avoids overlap with controls.",
+    "unchanged": "Yamaha C5 renderer and all216 samples, fonts/art, musical examples, 60-lesson names/order, five other pilots, XP policy, course map, profile implementation, Music, Playground, dependencies, PWA and isolated prototypes."
+  },
+  "verification": {
+    "baseline": {
+      "testsPassed": 270,
+      "build": "passed"
+    },
+    "final": {
+      "testsPassed": 281,
+      "failed": 0,
+      "build": "passed",
+      "gitDiffCheck": "passed"
+    },
+    "automaticCoverage": [
+      "unchanged exact MIDI materials and note spacing",
+      "automatic gate timing, stale callback, pause/help barriers",
+      "first/second/third mistakes and immutable first result",
+      "assisted answers and voluntary reveal",
+      "single automatic story completion",
+      "blocked autoplay without fabricated coverage",
+      "retimed saved cursor and legacy checkpoint compatibility",
+      "MIDI-derived scene concepts, deterministic seek and quiet-focus versus sounding distinction",
+      "0/6,3/6,6/6 summaries; mission separate",
+      "existing audio cancellation, offset-resume and XP/progress regressions"
+    ],
+    "browser": "Chrome, local production builds; QA origins localhost:4206 and 127.0.0.1:4207; owner preview localhost:4207 remains a clean origin.",
+    "browserCases": [
+      "full continuous intro → lab → three guided → six independent → mission → outro → summary",
+      "full final intro autostarts after course click and enters lab automatically",
+      "direct-entry autoplay blocked at0 with one activation action",
+      "help/pause hold a resolved exercise until closed/resumed",
+      "three wrong answers disclose with manual continuation; correction automatically continues",
+      "both stories play without a separate start click in the normal route",
+      "reload restores coda at15.9s; exit/return restores26.8s, not0",
+      "pause clears sounding highlights; seek and resume retain absolute positions",
+      "replay through the menu returns to the same task without a new result",
+      "Enter opens help, Escape closes it and restores a solid focus outline",
+      "in-app reduced motion actually enabled and verified (opacity1, transform none); restored to system afterward",
+      "five other pilots start their unchanged stories; pilot-shell attribute absent",
+      "no JavaScript console errors observed"
+    ],
+    "results": {
+      "first": {
+        "independentCorrect": 2,
+        "independentTotal": 6,
+        "resolved": 6,
+        "missionCorrect": 4,
+        "missionTotal": 4,
+        "xpDelta": 40
+      },
+      "repeat": {
+        "independentCorrect": 2,
+        "missionCorrect": 4,
+        "xpDelta": 10
+      },
+      "profileXPAfterStoryReview": 50
+    },
+    "viewports": [
+      [
+        1920,
+        1080
+      ],
+      [
+        1366,
+        768
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        320,
+        740
+      ],
+      [
+        740,
+        360
+      ]
+    ],
+    "bounds": {
+      "wideMainWidth": 1920,
+      "wideMainLeft": 0,
+      "phoneSummaryActionBottom": 658.8,
+      "phoneHeight": 740,
+      "phoneStoryControlsBottom": 725,
+      "phoneMissionConfirmBottom": 623.8,
+      "phoneMissionHelpBottom": 686.8,
+      "phoneComparisonSVGWidths": [
+        169,
+        169,
+        169
+      ],
+      "phoneHeadingRight": 304,
+      "phoneWidth": 320,
+      "landscapeContentBottom": 270.1,
+      "landscapeControlsTop": 294,
+      "landscapeControlsBottom": 347,
+      "landscapeHeight": 360
+    },
+    "screenshotMethod": "Real browser screenshots. Several story frames were cued and paused on the actual timeline for reproducible comparison; they are not a video recording or proof of subjective audio quality.",
+    "safari": "Not verified in this stage; previous native automation limitation was not treated as a pass.",
+    "physicalDevices": "Not tested; Chrome viewport checks do not replace physical Safari/iOS/Android testing.",
+    "subjectiveAudio": "Not auditioned by agent. Existing owner approval of Yamaha C5 preserved; no claim that every audible artifact is eliminated.",
+    "preservation": {
+      "modifiedSinceAcceptedPilot": [
+        "src/App.jsx",
+        "src/components/LessonHost.jsx",
+        "src/pitch-pilot/controller.js",
+        "src/pitch-pilot/material.js",
+        "src/pitch-pilot/pilot.css",
+        "src/pitch-pilot/story-player.js",
+        "tests/pitch-pilot.test.js"
+      ],
+      "newSinceAcceptedPilot": [
+        "src/pitch-pilot/advance.js",
+        "src/pitch-pilot/story-scene.js",
+        "docs/stage0441-pilot-polish.json"
+      ],
+      "unchangedPriorTrackedFiles": 391,
+      "unchangedPriorUntrackedFiles": 13,
+      "allSamplesUnchanged": 216,
+      "catalogUnchangedSinceStage042": true,
+      "previousWorkDeleted": false,
+      "baselineArchive": "verification/stage0441/baseline-untracked.tar.gz",
+      "baselinePatch": "verification/stage0441/baseline.patch"
+    }
+  },
+  "screenshots": [
+    "intro-opening-final-wide.png",
+    "intro-rise-final-wide.png",
+    "intro-fall-final-wide.png",
+    "intro-level-final-wide.png",
+    "intro-model-final-wide.png",
+    "intro-level-mobile-final.png",
+    "intro-model-mobile-final.png",
+    "intro-model-phone-landscape.png",
+    "intro-fall-tablet-final.png",
+    "ode-editorial-final.png",
+    "ode-repetition-final.png",
+    "ode-ascent-final.png",
+    "ode-descent-final.png",
+    "ode-trajectory-wide-final.png",
+    "ode-closeup-mobile-final.png",
+    "ode-opening-phone-landscape-final.png",
+    "laboratory-laptop-final.png",
+    "laboratory-mobile-final.png",
+    "independent-laptop-final.png",
+    "independent-mobile-final.png",
+    "guided-error-laptop.png",
+    "mission-ready-mobile.png",
+    "summary-laptop-final.png",
+    "summary-mobile-final.png",
+    "audio-activation-fallback.png"
+  ],
+  "changedFiles": [
+    "src/App.jsx",
+    "src/components/LessonHost.jsx",
+    "src/pitch-pilot/controller.js",
+    "src/pitch-pilot/material.js",
+    "src/pitch-pilot/pilot.css",
+    "src/pitch-pilot/story-player.js",
+    "tests/pitch-pilot.test.js",
+    "src/pitch-pilot/advance.js",
+    "src/pitch-pilot/story-scene.js",
+    "docs/stage0441-pilot-polish.json"
+  ],
+  "limitations": [
+    "Physical devices and Safari remain open.",
+    "Actual OS reduced-motion toggle was not changed; code paths and the real in-app preference were verified.",
+    "Old-timing unfinished stories restart their own timeline once; graded evidence and permanent progress are preserved.",
+    "The five other pilots were checked for launch regression, not fully replayed manually.",
+    "Backgrounding pauses the lesson; returning requires an explicit resume when playback has been paused.",
+    "A direct URL may require one sound-activation action under browser autoplay policy.",
+    "Owner review origin uses a separate local port; data on the normal development origin was not reset."
+  ],
+  "localURL": "http://localhost:4207/#course/1",
+  "directLessonURL": "http://localhost:4207/#lesson/pitch-direction",
+  "launch": "npm run build && npm run preview -- --host 127.0.0.1 --port 4207 --strictPort",
+  "commitCreated": false,
+  "push": false,
+  "deploy": false,
+  "nextStageStarted": false
+}

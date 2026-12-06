@@ -40,7 +40,7 @@ export default function App(){
   const isCourseMap=screen==='home'||screen==='course'&&!routeLevel,isArtShell=isCourseMap||Boolean(routeLevel)||isPitchArt;
   const pitchExit=useCallback(()=>navigate('course',String(lesson?.level||1)),[navigate,lesson?.level]);
   useLayoutEffect(()=>{document.documentElement.toggleAttribute('data-course-map',isArtShell);document.documentElement.toggleAttribute('data-pitch-art',isPitchArt);return()=>{document.documentElement.removeAttribute('data-course-map');document.documentElement.removeAttribute('data-pitch-art');};},[isArtShell,isPitchArt]);
-  const start=useCallback(id=>navigate('lesson',id),[navigate]);
+  const start=useCallback(id=>{if(['pitch-direction','feel-pulse','thirds','tonic','chord-inversions','melodic-dictation'].includes(id))services.audio.prepare().catch(()=>{});navigate('lesson',id);},[navigate,services]);
   const open=useCallback(id=>{if(panels&&Catalog.rules[id])openKnowledge(Catalog.rules[id],{panels,audio:services.audio,controller:services.controller});},[panels,services]);
   const legacyMentor=()=>{services.controller?.stop();const kind=lesson.id==='pitch-direction'?'pitch':'rhythm';openMentor({panels,audio:services.audio,context:()=>({task:{kind:'demo',material:kind,config:{kind},options:[],answer:null,help:kind==='pitch'?'Порівнюй висоту другого звука з першим.':'Утримай рівні долі та відділи їх від ударів малюнка.'},record:{heard:false,resolved:false,failures:0,answers:[],attempts:[]},history:services.store.mentorState()})});};
 

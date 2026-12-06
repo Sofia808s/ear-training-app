@@ -5,3 +5,6 @@ dist
 
 # Local verification evidence; reproduce with npm test and npm run build.
 /verification/
+
+# Claude handover package: kept locally, never committed or built.
+/EarTraining_Claude_Handover/

@@ -19,3 +19,12 @@ html[data-light-shell] :focus-visible { outline-color: #8950db; }
 @media (max-width: 760px) {
   html[data-light-shell] .app-header nav { background: #fffdf9f5; border-top-color: #e3d5f3; }
 }
+
+/* Touch targets ≥44 px (Block 7 audit at 320 px). */
+.app-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.islands-menu-button { min-width: 44px !important; min-height: 44px !important; }
+.islands-avatar { min-width: 44px; min-height: 44px; }
+@media (max-width: 400px) {
+  /* Eight keys do not fit 44 px each: two rows, До4–Фа4 above Соль4–До5, in reading order. */
+  .explore-keys { grid-template-columns: repeat(4, minmax(44px, 1fr)) !important; row-gap: 8px; }
+}

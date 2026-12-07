@@ -4,8 +4,8 @@
   "description": "Розвиток музичного слуху: навчання, звукова практика та скарбничка знань.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#10191c",
-  "theme_color": "#10191c",
+  "background_color": "#fcfaf7",
+  "theme_color": "#8950db",
   "icons": [
     {
       "src": "/icons/icon.svg",

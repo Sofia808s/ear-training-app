@@ -42,3 +42,10 @@
 .hosted-space .knowledge-entry, .hosted-space .story-card { color: var(--ds-ink); }
 .hosted-space .search-field input[type=search] { border: 0; background: transparent; min-height: 40px; box-shadow: none; }
 .interface-preferences > h2 { font-size: clamp(1.15rem, 2.4vw, 1.4rem); margin-bottom: .6rem; }
+
+/* Legacy «Зимова симфонія» page: kept reachable until the new festival adventure replaces it. */
+.seasonal-event { border-color: var(--ds-line); }
+.events-space .seasonal-event .season-copy .primary { background: var(--ds-primary); border-color: var(--ds-primary); color: #fff; box-shadow: 0 4px 0 #6B3BB4; }
+.seasonal-event .season-stops span { color: var(--ds-primary); }
+.events-space .seasonal-event { background: linear-gradient(140deg, #F3EAFF, #FCFAF7); }
+.events-space .seasonal-event > .experience-art { color: var(--ds-primary); }

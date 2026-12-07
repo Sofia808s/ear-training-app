@@ -1,4 +1,4 @@
-// Control scenes for Stage 04.7: one page, five lesson scenes, real sampled piano.
+// Control scenes (art standard): one page, five lesson scenes, real sampled piano.
 // Dev-only review page (not part of the production build): /control-scenes/
 import './scenes.css';
 import {createAppAudio} from '../audio/app-audio.js';
@@ -125,7 +125,7 @@ function renderAll(full = false) {
   if (full || !root.querySelector('.scene-shell')) {
     root.innerHTML = `<div class="scene-shell">
       <header class="scene-header">
-        <div><span class="eyebrow">Stage 04.7 · контрольні сцени для погодження стилю</span><h1>Музика зблизька: п'ять уроків</h1></div>
+        <div><span class="eyebrow">Контрольні сцени · спільний художній стандарт</span><h1>Музика зблизька: п'ять уроків</h1></div>
         <nav class="scene-tabs" aria-label="Сцени">${SCENES.map(s => `<button data-scene="${s.id}" aria-current="${s === current}">${s.number}. ${esc(s.lesson)}</button>`).join('')}</nav>
       </header>
       <main class="scene-main">

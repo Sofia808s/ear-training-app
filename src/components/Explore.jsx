@@ -1,4 +1,6 @@
 // Explore («Відкриття»): Music, Games, Trainer, Experiments.
+// It also hosts the earlier spaces (knowledge library, music stories, studio, echo and
+// rhythm practice) so that nothing useful is lost and there is one way in.
 // Free space, independent of the course: no course XP, no locks.
 
 import {useCallback, useMemo, useRef, useState} from 'react';
@@ -13,14 +15,26 @@ import {engrave} from '../lesson-art/engraver.js';
 import {statistics} from '../personal/statistics.js';
 import {categorySkill} from '../personal/taxonomy.js';
 import ExploreGames from './ExploreGames.jsx';
+import {KnowledgeLibrary, MusicStory} from './ExperienceSpaces.jsx';
+import Laboratory from './Laboratory.jsx';
 import {OneTimeHint} from './Settings.jsx';
 import '../explore/explore.css';
 
 const KEYS = [60, 62, 64, 65, 67, 69, 71, 72];
 const KEY_NAMES = ['До', 'Ре', 'Мі', 'Фа', 'Соль', 'Ля', 'Сі', 'До'];
+// Where the back button of each inner page leads.
+const PARENT = {piece: 'music', knowledge: 'music', stories: 'music', game: 'games', studio: 'experiments'};
+
+function HostedSpace({title, text, children}) {
+  return <div className="hosted-space">
+    <header className="explore-head compact"><h1>{title}</h1><p>{text}</p></header>
+    {children}
+  </div>;
+}
+
 const ENTRY_ICON = {music: '♪', games: '◈', trainer: '◎', experiments: '✦'};
 
-export default function Explore({section, navigate, services, store, catalog}) {
+export default function Explore({section, navigate, services, store, catalog, open, start, onState}) {
   const explore = useMemo(() => createExploreStore(), []);
   const [, refresh] = useState(0);
   const changed = useCallback(() => refresh(n => n + 1), []);
@@ -32,16 +46,19 @@ export default function Explore({section, navigate, services, store, catalog}) {
   else if (area === 'piece') body = <PiecePage catalog={catalog} piece={pieceById(id)} explore={explore} changed={changed} services={services} navigate={navigate} go={go}/>;
   else if (area === 'games' || area === 'game') body = <ExploreGames game={area === 'game' ? id : null} explore={explore} changed={changed} services={services} go={go}/>;
   else if (area === 'trainer') body = <TrainerSpace store={store} catalog={catalog} navigate={navigate}/>;
-  else if (area === 'experiments') body = <ExperimentsSpace explore={explore} changed={changed} services={services} navigate={navigate}/>;
-  else body = <ExploreHub go={go} navigate={navigate}/>;
+  else if (area === 'experiments') body = <ExperimentsSpace explore={explore} changed={changed} services={services} go={go}/>;
+  else if (area === 'knowledge') body = <HostedSpace title={t('explore.hosted.knowledge')} text={t('explore.hosted.knowledgeText')}><KnowledgeLibrary store={store} catalog={catalog} open={open} start={start}/></HostedSpace>;
+  else if (area === 'stories') body = <HostedSpace title={t('explore.hosted.stories')} text={t('explore.hosted.storiesText')}><MusicStory audio={services.audio}/></HostedSpace>;
+  else if (area === 'studio') body = <HostedSpace title={t('explore.hosted.studio')} text={t('explore.hosted.studioText')}><Laboratory services={services} onState={onState}/></HostedSpace>;
+  else body = <ExploreHub go={go}/>;
 
   return <section className="explore" data-area={area || 'hub'}>
-    {area && <button className="quiet explore-back" onClick={() => go(area === 'piece' ? 'music' : area === 'game' ? 'games' : '')}>← {area === 'piece' ? t('explore.entries.music.title') : area === 'game' ? t('explore.entries.games.title') : t('explore.back')}</button>}
+    {area && <button className="quiet explore-back" onClick={() => go(PARENT[area] ?? '')}>← {PARENT[area] ? t(`explore.entries.${PARENT[area]}.title`) : t('explore.back')}</button>}
     {body}
   </section>;
 }
 
-function ExploreHub({go, navigate}) {
+function ExploreHub({go}) {
   return <>
     <header className="explore-head">
       <span className="eyebrow">{t('explore.eyebrow')}</span>
@@ -57,11 +74,6 @@ function ExploreHub({go, navigate}) {
           <span>{t(`explore.entries.${key}.text`)}</span>
         </button>)}
     </div>
-    <nav className="explore-more" aria-label={t('explore.more.label')}>
-      <span>{t('explore.more.label')}:</span>
-      <button className="quiet" onClick={() => navigate('play')}>{t('explore.more.play')}</button>
-      <button className="quiet" onClick={() => navigate('world')}>{t('explore.more.world')}</button>
-    </nav>
   </>;
 }
 
@@ -78,6 +90,11 @@ function MusicSpace({explore, changed, go}) {
       <h1>{t('explore.entries.music.title')}</h1>
       <p>{t('explore.entries.music.text')}</p>
     </header>
+    <div className="explore-subentries">
+      <button className="subentry" onClick={() => go('stories')}><strong>{t('explore.hosted.stories')}</strong><span>{t('explore.hosted.storiesShort')}</span></button>
+      <button className="subentry" onClick={() => go('knowledge')}><strong>{t('explore.hosted.knowledge')}</strong><span>{t('explore.hosted.knowledgeShort')}</span></button>
+    </div>
+    <h2 className="explore-subtitle">{t('explore.music.pieces')}</h2>
     <label className="explore-search">
       <span aria-hidden="true">⌕</span>
       <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t('explore.music.search')} aria-label={t('explore.music.search')}/>
@@ -192,6 +209,16 @@ function TrainerSpace({store, catalog, navigate}) {
         <button className="secondary" onClick={() => navigate('practice')}>{t('explore.trainer.change')}</button>
       </div>
     </section>
+    <section className="piece-section">
+      <h2>{t('explore.trainer.exercises')}</h2>
+      <div className="explore-subentries">
+        {[['echo', 'game:echo'], ['rhythm-game', 'game:rhythm-game']].map(([intent, key]) => <button key={intent} className="subentry" onClick={() => navigate('practice', intent)}>
+          <strong>{t(`explore.trainer.${intent === 'echo' ? 'echo' : 'rhythm'}`)}</strong>
+          <span>{t(`explore.trainer.${intent === 'echo' ? 'echoText' : 'rhythmText'}`)}</span>
+          {store.practiceState().eventCheckpoints?.[key] && <small className="is-ready">{t('explore.trainer.resume')}</small>}
+        </button>)}
+      </div>
+    </section>
     {skills.length > 0 && <section className="piece-section">
       <h2>{t('explore.trainer.skills')}</h2>
       <ul className="skill-bars">{skills.map(s => <li key={s.id}><span>{s.label}</span><meter min="0" max={s.total} value={s.correct}/><small>{s.correct} / {s.total}</small></li>)}</ul>
@@ -216,7 +243,7 @@ function KeyRow({onKey, sounding = []}) {
   </div>;
 }
 
-function ExperimentsSpace({explore, changed, services, navigate}) {
+function ExperimentsSpace({explore, changed, services, go}) {
   const {play} = usePlayer(services.audio);
   const [motif, setMotif] = useState({notes: [], rhythm: []});
   const [transform, setTransform] = useState(TRANSFORMS[0].id);
@@ -303,7 +330,7 @@ function ExperimentsSpace({explore, changed, services, navigate}) {
     <section className="piece-section studio-link">
       <h2>{t('explore.experiments.studio')}</h2>
       <p className="section-note">{t('explore.experiments.studioText')}</p>
-      <button className="secondary" onClick={() => navigate('world', 'studio')}>{t('explore.experiments.openStudio')}</button>
+      <button className="secondary" onClick={() => go('studio')}>{t('explore.experiments.openStudio')}</button>
     </section>
   </>;
 }

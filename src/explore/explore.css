@@ -138,11 +138,6 @@
 /* Layout guards: the score scrolls inside its paper, never the page. */
 .piece-page { grid-template-columns: minmax(0, 1fr); }
 .piece-page > *, .explore > * { min-width: 0; }
-/* Six navigation entries on phones (Explore added next to the legacy spaces until Block 7). */
-@media (max-width: 760px) {
-  .app-header nav { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
-  .app-header nav button { font-size: 11px !important; padding-inline: 2px !important; }
-}
 
 /* Festival */
 .festival-art { padding: 0; overflow: hidden; }
@@ -164,3 +159,9 @@
 .one-time-hint button { min-width: 44px; min-height: 44px; font-size: 22px; }
 .explore-more { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 22px; color: #5b4a70; }
 .explore-more button { min-height: 44px; }
+.explore-subentries { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin: 8px 0 20px; }
+.subentry { display: grid; gap: 4px; text-align: left; min-height: 64px; padding: 14px 18px; border-radius: 18px; background: #fffdf9; border: 1px solid #e3d5f3; color: #2a1c3d; box-shadow: 0 6px 18px rgba(137, 80, 219, .07); }
+.subentry strong { font-family: 'Montserrat', system-ui, sans-serif; font-size: 17px; }
+.subentry span { color: #5d4d70; font-size: 15px; }
+.subentry:hover { border-color: #c9adef; }
+.explore-subtitle { font-family: 'Montserrat', system-ui, sans-serif; font-size: 20px; margin: 18px 0 8px; }

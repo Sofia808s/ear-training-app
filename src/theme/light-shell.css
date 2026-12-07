@@ -28,3 +28,12 @@ html[data-light-shell] :focus-visible { outline-color: #8950db; }
   /* Eight keys do not fit 44 px each: two rows, До4–Фа4 above Соль4–До5, in reading order. */
   .explore-keys { grid-template-columns: repeat(4, minmax(44px, 1fr)) !important; row-gap: 8px; }
 }
+
+/* Interface preferences inside the profile */
+.interface-preferences { margin: 8px 0 28px; display: grid; gap: 14px; }
+.interface-preferences .settings-group { border: 1px solid var(--line); border-radius: 18px; padding: 14px 18px 16px; margin: 0; }
+.interface-preferences legend { font-weight: 700; padding: 0 6px; }
+.settings-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.settings-choices button { min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
+.settings-choices button[aria-pressed=true] { background: #8950db; border-color: #8950db; color: #fff; }
+.settings-choices button:disabled { opacity: .5; }

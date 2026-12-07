@@ -1,54 +1,28 @@
-// Compact settings: theme, language, sound, motion, one-time hints, data. No AI, no voice.
+// Interface preferences (inside the profile) and one-time hints. No AI, no voice.
 import {useState} from 'react';
 import {t} from '../i18n/index.js';
 import {preferences, THEMES, LANGUAGES} from '../personal/preferences.js';
-import '../explore/explore.css';
 
-export default function Settings({store, services, onState, navigate}) {
+/** Interface preferences shown inside the profile's «Налаштування» tab:
+ *  theme, language and one-time hints. Sound, motion and backup stay in the profile form. */
+export default function InterfacePreferences({onState}) {
   const [prefs, setPrefs] = useState(preferences.read());
-  const [profile, setProfile] = useState(store.profileState());
   const [message, setMessage] = useState('');
-  const savePrefs = fn => { fn(); setPrefs({...preferences.read()}); onState(); };
-  const saveProfile = patch => {
-    const next = {...profile, ...patch};
-    if (store.saveProfile(next)) { setProfile(next); onState(); }
-  };
-  const testSound = () => services.audio.playScore({events: [{at: 0, duration: .6, notes: [60, 64, 67], velocity: .6}], duration: .8}).catch(() => {});
-  return <section className="explore settings">
-    <header className="explore-head compact"><h1>{t('settings.title')}</h1><p>{t('settings.intro')}</p></header>
-
-    <fieldset className="piece-section settings-group"><legend>{t('settings.theme')}</legend>
-      <div className="explore-tabs">{THEMES.map(id => <button key={id} aria-pressed={prefs.theme === id} onClick={() => savePrefs(() => preferences.setTheme(id))}>{t(`settings.themes.${id}`)}</button>)}</div>
-      <p className="section-note">{t('settings.themeNote')}</p>
+  const save = fn => { fn(); setPrefs({...preferences.read()}); onState?.(); };
+  return <section className="interface-preferences" aria-labelledby="interface-preferences-title">
+    <h2 id="interface-preferences-title">{t('settings.interface')}</h2>
+    <fieldset className="settings-group"><legend>{t('settings.theme')}</legend>
+      <div className="settings-choices">{THEMES.map(id => <button type="button" key={id} aria-pressed={prefs.theme === id} onClick={() => save(() => preferences.setTheme(id))}>{t(`settings.themes.${id}`)}</button>)}</div>
+      <p className="note">{t('settings.themeNote')}</p>
     </fieldset>
-
-    <fieldset className="piece-section settings-group"><legend>{t('settings.language')}</legend>
-      <div className="explore-tabs">{LANGUAGES.map(l => <button key={l.id} aria-pressed={prefs.language === l.id} disabled={!l.available} onClick={() => savePrefs(() => preferences.setLanguage(l.id))}>{t(`settings.languages.${l.id}`)}</button>)}</div>
-      <p className="section-note">{t('settings.languageNote')}</p>
+    <fieldset className="settings-group"><legend>{t('settings.language')}</legend>
+      <div className="settings-choices">{LANGUAGES.map(l => <button type="button" key={l.id} aria-pressed={prefs.language === l.id} disabled={!l.available} onClick={() => save(() => preferences.setLanguage(l.id))}>{t(`settings.languages.${l.id}`)}</button>)}</div>
+      <p className="note">{t('settings.languageNote')}</p>
     </fieldset>
-
-    <fieldset className="piece-section settings-group"><legend>{t('settings.sound')}</legend>
-      <label className="settings-range">{t('settings.volume')}
-        <input type="range" min="0.05" max="0.8" step="0.01" value={profile.volume} onChange={e => saveProfile({volume: Number(e.target.value)})}/>
-      </label>
-      <button className="secondary" onClick={testSound}>▶ {t('settings.testSound')}</button>
-    </fieldset>
-
-    <fieldset className="piece-section settings-group"><legend>{t('settings.motion')}</legend>
-      <div className="explore-tabs">{['system', 'reduced'].map(id => <button key={id} aria-pressed={profile.motion === id} onClick={() => saveProfile({motion: id})}>{t(`settings.motions.${id}`)}</button>)}</div>
-    </fieldset>
-
-    <fieldset className="piece-section settings-group"><legend>{t('settings.hints')}</legend>
-      <button className="secondary" onClick={() => { savePrefs(() => preferences.resetHints()); setMessage(t('settings.hintsReset')); }}>{t('settings.showHints')}</button>
+    <fieldset className="settings-group"><legend>{t('settings.hints')}</legend>
+      <button type="button" className="secondary" onClick={() => { save(() => preferences.resetHints()); setMessage(t('settings.hintsReset')); }}>{t('settings.showHints')}</button>
       {message && <p role="status">{message}</p>}
     </fieldset>
-
-    <fieldset className="piece-section settings-group"><legend>{t('settings.data')}</legend>
-      <p className="section-note">{t('settings.dataNote')}</p>
-      <button className="secondary" onClick={() => navigate('profile', 'settings')}>{t('settings.backup')}</button>
-    </fieldset>
-
-    <p className="section-note"><a href="/audio-credits.html">{t('settings.credits')}</a></p>
   </section>;
 }
 

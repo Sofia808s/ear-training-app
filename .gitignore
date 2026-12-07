@@ -8,3 +8,4 @@ dist
 
 # Claude handover package: kept locally, never committed or built.
 /EarTraining_Claude_Handover/
+/EarTraining_ART_ALIGNMENT/

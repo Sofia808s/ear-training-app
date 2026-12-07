@@ -26,6 +26,8 @@ import {rewards} from '../personal/rewards.js';
 import * as Catalog from '../core/catalog.js';
 
 const PRACTICE = ['lab', 'guided', 'independent', 'mission'];
+/** *word* in a story text becomes the accent word (V5 §2: one key word highlighted, like 1.1). */
+const accent = html => html.replace(/\*([^*]+)\*/g, '<em class="story-accent">$1</em>');
 const TRANSITION_MS = 1250;
 
 export function createLessonEngine({host, live, engine, store, lesson, panels, onExit, onNext, onState, transitionClock, scenario, legacy = null}) {
@@ -409,7 +411,7 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
     const story = scenario.story(kind);
     player = mountStory({
       root, engine, kind, name: kind === 'intro' ? lesson.title : 'Музика зблизька',
-      definition: story.definition, renderScene: story.scene, renderText: p => esc(p.text),
+      definition: story.definition, renderScene: story.scene, renderText: p => accent(esc(p.text)),
       saved: review ? {position: 0, heard: [], done: true, timing: 2} : s.story[kind],
       autoplay: true, review: Boolean(review),
       canAdvance: () => !dead && !paused && !panels.isOpen() && !document.hidden,

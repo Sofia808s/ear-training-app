@@ -133,16 +133,16 @@ function independent(p) {
   const steady = fourClicks(80), uneven = irregularClicks(PULSE.irregular[p.irregular]);
   const parts = p.steadyFirst ? [steady, uneven] : [uneven, steady];
   const answer = p.steadyFirst ? 'A' : 'B';
-  const compare = () => sequence([{label: 'Варіант А', score: parts[0]}, {label: 'Варіант Б', score: parts[1]}]);
+  const compare = () => sequence([{label: 'Приклад А', score: parts[0]}, {label: 'Приклад Б', score: parts[1]}]);
   const silentSlow = () => tapRun({bpm: p.silentSlow, count: 4, mode: 'silent'});
   const silentFast = () => tapRun({bpm: p.silentFast, count: 4, mode: 'silent'});
   const melody = () => tapRun({bpm: 80, count: 4, mode: 'silent', rhythm: p.melody});
   return [
     {
       id: 'R16', kind: 'choice', title: 'У якому фрагменті удари рівні?',
-      lead: 'Прозвучать два фрагменти: А, коротка пауза, Б.',
-      listen: {label: 'Послухати А і Б', againLabel: 'Послухати ще раз', build: compare},
-      options: [{id: 'A', label: 'Варіант А'}, {id: 'B', label: 'Варіант Б'}], answer,
+      lead: 'Два фрагменти по чотири удари.',
+      listen: {label: 'Послухати А і Б', build: compare, split: true},
+      options: [{id: 'A', label: 'У прикладі А'}, {id: 'B', label: 'У прикладі Б'}], answer,
       explain: (api, r) => (String(r.answer) === answer ? 'Так, у варіанті ' : 'Рівні удари були у варіанті ') + (answer === 'A' ? 'А' : 'Б') + '. В іншому проміжки різні, тому рівний крок зникає.',
       art(api, frame, {answered}) {
         if (!answered) return listeningStrip({active: Boolean(frame && frame.time >= 0), label: frame?.label || 'Два фрагменти'});

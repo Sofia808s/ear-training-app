@@ -8,6 +8,7 @@
 import {THIRDS, interval, thirdsMission, shift, rng, shuffle} from '../music.js';
 import {thirdPicture, pairsPicture, phrasePicture, THIRD_NAME} from '../art/thirds.js';
 import {sequence, listeningStrip} from '../../pilots-v1/flow.js';
+import {listened} from '../kinds/choice.js';
 import {thirdsIntro} from '../stories/thirds.js';
 import {makeStory} from '../../pilots-v1/material.js';
 import {storyVisual} from '../../pilots-v1/scenes.js';
@@ -57,15 +58,15 @@ function guided(p) {
     {
       id: 'T12', kind: 'choice', title: 'Яка терція ширша?',
       lead: 'Дві пари від спільного До. Після прослуховування над ними з’являться дужки.',
-      listen: {label: 'Послухати обидві пари', build: () => sequence([{label: 'Перша пара', score: interval(...wide[0])}, {label: 'Друга пара', score: interval(...wide[1])}])},
+      listen: {label: 'Послухати обидві пари', build: () => sequence([{label: 'Перша пара', score: interval(...wide[0])}, {label: 'Друга пара', score: interval(...wide[1])}]), split: true},
       options: [{id: 'first', label: 'Перша'}, {id: 'second', label: 'Друга'}], answer: widerAnswer,
       explain: () => 'Від спільного До Мі далі, ніж Мі♭: До–Мі — велика терція, До–Мі♭ — мала.',
-      art: (api, frame, {answered}) => pairsPicture(wide.map(notes => ({notes})), {frame: frame && frame.time !== undefined ? frame : null, heardAll: api.heard('listen'), reveal: answered})
+      art: (api, frame, {answered}) => pairsPicture(wide.map(notes => ({notes})), {frame: frame && frame.time !== undefined ? frame : null, heardAll: listened(api.step, api), reveal: answered})
     },
     {
       id: 'T13', kind: 'choice', title: 'Послухай зразок і знайди таку саму відстань.',
-      lead: 'Спочатку зразок, потім завдання.',
-      listen: {label: 'Послухати зразок і завдання', build: () => sequence([{label: 'Зразок', score: interval(...sample)}, {label: 'Завдання', score: interval(...task)}])},
+      lead: 'Послухай зразок, потім завдання.',
+      listen: {label: 'Послухати зразок і завдання', build: () => sequence([{label: 'Зразок', score: interval(...sample)}, {label: 'Завдання', score: interval(...task)}]), split: true},
       options: [{id: 'same', label: 'Така сама'}, {id: 'other', label: 'Інша'}], answer: p.sameAsSample ? 'same' : 'other',
       explain: () => `Зразок ${pairName(sample)} — мала терція. Завдання ${pairName(task)} — ${THIRD_NAME[sizeOf(task)]}.`,
       art: (api, frame, {answered}) => answered
@@ -76,7 +77,7 @@ function guided(p) {
       id: 'T14', kind: 'choice', title: 'Мала чи велика?',
       listen: {label: 'Послухати інтервал', build: () => interval(65, 68)},
       options: [{id: 3, label: 'Мала терція'}, {id: 4, label: 'Велика терція'}], answer: 3,
-      before: [{label: 'Порівняти зі зразками', build: () => sequence([{label: 'Мала: До–Мі♭', score: interval(60, 63)}, {label: 'Велика: До–Мі', score: interval(60, 64)}])}],
+      before: [{label: 'Порівняти зі зразками', build: () => sequence([{label: 'Мала: До–Мі♭', score: interval(60, 63)}, {label: 'Велика: До–Мі', score: interval(60, 64)}]), split: true}],
       explain: () => 'Фа–Ля♭ — мала терція: верхній звук ближче.',
       art: (api, frame, {answered}) => answered
         ? thirdPicture({notes: [65, 68]})
@@ -110,7 +111,7 @@ function independent(p) {
     after: [{label: 'Порівняти малу й велику від тієї самої ноти', build: () => sequence([
       {label: 'Мала терція', score: interval(Math.min(...item.notes), Math.min(...item.notes) + 3, item.mode === 'together')},
       {label: 'Велика терція', score: interval(Math.min(...item.notes), Math.min(...item.notes) + 4, item.mode === 'together')}
-    ])}],
+    ]), split: true}],
     explain(api, r) {
       const right = `Це ${THIRD_NAME[item.size]}: ${item.size} півтони.`;
       if (Number(r.answer) === item.size) return right;

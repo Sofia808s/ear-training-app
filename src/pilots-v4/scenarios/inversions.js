@@ -11,6 +11,7 @@
 import {INVERSIONS, arpeggio, blockChord, triadFromBass, makeScore, VELOCITY, shift, rng, shuffle} from '../music.js';
 import {chordPicture, intervalPairs, chordName, POSITION_NAME, STRUCTURE} from '../art/inversions.js';
 import {sequence, listeningStrip, AB_GAP} from '../../pilots-v1/flow.js';
+import {listened} from '../kinds/choice.js';
 import {inversionsIntro} from '../stories/inversions.js';
 import {makeStory} from '../../pilots-v1/material.js';
 import {storyVisual} from '../../pilots-v1/scenes.js';
@@ -62,23 +63,23 @@ const GUIDED = [
   {
     id: 'H12', kind: 'choice', title: 'Порівняй терцію і кварту.',
     lead: 'Два інтервали від спільного До. Який ширший?',
-    listen: {label: 'Послухати А і Б', build: () => sequence([{label: 'Варіант А', score: pair(60, 64)}, {label: 'Варіант Б', score: pair(60, 65)}])},
+    listen: {label: 'Послухати А і Б', build: () => sequence([{label: 'Приклад А', score: pair(60, 64)}, {label: 'Приклад Б', score: pair(60, 65)}]), split: true},
     options: [{id: 'A', label: 'А'}, {id: 'B', label: 'Б'}], answer: 'B',
     explain: () => 'Б ширший: До–Фа — чиста кварта, а До–Мі — терція.',
-    art: (api, frame, {answered}) => intervalPairs([[60, 64], [60, 65]], {frame: frame && frame.time !== undefined ? frame : null, heardAll: api.heard('listen'), reveal: answered})
+    art: (api, frame, {answered}) => intervalPairs([[60, 64], [60, 65]], {frame: frame && frame.time !== undefined ? frame : null, heardAll: listened(api.step, api), reveal: answered})
   },
   {
     id: 'H13', kind: 'choice', title: 'Де чиста кварта?',
     lead: 'Спочатку нижня пара звуків, потім верхня.',
-    listen: {label: 'Послухати дві пари', build: () => sequence([{label: 'Нижня пара', score: pair(64, 67)}, {label: 'Верхня пара', score: pair(67, 72)}], PAIR_GAP)},
+    listen: {label: 'Послухати дві пари', build: () => sequence([{label: 'Нижня пара', score: pair(64, 67)}, {label: 'Верхня пара', score: pair(67, 72)}], PAIR_GAP), split: true},
     options: [{id: 'low', label: 'Внизу'}, {id: 'high', label: 'Вгорі'}], answer: 'high',
     explain: () => 'Кварта вгорі: Соль–До. Унизу Мі–Соль — терція. Це перше обернення.',
-    art: (api, frame, {answered}) => chordPicture({notes: C1, frame: frame && frame.time !== undefined ? frame : null, show: {brackets: api.heard('listen'), bass: answered, position: answered}})
+    art: (api, frame, {answered}) => chordPicture({notes: C1, frame: frame && frame.time !== undefined ? frame : null, show: {brackets: listened(api.step, api), bass: answered, position: answered}})
   },
   {
     id: 'H14', kind: 'choice', title: 'Де чиста кварта?',
     lead: 'Той самий спосіб: нижня пара, потім верхня.',
-    listen: {label: 'Послухати дві пари', build: () => sequence([{label: 'Нижня пара', score: pair(67, 72)}, {label: 'Верхня пара', score: pair(72, 76)}], PAIR_GAP)},
+    listen: {label: 'Послухати дві пари', build: () => sequence([{label: 'Нижня пара', score: pair(67, 72)}, {label: 'Верхня пара', score: pair(72, 76)}], PAIR_GAP), split: true},
     options: [{id: 'low', label: 'Внизу'}, {id: 'high', label: 'Вгорі'}], answer: 'low',
     explain: () => 'Кварта внизу: Соль–До. Вгорі До–Мі — терція. Це друге обернення.',
     art: (api, frame, {answered}) => chordPicture({notes: C2, frame: frame && frame.time !== undefined ? frame : null, show: {brackets: answered, bass: answered, position: answered}})

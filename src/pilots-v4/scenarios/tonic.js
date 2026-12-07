@@ -83,8 +83,8 @@ function guided(p) {
   return [
     {
       id: 'K10', kind: 'choice', title: 'Яка фраза повернулася до опори?',
-      lead: 'Дві фрази в одному контексті відрізняються лише закінченням.',
-      listen: {label: 'Послухати обидві фрази', build: k10},
+      lead: 'Дві фрази відрізняються лише закінченням.',
+      listen: {label: 'Послухати обидві фрази', build: k10, split: true},
       options: [{id: 'first', label: 'Перша'}, {id: 'second', label: 'Друга'}], answer: p.homeFirst ? 'first' : 'second',
       explain: () => `Додому повернулася ${p.homeFirst ? 'перша' : 'друга'} фраза: вона завершилася на До — опорі цієї тональності.`,
       art(api, frame, {answered}) {
@@ -114,7 +114,7 @@ function guided(p) {
       id: 'K12', kind: 'choice', title: 'Знайди опору серед двох звуків.',
       lead: 'Спочатку фраза, потім два окремі звуки.',
       help: 'Уяви, на якому звуці мелодія могла б спокійно завершитися. Останній звук не завжди є опорою.',
-      listen: {label: 'Послухати фразу і два звуки', build: k12},
+      listen: {label: 'Послухати фразу і два звуки', build: k12, split: true},
       options: [{id: 'A', label: 'Звук А'}, {id: 'B', label: 'Звук Б'}], answer: 'B',
       explain: () => 'Опора тут — Фа (звук Б). Фраза закінчилася на Ля, але додому вона тяжіє до Фа.',
       art(api, frame, {answered}) {
@@ -167,13 +167,13 @@ function itemScore(item) {
   const ph = P[item.base];
   if (item.type === 'ending') {
     const ends = item.target === 'A' ? [ph.endings[0], ph.endings[1]] : [ph.endings[1], ph.endings[0]];
-    return chain(ends.map((end, i) => ({label: i ? 'Варіант Б' : 'Варіант А', score: example(item.base, [...ph.open, ...end], item.shift).score})));
+    return chain(ends.map((end, i) => ({label: i ? 'Приклад Б' : 'Приклад А', score: example(item.base, [...ph.open, ...end], item.shift).score})));
   }
   const melodyPairs = item.ending !== undefined ? [...ph.open, ...ph.endings[item.ending]] : ph.close ? [...ph.open] : [...ph.open];
   const home = item.home + item.shift, other = item.other + item.shift;
   const [a, b] = item.target === 'A' ? [home, other] : [other, home];
   return chain([
-    {label: 'Контекст і фраза', score: example(item.base, melodyPairs, item.shift).score},
+    {label: 'Фраза', score: example(item.base, melodyPairs, item.shift).score},
     {label: 'Звук А', score: single(a)},
     {label: 'Звук Б', score: single(b)}
   ]);
@@ -186,9 +186,9 @@ function independent(p) {
     return {
       id: 'K' + (13 + n), kind: 'choice',
       title: ending ? 'Яка фраза завершилася на опорі?' : 'Який звук є опорою?',
-      lead: ending ? 'Дві фрази в одному контексті: А, пауза, Б.' : 'Спершу контекст і фраза, потім два окремі звуки.',
-      listen: {label: ending ? 'Послухати А і Б' : 'Послухати', build: () => itemScore(item)},
-      options: ending ? [{id: 'A', label: 'Варіант А'}, {id: 'B', label: 'Варіант Б'}] : [{id: 'A', label: 'Звук А'}, {id: 'B', label: 'Звук Б'}],
+      lead: ending ? 'Дві фрази в одному контексті відрізняються закінченням.' : 'Спершу фраза, потім два окремі звуки.',
+      listen: {label: ending ? 'Послухати А і Б' : 'Послухати', build: () => itemScore(item), split: true},
+      options: ending ? [{id: 'A', label: 'У прикладі А'}, {id: 'B', label: 'У прикладі Б'}] : [{id: 'A', label: 'Звук А'}, {id: 'B', label: 'Звук Б'}],
       answer: item.target,
       after: [{label: 'Послухати контекст і опору', build: () => chain([
         {label: 'Контекст', score: tonal({context: P[item.base].context, contextShift: P[item.base].contextShift ?? 0, melodyPairs: [], shiftBy: item.shift}).score},

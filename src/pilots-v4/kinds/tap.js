@@ -16,7 +16,7 @@
  * later attempts are shown for learning and never change it.
  */
 import {esc} from '../html.js';
-import {tapVerdictText} from '../copy.js';
+import {tapVerdictText, tapDiagnosis} from '../copy.js';
 
 export default {
   view(step, api) {
@@ -40,7 +40,8 @@ export default {
     const teach = !graded && step.explain ? step.explain(result, api) : '';
     if (teach) text += ' ' + teach;
     const note = graded && first && api.local.attempts > 1 ? `<small class="v4-note">Зараховано першу спробу: ${first.correct ? 'пульс рівний' : 'не зараховано'}. Повторення — для тренування.</small>` : '';
-    return `<p class="pilot-feedback ${ok ? 'positive' : 'coral'}">${esc(text)}</p>${note}`;
+    const diagnosis = tapDiagnosis(result);
+    return `<p class="pilot-feedback ${ok ? 'positive' : 'coral'}">${esc(text)}</p>${diagnosis ? `<small class="v4-note">${esc(diagnosis)}</small>` : ''}${note}`;
   },
 
   graph(step, api, frame) {

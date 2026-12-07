@@ -164,7 +164,7 @@ function drawSegments(st, segs, {x0, width, explain = true, activeIdx = [], acce
       const lowest = seg.notes.indexOf(Math.min(...seg.notes));
       if (!pairsOnly && !names) over += `<text x="${xs[lowest]}" y="${Math.max(st.bottomY, st.yOf(ps[lowest])) + st.space * 2.6}" text-anchor="middle" font-size="16" font-weight="800" fill="#5b2fa6">бас ${ukName(ps[lowest])}</text>`;
     }
-    if (names) ps.forEach((p, i) => { over += `<text x="${xs[i]}" y="${Math.max(st.bottomY + st.space * 2.2, st.yOf(p) + st.space * 2.2)}" text-anchor="middle" font-size="15" fill="#4a2f72">${ukName(p)}</text>`; });
+    if (names) { const nameY = Math.max(st.bottomY, ...ps.map(q => st.yOf(q))) + st.space * 2.2; ps.forEach((p, i) => { over += `<text x="${xs[i]}" y="${nameY}" text-anchor="middle" font-size="15" fill="#4a2f72">${ukName(p)}</text>`; }); }
     x += slot * seg.notes.length;
   });
   return {ink, over};

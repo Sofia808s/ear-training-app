@@ -1,7 +1,8 @@
 // New experience copy lives here; English is intentionally not advertised as available.
-import {exploreText} from './uk-explore.js';
+import {exploreText,festivalText} from './uk-explore.js';
 export const uk={
  explore:exploreText,
+ festival:festivalText,
  nav:{journey:'Подорож',explore:'Відкриття',play:'Ігровий простір',events:'Події',world:'Музичний світ',profile:'Профіль',label:'Основна навігація',home:'Ear Training — подорож',exit:'Вийти з уроку',theory:'Теорія',mentor:'Наставник',footer:'Ear Training · Слухай. Відкривай. Створюй.'},
  units:{semitoneOne:'півтон',semitoneFew:'півтони',semitoneMany:'півтонів'},
  ui:{listen:'Послухати',again:'Послухати ще',playing:'Звучить…',pause:'Пауза',next:'Далі',practice:'Почати практику',exitPractice:'Вийти з практики',bridge:'Тепер спробуй самостійно',bridgeText:'Нові звуки, ті самі зв’язки. Спочатку послухай, потім обери відповідь.',skip:'До практики',explanation:'Музичне відкриття',simple:'Просто',extended:'Музичною мовою',style:'Як пояснювати',help:'Потрібна допомога?',stage:'Крок {step} із {total}',introduced:'Відкриття',search:'Знайти знання',all:'Усі теми',empty:'За цим запитом поки нічого немає.',open:'Відкрити',back:'Назад',stop:'Зупинити',soundError:'Не вдалося відтворити звук. Спробуй ще раз.',close:'Закрити',loading:'Відкриваємо…'},

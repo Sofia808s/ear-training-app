@@ -151,3 +151,14 @@ html[data-light-shell] .brand { color: #2a1c3d; }
   html[data-light-shell] .app-header nav { background: #fffdf9f5; border-top-color: #e3d5f3; }
   html[data-light-shell] .app-header nav button { color: #5d4d70; }
 }
+
+/* Festival */
+.festival-art { padding: 0; overflow: hidden; }
+.festival-art svg { min-width: 0; }
+.festival-chapters { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 10px; }
+.festival-chapters li { display: grid; grid-template-columns: 48px 1fr auto; gap: 14px; align-items: center; padding: 14px 18px; border-radius: 18px; background: #fffdf9; border: 1px solid #eadff5; }
+.festival-chapters li.is-locked { opacity: .62; }
+.festival-chapters h2 { font-family: 'Montserrat', system-ui, sans-serif; font-size: 19px; margin: 0 0 4px; }
+.festival-chapters p { margin: 2px 0; }
+.chapter-number { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #fff3d6; border: 1px solid #e3c27a; font-weight: 700; color: #7a5410; }
+@media (max-width: 700px) { .festival-chapters li { grid-template-columns: 40px 1fr; } .festival-chapters li > :last-child { grid-column: 2; justify-self: start; } }

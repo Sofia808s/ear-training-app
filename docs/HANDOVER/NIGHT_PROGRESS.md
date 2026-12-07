@@ -15,7 +15,7 @@
 | 2. Аудит 60 уроків і план 54 | чернетка для погодження: `10_COURSE_60_AUDIT_AND_PLAN_54.md` |
 | 3. Бібліотека компонентів | готово: `src/lesson-art/library.js`, `11_COMPONENT_LIBRARY.md`, 13 тестів |
 | 4. Explore | готово до перегляду: `12_EXPLORE_IMPLEMENTATION.md` |
-| 5. Festivals | не розпочато |
+| 5. Festivals | основа + сценарій, не активовано: `13_FESTIVALS.md` |
 | 6. Профіль, onboarding, налаштування | не розпочато |
 | 7. Цілісність | не розпочато |
 

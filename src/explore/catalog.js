@@ -1,4 +1,4 @@
-// Explore → Music: the candidate catalogue of 20 pieces and the four collections.
+// Explore → Music: the catalogue of 20 pieces and the four collections.
 //
 // Every piece has one canonical id (one page even when it belongs to several collections).
 // `rights` records what is known about the composition and what still has to be checked.
@@ -45,16 +45,21 @@ export const PIECES = Object.freeze([
     {excerpt: 'prelude', lessons: ['chord-inversions'], listenFor: 'Кожен такт — один акорд, розкладений однаковою фігурою.'}),
   piece('mozart-k265', 'Ah, vous dirai-je, maman (тема)', 'Вольфганг Амадей Моцарт, K. 265', ['classics'], 'pd',
     {excerpt: 'twinkle', lessons: ['tonic'], listenFor: 'Друге речення спускається сходинками й повертається до тоніки.'}),
-  piece('ode-to-joy', 'Ода до радості', 'Людвіг ван Бетховен, Симфонія №9', ['classics'], 'pd'),
+  piece('ode-to-joy', 'Ода до радості', 'Людвіг ван Бетховен, Симфонія №9', ['classics'], 'pd',
+    {excerpt: 'odeToJoy', listenFor: 'Тема ступає сусідніми звуками; два речення починаються однаково, а закінчуються по-різному.'}),
   piece('grieg-morning', 'Ранок', 'Едвард Гріг, «Пер Гюнт»', ['classics'], 'pd'),
   piece('schumann-rider', 'Сміливий вершник', 'Роберт Шуман, op. 68 №8', ['classics', 'motion'], 'pd'),
-  piece('pachelbel-canon', 'Канон ре мажор', 'Йоганн Пахельбель', ['classics'], 'pd'),
+  piece('pachelbel-canon', 'Канон ре мажор', 'Йоганн Пахельбель', ['classics'], 'pd',
+    {excerpt: 'pachelbelCanon', listenFor: 'Бас із восьми звуків повторюється без змін, а над ним вступає скрипка.'}),
   piece('chopin-waltz', 'Вальс ля мінор, B. 150', 'Фридерик Шопен', ['classics', 'motion'], 'pd'),
-  piece('frere-jacques', 'Frère Jacques', 'французька народна пісня', ['world'], 'folk'),
+  piece('frere-jacques', 'Frère Jacques', 'французька народна пісня', ['world'], 'folk',
+    {excerpt: 'frereJacques', listenFor: 'Другий голос співає ту саму мелодію, але вступає на два такти пізніше.'}),
   piece('greensleeves', 'Greensleeves', 'англійська народна мелодія', ['world'], 'folk'),
   piece('scarborough', 'Scarborough Fair', 'англійська народна балада', ['world'], 'folk'),
   piece('saints', 'When the Saints Go Marching In', 'американська народна мелодія', ['world', 'motion'], 'folk')
 ]);
+
+export {ABOUT, QUESTIONS} from './piece-notes.js';
 
 export const pieceById = id => PIECES.find(p => p.id === id) || null;
 

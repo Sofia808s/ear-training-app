@@ -179,3 +179,16 @@
   .explore-entry .entry-art svg { transition: transform .4s ease; }
   .explore-entry:hover .entry-art svg { transform: scale(1.02); }
 }
+
+/* Piece page: about the work and listening questions. */
+.piece-about { background: linear-gradient(150deg, #FFFDF9, #F7F2FF); }
+.listening-questions ol { margin: 8px 0 0; padding-left: 22px; display: grid; gap: 16px; }
+.listening-questions .question-text { margin: 0 0 8px; font-weight: 700; color: #24173a; }
+.question-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.question-option { min-height: 44px; padding: 10px 16px; border-radius: 14px; border: 1.5px solid #D7C4F2; background: #fff; color: #2c1d45; font: inherit; font-size: 16px; cursor: pointer; }
+.question-option:hover:not(:disabled) { background: #F7F2FF; border-color: #8950DB; }
+.question-option:focus-visible { outline: 3px solid #24163B; outline-offset: 2px; }
+.question-option:disabled { cursor: default; opacity: 1; }
+.question-option.is-right { background: #EAF6EE; border-color: #3E8E5E; color: #1E4D31; font-weight: 700; }
+.question-option.is-wrong { background: #FBEDEE; border-color: #B65A64; color: #6B2730; }
+.listening-questions .question-why { margin: 8px 0 0; font-size: 16px; color: #3b2d52; }

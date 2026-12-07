@@ -8,6 +8,21 @@
 
 const ev = (at, midi, value, extra = {}) => ({at, duration: value, value, notes: [midi], ...extra});
 
+/** A melody from [midi, value] pairs (a bare number is a quarter), starting at `start` quarters. */
+const line = (start, list) => list.reduce((out, n) => {
+  const [midi, value] = Array.isArray(n) ? n : [n, 1];
+  const at = out.length ? out.at(-1).at + out.at(-1).value : start;
+  out.push(ev(at, midi, value));
+  return out;
+}, []);
+
+// Frère Jacques, eight bars in C major (shared by both canon voices).
+const FRERE = [60, 62, 64, 60, 60, 62, 64, 60, 64, 65, [67, 2], 64, 65, [67, 2],
+  [67, .5], [69, .5], [67, .5], [65, .5], 64, 60, [67, .5], [69, .5], [67, .5], [65, .5], 64, 60,
+  60, 55, [60, 2], 60, 55, [60, 2]];
+// Pachelbel's ground: D3 A2 B2 F#2 G2 D2 G2 A2, crotchets, two bars.
+const GROUND = [50, 45, 47, 42, 43, 38, 43, 45];
+
 export const REPERTOIRE = {
   shchedryk: {
     title: 'Щедрик',
@@ -86,6 +101,45 @@ export const REPERTOIRE = {
       treble: [ev(0, 64, .5), ev(.5, 64, 1), ev(1.5, 67, .5), ev(2, 67, 1), ev(3, 67, .5), ev(3.5, 69, .5), ev(4, 71, .5), ev(4.5, 69, .5)]
     },
     endAt: 5
+  },
+
+  odeToJoy: {
+    title: 'Ода до радості',
+    composer: 'Людвіг ван Бетховен, Симфонія №9, фінал',
+    source: 'Симфонія №9 op. 125, фінал, перший виклад теми (віолончелі й контрабаси, ре мажор); звірити з партитурою IMSLP.',
+    status: 'Тема, такти 1–8, без супроводу, як у першому викладі; записано октавою вище звучання для зручного читання.',
+    meter: [4, 4], fifths: 2, bpm: 104,
+    staves: {
+      treble: line(0, [66, 66, 67, 69, 69, 67, 66, 64, 62, 62, 64, 66, [66, 1.5], [64, .5], [64, 2],
+        66, 66, 67, 69, 69, 67, 66, 64, 62, 62, 64, 66, [64, 1.5], [62, .5], [62, 2]])
+    }
+  },
+
+  frereJacques: {
+    title: 'Frère Jacques',
+    composer: 'французька народна пісня-канон',
+    source: 'Загальновідома народна мелодія; до мажор, 4/4; звірити варіант з опублікованим збірником.',
+    status: 'Канон на два голоси: другий голос вступає з третього такту; вісім тактів першого голосу.',
+    meter: [4, 4], fifths: 0, bpm: 104,
+    layerNames: {treble: 'Перший голос', canon: 'Другий голос (вступає пізніше)'},
+    staves: {
+      treble: line(0, FRERE),
+      canon: line(8, FRERE).filter(e => e.at < 32)
+    },
+    endAt: 32
+  },
+
+  pachelbelCanon: {
+    title: 'Канон ре мажор',
+    composer: 'Йоганн Пахельбель',
+    source: 'Канон і жига ре мажор, P. 37 (IMSLP): бас-континуо й перша скрипка, такти 1–6.',
+    status: 'Справжні такти 1–6 двох партій; друга й третя скрипки не показані.',
+    meter: [4, 4], fifths: 2, bpm: 60,
+    layerNames: {treble: 'Перша скрипка', bass: 'Бас (повторюється)'},
+    staves: {
+      treble: line(8, [[78, 2], [76, 2], [74, 2], [73, 2], [71, 2], [69, 2], [71, 2], [73, 2]]),
+      bass: line(0, [...GROUND, ...GROUND, ...GROUND])
+    }
   }
 };
 

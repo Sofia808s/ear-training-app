@@ -6,7 +6,7 @@
 import {useCallback, useMemo, useRef, useState} from 'react';
 import {usePlayer} from '../explore/use-player.js';
 import {t, messages} from '../i18n/index.js';
-import {COLLECTIONS, RIGHTS, LAYER_NAMES, searchPieces, pieceById, excerptOf} from '../explore/catalog.js';
+import {COLLECTIONS, RIGHTS, LAYER_NAMES, ABOUT, QUESTIONS as PIECE_QUESTIONS, searchPieces, pieceById, excerptOf} from '../explore/catalog.js';
 import {microscopeSvg, excerptAudio} from '../explore/score-view.js';
 import {createExploreStore} from '../explore/state.js';
 import {TRANSFORMS, QUESTIONS} from '../explore/transform.js';
@@ -153,6 +153,10 @@ function PiecePage({catalog, piece, explore, changed, services, navigate, go}) {
       <p>{piece.author}</p>
       <button className="favorite-toggle big" aria-pressed={favorite} onClick={() => { explore.toggleFavorite(piece.id); changed(); }}>{favorite ? '♥ ' + t('explore.music.unfavorite') : '♡ ' + t('explore.music.favorite')}</button>
     </header>
+    {ABOUT[piece.id] && <section className="piece-section piece-about">
+      <h2>{t('explore.music.about')}</h2>
+      <p>{ABOUT[piece.id]}</p>
+    </section>}
     {excerpt ? <>
       {piece.warning && <p className="piece-warning" role="note">{piece.warning}</p>}
       <section className="piece-section">
@@ -170,9 +174,10 @@ function PiecePage({catalog, piece, explore, changed, services, navigate, go}) {
         {Object.keys(excerpt.staves).length > 1 ? <>
           <p className="section-note">{t('explore.music.layersText')}</p>
           <div className="layer-toggles">{Object.keys(excerpt.staves).map(name =>
-            <label key={name}><input type="checkbox" checked={!hidden.includes(name)} onChange={() => toggleLayer(name)}/>{LAYER_NAMES[name]}</label>)}</div>
+            <label key={name}><input type="checkbox" checked={!hidden.includes(name)} onChange={() => toggleLayer(name)}/>{(excerpt.layerNames || LAYER_NAMES)[name]}</label>)}</div>
         </> : <p className="section-note">{t('explore.music.oneLayer')}</p>}
       </section>
+      {PIECE_QUESTIONS[piece.id] && <ListeningQuestions questions={PIECE_QUESTIONS[piece.id]} onAnswer={() => { explore.discover(piece.id, 'questions'); changed(); }}/>}
       <dl className="piece-facts">
         <dt>{t('explore.music.source')}</dt><dd>{excerpt.source}</dd>
         <dt>{t('explore.music.status')}</dt><dd>{excerpt.status}</dd>
@@ -188,6 +193,36 @@ function PiecePage({catalog, piece, explore, changed, services, navigate, go}) {
       {lessons.map(l => <button key={l.id} className="secondary" onClick={() => navigate('lesson', l.id)}>{t('explore.music.openLesson')}: {l.title}</button>)}
     </section>}
   </article>;
+}
+
+/**
+ * Listening questions on the excerpt: one tap answers, the first answer stays, the reason is
+ * shown right away. Nothing is scored; the learner may listen again at any time above.
+ */
+function ListeningQuestions({questions, onAnswer}) {
+  const [chosen, setChosen] = useState({});
+  return <section className="piece-section listening-questions">
+    <h2>{t('explore.music.questions')}</h2>
+    <p className="section-note">{t('explore.music.questionsText')}</p>
+    <ol>{questions.map((item, qi) => {
+      const pick = chosen[qi], answered = pick !== undefined;
+      return <li key={qi}>
+        <p className="question-text">{item.q}</p>
+        <div className="question-options" role="group" aria-label={item.q}>
+          {item.options.map((label, oi) => {
+            const state = !answered ? '' : oi === item.answer ? 'is-right' : oi === pick ? 'is-wrong' : '';
+            return <button key={oi} className={'question-option ' + state} disabled={answered} aria-pressed={pick === oi}
+              onClick={() => { setChosen(c => ({...c, [qi]: oi})); onAnswer(); }}>
+              {answered && oi === item.answer ? '✓ ' : answered && oi === pick ? '✗ ' : ''}{label}
+            </button>;
+          })}
+        </div>
+        {answered && <p className="question-why" role="status">
+          <strong>{pick === item.answer ? t('explore.music.right') : t('explore.music.listenAgain')}</strong> {item.why}
+        </p>}
+      </li>;
+    })}</ol>
+  </section>;
 }
 
 // ------------------------------------------------------------------ Trainer

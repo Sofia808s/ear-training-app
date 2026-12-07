@@ -29,14 +29,14 @@ test('search finds by title and author, filters by collection and favorites', ()
 
 test('pieces with excerpts produce valid audio scores from the same staves that are engraved', () => {
   const withData = PIECES.filter(p => p.excerpt);
-  assert.deepEqual(withData.map(p => p.id).sort(), ['bach-prelude', 'fur-elise', 'mozart-k265', 'oi-khodyt-son', 'shchedryk']);
+  assert.deepEqual(withData.map(p => p.id).sort(), ['bach-prelude', 'frere-jacques', 'fur-elise', 'mozart-k265', 'ode-to-joy', 'oi-khodyt-son', 'pachelbel-canon', 'shchedryk']);
   for (const p of withData) {
     const ex = excerptOf(p), {score} = toScore(ex.staves, ex.bpm);
     validateScore(score);
     assert.ok(ex.meter && ex.staves.treble.length, p.id);
   }
   assert.deepEqual(Object.keys(excerptOf('fur-elise').staves), ['treble', 'bass'], 'Für Elise has two real layers');
-  assert.equal(excerptOf('ode-to-joy'), null, 'no invented data for pieces still in preparation');
+  assert.equal(excerptOf('grieg-morning'), null, 'no invented data for pieces still in preparation');
   assert.ok(pieceById('oi-khodyt-son').warning, 'the unverified lullaby carries its warning');
 });
 
@@ -131,4 +131,45 @@ test('explore store keeps its own key, survives corrupt data and never touches c
   assert.equal(saved.games.trail.session.seed, 4);
   assert.equal(storage.getItem('ear-training-app-v1'), '{"lessons":{"x":1}}');
   assert.equal(createExploreStore(storage).read().games.trail.session.answers[0][0], 1, 'resume reads the same session');
+});
+
+test('new excerpts are exact: Ode theme, Frère Jacques canon, Pachelbel ground and first violin', async () => {
+  const {REPERTOIRE} = await import('../src/lesson-art/repertoire.js');
+  const midi = list => list.map(e => e.notes[0]);
+  assert.deepEqual(midi(REPERTOIRE.odeToJoy.staves.treble).slice(0, 13), [66, 66, 67, 69, 69, 67, 66, 64, 62, 62, 64, 66, 66]);
+  assert.equal(REPERTOIRE.odeToJoy.staves.treble.at(-1).notes[0], 62, 'theme ends on the tonic D');
+  const fj = REPERTOIRE.frereJacques.staves;
+  assert.deepEqual(midi(fj.canon), midi(fj.treble).slice(0, fj.canon.length), 'second voice repeats the first exactly');
+  assert.equal(fj.canon[0].at, 8, 'second voice enters at bar 3');
+  const pc = REPERTOIRE.pachelbelCanon.staves;
+  assert.deepEqual(midi(pc.bass), [50, 45, 47, 42, 43, 38, 43, 45].flatMap(n => [n]).concat([50, 45, 47, 42, 43, 38, 43, 45], [50, 45, 47, 42, 43, 38, 43, 45]));
+  assert.deepEqual(midi(pc.treble), [78, 76, 74, 73, 71, 69, 71, 73]);
+  assert.equal(pc.treble[0].at, 8, 'first violin enters at bar 3');
+});
+
+test('every listening question has a valid answer and a reason; about notes exist only for real pieces', async () => {
+  const {QUESTIONS, ABOUT} = await import('../src/explore/catalog.js');
+  for (const [id, list] of Object.entries(QUESTIONS)) {
+    assert.ok(PIECES.find(p => p.id === id && p.excerpt), id + ' must have an excerpt to listen to');
+    for (const item of list) {
+      assert.ok(item.options.length >= 2 && item.answer >= 0 && item.answer < item.options.length, id);
+      assert.ok(item.why.length > 20, id);
+    }
+    assert.ok(new Set(list.map(i => i.answer)).size > 1 || list.length === 1 || id === 'bach-prelude', id + ': answers not always in the same position');
+  }
+  for (const id of Object.keys(ABOUT)) assert.ok(PIECES.find(p => p.id === id), id);
+});
+
+test('microscope wraps long excerpts into four-bar systems and keeps every note index', async () => {
+  const {microscopeSvg} = await import('../src/explore/score-view.js');
+  for (const id of ['ode-to-joy', 'frere-jacques', 'pachelbel-canon']) {
+    const ex = excerptOf(id), {svg} = microscopeSvg(ex);
+    for (const [name, list] of Object.entries(ex.staves)) {
+      const block = svg.split(`data-staff="${name}"`).slice(1).join('');
+      list.forEach((e, i) => assert.ok(block.includes(`data-event="${i}"`), `${id} ${name} note ${i}`));
+      const barLength = ex.meter[0] * 4 / ex.meter[1];
+      for (const e of list) assert.ok(Math.floor(e.at / (4 * barLength) + 1e-9) === Math.floor((e.at + e.duration - 1e-6) / (4 * barLength)), `${id}: note crosses a system break`);
+    }
+    assert.doesNotMatch(svg, /NaN|undefined/);
+  }
 });

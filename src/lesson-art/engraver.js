@@ -103,7 +103,7 @@ export function engrave(options) {
   const {
     events, meter = [4, 4], fifths = 0, clef = 'treble', x, y, width, space = 14,
     pickup = 0, cls = () => '', labels = () => '', showRests = true, finalBar = true,
-    showMeter = true, stemDirection = 'auto', prefer = null, endAt = null
+    showMeter = true, stemDirection = 'auto', prefer = null, endAt = null, spacing = 'time', spacingEvents = null
   } = options;
   const st = staff({x, y, width, space, clef});
   const barLength = meter[0] * 4 / meter[1];
@@ -135,11 +135,28 @@ export function engrave(options) {
     cursor += w;
   }
   const barOf = at => barStarts.findIndex(b => at >= b.start - .001 && at < b.start + b.length - .001);
+  // 'time': x proportional to time. 'balanced': engraving-style spacing inside each bar, where a
+  // note's room grows with the square root of its duration, so short values never collide.
+  // `spacingEvents` (all staves of a system) keeps simultaneous notes aligned across staves.
+  const onsetMaps = new Map();
+  const balancedFraction = (b, t) => {
+    if (!onsetMaps.has(b)) {
+      const onsets = [...new Set([0, ...(spacingEvents || events).map(e => e.at - b.start).filter(x => x > -1e-6 && x < b.length - 1e-6)])].sort((p, q) => p - q);
+      const points = [...onsets, b.length], widths = points.slice(1).map((x, k) => .6 + Math.sqrt(x - points[k]));
+      const total = widths.reduce((a, w) => a + w, 0);
+      let acc = 0;
+      onsetMaps.set(b, points.map((x, k) => { const f = {t: x, f: acc / total}; acc += widths[k] || 0; return f; }));
+    }
+    const map = onsetMaps.get(b);
+    for (let k = 1; k < map.length; k++) if (t <= map[k].t + 1e-9) return map[k - 1].f + (t - map[k - 1].t) / (map[k].t - map[k - 1].t || 1) * (map[k].f - map[k - 1].f);
+    return 1;
+  };
   const xAt = at => {
     const i = Math.max(0, barOf(at));
     const b = barStarts[i] ?? barStarts.at(-1);
     const pad = space * 1.4;
-    return b.x + pad + (at - b.start) / b.length * (b.w - pad * 1.6);
+    const fraction = spacing === 'balanced' ? balancedFraction(b, at - b.start) : (at - b.start) / b.length;
+    return b.x + pad + fraction * (b.w - pad * 1.6);
   };
 
   // Spell every event and track accidentals per bar.

@@ -1,5 +1,5 @@
 // Control scene 5 · Мелодичний диктант — a notebook with numbered places, a pencil contour and a real 8-key keyboard.
-import {materials, wall, desk, paperSheet, pencil} from '../../lesson-art/materials.js';
+import {materials, wall, desk, paperSheet, pencil, spiralNotebook} from '../../lesson-art/materials.js';
 import {keyboard} from '../../lesson-art/keyboard.js';
 import {staff, trebleClef, note, pitch, ukName} from '../../lesson-art/notation.js';
 import {clip, line, score} from '../../pilots-v1/material.js';
@@ -130,7 +130,7 @@ export default {
       return `<rect data-act="key:${m}" role="button" aria-label="${ukName(toPitch(m))}" x="${g.keys.x + KEYS.indexOf(m) * w + 1}" y="${g.keys.y + g.keys.h * .64}" width="${w - 2}" height="${g.keys.h * .36}" fill="#fff" fill-opacity="0"/>`;
     }).join('');
     return materials(P) + wall(P, {width: f.W, height: g.deskTop}) + desk(P, {width: f.W, height: f.H, top: g.deskTop})
-      + paperSheet(P, {x: g.sheet.x, y: g.sheet.y, width: g.sheet.w, height: g.sheet.h, rotate: .6})
+      + spiralNotebook(P, {x: g.sheet.x, y: g.sheet.y, width: g.sheet.w, height: g.sheet.h})
       + `<text x="${g.sheet.x + 40}" y="${g.sheet.y + 50}" class="title-text" font-size="22" fill="#3a2352">Запиши мелодію: п’ять звуків</text>`
       + slots + contour + `<g class="ink">${st.lines()}${trebleClef(st, st.x + 8)}${written}</g>` + status
       + pencil(P, {x: g.pencil.x, y: g.pencil.y, length: 220, angle: -16})

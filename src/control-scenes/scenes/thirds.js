@@ -13,7 +13,8 @@ const NAMES = {4: ['велика терція', '4 півтони'], 3: ['мал
 
 function geometry(f) {
   if (f.narrow) return {deskTop: 600, sheet: {x: 30, y: 40, w: 660, h: 470}, staffBox: {x: 70, y: 200, w: 580, space: 26}, keys: {x: 50, y: 690, w: 620, h: 220}, pencil: {x: 470, y: 570}};
-  return {deskTop: 450, sheet: {x: 110, y: 28, w: 760, h: 400}, staffBox: {x: 160, y: 150, w: 600, space: 26}, keys: {x: 200, y: 515, w: 800, h: 165}, pencil: {x: 900, y: 470}};
+  // Keyboard in the foreground, a smaller score card above it, the arched window to the right.
+  return {deskTop: 430, sheet: {x: 70, y: 30, w: 640, h: 370}, staffBox: {x: 110, y: 150, w: 560, space: 26}, keys: {x: 120, y: 480, w: 760, h: 196}, pencil: {x: 640, y: 420}};
 }
 
 const pairOf = s => PAIRS[(s.shifted ? 'shifted' : '') + (s.shifted ? (s.minor ? 'Minor' : 'Major') : (s.minor ? 'minor' : 'major'))].map(pitch);

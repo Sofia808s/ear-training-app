@@ -94,10 +94,10 @@ function tapPad(g, s, view) {
   const {x, y, w, h} = g.pad, active = s.mode === 'tap' && view.playing;
   const flash = s.lastTapAt !== undefined && performance.now() - s.lastTapAt < 140;
   return `<g data-act="tap" class="tap-pad" role="button" aria-label="Зона натискання">
-    <rect x="${x}" y="${y + 10}" width="${w}" height="${h}" rx="26" fill="#3c2414" opacity=".22"/>
-    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="26" fill="url(#${P}-walnut)"/>
-    <rect x="${x + 12}" y="${y + 12}" width="${w - 24}" height="${h - 24}" rx="18" fill="${flash ? '#c9a7f7' : active ? '#e9d9ff' : '#efe4d2'}"/>
-    <text x="${x + w / 2}" y="${y + h / 2 + 2}" text-anchor="middle" font-size="26" font-weight="800" class="title-text" fill="${active ? '#4a2392' : '#7a6650'}">${active ? 'Натискай тут' : 'Зона натискання'}</text>
+    <rect x="${x}" y="${y + 12}" width="${w}" height="${h}" rx="30" fill="#4A2C7A" opacity=".16"/>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="30" fill="#FFFDF9" stroke="#D9C6F2" stroke-width="2"/>
+    <rect x="${x + 12}" y="${y + 12}" width="${w - 24}" height="${h - 24}" rx="22" fill="${flash ? '#c9a7f7' : active ? '#e9d9ff' : '#f6effd'}"/>
+    <text x="${x + w / 2}" y="${y + h / 2 + 2}" text-anchor="middle" font-size="26" font-weight="800" class="title-text" fill="${active ? '#4a2392' : '#4F3F66'}">${active ? 'Натискай тут' : 'Зона натискання'}</text>
     <text x="${x + w / 2}" y="${y + h / 2 + 30}" text-anchor="middle" font-size="15" fill="#6b5a7a">або клавіша «пробіл»</text>
   </g>`;
 }

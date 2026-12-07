@@ -88,7 +88,7 @@ function segments(events, size = 3) {
   return out;
 }
 
-/** The upright piano: walnut case, music desk and keys. Returns the drawing and the keyboard. */
+/** The upright piano: black lacquer case, music desk and keys. Returns the drawing and the keyboard. */
 function piano({notes, sounding = [], marked = [], top = 362, height = 480}) {
   const [lo, hi] = keyRange(notes);
   const kb = keyboard(P, {x: 150, y: top + 32, width: 900, height: height - top - 46, low: lo, high: hi});
@@ -96,10 +96,9 @@ function piano({notes, sounding = [], marked = [], top = 362, height = 480}) {
   for (let m = lo; m <= hi; m++) if (m % 12 === 0) labelled.push(m);
   const keys = kb.svg({sounding, marked, labelled: [...labelled, ...marked.filter(m => [0, 2, 4, 5, 7, 9, 11].includes(((m % 12) + 12) % 12))]});
   const caseSvg = `<g class="upright">
-    <rect x="110" y="${top - 6}" width="980" height="${height - top + 6}" rx="10" fill="url(#${P}-walnut)"/>
-    <rect x="110" y="${top - 6}" width="980" height="${height - top + 6}" rx="10" fill="url(#${P}-grain)"/>
-    <rect x="130" y="${top + 6}" width="940" height="22" rx="4" fill="#3a2418" opacity=".55"/>
-    <rect x="110" y="${top - 6}" width="980" height="6" rx="3" fill="#c99a6b" opacity=".55"/>
+    <rect x="110" y="${top - 6}" width="980" height="${height - top + 6}" rx="12" fill="url(#${P}-lacquer)"/>
+    <rect x="110" y="${top - 6}" width="980" height="14" rx="6" fill="url(#${P}-lacquer-shine)"/>
+    <rect x="130" y="${top + 6}" width="940" height="22" rx="4" fill="#120c1c" opacity=".6"/>
   </g>`;
   return {svg: caseSvg + keys, kb};
 }
@@ -119,7 +118,7 @@ function blockChord(st, ps, cx, cls = '') {
 /** The card on the music desk. */
 function card({x = 210, y = 16, w = 780, h = 330}) {
   return `<g filter="url(#${P}-shadow)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="url(#${P}-paper)"/></g>
-    <rect x="${x - 30}" y="${y + h - 6}" width="${w + 60}" height="16" rx="5" fill="url(#${P}-walnut)"/>`;
+    <rect x="${x - 30}" y="${y + h - 6}" width="${w + 60}" height="16" rx="5" fill="url(#${P}-lacquer)"/>`;
 }
 
 /**

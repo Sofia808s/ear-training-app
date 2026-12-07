@@ -95,9 +95,8 @@ export function timeLine(p, {x, y, w, h, seconds, lanes, now = null, bracket = n
 /** A music stand (desk of an upright piano or a standalone stand) holding a sheet. */
 export function musicStand(p, {x, y, w, h}) {
   return `<g class="music-stand">
-    <rect x="${x - 26}" y="${y + h - 10}" width="${w + 52}" height="26" rx="6" fill="url(#${p}-walnut)"/>
-    <rect x="${x - 26}" y="${y + h - 10}" width="${w + 52}" height="26" rx="6" fill="url(#${p}-grain)"/>
-    <rect x="${x - 26}" y="${y + h - 10}" width="${w + 52}" height="5" fill="#c99a6b" opacity=".6"/>
+    <rect x="${x - 26}" y="${y + h - 10}" width="${w + 52}" height="26" rx="6" fill="url(#${p}-lacquer)"/>
+    <rect x="${x - 26}" y="${y + h - 10}" width="${w + 52}" height="5" fill="#d9c6f2" opacity=".5"/>
     <g filter="url(#${p}-shadow)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="url(#${p}-paper)"/></g>
   </g>`;
 }
@@ -115,7 +114,7 @@ export function nightWindow(p, {x, y, w, h}) {
     <rect x="${x - 10}" y="${y - 10}" width="${w + 20}" height="${h + 20}" rx="10" fill="none" stroke="#efe3d1" stroke-width="18"/>
     <line x1="${x + w / 2}" x2="${x + w / 2}" y1="${y}" y2="${y + h}" stroke="#efe3d1" stroke-width="12"/>
     <line x1="${x}" x2="${x + w}" y1="${y + h * .48}" y2="${y + h * .48}" stroke="#efe3d1" stroke-width="12"/>
-    <rect x="${x - 30}" y="${y + h + 8}" width="${w + 60}" height="18" rx="4" fill="url(#${p}-walnut)"/>
+    <rect x="${x - 30}" y="${y + h + 8}" width="${w + 60}" height="18" rx="4" fill="#EADFF7"/>
   </g>`;
 }
 

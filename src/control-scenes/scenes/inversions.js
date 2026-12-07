@@ -1,5 +1,5 @@
 // Control scene 4 · Обернення тризвуків — the lowest note moves up an octave; the fourth appears on top, then at the bottom.
-import {materials, wall} from '../../lesson-art/materials.js';
+import {materials, wall, desk} from '../../lesson-art/materials.js';
 import {keyboard} from '../../lesson-art/keyboard.js';
 import {staff, trebleClef, note, chord, intervalBracket, barline, pitch, ukName} from '../../lesson-art/notation.js';
 import {inversionScore, concat} from '../../pilots-v1/material.js';
@@ -109,7 +109,7 @@ export default {
     const sounding = view.playing ? (s.isolate ? [67, 72] : view.active.flatMap(i => ev[i]?.notes || [])) : [];
     const {x, y, w, h} = g.card;
     return materials(P) + wall(P, {width: f.W, height: g.wallH})
-      + `<rect x="0" y="${g.wallH}" width="${f.W}" height="${f.H - g.wallH}" fill="url(#${P}-walnut)"/><rect x="0" y="${g.wallH}" width="${f.W}" height="${f.H - g.wallH}" fill="url(#${P}-grain)"/>`
+      + desk(P, {width: f.W, height: f.H, top: g.wallH})
       + `<g filter="url(#${P}-shadow)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="url(#${P}-paper)"/></g>`
       + `<text x="${x + 36}" y="${y + 52}" class="title-text" font-size="22" fill="#3a2352">Розкладено → разом</text>`
       + `<g class="ink">${st.lines()}${trebleClef(st, st.x + 8)}${bar}${drawn}</g>${brackets}${caption}${labels}`

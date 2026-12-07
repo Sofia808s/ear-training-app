@@ -1,8 +1,11 @@
 // Shared SVG materials for the artistic layer: wood, paper, brass, ivory and ebony, light and shadow.
 // Each scene includes these <defs> once; ids are prefixed per scene to stay unique in one document.
+// The room and the table come from the design system (src/design/atmosphere.js): each lesson
+// has its own lavender room; wood and paper stay as materials of objects.
+import {atmosphereDefs, room, surface} from '../design/atmosphere.js';
 
 export function materials(p) {
-  return `<defs>
+  return `<defs>${atmosphereDefs(p)}
   <linearGradient id="${p}-walnut" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#9a6438"/><stop offset=".45" stop-color="#7a4a27"/><stop offset="1" stop-color="#5a3418"/>
   </linearGradient>
@@ -20,6 +23,12 @@ export function materials(p) {
   </linearGradient>
   <linearGradient id="${p}-page-fold" x1="0" y1="0" x2="1" y2="0">
     <stop offset="0" stop-color="#d8c9b0" stop-opacity=".0"/><stop offset=".5" stop-color="#cdb99a" stop-opacity=".55"/><stop offset="1" stop-color="#d8c9b0" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="${p}-lacquer" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4A3A63"/><stop offset=".25" stop-color="#2E2341"/><stop offset="1" stop-color="#1B1428"/>
+  </linearGradient>
+  <linearGradient id="${p}-lacquer-shine" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/><stop offset=".35" stop-color="#E9D9FF" stop-opacity=".28"/><stop offset=".6" stop-color="#FFFFFF" stop-opacity="0"/>
   </linearGradient>
   <linearGradient id="${p}-brass" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#f3dc9b"/><stop offset=".35" stop-color="#d4ae5a"/><stop offset=".7" stop-color="#a87c2c"/><stop offset="1" stop-color="#e6c674"/>
@@ -62,8 +71,14 @@ export function materials(p) {
 </defs>`;
 }
 
-/** Warm desk surface with grain and window light falling from the upper left. */
-export function desk(p, {width, height, top}) {
+/** The table of the scene: the identity's pearl surface (design system). */
+export function desk(p, box) { return surface(p, box); }
+
+/** The room of the scene: the identity's own composition and light (design system). */
+export function wall(p, box) { return room(p, box); }
+
+/** Earlier warm wooden desk (Stage 04.7), kept for comparison galleries. */
+export function classicDesk(p, {width, height, top}) {
   return `<g class="desk">
     <rect x="0" y="${top}" width="${width}" height="${height - top}" fill="url(#${p}-desk)"/>
     <rect x="0" y="${top}" width="${width}" height="${height - top}" fill="url(#${p}-grain)"/>
@@ -72,8 +87,8 @@ export function desk(p, {width, height, top}) {
   </g>`;
 }
 
-/** Soft studio wall with a window light patch. */
-export function wall(p, {width, height}) {
+/** Earlier beige studio wall (Stage 04.7), kept for comparison galleries. */
+export function classicWall(p, {width, height}) {
   return `<g class="wall">
     <rect width="${width}" height="${height}" fill="#f6efe6"/>
     <rect width="${width}" height="${height}" fill="url(#${p}-lamp)"/>
@@ -100,5 +115,25 @@ export function pencil(p, {x, y, length = 220, angle = -12}) {
     <rect x="-28" y="-6" width="13" height="12" rx="4" fill="#e9a7a0"/>
     <path d="M${length - 40} -7 L${length - 6} 0 L${length - 40} 7Z" fill="#e8c9a0"/>
     <path d="M${length - 14} -1.6 L${length - 4} 0 L${length - 14} 1.6Z" fill="#3b3140"/>
+  </g>`;
+}
+
+/**
+ * A spiral music notebook seen from above: lavender cover peeking under the page,
+ * brass rings along the left edge and a ribbon bookmark. The page itself is plain paper
+ * so that real notation can be drawn on it.
+ */
+export function spiralNotebook(p, {x, y, width, height}) {
+  const rings = [];
+  for (let ry = y + 26; ry < y + height - 16; ry += 34) {
+    rings.push(`<g><ellipse cx="${x + 2}" cy="${ry}" rx="13" ry="6" fill="none" stroke="url(#${p}-brass)" stroke-width="4"/><circle cx="${x + 14}" cy="${ry}" r="3.4" fill="#cdbfe4"/></g>`);
+  }
+  return `<g class="spiral-notebook">
+    <g filter="url(#${p}-shadow)"><rect x="${x - 10}" y="${y + 8}" width="${width + 18}" height="${height + 4}" rx="12" fill="#9C79D6"/></g>
+    <rect x="${x - 10}" y="${y + 8}" width="${width + 18}" height="${height + 4}" rx="12" fill="#B596E6"/>
+    <rect x="${x}" y="${y}" width="${width}" height="${height}" rx="6" fill="url(#${p}-paper)"/>
+    <rect x="${x}" y="${y}" width="${width}" height="${height}" rx="6" fill="#fff" filter="url(#${p}-paper-noise)"/>
+    <path d="M${x + width - 34} ${y - 4} h16 v${Math.min(70, height * .18)} l-8 -10 l-8 10z" fill="#8950DB"/>
+    ${rings.join('')}
   </g>`;
 }

@@ -34,13 +34,13 @@ function geometry(f) {
 }
 
 function pianoFront(f) {
-  // The upper part of an upright piano: music desk ledge, fallboard and warm lamp light.
+  // The upper part of a black lacquered piano: music desk ledge and fallboard.
   const y = f.narrow ? 860 : 610;
   return `<g class="piano-front">
-    <rect x="0" y="${y}" width="${f.W}" height="${f.H - y}" fill="url(#${P}-walnut)"/>
-    <rect x="0" y="${y}" width="${f.W}" height="${f.H - y}" fill="url(#${P}-grain)"/>
-    <rect x="0" y="${y - 18}" width="${f.W}" height="22" fill="#5a3418"/>
-    <rect x="0" y="${y - 18}" width="${f.W}" height="5" fill="#b07a46" opacity=".7"/>
+    <rect x="0" y="${y}" width="${f.W}" height="${f.H - y}" fill="url(#${P}-lacquer)"/>
+    <rect x="0" y="${y}" width="${f.W}" height="${f.H - y}" fill="url(#${P}-lacquer-shine)" opacity=".7"/>
+    <rect x="0" y="${y - 18}" width="${f.W}" height="22" fill="#22192f"/>
+    <rect x="0" y="${y - 18}" width="${f.W}" height="4" fill="#d9c6f2" opacity=".55"/>
   </g>`;
 }
 

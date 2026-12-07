@@ -1,4 +1,4 @@
-// A volumetric piano keyboard segment: ivory and ebony keys, a wooden key slip and real key geometry.
+// A volumetric piano keyboard segment: ivory and ebony keys in a black lacquer case, real key geometry.
 import {UK_LETTER} from './notation.js';
 
 const WHITE = [0, 2, 4, 5, 7, 9, 11];
@@ -41,9 +41,9 @@ export function keyboard(p, {x, y, width, height = 150, low = 60, high = 72, lab
       </g>`;
     }).join('');
     return `<g class="keyboard${dim ? ' dim' : ''}" filter="url(#${p}-soft)">
-      <rect x="${x - 14}" y="${y - 20}" width="${width + 28}" height="${height + 34}" rx="10" fill="url(#${p}-walnut)"/>
-      <rect x="${x - 14}" y="${y - 20}" width="${width + 28}" height="${height + 34}" rx="10" fill="url(#${p}-grain)"/>
-      <rect x="${x - 4}" y="${y - 6}" width="${width + 8}" height="6" rx="2" fill="#2a160a" opacity=".55"/>
+      <rect x="${x - 14}" y="${y - 20}" width="${width + 28}" height="${height + 34}" rx="12" fill="url(#${p}-lacquer)"/>
+      <rect x="${x - 14}" y="${y - 20}" width="${width + 28}" height="12" rx="6" fill="url(#${p}-lacquer-shine)"/>
+      <rect x="${x - 4}" y="${y - 6}" width="${width + 8}" height="6" rx="2" fill="#120c1c" opacity=".7"/>
       ${whiteKeys}${blackKeys}
       <rect x="${x}" y="${y}" width="${width}" height="8" fill="#000" opacity=".08"/>
     </g>`;

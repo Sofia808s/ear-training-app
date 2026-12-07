@@ -75,7 +75,7 @@ export function note(st, p, cx, {kind = 'quarter', cls = '', showAccidental = tr
   const y = st.yOf(p), rx = st.space * .66, ry = st.space * .47, filled = kind === 'quarter';
   const middleStep = st.clef === 'treble' ? 34 : 22;
   const up = stem === 'auto' ? p.step < middleStep : stem === 'up';
-  const stemLine = kind === 'whole' ? '' : up
+  const stemLine = kind === 'whole' || stem === 'none' ? '' : up
     ? `<line class="stem" x1="${cx + rx - 1}" x2="${cx + rx - 1}" y1="${y - 1}" y2="${y - st.space * 3.4}"/>`
     : `<line class="stem" x1="${cx - rx + 1}" x2="${cx - rx + 1}" y1="${y + 1}" y2="${y + st.space * 3.4}"/>`;
   const head = `<ellipse class="head${filled ? ' filled' : ''}" cx="${cx}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(-18 ${cx} ${y})"/>`;

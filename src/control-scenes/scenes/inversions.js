@@ -1,7 +1,7 @@
 // Control scene 4 · Обернення тризвуків — the lowest note moves up an octave; the fourth appears on top, then at the bottom.
-import {materials, wall} from '../materials.js';
-import {keyboard} from '../keyboard.js';
-import {staff, trebleClef, note, chord, intervalBracket, barline, pitch, ukName} from '../notation.js';
+import {materials, wall} from '../../lesson-art/materials.js';
+import {keyboard} from '../../lesson-art/keyboard.js';
+import {staff, trebleClef, note, chord, intervalBracket, barline, pitch, ukName} from '../../lesson-art/notation.js';
 import {inversionScore, concat} from '../../pilots-v1/material.js';
 
 const P = 'inv';

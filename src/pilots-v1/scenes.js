@@ -2,14 +2,20 @@ import {UI} from './copy.js';
 import {PACKAGES,KEYS,KEY_NAMES} from './material.js';
 import {trajectory} from '../pitch-pilot/story-player.js';
 import {listeningStrip} from './flow.js';
+import {PRACTICE_ART,STORY_SCENES} from './art/index.js';
+import {staff,trebleClef,note,pitch} from '../lesson-art/notation.js';
 const neutralAudio=active=>listeningStrip({active});
 const staffY=(n,row=0)=>265-KEYS.indexOf(n)*9+row*155;
 const clamp=n=>Math.max(0,Math.min(1,n));
 const noteName=n=>['До','До♯','Ре','Мі♭','Мі','Фа','Фа♯','Соль','Ля♭','Ля','Сі♭','Сі'][n%12]+(Math.floor(n/12)-1);
 function group(svg,id,attributes){return svg.replace(new RegExp('(<(?:g|path|circle|rect) id="'+id+'")([^>]*)(>)'),(_,a,b,c)=>a+b+' '+attributes+c);}
 function remove(svg,id){return group(svg,id,'opacity="0"');}
-export function art(id,{events=[],time=Infinity,sounding=false,conceal=false,scene=0,outro=false,showAll=false,notes=null,motion=true,fromNotes=null,quarterSupport=false,bpm=80}={}){
- if(conceal)return neutralAudio(sounding);
+export function art(id,options={}){
+ if(options.conceal)return neutralAudio(options.sounding);
+ if(PRACTICE_ART[id])return PRACTICE_ART[id](options);
+ return legacyArt(id,options);
+}
+function legacyArt(id,{events=[],time=Infinity,sounding=false,conceal=false,scene=0,outro=false,showAll=false,notes=null,motion=true,fromNotes=null,quarterSupport=false,bpm=80}={}){
  if(id==='thirds'&&outro&&events.length>2)return trajectory(events.map(e=>e.notes[0]),{events,time,reveal:true,compact:true,soundEnabled:sounding,motion});
  let svg=PACKAGES[id].svg,visible=events.filter(e=>showAll||e.at<=time),active=events.filter(e=>sounding&&time>=e.at&&time<e.at+e.duration),last=visible.at(-1),age=last?time-last.at:100;
  svg=svg.replace('<svg ','<svg role="img" aria-label="Музична взаємодія" ');
@@ -64,7 +70,13 @@ export function art(id,{events=[],time=Infinity,sounding=false,conceal=false,sce
  }
  return svg;
 }
-export function contourSketch(notes){const steps=notes.map(n=>KEYS.indexOf(n)),low=Math.min(...steps),points=steps.map((n,i)=>[20+i*180/Math.max(1,notes.length-1),110-(n-low)*35]);return `<svg viewBox="0 0 220 140" role="img" aria-label="Контур варіанта"><path d="${points.map(([x,y],i)=>`${i?'L':'M'}${x} ${y}`).join(' ')}" fill="none" stroke="#8d73bb" stroke-width="4"/>${points.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="11" fill="#8d73bb"/>`).join('')}</svg>`;}
+/** Choice-card thumbnail: the variant written on a small staff, joined by a pencil line (no dots). */
+export function contourSketch(notes){
+  const st=staff({x:14,y:34,width:196,space:12,clef:'treble'}),xs=notes.map((_,i)=>62+i*130/Math.max(1,notes.length-1));
+  const heads=notes.map((n,i)=>note(st,pitch(['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'][n%12]+(Math.floor(n/12)-1)),xs[i],{kind:'quarter',stem:'none'})).join('');
+  const line=notes.map((n,i)=>`${xs[i]},${st.yOf(pitch(['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'][n%12]+(Math.floor(n/12)-1)))}`).join(' ');
+  return `<svg class="lesson-svg contour-thumb" viewBox="0 0 220 120" role="img" aria-label="Варіант на нотному стані"><rect x="2" y="2" width="216" height="116" rx="10" fill="#fffaf3" stroke="#d8cbe4"/><g class="ink">${st.lines()}${trebleClef(st,st.x+2)}${heads}</g><polyline points="${line}" fill="none" stroke="#7d6a55" stroke-width="2.4" opacity=".6" stroke-linejoin="round"/></svg>`;
+}
 function notebookBase(){let svg=PACKAGES['melodic-dictation'].svg;svg=remove(svg,'noteInk');return remove(svg,'pencil');}
 function dictationScene(p,time,{motion,sounding}){
  const id='melodic-dictation',events=p.groups.flatMap(g=>g.events),heard=events.filter(e=>e.at<=time),active=e=>sounding&&time>=e.at&&time<e.at+e.duration;
@@ -77,7 +89,7 @@ function dictationScene(p,time,{motion,sounding}){
  if(p.index===5){const shown=events.filter(e=>e.at<=time),keys=KEYS.map((n,i)=>`<g><rect x="${115+i*87}" y="495" width="82" height="85" rx="5" fill="${events.some(e=>e.notes.includes(n)&&active(e))?'#b9dcd5':'#fffdfa'}" stroke="#c8bad4"/><text x="${156+i*87}" y="561" text-anchor="middle" font-size="18" fill="#655170">${KEY_NAMES[i]}</text></g>`).join(''),slots=Array.from({length:5},(_,i)=>`<text x="${135+i*60}" y="330" text-anchor="middle" font-size="19" fill="#705786">${shown[i]?KEY_NAMES[KEYS.indexOf(shown[i].notes[0])]:'—'}</text>`).join('');svg=svg.replace('</svg>',`${keys}${slots}</svg>`);}
  return p.index===5?`<div class="notebook-demonstration">${svg}<span class="demo-caption">${UI.inputDemo}</span></div>`:svg;
 }
-export function storyVisual(id,kind){return (p,time,{motion=true,sounding=false}={})=>{
+export function storyVisual(id,kind){if(STORY_SCENES[id])return (p,time,options={})=>`<div class="production-art lesson-story composition-${id}" data-scene="${p.index}">${STORY_SCENES[id](p,time,options)}</div>`;return (p,time,{motion=true,sounding=false}={})=>{
  if(id==='melodic-dictation'&&kind==='intro')return `<div class="production-art composition-melodic-dictation scene-${p.index}">${dictationScene(p,time,{motion,sounding})}</div>`;
  const conceal=kind==='outro'&&(/Без графічних|Нейтральне слухання|Без візуальних|без підказок|прибрати.*опори|Обидві доріжки зникають/i.test(p.visual));
  const group=p.groups.filter(g=>g.events[0]?.at<=time).at(-1)||p.groups[0];

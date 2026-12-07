@@ -1,5 +1,5 @@
 // Control scene 1 · Відчуй пульс — the metronome and the time strip.
-import {materials, wall, desk} from '../materials.js';
+import {materials, wall, desk} from '../../lesson-art/materials.js';
 import {tapScore, assessTaps, clip, score} from '../../pilots-v1/material.js';
 
 const P = 'pulse';

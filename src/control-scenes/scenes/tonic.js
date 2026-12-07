@@ -1,6 +1,6 @@
 // Control scene 3 · Тоніка — the tonal context I–V7–I, an open phrase, its completion, the same feeling in G major.
-import {materials, wall} from '../materials.js';
-import {staff, trebleClef, bassClef, note, chord, rest, barline, keySignature, pitch, ukName} from '../notation.js';
+import {materials, wall} from '../../lesson-art/materials.js';
+import {staff, trebleClef, bassClef, note, chord, rest, barline, keySignature, pitch, ukName} from '../../lesson-art/notation.js';
 import {clip} from '../../pilots-v1/material.js';
 
 const P = 'tonic';

@@ -1,7 +1,7 @@
 // Control scene 2 · Терції — one lower note, two distances (C–E and C–E♭), then the same distance elsewhere.
-import {materials, wall, desk, paperSheet, pencil} from '../materials.js';
-import {keyboard} from '../keyboard.js';
-import {staff, trebleClef, note, chord, intervalBracket, pitch, ukName} from '../notation.js';
+import {materials, wall, desk, paperSheet, pencil} from '../../lesson-art/materials.js';
+import {keyboard} from '../../lesson-art/keyboard.js';
+import {staff, trebleClef, note, chord, intervalBracket, pitch, ukName} from '../../lesson-art/notation.js';
 import {line} from '../../pilots-v1/material.js';
 
 const P = 'thirds';

@@ -1,0 +1,50 @@
+/* Lesson art: engraved ink, interval brackets and keyboard labels.
+   Shared by the pilot lessons and the development gallery of control scenes. */
+.lesson-svg text { font-family: 'Pilot Nunito', system-ui, sans-serif; fill: #291b3e; }
+.lesson-svg .title-text { font-family: 'Pilot Montserrat', system-ui, sans-serif; font-weight: 800; }
+.ink { stroke: #2b1d3d; fill: #2b1d3d; }
+.ink line { stroke-width: 1.3; }
+.ink .clef path, .ink .accidental path { fill: none; stroke: #2b1d3d; }
+.ink .clef circle { fill: #2b1d3d; stroke: none; }
+.ink .head { fill: none; stroke-width: 2.2; }
+.ink .head.filled { fill: #2b1d3d; }
+.ink .stem { stroke-width: 1.6; }
+.ink .ledger { stroke-width: 1.4; }
+.ink .barline { stroke-width: 1.4; }
+.ink .barline.final { stroke-width: 4; }
+.ink .rest { stroke: none; }
+.ink .note-label { stroke: none; font-size: 16px; font-weight: 700; fill: #4a2f72; }
+.ink .note.sounding .head { stroke: #8950db; }
+.ink .note.sounding .head.filled { fill: #8950db; }
+.ink .note.sounding .stem { stroke: #8950db; }
+.ink .note.future { opacity: .28; }
+.ink .note.ghost { opacity: .35; }
+.ink .note.tonic .head { stroke: #8950db; stroke-width: 3; }
+.ink .note.tonic .head.filled { fill: #8950db; }
+.ink .note.wrong .head { stroke: #b95146; }
+.ink .note.wrong .head.filled { fill: #b95146; }
+.ink .note.wrong .stem { stroke: #b95146; }
+.interval-bracket path { stroke: #8950db; stroke-width: 2.2; }
+.interval-bracket text { stroke: #fffaf3; stroke-width: 6px; stroke-linejoin: round; paint-order: stroke; fill: #5b2fa6 !important; font-size: 18px; font-weight: 800; }
+.interval-bracket.quiet path { stroke: #b9a6d8; }
+.interval-bracket.quiet text { fill: #8c79a8 !important; }
+.interval-bracket.accent path { stroke: #7a3fd0; stroke-width: 3.2; }
+.interval-bracket.accent text { fill: #4b1f96 !important; font-size: 20px; }
+.key-label { font-size: 13px; font-weight: 700; fill: #6b5a7a !important; }
+.key.lit .key-label { fill: #4a2392 !important; }
+.keyboard.dim { opacity: .55; }
+.ink .beam { stroke: none; }
+.ink .flag { stroke-width: 1.8; fill: none; }
+.ink .dot { stroke: none; }
+.ink .meter text { font-family: 'Pilot Montserrat', serif; font-weight: 900; stroke: none; fill: #2b1d3d !important; }
+.ink .note.sounding .beam, .ink .note.sounding .flag { stroke: #8950db; }
+.ink .rest.future { opacity: .28; }
+.ink .note.mark .head { stroke: #8950db; }
+.ink .note.mark .head.filled { fill: #8950db; }
+.ink .rest .hook { stroke: #2b1d3d; }
+/* Dictation: the learner's pencil record and marked passages. */
+.ink .note.graphite .head { stroke: #5f5866; }
+.ink .note.graphite .head.filled { fill: #5f5866; }
+.ink .note.graphite .stem, .ink .note.graphite .flag { stroke: #5f5866; }
+.ink .note.mark .head { stroke: #7a3fd0; }
+.ink .note.mark .head.filled { fill: #7a3fd0; }

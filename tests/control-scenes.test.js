@@ -5,7 +5,7 @@ import thirds from '../src/control-scenes/scenes/thirds.js';
 import tonic from '../src/control-scenes/scenes/tonic.js';
 import inversions from '../src/control-scenes/scenes/inversions.js';
 import dictation from '../src/control-scenes/scenes/dictation.js';
-import {pitch} from '../src/control-scenes/notation.js';
+import {pitch} from '../src/lesson-art/notation.js';
 
 const SCENES = [pulse, thirds, tonic, inversions, dictation];
 const FRAMES = [{W: 1200, H: 720, narrow: false}, {W: 720, H: 980, narrow: true}];

@@ -1,7 +1,7 @@
 // Control scene 5 · Мелодичний диктант — a notebook with numbered places, a pencil contour and a real 8-key keyboard.
-import {materials, wall, desk, paperSheet, pencil} from '../materials.js';
-import {keyboard} from '../keyboard.js';
-import {staff, trebleClef, note, pitch, ukName} from '../notation.js';
+import {materials, wall, desk, paperSheet, pencil} from '../../lesson-art/materials.js';
+import {keyboard} from '../../lesson-art/keyboard.js';
+import {staff, trebleClef, note, pitch, ukName} from '../../lesson-art/notation.js';
 import {clip, line, score} from '../../pilots-v1/material.js';
 
 const P = 'dict';

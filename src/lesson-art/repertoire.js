@@ -1,0 +1,119 @@
+// Excerpts of real works used in the final stories of the five pilot lessons.
+//
+// Each excerpt is written once, in quarter-note units, per staff. The same events produce
+// the engraved score and the audio (toScore), so a highlighted note is always the note heard.
+// Sources and editorial status are stated per excerpt; where a fragment is a teaching
+// reduction it says so, and nothing is presented as a complete or continuous performance
+// unless it is one.
+
+const ev = (at, midi, value, extra = {}) => ({at, duration: value, value, notes: [midi], ...extra});
+
+export const REPERTOIRE = {
+  shchedryk: {
+    title: 'Щедрик',
+    composer: 'Микола Леонтович (обробка народної щедрівки)',
+    source: 'IMSLP, Леонтович «Щедрик»; мотив сопрано, навчальний запис без ключових знаків (знаки при нотах).',
+    status: 'Чотири такти остинатного мотиву; темп навчальний.',
+    meter: [3, 4], fifths: 0, bpm: 90,
+    staves: {
+      treble: [0, 3, 6, 9].flatMap(b => [
+        ev(b, 70, 1, {name: 'Bb4'}), ev(b + 1, 69, .5), ev(b + 1.5, 70, .5, {name: 'Bb4'}), ev(b + 2, 67, 1)
+      ])
+    }
+  },
+
+  furElise: {
+    title: 'До Елізи',
+    composer: 'Людвіг ван Бетховен, WoO 59',
+    source: 'IMSLP, WoO 59 (перше видання 1867, Nohl); затакт і такти 1–3, обидві руки.',
+    status: 'Справжній початок твору в повільнішому темпі (шістнадцята = 0,25 с).',
+    meter: [3, 8], fifths: 0, pickup: .5, bpm: 60,
+    staves: {
+      treble: [
+        ev(0, 76, .25), ev(.25, 75, .25, {name: 'D#5'}),
+        ev(.5, 76, .25), ev(.75, 75, .25, {name: 'D#5'}), ev(1, 76, .25), ev(1.25, 71, .25), ev(1.5, 74, .25), ev(1.75, 72, .25),
+        ev(2, 69, .5), ev(2.75, 60, .25), ev(3, 64, .25), ev(3.25, 69, .25),
+        ev(3.5, 71, .5), ev(4.25, 64, .25), ev(4.5, 68, .25, {name: 'G#4'}), ev(4.75, 71, .25)
+      ],
+      bass: [
+        ev(2, 45, .25), ev(2.25, 52, .25), ev(2.5, 57, .25),
+        ev(3.5, 40, .25), ev(3.75, 52, .25), ev(4, 56, .25, {name: 'G#3'})
+      ]
+    },
+    // Thirds between concrete neighbouring notes of the right hand (indices into staves.treble).
+    thirds: [
+      {from: 5, to: 6, label: 'м.3', names: 'Сі–Ре'},
+      {from: 7, to: 8, label: 'м.3', names: 'До–Ля'},
+      {from: 9, to: 10, label: 'в.3', names: 'До–Мі'}
+    ]
+  },
+
+  twinkle: {
+    title: 'Ah, vous dirai-je, maman',
+    composer: 'тема варіацій В. А. Моцарта, K. 265',
+    source: 'Тема K. 265 (IMSLP), до мажор, 2/4; мелодія теми без супроводу.',
+    status: 'Навчальна одноголоса редукція теми: такти 1–8.',
+    meter: [2, 4], fifths: 0, bpm: 88,
+    staves: {
+      treble: [60, 60, 67, 67, 69, 69, [67, 2], 65, 65, 64, 64, 62, 62, [60, 2]].reduce((out, n) => {
+        const [midi, value] = Array.isArray(n) ? n : [n, 1];
+        const at = out.length ? out.at(-1).at + out.at(-1).value : 0;
+        out.push(ev(at, midi, value));
+        return out;
+      }, [])
+    }
+  },
+
+  prelude: {
+    title: 'Прелюдія до мажор',
+    composer: 'Йоганн Себастьян Бах, BWV 846',
+    source: 'Mutopia / IMSLP, ДТК I; такти 1 і 5.',
+    status: 'Права рука — точний запис фігурації; ліва рука показана як звуки До4 і Мі4 без голосоведення й ліг.',
+    meter: [4, 4], fifths: 0, bpm: 96,
+    bars: {
+      1: {upper: [67, 72, 76], lower: [60, 64], chord: 'До мажор, бас До'},
+      5: {upper: [69, 76, 81], lower: [60, 64], chord: 'ля мінор, бас До'}
+    }
+  },
+
+  lullaby: {
+    title: 'Ой ходить сон коло вікон',
+    composer: 'українська народна колискова',
+    source: 'Варіант із Вінниччини (Томашпільський р-н), збірник Н. Матвієнко; дані уроку folk_excerpt.',
+    status: 'Фрагмент початку пісні; потребує звіряння авторкою з першоджерелом.',
+    meter: [2, 4], fifths: 0, bpm: 72,
+    staves: {
+      treble: [ev(0, 64, .5), ev(.5, 64, 1), ev(1.5, 67, .5), ev(2, 67, 1), ev(3, 67, .5), ev(3.5, 69, .5), ev(4, 71, .5), ev(4.5, 69, .5)]
+    },
+    endAt: 5
+  }
+};
+
+/** One bar of the prelude: the right-hand figure (8th rest + 6 sixteenths, twice) and the left-hand notes. */
+export function preludeBar(number) {
+  const bar = REPERTOIRE.prelude.bars[number];
+  const upper = [];
+  for (const half of [0, 2]) [0, 1, 2, 0, 1, 2].forEach((k, i) => upper.push(ev(half + .5 + i * .25, bar.upper[k], .25)));
+  const lower = [0, 2].map(at => ({at, duration: 2, value: 2, notes: bar.lower}));
+  return {upper, lower};
+}
+
+/**
+ * Audio score for staves of an excerpt: one list of events in seconds, plus for every staff
+ * the index of each written note in that list (so graphics can ask "is this note sounding?").
+ */
+export function toScore(staves, bpm, {articulation = .92, velocity = 76} = {}) {
+  const k = 60 / bpm, events = [], index = {};
+  for (const [name, list] of Object.entries(staves)) {
+    index[name] = list.map(e => {
+      events.push({at: e.at * k, duration: Math.max(.08, e.duration * k * articulation), notes: e.notes, velocity: (e.velocity ?? velocity) / 127});
+      return events.length - 1;
+    });
+  }
+  const order = events.map((e, i) => i).sort((a, b) => events[a].at - events[b].at || a - b);
+  const remap = new Map(order.map((old, i) => [old, i]));
+  for (const name of Object.keys(index)) index[name] = index[name].map(i => remap.get(i));
+  const sorted = order.map(i => events[i]);
+  const end = Math.max(...sorted.map(e => e.at + e.duration));
+  return {score: {events: sorted, duration: end + .3}, index};
+}

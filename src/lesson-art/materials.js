@@ -56,7 +56,10 @@ export function materials(p) {
     <feColorMatrix in="n" type="matrix" values="0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .32  0 0 0 .06 0"/>
     <feComposite in2="SourceGraphic" operator="in"/>
   </filter>
-  </defs>`;
+    <linearGradient id="${p}-night" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2f2552"/><stop offset=".7" stop-color="#5b4a8a"/><stop offset="1" stop-color="#8a74b8"/>
+  </linearGradient>
+</defs>`;
 }
 
 /** Warm desk surface with grain and window light falling from the upper left. */

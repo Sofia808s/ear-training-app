@@ -265,7 +265,11 @@ function TrainerSpace({store, catalog, navigate}) {
 // ------------------------------------------------------------------ Experiments
 
 function MotifStaff({notes, rhythm, label}) {
-  if (!notes.length) return <div className="motif-staff empty" aria-label={label}/>;
+  if (!notes.length) {
+    // An empty bar with clef and time signature: the place where the motif will appear.
+    const blank = engrave({events: [], meter: [4, 4], x: 10, y: 34, width: 320, space: 11, bars: 1, showRests: false, finalBar: false});
+    return <div className="motif-staff empty" role="img" aria-label={label} dangerouslySetInnerHTML={{__html: `<svg class="lesson-svg" viewBox="0 0 340 120">${blank.svg}</svg>`}}/>;
+  }
   let at = 0;
   const events = notes.map((midi, i) => { const e = {at, duration: rhythm[i], notes: [midi]}; at += rhythm[i]; return e; });
   const total = Math.max(4, Math.ceil(at));

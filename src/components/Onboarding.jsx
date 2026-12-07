@@ -1,7 +1,11 @@
 import {DEFAULT_PRACTICE} from '../practice/settings.js';
 import { useState,useEffect,useRef } from 'react';
 import { EXPERIENCES,GOALS,DAILY_MINUTES,recommendation } from '../personal/profile.js';
-import { Avatar } from './PersonalArt.jsx';
+import { lessonMedallion } from '../design/medallions.js';
+import { COURSE } from '../design/tokens.js';
+// One porcelain medallion per step, with a little real notation: the same emblem language as the lessons.
+const STEP_EMBLEM=['music','creative','pitch','melody','pulse','mission'];
+const emblem=step=>lessonMedallion(STEP_EMBLEM[step],'onboarding-'+step,COURSE[(step%6)+1],'onboarding-'+step);
 export default function Onboarding({store,onState,navigate}){
  const [profile,setProfile]=useState(()=>store.profileState()),[error,setError]=useState(''),heading=useRef(null),step=profile.onboarding.step;
  const diagnostics=store.practiceState().sessions.filter(s=>s.settings.diagnostic),rec=recommendation(profile,diagnostics.at(-1));
@@ -10,7 +14,7 @@ export default function Onboarding({store,onState,navigate}){
  function move(index){save({...profile,goals:profile.goals.length?profile.goals:['pleasure'],name:profile.name.trim(),onboarding:{status:'in-progress',step:index}});}
  function finish(skip=false){if(save({...profile,name:profile.name.trim(),goals:profile.goals.length?profile.goals:['pleasure'],onboarding:{status:skip?'skipped':'completed',step:0}}))navigate('home');}
  const titles=['Почуй більше в музиці.','Як до тебе звертатися?','Який у тебе музичний досвід?','Для чого тобі музика?','Скільки часу хочеться приділяти?','Твій перший музичний крок'];
- return <section className="onboarding-screen"><div className="onboarding-top"><span className="eyebrow">ЗНАЙОМСТВО · {step+1} / 6</span><button className="quiet" onClick={()=>finish(true)}>Пропустити знайомство</button></div><progress max="6" value={step+1} aria-label="Знайомство із застосунком"/><div className="onboarding-art"><Avatar kind={step%2?'wave':'orbit'} size={132}/></div><h1 ref={heading} tabIndex={-1}>{titles[step]}</h1>
+ return <section className="onboarding-screen"><div className="onboarding-top"><span className="eyebrow">ЗНАЙОМСТВО · {step+1} / 6</span><button className="quiet" onClick={()=>finish(true)}>Пропустити знайомство</button></div><progress max="6" value={step+1} aria-label="Знайомство із застосунком"/><div className="onboarding-art onboarding-emblem" aria-hidden="true" dangerouslySetInnerHTML={{__html:emblem(step)}}/><h1 ref={heading} tabIndex={-1}>{titles[step]}</h1>
  <form onSubmit={e=>{e.preventDefault();if(step<5)move(step+1);else finish();}}>
  {step===0&&<p className="onboarding-lead">Вчися розрізняти звуки, відчувати пульс і запам’ятовувати мелодії. Почуй → зрозумій → спробуй у власній музиці.</p>}
  {step===1&&<label className="personal-field">Ім’я або бажане звертання<input autoComplete="given-name" maxLength="40" value={profile.name} onChange={e=>setProfile({...profile,name:e.target.value})}/><small>Можна залишити порожнім.</small></label>}

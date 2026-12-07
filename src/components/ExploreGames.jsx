@@ -7,6 +7,7 @@ import {t} from '../i18n/index.js';
 import {newSeed} from '../explore/random.js';
 import {LEVELS, trailRounds, scoreTrail, melodyScore, pulseRound, scorePulse, memoryDeck, motifScore, detectiveRounds, detectiveScore} from '../explore/games.js';
 import {usePlayer} from '../explore/use-player.js';
+import {gameScene, gameDemo} from '../explore/game-art.js';
 
 const GAMES = ['trail', 'pulse', 'memory', 'detective'];
 
@@ -33,6 +34,7 @@ function GameList({explore, go}) {
       {GAMES.map(id => {
         const records = games[id]?.records || {}, best = LEVELS.map(l => records[l.id] && `${l.label}: ${RECORD[id].show(records[l.id])}`).filter(Boolean);
         return <article key={id} className={`game-card game-${id}`}>
+          <div className="game-card-art" aria-hidden="true" dangerouslySetInnerHTML={{__html: gameScene(id)}}/>
           <h2>{t(`explore.games.${id}.title`)}</h2>
           <p>{t(`explore.games.${id}.text`)}</p>
           <small>{best.length ? best.join(' · ') : t('explore.games.noRecord')}</small>
@@ -57,6 +59,7 @@ function GameRunner({game, explore, changed, services, go}) {
       <p>{t(`explore.games.${game}.text`)}</p>
     </header>
     {!session ? <div className="game-start">
+      <GameDemo game={game} services={services}/>
       {game === 'trail' && <p className="section-note">{t('explore.games.trail.demo')}</p>}
       <fieldset className="level-picker"><legend>{t('explore.games.level')}</legend>
         {LEVELS.map(l => <label key={l.id}><input type="radio" name="level" value={l.id} checked={level === l.id} onChange={() => setLevel(l.id)}/>{l.label}</label>)}
@@ -74,6 +77,37 @@ function GameRunner({game, explore, changed, services, go}) {
       : game === 'memory' ? <Memory session={session} update={update} finish={finish} services={services}/>
       : <Detective session={session} update={update} finish={finish} services={services}/>}
   </article>;
+}
+
+/**
+ * «Як грати»: the game's scene with a short example on the audio clock.
+ * The scene step comes from the sounding event (or, for the pulse, from elapsed beats),
+ * so the picture never runs ahead of the sound. Stopping or leaving cancels it.
+ */
+function GameDemo({game, services}) {
+  const demo = gameDemo(game);
+  const {play, stop, playing} = usePlayer(services.audio);
+  const [step, setStep] = useState(-1);
+  if (!demo) return null;
+  const run = async () => {
+    if (playing) { stop(); setStep(-1); return; }
+    setStep(-1);
+    await play(demo.score, frame => {
+      if (frame.done) return;
+      if (demo.beat) { if (frame.elapsed >= 0) setStep(Math.min(11, Math.floor(frame.elapsed / demo.beat))); return; }
+      const index = frame.active?.[0];
+      if (index !== undefined) setStep(demo.steps[index]);
+    });
+    setStep(demo.last);
+  };
+  return <section className="game-demo">
+    <div className="game-demo-art" dangerouslySetInnerHTML={{__html: gameScene(game, step)}}/>
+    <div className="game-demo-text">
+      <h2>{t('explore.games.howTo')}</h2>
+      <p>{t(`explore.games.${game}.how`)}</p>
+      <button className="secondary" onClick={run}>{playing ? t('explore.games.stopDemo') : '▶ ' + t('explore.games.playDemo')}</button>
+    </div>
+  </section>;
 }
 
 function summary(game, r) {

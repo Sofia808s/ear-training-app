@@ -4,6 +4,7 @@
 // exercises (even, non-metric notes) are written as stemless noteheads; the folk song is
 // engraved in real 2/4 rhythm. No balls, no orbits: contours are pencil lines on the staff.
 import {wall, desk, pencil} from '../../lesson-art/materials.js';
+import {backdrop, eveningGrade, ROOM_ART} from '../../design/atmosphere.js';
 import {keyboard} from '../../lesson-art/keyboard.js';
 import {nightWindow} from '../../lesson-art/instruments.js';
 import {engrave, noteSpan} from '../../lesson-art/engraver.js';
@@ -187,11 +188,13 @@ const C = name => clip('melodic-dictation', name);
 
 function storyFrame(body, {label, keys = '', window = false, title = ''} = {}) {
   return svgFrame(P, {w: 1200, h: 560, label},
-    wall(P, {width: 1200, height: 560}) + (window ? nightWindow(P, {x: 40, y: 50, w: 170, h: 220}) : '')
-    + desk(P, {width: 1200, height: 560, top: 440})
+    // The author's concept 31 as the room, graded to evening; notebook, keys and notation stay programmatic.
+    // Framed above the concept's desk, so its own notebook and pencil stay out of view.
+    backdrop(P, ROOM_ART.dictation, {width: 1200, height: 560, deskY: 600})
+    + eveningGrade(P, {width: 1200, height: 560, lampX: 1130, lampY: 260})
     + notebook({x: window ? 250 : 170, y: 34, w: window ? 880 : 860, h: 390, staves: [360]})
     + (title ? `<text x="${window ? 290 : 210}" y="86" class="title-text" font-size="24" fill="#3a2352">${title}</text>` : '')
-    + body + keys + pencil(P, {x: 960, y: 500, length: 200, angle: -10}));
+    + body + keys);
 }
 
 /** Neutral listening mark: three short arcs that breathe while sound plays (no pitch, no notes). */

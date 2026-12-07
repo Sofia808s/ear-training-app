@@ -1,4 +1,5 @@
 // «Відчуй пульс»: wooden metronome on a shelf and a paper time line.
+import {backdrop, ROOM_ART} from '../../design/atmosphere.js';
 // Beats (MIDI ≥ 72 clicks) and rhythm notes (lower notes) are drawn from the very events
 // the engine plays; the pendulum reaches its extreme exactly on each click.
 import {metronome, metronomeWeight, pendulumAngle, timeLine} from '../../lesson-art/instruments.js';
@@ -48,7 +49,9 @@ const steady = () => clip('feel-pulse', 'steady');
 const cue = (at, sc, name) => ({at, score: sc, name});
 
 function storyFrame(inner, label) {
-  return svgFrame(P, {w: 1200, h: 620, label}, wall(P, {width: 1200, height: 620}) + shelf(1200, 560) + inner);
+  // The story room is the author's concept 35; the metronome and time line stay programmatic.
+  const room = backdrop(P, ROOM_ART.pulse, {width: 1200, height: 620, deskY: 560, veil: {cx: '62%', cy: '38%', r: '48%', opacity: .78}});
+  return svgFrame(P, {w: 1200, h: 620, label}, room + inner);
 }
 
 /** Beat and note lanes for the cues of a scene, on one seconds scale. */

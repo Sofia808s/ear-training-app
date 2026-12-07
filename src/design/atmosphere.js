@@ -199,3 +199,35 @@ export function surface(p, {width, height, top}) {
     <ellipse cx="${f(width * .3)}" cy="${f(top + (height - top) * .45)}" rx="${f(width * .32)}" ry="${f((height - top) * .35)}" fill="#FFFFFF" opacity=".22" filter="url(#${p}-a-blur)"/>
   </g>`;
 }
+
+/**
+ * A raster room from the author's own concept art (approved 7.12.2026 as a production base),
+ * placed so its desk edge meets `deskY`, with a soft ivory veil over the quiet zone where the
+ * teaching layer is drawn. The teaching layer stays programmatic on top.
+ * @param {{href:string, sourceWidth:number, sourceHeight:number, sourceDeskY:number}} art
+ */
+export function backdrop(p, art, {width, height, deskY, veil = null}) {
+  const scale = Math.max(width / art.sourceWidth, deskY / art.sourceDeskY, height / art.sourceHeight);
+  const w = art.sourceWidth * scale, h = art.sourceHeight * scale;
+  const x = (width - w) / 2, y = deskY - art.sourceDeskY * scale;
+  const v = veil ? `<defs><radialGradient id="${p}-veil" cx="${veil.cx}" cy="${veil.cy}" r="${veil.r}">
+      <stop offset="0" stop-color="#FCFAF7" stop-opacity="${veil.opacity ?? .72}"/><stop offset="1" stop-color="#FCFAF7" stop-opacity="0"/></radialGradient></defs>
+    <rect width="${width}" height="${height}" fill="url(#${p}-veil)"/>` : '';
+  return `<image class="room-backdrop" href="${art.href}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" preserveAspectRatio="none"/>${v}`;
+}
+
+/** Concept-based rooms, cropped from the author's originals in EarTraining_ART_ALIGNMENT/01_OUR_MOCKUPS. */
+export const ROOM_ART = Object.freeze({
+  // Concept 35 without its own metronome (crop x 250–1672, y 0–735): window left, lavender wall, desk.
+  pulse: {href: '/art/course-scenes/room-pulse-35.webp', sourceWidth: 1422, sourceHeight: 735, sourceDeskY: 640},
+  // Concept 31 in full: window and piano left, brass lamp and shelf right; graded to evening in code.
+  dictation: {href: '/art/course-scenes/room-dictation-31.webp', sourceWidth: 1672, sourceHeight: 941, sourceDeskY: 640}
+});
+
+/** Evening grade for a daylight concept: indigo multiply and a warm pool of lamp light. */
+export function eveningGrade(p, {width, height, lampX, lampY}) {
+  return `<defs><radialGradient id="${p}-lamp" cx="${lampX / width}" cy="${lampY / height}" r=".42">
+      <stop offset="0" stop-color="#FFE2A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE2A8" stop-opacity="0"/></radialGradient></defs>
+    <rect width="${width}" height="${height}" fill="#3B3470" opacity=".26" style="mix-blend-mode:multiply"/>
+    <rect width="${width}" height="${height}" fill="url(#${p}-lamp)" style="mix-blend-mode:screen"/>`;
+}

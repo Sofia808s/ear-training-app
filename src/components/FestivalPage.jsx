@@ -1,7 +1,10 @@
 // Temporary festival page. Shown only for an approved festival, or in an explicit dev preview
 // (?festival-preview=christmas&festival-day=YYYY-MM-DD&festival-start=…&festival-end=…).
 import {t} from '../i18n/index.js';
-import {currentFestival} from '../festivals/model.js';
+import {useMemo, useState} from 'react';
+import {currentFestival, festivalProgress} from '../festivals/model.js';
+import {createFestivalStore} from '../festivals/store.js';
+import FestivalChapter from './FestivalChapter.jsx';
 import {christmas} from '../festivals/christmas.js';
 import {christmasScene} from '../festivals/scene.js';
 import '../explore/explore.css';
@@ -17,10 +20,19 @@ export function previewFromLocation(search = globalThis.location?.search || '') 
   return {id, dates: {start: q.get('festival-start') || '2026-12-20', end: q.get('festival-end') || '2027-01-02'}, now: day ? new Date(day + 'T12:00:00') : undefined};
 }
 
-export default function FestivalPage({navigate, now = new Date()}) {
+export default function FestivalPage({navigate, services, now = new Date()}) {
   const found = currentFestival(FESTIVALS, undefined, now, previewFromLocation());
+  const store = useMemo(() => createFestivalStore(), []);
+  const [openId, setOpenId] = useState(null);
+  const [, setVersion] = useState(0);
+  const changed = () => setVersion(v => v + 1);
   if (!found) return <section className="explore festival"><header className="explore-head"><h1>{t('festival.none')}</h1><p>{t('festival.noneText')}</p></header></section>;
   const {festival: f, state, preview} = found;
+  const record = store.record(f.id), progress = festivalProgress(f, record);
+  const opened = f.chapters.findIndex(c => c.id === openId);
+  if (opened >= 0 && opened < state.openChapters && services?.audio)
+    return <FestivalChapter festival={f} chapter={f.chapters[opened]} number={opened + 1} store={store} audio={services.audio}
+      onClose={() => { setOpenId(null); changed(); }} onChanged={changed}/>;
   return <section className="explore festival">
     {preview && <p className="piece-warning" role="note">{t('festival.preview')}</p>}
     <header className="explore-head">
@@ -28,15 +40,22 @@ export default function FestivalPage({navigate, now = new Date()}) {
       <h1>{f.title}</h1>
       <p>{state.phase === 'announce' ? f.teaser : f.subtitle}</p>
     </header>
-    <div className="microscope-paper festival-art" dangerouslySetInnerHTML={{__html: christmasScene({openChapters: state.openChapters, total: f.chapters.length})}}/>
+    <div className="microscope-paper festival-art" dangerouslySetInnerHTML={{__html: christmasScene({openChapters: state.openChapters, total: f.chapters.length, done: progress.done})}}/>
     {state.phase !== 'announce' && <>
-      <section className="piece-section"><p>{f.intro.text}</p></section>
+      <section className="piece-section"><p>{f.intro.text}</p>
+        <p className="festival-progress">{t('festival.progress', {done: progress.done, total: progress.total})}</p></section>
+      {progress.completed && <section className="piece-section festival-reward" role="status">
+        <svg viewBox="0 0 80 80" aria-hidden="true" className="reward-star"><circle cx="40" cy="40" r="36" fill="#fff6dc" stroke="#d8ae4f" strokeWidth="3"/><path d="M40 14 l7 17 18 2 -14 12 5 18 -16 -10 -16 10 5 -18 -14 -12 18 -2z" fill="#f2c45a" stroke="#b88a2a" strokeWidth="1.5"/></svg>
+        <div><h2>{f.reward.title}</h2><p>{f.finale}</p></div>
+      </section>}
       <ol className="festival-chapters">{f.chapters.map((c, i) => {
-        const open = i < state.openChapters, [route, id] = MECHANIC_ROUTE[c.mechanic] || ['explore', ''];
-        return <li key={c.id} className={open ? 'is-open' : 'is-locked'}>
-          <span className="chapter-number">{i + 1}</span>
+        const open = i < state.openChapters, done = Boolean(record.chapters[c.id]?.completed);
+        const started = !done && record.chapters[c.id]?.answers?.length > 0;
+        const go = () => { if (c.mechanic === 'festival') setOpenId(c.id); else { const [route, id] = MECHANIC_ROUTE[c.mechanic] || ['explore', '']; navigate(route, id); } };
+        return <li key={c.id} className={(open ? 'is-open' : 'is-locked') + (done ? ' is-done' : '')}>
+          <span className="chapter-number" aria-label={done ? t('festival.chapterDoneShort') : undefined}>{done ? '✓' : i + 1}</span>
           <div><h2>{c.title}</h2><p>{c.culture}</p>{open && <p className="section-note">{c.mission}</p>}</div>
-          {open ? <button className="secondary" onClick={() => navigate(route, id)}>{t('festival.go')}</button> : <small>{t('festival.later')}</small>}
+          {open ? <button className={done ? 'quiet' : 'secondary'} onClick={go}>{done ? t('festival.replay') : started ? t('festival.resume') : t('festival.go')}</button> : <small>{t('festival.later')}</small>}
         </li>;
       })}</ol>
       <p className="section-note">{t('festival.catchUp')} {f.afterwards}</p>

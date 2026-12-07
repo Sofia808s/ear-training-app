@@ -192,3 +192,36 @@
 .question-option.is-right { background: #EAF6EE; border-color: #3E8E5E; color: #1E4D31; font-weight: 700; }
 .question-option.is-wrong { background: #FBEDEE; border-color: #B65A64; color: #6B2730; }
 .listening-questions .question-why { margin: 8px 0 0; font-size: 16px; color: #3b2d52; }
+
+/* «Різдвяна мандрівка»: chapters, tasks, detective notation, gift composer, reward. */
+.festival-chapters li.is-done .chapter-number { background: #f2c45a; color: #4a3410; }
+.festival-progress { font-weight: 700; color: #6b4d12; }
+.festival-story { font-size: 18px; line-height: 1.55; max-width: 62ch; }
+.festival-back { margin-bottom: 6px; }
+.festival-task h2 { margin-bottom: 14px; }
+.festival-options { margin-top: 14px; }
+.festival-feedback { margin-top: 14px; display: grid; gap: 10px; justify-items: start; }
+.festival-feedback p { margin: 0; }
+.festival-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.festival-notation { margin-top: 16px; }
+.festival-notation-paper { position: relative; max-width: 460px; padding-bottom: 54px; background: linear-gradient(180deg, #fffaf1, #fbf3e4); border-radius: 14px; box-shadow: inset 0 0 0 1px #eadcc6; }
+.festival-notation-paper svg { width: 100%; height: auto; display: block; }
+.note-target { position: absolute; bottom: 8px; transform: translateX(-50%); min-width: 44px; min-height: 44px; border-radius: 50%; border: 1.5px solid #D7C4F2; background: #fff; color: #2c1d45; font: inherit; font-weight: 800; cursor: pointer; }
+.note-target:hover:not(:disabled) { border-color: #8950DB; background: #F7F2FF; }
+.note-target:focus-visible { outline: 3px solid #24163B; outline-offset: 2px; }
+.note-target.is-right { background: #EAF6EE; border-color: #3E8E5E; color: #1E4D31; }
+.note-target.is-wrong { background: #FBEDEE; border-color: #B65A64; color: #6B2730; }
+.gift-slots { list-style: none; display: flex; gap: 8px; padding: 0; margin: 10px 0 14px; }
+.gift-slots li { width: 54px; height: 44px; display: grid; place-items: center; border-radius: 12px; border: 1.5px dashed #d9c9b0; color: #9a8a74; font-weight: 700; }
+.gift-slots li.is-filled { border-style: solid; border-color: #c9932f; background: #fff6dc; color: #4a3410; }
+.gift-keys { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; max-width: 520px; }
+.gift-key { min-height: 96px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; border-radius: 0 0 10px 10px; border: 1px solid #cfc3b3; background: linear-gradient(180deg, #fff, #f4eee5); box-shadow: 0 4px 0 #ddd2c3; font: inherit; font-size: 14px; font-weight: 700; color: #3b2d52; cursor: pointer; }
+.gift-key:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #ddd2c3; }
+.gift-key:focus-visible { outline: 3px solid #24163B; outline-offset: 2px; }
+.festival-reward { display: flex; gap: 18px; align-items: center; background: linear-gradient(140deg, #fffaf0, #fff1cf); border-color: #ecd49a; }
+.reward-star { width: 84px; height: 84px; flex: none; }
+@media (max-width: 420px) { .gift-slots li { width: 42px; } .gift-key { font-size: 12px; min-height: 84px; } }
+.gift-key { flex-direction: column; align-items: center; gap: 0; }
+.gift-key small { font-size: 11px; font-weight: 600; color: #7a6a8a; }
+.gift-key:disabled { cursor: default; opacity: .7; }
+.note-target:disabled { opacity: 1; cursor: default; }

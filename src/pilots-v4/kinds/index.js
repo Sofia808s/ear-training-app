@@ -1,0 +1,11 @@
+/** Step kinds of the V4 runtime: each draws its controls and reacts to its own actions. */
+import listen from './listen.js';
+import choice from './choice.js';
+import tap from './tap.js';
+import rhythm from './rhythm.js';
+import compose from './compose.js';
+import voicing from './voicing.js';
+import record from './record.js';
+import order from './order.js';
+
+export const KINDS = {listen, choice, tap, rhythm, compose, voicing, record, order};

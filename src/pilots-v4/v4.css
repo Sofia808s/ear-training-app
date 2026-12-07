@@ -1,0 +1,177 @@
+/* V4 pilot runtime (blocks C–E): controls shared by the five pilot lessons.
+   Layout rules of the shell (toolbar, fixed action rail, art heights) come from pilots-v1/pilots.css. */
+
+.v4-lesson .v4-step { display: flex; flex-direction: column; align-items: center; }
+.v4-lesson .v4-step > h1 { margin: 6px auto 4px; }
+.v4-lesson .v4-lead { margin: 4px auto 6px; }
+.v4-lesson .v4-graph { width: 100%; }
+.v4-lesson .v4-controls { display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(100%, 980px); }
+/* Feedback space is reserved so buttons do not jump when a result appears. */
+.v4-lesson .v4-feedback { min-height: 64px; width: min(100%, 900px); }
+.v4-lesson .v4-feedback .pilot-feedback { margin: 6px auto; font-size: clamp(17px, 1.4vw, 21px); }
+.v4-lesson .v4-note { display: block; color: #6b5a7a; font-size: 15px; margin-top: 4px; }
+.v4-lesson .v4-rail { gap: 16px; align-items: center; }
+.v4-lesson .v4-rail .pilot-next { min-width: 170px; }
+
+/* Listening status: a large stable label that changes only on the attack of a fragment. */
+.v4-listen-status { min-height: 30px; }
+.v4-listen-label { font-family: 'Pilot Montserrat', Montserrat, sans-serif; font-weight: 700; font-size: clamp(19px, 1.6vw, 24px); color: #5b2fa6; letter-spacing: .02em; }
+
+/* Category answers: one tap fixes the answer. */
+.v4-options { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; width: 100%; }
+.v4-option { flex: 1 1 0; min-width: 150px; max-width: 320px; min-height: 64px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: #fcfaf7; border: 2px solid #c7b7d6; color: #24123e; border-radius: 16px; font-weight: 700; transition: background .2s ease, border-color .2s ease; }
+.v4-option:not(:disabled):hover { background: #f1e8fc; border-color: #8950db; }
+.v4-option small { font-size: 14px; font-weight: 600; color: #4f3b66; }
+.v4-option.is-chosen { border-color: #8950db; background: #efe4fd; }
+.v4-option.is-right { border-color: #397b79; background: #e7f0eb; }
+.v4-option.is-right::before { content: '✓'; color: #2f6967; font-size: 18px; }
+.v4-lesson .v4-option:disabled, .v4-lesson .v4-tap-pad:disabled, .v4-lesson .v4-cell:disabled, .v4-lesson .v4-slot:disabled { opacity: 1; cursor: default; }
+.v4-option:disabled:not(.is-chosen):not(.is-right) { color: #6f6378; }
+.v4-options-positions .v4-option { min-width: 92px; max-width: 160px; }
+.v4-aids { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.v4-aids button { min-height: 48px; font-size: 17px; }
+
+/* Tap field: the same size and place in every state (min(420px, 100%) × 100–124). */
+.v4-tap-start { min-width: 220px; }
+.v4-tap-pad { width: min(420px, 100%); height: clamp(100px, 13dvh, 124px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #efe6fa; border: 2px solid #9d7bbe; border-radius: 28px; touch-action: manipulation; user-select: none; -webkit-user-select: none; color: #3c2160; transition: background .12s ease, box-shadow .12s ease; }
+.v4-tap-pad:disabled { background: #f4f0f7; border-color: #d4c7e0; color: #6f6378; opacity: 1; }
+.v4-tap-pad.is-active { background: #e5d7f8; box-shadow: 0 0 0 4px #d9c6f5; }
+.v4-tap-pad.is-sounding { background: #d7c1f5; }
+.v4-tap-status { font-family: 'Pilot Montserrat', Montserrat, sans-serif; font-weight: 700; font-size: clamp(21px, 1.8vw, 26px); }
+.v4-tap-pad small { font-size: 15px; font-weight: 500; }
+
+/* Mission rhythm grid: four groups of two square cells. */
+.v4-graph:has(.v4-pattern) { height: auto !important; display: flex !important; flex-direction: column; gap: 10px; }
+.v4-graph:has(.v4-pattern) > .lesson-svg { height: clamp(150px, 24dvh, 280px); }
+.v4-pattern { display: flex; gap: clamp(10px, 2vw, 26px); justify-content: center; margin: 4px auto; }
+.v4-pattern-group { display: flex; gap: 6px; padding: 6px; border-radius: 14px; background: #f3ecfa; }
+.v4-cell { width: clamp(52px, 7vw, 84px); height: clamp(52px, 7vw, 84px); min-height: 0 !important; padding: 0; border-radius: 10px; border: 2px solid #c8b9d5; background: #fffdfa; font-size: 20px !important; font-weight: 800; color: #5b2fa6; }
+.v4-cell.is-on { background: #8950db; border-color: #6a3cb8; color: #fff; }
+.v4-cell.is-now { box-shadow: 0 0 0 4px #d07a4a; }
+.v4-cell.is-hint { outline: 3px solid #b08af7; outline-offset: 3px; }
+.v4-rhythm-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; min-height: 56px; }
+
+/* A/B reveal after the answer: both fragments on one scale. */
+.v4-graph:has(.v4-ab-reveal) { height: auto !important; }
+.v4-ab-reveal { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; }
+.v4-ab-reveal figure { margin: 0; }
+.v4-ab-reveal figcaption { font-weight: 700; color: #4a2392; margin-bottom: 4px; }
+.v4-ab-reveal .lesson-svg { width: 100%; height: auto; }
+
+/* Old attempt offer. */
+.v4-legacy { max-width: 760px; margin: 12dvh auto 0; text-align: center; }
+.v4-legacy-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+
+/* Summary (V4 §5). */
+.v4-summary { text-align: center; }
+.v4-summary-top { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.v4-summary-top svg { width: clamp(90px, 12vw, 150px); height: auto; }
+.v4-summary-top h1 { margin: 2px 0 0; }
+.summary-completed { font-weight: 700; color: #397b79; letter-spacing: .04em; }
+.v4-summary-main { display: flex; justify-content: center; align-items: stretch; gap: 24px; margin: 22px auto 10px; flex-wrap: wrap; }
+.v4-summary-score, .v4-summary-mission { background: #fcfaf7; border: 1px solid #e2d6ee; border-radius: 20px; padding: 16px 28px; display: flex; flex-direction: column; justify-content: center; }
+.v4-summary-score strong { font-size: clamp(44px, 5vw, 64px); color: #8950db; font-weight: 700; line-height: 1.1; }
+.v4-summary-score span { font-size: 17px; color: #4f3b66; }
+.v4-summary-mission h2 { font-size: 17px; margin: 0 0 6px; color: #4f3b66; }
+.v4-summary-mission strong { font-size: clamp(22px, 2.2vw, 30px); color: #5b2fa6; }
+.v4-summary-parts { list-style: none; padding: 0; margin: 6px auto; display: flex; gap: 10px 24px; justify-content: center; flex-wrap: wrap; font-size: 16px; color: #4f3b66; }
+.v4-summary-parts li { display: flex; gap: 8px; }
+.v4-summary-advice { max-width: 720px; margin: 10px auto; }
+.v4-summary .pilot-summary-actions { justify-content: center; }
+
+@media (max-width: 700px) {
+  .v4-options { gap: 10px; }
+  .v4-option { min-width: 0; min-height: 58px; font-size: 17px !important; }
+  .v4-options-positions .v4-option { min-width: 0; }
+  .v4-ab-reveal { grid-template-columns: 1fr; }
+  .v4-lesson .v4-feedback { min-height: 56px; }
+  .v4-tap-pad { height: 100px; }
+  .v4-cell { width: 46px; height: 46px; font-size: 16px !important; }
+  .v4-pattern { gap: 6px 10px; flex-wrap: wrap; max-width: 260px; }
+  .v4-pattern-group { gap: 3px; padding: 4px; }
+  .v4-summary-main { gap: 12px; }
+  .v4-rhythm-actions { flex-wrap: nowrap; gap: 8px; }
+  .v4-rhythm-actions button { flex: 1 1 0; min-width: 0; font-size: 16px !important; padding: 8px 10px; }
+}
+
+.v4-lesson .pilot-feedback.conclusion { color: #33204a; }
+/* Tap steps: the start button and the tap field side by side on wide screens, picture a little lower. */
+@media (min-width: 900px) {
+  .v4-tap .v4-controls, .v4-rhythm .v4-controls { flex-direction: row; justify-content: center; align-items: center; gap: 24px; }
+  .v4-tap .v4-controls > .v4-tap-start { order: 0; }
+  .v4-rhythm .v4-controls { flex-wrap: wrap; }
+}
+.v4-tap .production-art:has(> .lesson-svg) { height: clamp(200px, 32dvh, 400px); }
+.v4-graph:has(> .lesson-svg[aria-label^="А:"]) { height: clamp(160px, 26dvh, 300px); }
+
+/* Choice steps: the picture gives room to the answers and the reserved feedback line. */
+.v4-choice .production-art:has(> .lesson-svg) { height: clamp(180px, 30dvh, 380px); }
+.v4-choice .v4-controls { gap: 8px; }
+.v4-feedback-row { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.v4-feedback-row .pilot-feedback { flex: 1 1 420px; margin: 4px 0 !important; }
+.v4-feedback-row .v4-aid { min-height: 48px; font-size: 16px; padding: 8px 16px; }
+@media (max-width: 700px) { .v4-feedback-row { flex-direction: column; gap: 6px; } .v4-feedback-row .pilot-feedback { flex: none; width: 100%; } }
+
+/* Creative mission (compose, voicing): places for the learner's notes, the keys that fill them, tools. */
+.v4-compose .production-art:has(> .lesson-svg),
+.v4-voicing .production-art:has(> .lesson-svg) { height: clamp(170px, 28dvh, 340px); }
+.v4-compose .v4-controls { gap: 10px; }
+.v4-slots, .v4-keys, .v4-compose-tools { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; width: 100%; }
+.v4-slot { min-width: 96px; min-height: 56px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 16px; border-radius: 14px; border: 2px dashed #b9a3d3; background: #fffdfa; color: #24123e; font-weight: 700; font-size: 19px; }
+.v4-slot small { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #efe4fd; color: #5b2fa6; font-size: 13px; font-weight: 800; }
+.v4-slot.is-current { border-style: solid; border-color: #8950db; background: #f3ebfd; box-shadow: 0 0 0 3px #e2d2f8; }
+.v4-key { min-width: 78px; min-height: 64px; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 6px 12px; border-radius: 10px 10px 16px 16px; border: 1px solid #cdbfd9; border-bottom-width: 5px; background: linear-gradient(#fffefb, #f4efe8); color: #24123e; font-weight: 700; font-size: 19px; box-shadow: 0 4px 10px rgba(73, 46, 104, .10); }
+.v4-key small { font-size: 12px; font-weight: 600; color: #6f6378; }
+.v4-key:not(:disabled):hover { border-color: #8950db; }
+.v4-key:not(:disabled):active { transform: translateY(2px); border-bottom-width: 3px; }
+.v4-lesson .v4-key:disabled { opacity: .55; }
+.v4-compose-tools button { min-height: 48px; }
+@media (max-width: 700px) {
+  .v4-slots, .v4-keys, .v4-compose-tools { gap: 8px; }
+  .v4-slot { min-width: 84px; min-height: 52px; font-size: 17px; }
+  .v4-key { min-width: 0; flex: 1 1 0; min-height: 58px; font-size: 17px; padding: 6px 4px; }
+  .v4-keys { flex-wrap: nowrap; }
+  .v4-compose-tools button { flex: 1 1 140px; font-size: 16px !important; }
+}
+
+/* Notation labels stay readable when a wide picture is scaled down. */
+.v4-lesson .interval-bracket text { font-size: 23px; }
+.v4-lesson .key-label { font-size: 16px; }
+
+/* Dictation (record, order): transport row, the piano of eight white keys, places. */
+.v4-record .production-art:has(> .lesson-svg),
+.v4-order .production-art:has(> .lesson-svg) { height: clamp(170px, 27dvh, 330px); }
+.v4-record .v4-controls, .v4-order .v4-controls { gap: 8px; }
+.v4-transport { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.v4-transport button { min-height: 48px; }
+.v4-toggle[aria-pressed="true"] { background: #efe4fd; border-color: #8950db; color: #3c2160; }
+.v4-ask { margin: 2px 0 0; font-weight: 700; color: #3a2352; font-size: 18px; }
+.v4-slot.is-given { border-style: solid; border-color: #d8cbe4; background: #f6f2ee; color: #4f3b66; }
+.v4-slot.is-right { border-style: solid; border-color: #397b79; background: #e7f0eb; }
+.v4-slot.is-wrong { border-style: solid; border-color: #b95146; background: #f8e6e2; }
+.v4-piano { display: flex; justify-content: center; padding: 8px 10px 10px; background: linear-gradient(#2c2236, #1d1626); border-radius: 14px; box-shadow: 0 8px 20px rgba(45, 28, 66, .18); }
+.v4-piano-cell { position: relative; display: flex; }
+.v4-piano-key { width: clamp(52px, 6vw, 76px); min-height: 0 !important; height: clamp(84px, 11dvh, 118px); display: flex; align-items: flex-end; justify-content: center; padding: 0 0 10px; border-radius: 0 0 9px 9px; border: 1px solid #cbbfae; background: linear-gradient(#fffefb, #f1ebe1); color: #3a2352; font-weight: 700; font-size: 16px !important; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, .05); }
+.v4-piano-key:not(:disabled):hover { background: linear-gradient(#fbf6ff, #efe4fd); }
+.v4-piano-key:not(:disabled):active, .v4-piano-key.is-sounding { background: linear-gradient(#efe4fd, #dcc8fa); }
+.v4-lesson .v4-piano-key:disabled { opacity: 1; color: #8a7d97; }
+.v4-piano-black { position: absolute; right: calc(clamp(52px, 6vw, 76px) * -0.29); top: 0; width: calc(clamp(52px, 6vw, 76px) * 0.58); height: 60%; background: linear-gradient(#3a3040, #120d17); border-radius: 0 0 6px 6px; z-index: 1; pointer-events: none; }
+@media (max-width: 700px) {
+  .v4-piano { padding: 6px; width: 100%; }
+  .v4-piano-cell { flex: 1 1 0; }
+  .v4-piano-key { width: 100%; height: 88px; font-size: 13px !important; padding-bottom: 8px; }
+  .v4-piano-black { right: -29%; width: 58%; }
+  .v4-transport button { flex: 1 1 140px; font-size: 16px !important; }
+}
+.v4-record-row { display: flex; gap: 12px 28px; justify-content: center; align-items: center; flex-wrap: wrap; width: 100%; }
+.v4-record-row .v4-slots, .v4-record-row .v4-compose-tools { width: auto; }
+.v4-record .production-art:has(> .lesson-svg) { height: clamp(150px, 25dvh, 320px); }
+.v4-record .v4-slot { min-height: 50px; min-width: 80px; }
+.v4-piano-key { height: clamp(76px, 9.5dvh, 108px); }
+@media (max-width: 700px) {
+  /* The notebook uses its own narrow layout: let it take the full width. */
+  .v4-record .production-art:has(> .lesson-svg), .v4-order .production-art:has(> .lesson-svg) { height: auto; }
+  .v4-record .production-art > .lesson-svg, .v4-order .production-art > .lesson-svg { width: 100%; height: auto; max-height: 58dvh; }
+  .v4-record-row { gap: 8px; }
+  .v4-record-row .v4-compose-tools { width: 100%; }
+}

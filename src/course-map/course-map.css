@@ -9,3 +9,94 @@ dialog.island-dialog{--text:#3c245b;--surface:#faf5ff;--muted:#705687;--accent:#
 @media(prefers-reduced-motion:reduce){.course-map-main,.music-island,.island-art-float,dialog.island-dialog{animation:none}.island-art{transition:none}.music-island:hover .island-art{scale:1}}
 html[data-reduced-motion] .course-map-main,html[data-reduced-motion] .music-island,html[data-reduced-motion] .island-art-float,html[data-reduced-motion] dialog.island-dialog{animation:none}html[data-reduced-motion] .music-island:hover .island-art{scale:1}
 .island-dialog .lesson-node .route-status{color:#73508d}.island-dialog .lesson-node .mission-label{color:#73508d}
+
+/* Course identity (7.12.2026): continue card, course number and skill, scene art for course 6. */
+.islands-header { flex-wrap: nowrap; }
+.continue-card {
+  margin-left: auto; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 18px;
+  max-width: 560px; padding: 10px 10px 10px 20px; border-radius: 22px;
+  background: linear-gradient(120deg, #fffdf9f2, #f7f0fff0); border: 1px solid #ffffff;
+  box-shadow: 0 10px 30px #4a2c7a17, inset 4px 0 0 var(--course-main);
+}
+.continue-copy { min-width: 0; }
+.continue-eyebrow { display: block; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--course-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.continue-card h2 { margin: 2px 0 0; font-size: 19px; line-height: 1.2; color: #24163b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.continue-card p { display: none; }
+.continue-progress { display: none; }
+.continue-action { grid-row: 1 / 3; grid-column: 2; min-height: 48px; padding: 0 20px; border-radius: 16px; font-weight: 700; color: #fff; background: var(--course-main); box-shadow: 0 4px 0 color-mix(in srgb, var(--course-main) 70%, #000); }
+.continue-action:hover { filter: brightness(1.06); }
+.continue-action:focus-visible { outline: 3px solid #24163b; outline-offset: 3px; }
+.islands-account { margin-left: 0; }
+
+.island-course-number { display: block; font-size: 11px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; color: var(--course-accent); opacity: .9; }
+.island-current .island-course-number { color: #f2e6ff; }
+.island-course-skill { display: block; margin: 2px 0 4px; font-size: 13px; line-height: 1.3; font-weight: 500; color: var(--course-ink, #4f3f66); }
+.island-current .island-course-skill { color: #f2e6ff; }
+
+.music-island.island-scene .island-art { width: auto; height: 100%; margin: -16% auto 0; filter: drop-shadow(0 18px 24px #4a2c7a2e) saturate(1.08) contrast(1.04); }
+
+@media (max-width: 1100px) {
+  .continue-card { max-width: 420px; }
+}
+@media (max-width: 899px) {
+  .islands-header { flex-wrap: wrap; height: auto; padding: 14px 0 8px; row-gap: 12px; }
+  .continue-card { order: 3; flex: 1 1 100%; max-width: none; margin-left: 0; }
+  .islands-account { margin-left: auto; }
+}
+@media (max-width: 599px) {
+  .continue-card { padding: 10px 10px 10px 16px; column-gap: 12px; }
+  .continue-card h2 { font-size: 17px; }
+  .continue-action { padding: 0 14px; }
+  .island-course-skill { display: none; }
+}
+
+/* Course route heading: identity line and one continue action. */
+.course-route-heading .route-identity { min-width: 0; }
+.course-route-heading .route-identity > span { color: var(--course-main); font-weight: 750; letter-spacing: .08em; text-transform: uppercase; font-size: 12px; }
+.route-skill { margin: 2px 0 0; font-size: 14px; color: #5b4778; }
+.route-continue {
+  display: grid; text-align: left; gap: 1px; min-height: 52px; padding: 8px 18px; border-radius: 16px; margin-left: auto;
+  color: #fff; background: var(--course-main); box-shadow: 0 4px 0 color-mix(in srgb, var(--course-main) 70%, #000), 0 10px 24px #4a2c7a1f;
+}
+.route-continue small { font-size: 12px; opacity: .9; }
+.route-continue strong { font-size: 16px; white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.route-continue:focus-visible { outline: 3px solid #24163b; outline-offset: 3px; }
+.course-route-heading .route-total { margin-left: 0; }
+@media (max-width: 760px) {
+  .route-skill { font-size: 13px; }
+  .route-continue { order: 5; flex: 1 1 100%; margin-left: 0; }
+  .route-continue strong { max-width: none; }
+}
+
+/* Lesson medallions: porcelain plaque, lacquer rim, real notation in ink. */
+.lesson-medallion { width: 100%; height: 100%; overflow: visible; }
+.lesson-medallion .m-staff line, .lesson-medallion .ledger { stroke: #4F3F66; stroke-width: 1.1; }
+.lesson-medallion .stem, .lesson-medallion .barline { stroke: #24163B; stroke-width: 1.5; }
+.lesson-medallion .head { fill: none; stroke: #24163B; stroke-width: 1.6; }
+.lesson-medallion .head.filled { fill: #24163B; }
+.lesson-medallion .clef path { stroke: #24163B; } .lesson-medallion .clef circle { fill: #24163B; }
+.lesson-medallion .accidental path { stroke: #24163B; }
+.lesson-medallion .rest { fill: #24163B; }
+.lesson-medallion .interval-bracket path { stroke: var(--m-accent); stroke-width: 2; }
+.lesson-medallion .interval-bracket text, .lesson-medallion .m-degree, .lesson-medallion .m-function { fill: var(--m-accent); font: 700 13px Montserrat, system-ui, sans-serif; }
+.lesson-medallion .m-time { fill: #24163B; font: 800 16px Montserrat, system-ui, sans-serif; }
+.lesson-medallion .m-accidental-note { fill: var(--m-accent); font: 700 13px serif; }
+.lesson-medallion .m-accent-line, .lesson-medallion .m-contour, .lesson-medallion .m-slur, .lesson-medallion .m-check { fill: none; stroke: var(--m-accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.lesson-medallion .m-contour { stroke-dasharray: 3 4; }
+.lesson-medallion .m-beat { stroke: var(--m-accent); stroke-width: 3; stroke-linecap: round; }
+.lesson-medallion .m-bar-short, .lesson-medallion .m-bar-long { fill: var(--m-accent); opacity: .75; }
+.lesson-medallion .m-changed .head, .lesson-medallion .m-strong .head { fill: var(--m-accent); stroke: var(--m-accent); }
+.lesson-medallion .m-second-voice .head { fill: #7C6A96; stroke: #7C6A96; } .lesson-medallion .m-second-voice .stem { stroke: #7C6A96; }
+.lesson-medallion .m-home { fill: none; stroke: var(--m-accent); stroke-width: 2; stroke-linejoin: round; }
+.lesson-medallion .m-bass-ring { fill: none; stroke: var(--m-accent); stroke-width: 2; }
+.lesson-medallion .m-flag { fill: none; stroke: #24163B; stroke-width: 1.6; stroke-linecap: round; }
+.lesson-medallion .m-slot { fill: color-mix(in srgb, var(--m-accent) 12%, transparent); stroke: var(--m-accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.lesson-medallion .m-pencil { fill: #B08AF7; } .lesson-medallion .m-pencil-tip { fill: #E9D3B4; }
+.lesson-object:hover .lesson-medallion, .lesson-object:focus-visible .lesson-medallion { transform: translateY(-3px); transition: transform .2s; }
+@media (prefers-reduced-motion: reduce) { .lesson-object:hover .lesson-medallion { transform: none; } }
+.route-total { white-space: nowrap; }
+.lesson-medallion .m-alter path { stroke: var(--m-accent); }
+.lesson-medallion .m-caret { fill: none; stroke: var(--m-accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lesson-medallion .m-one-line { stroke: #4F3F66; stroke-width: 1.2; }
+.lesson-medallion .m-beam { stroke: #24163B; stroke-width: 4; }
+.lesson-medallion .m-dot { fill: #24163B; }

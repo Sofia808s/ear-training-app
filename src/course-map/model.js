@@ -4,7 +4,7 @@ import {localDay,dayNumber} from '../personal/calendar.js';
 export const ISLAND_ART=['headphones','violin','guitar','trumpet','synth'];
 export function courseMapState(catalog,data){
  const available=availableLessons(catalog.lessons,catalog.levels),overall=selectHomeState({...catalog,data});
- const courses=catalog.levels.flatMap(level=>{const lessons=available.filter(l=>l.level===level.number);if(!lessons.length)return [];const state=selectHomeState({...catalog,lessons,data});const art=ISLAND_ART[level.number-1]||ISLAND_ART[0];return [{...level,art,temporaryArt:!ISLAND_ART[level.number-1],completed:state.completed,total:state.total,current:overall.current?.lesson.level===level.number,recommended:state.current?.lesson.id,resuming:state.kind==='resume',done:state.completed===state.total}];});
+ const courses=catalog.levels.flatMap(level=>{const lessons=available.filter(l=>l.level===level.number);if(!lessons.length)return [];const state=selectHomeState({...catalog,lessons,data});const art=ISLAND_ART[level.number-1]||'scene';return [{...level,art,temporaryArt:false,completed:state.completed,total:state.total,current:overall.current?.lesson.level===level.number,recommended:state.current?.lesson.id,resuming:state.kind==='resume',done:state.completed===state.total}];});
  return {courses,current:overall.current?.lesson.id,total:overall.total,completed:overall.completed};
 }
 export function festivalVisible(now=new Date()){const day=localDay(now);return day<=SEASON_END&&dayNumber(day)>=dayNumber(SEASON_START)-14;}

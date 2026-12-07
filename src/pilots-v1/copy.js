@@ -76,13 +76,20 @@ const answerOf = r => r.answer ?? r.first?.answer;
 const chosenLabel = (t, index) => t.choiceLabels?.[Number(index)] || 'Варіант ' + String.fromCharCode(65 + Number(index || 0));
 
 function tapMessage(r) {
-  if (r.correct) return 'Пульс залишився рівним.';
-  const d = r.details;
-  if (d?.taps?.length >= 3 && d.expected?.length >= 2) {
-    const T = d.expected[1] - d.expected[0];
-    if (d.medianIOI < 0.9 * T) return 'Натискання поступово прискорювались. Пригадай темп вступних ударів.';
-    if (d.medianIOI > 1.1 * T) return 'Натискання поступово сповільнювались. Подумки продовжуй вступні удари.';
+  const d = r.details || {};
+  // Feedback priority from the V4 tap contract: no taps → counts → tempo/evenness.
+  if (d.verdict === 'none' || !d.taps?.length) return 'Не було натискань. Почни після чотирьох вступних ударів.';
+  if (d.verdict === 'count') {
+    const parts = [];
+    if (d.missed) parts.push('Пропущено ударів: ' + d.missed + '.');
+    if (d.extras) parts.push('Зайвих натискань: ' + d.extras + '.');
+    return parts.join(' ') + ' Натискай один раз на кожну долю.';
   }
+  if (d.verdict === 'slow') return 'Натискання поступово сповільнювались. Подумки продовжуй вступні удари.';
+  if (d.verdict === 'fast') return 'Натискання поступово прискорювались. Пригадай темп вступних ударів.';
+  if (d.verdict === 'uneven') return 'Усі долі на місці, але проміжки між натисканнями нерівні. Тримай однаковий крок.';
+  if (d.verdict === 'pass-unsteady') return 'Усі долі зараховано. Проміжки трохи коливались — спробуй ще рівніше.';
+  if (r.correct) return 'Пульс залишився рівним.';
   return 'Спробуй чотири рівні натискання. Перше — одразу після вступу.';
 }
 

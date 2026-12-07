@@ -6,6 +6,7 @@ import inversions from './data/chord-inversions.js';
 import dictation from './data/melodic-dictation.js';
 import {validateScore} from '../core/score.js';
 import {STORIES} from './art/index.js';
+import {scoreTaps} from '../core/tap-scoring.js';
 export const PACKAGES={'feel-pulse':pulse,thirds,tonic,'chord-inversions':inversions,'melodic-dictation':dictation};
 export const PILOT_IDS=Object.keys(PACKAGES);
 export const KEYS=[60,62,64,65,67,69,71,72];
@@ -57,4 +58,5 @@ export function validState(s,id){try{
  }catch{return false;}}
 export function submitFirst(record,{correct,assisted=false,details={}}){return {...record,first:record?.first??{correct:correct&&!assisted,assisted,...details},correct,resolved:true};}
 export function tapScore({bpm=80,count=4,silent=false,phrase=false,pattern=null,visual=true,reference=true,countIn=4,timeoutBeats=null}){const T=60/bpm,events=Array.from({length:countIn},(_,i)=>({at:i*T,duration:.1,notes:[72],velocity:76/127}));if(pattern){pattern.forEach((on,i)=>{if(on)events.push({at:(countIn+i/2)*T,duration:.2*T,notes:[60],velocity:76/127});});}else if(phrase){const source=clip('feel-pulse','rhythm');for(let i=0;i<2;i++)events.push(...source.events.map(e=>({...e,at:e.at+(countIn+i*4)*T})));}else if(!silent)for(let i=0;i<count;i++)events.push({at:(countIn+i)*T,duration:.1,notes:[72],velocity:76/127});return {score:score(events,(timeoutBeats??(countIn+(pattern?4:count)+.5))*T),T,countIn,count:pattern?4:count,expected:Array.from({length:pattern?4:count},(_,i)=>countIn*T+i*T),visual};}
-export function assessTaps(taps,expected,T,{silent=false}={}){const used=new Set(),matched=[];for(const tap of taps){let best=-1,dist=Infinity;expected.forEach((e,i)=>{if(!used.has(i)&&Math.abs(tap-e)<dist){dist=Math.abs(tap-e);best=i;}});if(dist<=.2*T){used.add(best);matched.push({tap,expected:expected[best]});}}const extras=taps.length-matched.length,missed=expected.length-matched.length,ioi=taps.slice(1).map((x,i)=>x-taps[i]),sorted=[...ioi].sort((a,b)=>a-b),median=sorted.length?(sorted[Math.floor((sorted.length-1)/2)]+sorted[Math.ceil((sorted.length-1)/2)])/2:0;const good=silent?taps.length===expected.length&&Math.abs(taps[0]-expected[0])<=.25*T&&median>=.85*T&&median<=1.15*T&&ioi.every(x=>Math.abs(x-T)<=.25*T)&&Math.abs(taps.at(-1)-expected.at(-1))<=.35*T:matched.length>=.75*expected.length&&extras<=1&&taps.length>=expected.length-1;return {good,taps,expected,matched,extras,missed,medianIOI:median};}
+/** Tap attempts use the shared V4 one-to-one algorithm (src/core/tap-scoring.js) in every mode. */
+export function assessTaps(taps,expected,T){return scoreTaps(taps,expected,T);}

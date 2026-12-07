@@ -208,3 +208,15 @@
 @media (prefers-reduced-motion: reduce) { .summary-medal { animation: none; } }
 html[data-reduced-motion] .summary-medal { animation: none; }
 @media (max-width: 700px) { .summary-extras { grid-template-columns: 1fr; } }
+
+/* V4 §1 layout budget: the lesson fills the dynamic viewport; help sits in a
+   fixed action rail at the bottom instead of floating after the content, so
+   its position does not jump between tasks and it stays reachable at 320 px
+   and 200 % zoom. Scoped to the production pilots (pitch-direction untouched). */
+.production-pilot .pilot-exercise>.pilot-support{position:fixed;left:0;right:0;bottom:0;z-index:5;margin:0;max-width:none;padding:6px 16px max(8px,env(safe-area-inset-bottom));border-top:1px solid #e7dfeb;background:rgba(250,248,244,.96);display:flex;justify-content:center}
+.production-pilot>.pilot-body:has(.pilot-support){padding-bottom:72px}
+.production-pilot>.pilot-error:empty{display:none}
+/* Pause stays reachable while a long task scrolls (320 px, 200 % zoom). */
+.production-pilot>.pilot-toolbar{position:sticky;top:0;z-index:5;background:#faf8f4}
+/* Two graphic references side by side on phones so the task fits 375×812 without scrolling. */
+@media(max-width:700px){.production-pilot .production-references{flex-wrap:nowrap;gap:10px}.production-pilot .production-references button{flex:1 1 0;min-width:0;font-size:16px;padding:8px}.production-pilot .production-references svg{width:100%;height:72px}}

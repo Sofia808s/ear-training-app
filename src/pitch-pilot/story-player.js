@@ -1,6 +1,7 @@
 import {createTimelineTransport} from '../audio/transport.js';
 import {storyPartAt,makePilotStory,STORY_DURATIONS} from './material.js';
 import {storyScene,storyText} from './story-scene.js';
+import {patchHTML} from '../core/dom-patch.js';
 const clamp=n=>Math.max(0,Math.min(1,n));
 export function trajectory(notes,{events=[],time=Infinity,reveal=true,neutral=false,motion=true,soundEnabled=true,focusPair=null,compact=false}={}){
  const xs=notes.map((_,i)=>70+i*660/Math.max(1,notes.length-1)),ys=notes.map(n=>190-(n-62)*(compact?9:12));
@@ -26,7 +27,7 @@ export function mountStory({root,engine,kind,saved,onSave,onDone,onError=()=>{},
   const title=renderText(p,f.elapsed),detail=p.detail||'';if(title!==lastTitle){root.querySelector('[data-story-text]').innerHTML=title;lastTitle=title;}if(detail!==lastDetail){root.querySelector('[data-story-detail]').textContent=detail;lastDetail=detail;}
   const stage=root.querySelector('.pilot-story-stage');stage.setAttribute('data-composition',p.layout);stage.style?.setProperty('--scene-age',String(Math.min(1,(f.elapsed-p.start)/.6)));
   const image=root.querySelector('.pilot-editorial');image.hidden=!p.image;if(p.image)image.querySelector('img').src=`/art/pitch-pilot/${p.image}.webp`;
-  stage.classList.toggle('has-editorial',Boolean(p.image));graph.innerHTML=renderScene(p,f.elapsed,{motion,sounding:Boolean(f.active?.length)});
+  stage.classList.toggle('has-editorial',Boolean(p.image));patchHTML(graph,renderScene(p,f.elapsed,{motion,sounding:Boolean(f.active?.length)}));
   const slider=root.querySelector('[data-story="seek"]');if(document.activeElement!==slider)slider.value=String(f.elapsed);const timeText=`${Math.floor(f.elapsed)} / ${story.score.duration} с`;if(root.querySelector('[data-time]').textContent!==timeText){root.querySelector('[data-time]').textContent=timeText;slider.setAttribute('aria-valuetext',`${Math.floor(f.elapsed)} із ${story.score.duration} секунд`);}update(transport?.snapshot(),false);
  }
  function tryDone(){if(dead||doneSent||!ready||!canAdvance())return;doneSent=true;queueMicrotask(()=>{if(!dead&&canAdvance())onDone();else doneSent=false;});}

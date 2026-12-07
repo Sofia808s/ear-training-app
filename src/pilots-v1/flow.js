@@ -27,7 +27,10 @@ export function listeningStrip({active = false, label = ''} = {}) {
 }
 
 /** Joins labelled parts into one score and remembers where every part sits on the audio clock. */
-export function sequence(parts, gap = 0.7) {
+/** Silence between compared fragments (V4 §2: A → 0.8 s → B). */
+export const AB_GAP = 0.8;
+
+export function sequence(parts, gap = AB_GAP) {
   let at = 0;
   const events = [], marks = [];
   for (const part of parts) {
@@ -47,10 +50,10 @@ export function markAt(marks, time) {
 
 /** One automatic preview for a candidate task; listening to it is never an answer. */
 export function previewOf(task) {
-  if (task.preview) return sequence(task.preview, task.previewGap ?? 0.7);
+  if (task.preview) return sequence(task.preview, Math.max(AB_GAP, task.previewGap ?? AB_GAP));
   const parts = task.skipOriginal ? [] : [{label: task.contextLabel || UI.phrase, score: task.score}];
   task.candidates.forEach((c, i) => parts.push({label: (task.partLabels?.[i]) || UI.variant + ' ' + letter(i), score: c}));
-  return sequence(parts, task.previewGap ?? 0.7);
+  return sequence(parts, Math.max(AB_GAP, task.previewGap ?? AB_GAP));
 }
 
 export function choiceLabels(task) {
@@ -78,7 +81,7 @@ export function helpText(id, phase) {
 /** A short voluntary example that never reveals the current target. */
 export function helpExample(id, {phase, task} = {}) {
   if (id === 'feel-pulse') return clip('feel-pulse', 'steady');
-  if (id === 'thirds') return sequence([{label: UI.minorThird, score: line([60, 63])}, {label: UI.majorThird, score: line([60, 64])}], 0.6).score;
+  if (id === 'thirds') return sequence([{label: UI.minorThird, score: line([60, 63])}, {label: UI.majorThird, score: line([60, 64])}], AB_GAP).score;
   if (id === 'tonic') {
     // Another key than the current task (A major is never generated), ending on its tonic.
     const root = task?.root === 69 ? 67 : 69;
@@ -86,7 +89,7 @@ export function helpExample(id, {phase, task} = {}) {
   }
   if (id === 'chord-inversions') {
     const parts = [0, 1, 2].map(kind => ({label: '', score: line(inversionNotes(62, kind), {bpm: 60, spacing: 1.1, duration: 0.9})}));
-    return sequence(parts, 0.6).score;
+    return sequence(parts, AB_GAP).score;
   }
   if (id === 'melodic-dictation') return line([67, 65, 64, 65], {bpm: 72, duration: 0.8});
   return null;
@@ -94,9 +97,12 @@ export function helpExample(id, {phase, task} = {}) {
 
 /** Tempo tendency for a failed pulse attempt, from the median inter-onset interval. */
 export function tempoTendency(details) {
-  if (!details?.taps || details.taps.length < 3 || details.expected?.length < 2) return '';
+  if (!details?.taps || details.taps.length < 3) return '';
+  if (details.tempo) return details.tempo === 'slow' ? 'slower' : 'faster';
+  // Attempts saved before the V4 scorer carry only the median interval.
+  if (details.expected?.length < 2) return '';
   const T = details.expected[1] - details.expected[0];
-  if (details.medianIOI < 0.9 * T) return 'faster';
-  if (details.medianIOI > 1.1 * T) return 'slower';
+  if (details.medianIOI < 0.88 * T) return 'faster';
+  if (details.medianIOI > 1.12 * T) return 'slower';
   return '';
 }

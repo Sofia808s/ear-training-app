@@ -16,6 +16,7 @@ import { rhythmScore } from './generators.js';
 import { compareTimedPatternTaps } from '../core/rhythm-pattern.js';
 import { pulseOffsets,beatMilliseconds,eventTime,acceptTap } from '../core/rhythm.js';
 import { loadProgress,saveResult } from '../core/progress.js';
+import {PLAYBACK_TEXT} from '../core/playback-status.js';
 
 export function createCourseLesson({host,live,engine,store,lesson,panels,onExit,onRule,onState}){
  let state,tasks,dead=false,busy=false,performing=false,ticket=0,timeline=null,taps=[],notice='',summaryResult=null;
@@ -39,7 +40,7 @@ export function createCourseLesson({host,live,engine,store,lesson,panels,onExit,
   if(notice){const node=document.createElement('p');node.className='error';node.setAttribute('role','status');node.textContent=notice;host.append(node);}
   save();if(focus){host.focus({preventScroll:true});window.scrollTo(0,0);}
  }
- function stop(redraw=true){ticket++;engine.stop();clearScene(host);timeline=null;performing=false;if(busy){busy=false;state.pending=true;notice='Прослуховування перервано. Можна почати цю дію знову.';if(redraw)render();}}
+ function stop(redraw=true){ticket++;engine.stop();clearScene(host);timeline=null;performing=false;if(busy){busy=false;state.pending=true;notice=PLAYBACK_TEXT.interrupted;if(redraw)render();}}
  async function play(score,{example=null,created=false,audition=false}={}){
   if(experiencing()&&!audition)return playExperience();if(teaching()&&!audition)return playTeaching();if(busy&&!audition)return;const current=++ticket,index=state.cursor,t=task(),s=record();notice='';
   if(!audition){busy=true;state.pending=true;live.textContent='';render();}

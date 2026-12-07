@@ -3,6 +3,7 @@ import { frequency } from './music.js';
 import { outputClock, performanceAt } from './audio-timing.js';
 import { RHYTHM } from './rhythm.js';
 import { patternSequence } from './rhythm-pattern.js';
+import { audioStatus, playbackLog } from './playback-status.js';
 
 // The known linear envelope also provides a precise fallback for browsers without
 // cancelAndHoldAtTime. Its value is evaluated BEFORE replacing automation.
@@ -21,7 +22,8 @@ class LessonAudio{
  setVolume(value){if(!Number.isFinite(value)||value<.05||value>.8)throw Error('Invalid volume');this.config={...this.config,volume:value};if(this.output){const g=this.output.gain,now=this.context.currentTime;if(g.setTargetAtTime)g.setTargetAtTime(value,now,.03);else g.setValueAtTime(value,now);}}
  async prepare(){if(!this.context||this.context.state==='closed'){const C=globalThis.AudioContext||globalThis.webkitAudioContext;if(!C)throw Error('Цей браузер не підтримує звук уроку.');this.context=new C({latencyHint:'interactive'});this.liveBus=null;this.liveOutput=null;this.output=this.context.createGain();this.output.gain.value=this.config.volume;this.output.connect(this.context.destination);const owned=this.context;owned.addEventListener?.('statechange',()=>{if(owned===this.context&&owned.state!=='running')this.stop();});}if(['suspended','interrupted'].includes(this.context.state))await this.context.resume();if(this.context.state!=='running')throw Error('Звук призупинено. Натисни «Послухати» ще раз.');return this.context;}
  stop(){
-  this.version++;cancelAnimationFrame(this.frame);const ctx=this.context;
+  if(playbackLog.enabled)playbackLog.record({kind:'stopped',token:this.version,visualT:performance.now()});
+  this.version++;cancelAnimationFrame(this.frame);audioStatus.emit('idle');const ctx=this.context;
   if(ctx)for(const node of this.nodes){
    const now=ctx.currentTime,gain=node.gain.gain;this.stopUntil=Math.max(this.stopUntil||0,now+this.config.stopTailSeconds);
    try{
@@ -81,19 +83,25 @@ class LessonAudio{
  playLoop(score,onFrame=()=>{}){return this.playScore({...score,loop:true},onFrame);}
  async playScore(score,onFrame=()=>{},onSchedule=()=>{},{leadSeconds=RHYTHM.startLeadSeconds}={}){
   if(!Number.isFinite(leadSeconds)||leadSeconds<.005||leadSeconds>1)throw Error('Некоректна затримка запуску.');
-  validateScore(score);this.stop();const version=this.version,ctx=await this.prepare();if(version!==this.version)return false;const provider=await this.prepareInstrument(ctx,score.events.flatMap(e=>e.notes.map(midi=>({midi,velocity:e.velocity??Math.sqrt(e.gain??1)*.72,click:e.kind==='click'}))));if(version!==this.version)return false;
+  validateScore(score);this.stop();const version=this.version;audioStatus.emit('preparing');let ctx,provider;
+  try{ctx=await this.prepare();if(version!==this.version)return false;provider=await this.prepareInstrument(ctx,score.events.flatMap(e=>e.notes.map(midi=>({midi,velocity:e.velocity??Math.sqrt(e.gain??1)*.72,click:e.kind==='click'}))));}
+  catch(error){if(version===this.version)audioStatus.emit('idle');throw error;}
+  if(version!==this.version)return false;
   const start=Math.max(ctx.currentTime+leadSeconds,(this.stopUntil||0)+.003),clock=outputClock(ctx),startTime=performanceAt(clock,start),end=performanceAt(clock,start+score.duration);
   const scheduleCycle=cycle=>scheduleScore(ctx,this.output,score,{provider,start,cycle,onVoice:node=>{this.nodes.add(node);node.osc.onended=()=>{this.nodes.delete(node);node.osc.disconnect();node.gain.disconnect();};}});
   let scheduled=score.loop?3:1;try{for(let i=0;i<scheduled;i++)scheduleCycle(i);}catch(error){this.stop();throw error;}
-  this.busy=true;onSchedule({startPerformanceTime:startTime,endPerformanceTime:end});
+  this.busy=true;audioStatus.emit('playing');onSchedule({startPerformanceTime:startTime,endPerformanceTime:end});
+  if(playbackLog.enabled&&!score.loop)score.events.forEach((e,i)=>playbackLog.record({kind:'scheduled',token:version,eventId:i,scheduledT:startTime+e.at*1000}));
+  let frames=0;const shown=new Set();
   return new Promise(resolve=>{this.resolve=resolve;let previous=performance.now();const tick=()=>{
    if(version!==this.version)return;if(ctx.state!=='running'){this.stop();return;}
    const now=performance.now(),totalElapsed=(now-startTime)/1000,gap=now-previous;previous=now;
    if(score.loop&&gap>1000){this.stop();return;}
    if(score.loop){const need=Math.floor(Math.max(0,totalElapsed)/score.duration)+3;try{while(scheduled<need)scheduleCycle(scheduled++);}catch{this.stop();return;}}
    const elapsed=score.loop&&totalElapsed>=0?totalElapsed%score.duration:totalElapsed,active=score.events.flatMap((e,i)=>elapsed>=e.at&&elapsed<e.at+e.duration?[i]:[]);
+   frames++;if(playbackLog.enabled&&!score.loop)for(const i of active)if(!shown.has(i)){shown.add(i);playbackLog.record({kind:'shown',token:version,eventId:i,visualT:now,frame:frames});}
    onFrame({now,active,index:active[0]??-1,gap,elapsed,cycle:Math.max(0,Math.floor(totalElapsed/score.duration))});if(version!==this.version)return;
-   if(!score.loop&&now>=end){this.resolve=null;this.busy=false;onFrame({now,active:[],index:-1,gap:0,elapsed:score.duration});resolve(true);return;}this.frame=requestAnimationFrame(tick);
+   if(!score.loop&&now>=end){this.resolve=null;this.busy=false;audioStatus.emit('idle');onFrame({now,active:[],index:-1,gap:0,elapsed:score.duration});resolve(true);return;}this.frame=requestAnimationFrame(tick);
   };tick();});
  }
  async play(midis,onPosition=()=>{},onStarted=()=>{},{leadSeconds}={}){

@@ -1,0 +1,44 @@
+/* Design tokens (mirrors src/design/tokens.js). Loaded globally. */
+:root {
+  --ds-lavender: #F7F2FF;
+  --ds-ivory: #FCFAF7;
+  --ds-mist: #E9D9FF;
+  --ds-primary: #8950DB;
+  --ds-primary-strong: #7440C4;
+  --ds-secondary: #B08AF7;
+  --ds-ink: #24163B;
+  --ds-ink-soft: #4F3F66;
+  --ds-line: #E3D5F3;
+  --ds-surface: #FFFDF9;
+  --ds-radius-card: 22px;
+  --ds-radius-control: 14px;
+  --ds-shadow-card: 0 10px 30px rgba(74, 44, 122, .09);
+  --ds-shadow-lift: 0 16px 38px rgba(74, 44, 122, .15);
+  --ds-font-title: 'Montserrat', system-ui, sans-serif;
+  --ds-font-text: 'Nunito', system-ui, sans-serif;
+  --ds-course-1: #8950DB; --ds-course-1-accent: #C9973A;
+  --ds-course-2: #3F6FD8; --ds-course-2-accent: #2E9A9A;
+  --ds-course-3: #D9624E; --ds-course-3-accent: #D45C93;
+  --ds-course-4: #B9852B; --ds-course-4-accent: #9A6A1E;
+  --ds-course-5: #4E58C9; --ds-course-5-accent: #7C4FCF;
+  --ds-course-6: #1F8F6E; --ds-course-6-accent: #2A9AA8;
+}
+
+/* Spaces hosted inside «Відкриття» (studio, knowledge library, music stories):
+   one heading (the Explore one), light materials, the shared keyboard colours. */
+.hosted-space .laboratory-screen > .eyebrow, .hosted-space .laboratory-screen > h1,
+.hosted-space .laboratory-screen > h1 + p, .hosted-space .music-story > .eyebrow { display: none; }
+.hosted-space .music-story > h2 { font-family: var(--ds-font-title); color: var(--ds-ink); }
+.hosted-space .lab-tabs button { border-radius: 999px; background: var(--ds-surface); color: var(--ds-ink); border-color: var(--ds-line); min-height: 48px; }
+.hosted-space .lab-tabs [aria-pressed=true] { background: var(--ds-primary); border-color: var(--ds-primary); color: #fff; opacity: 1; }
+.hosted-space .lab-tabs button:disabled { opacity: 1; }
+.hosted-space .piano-key { border-color: #CDBFE4; }
+.hosted-space .piano-key.white-key { background: linear-gradient(#FFFEFA, #F1EADF); color: var(--ds-ink); }
+.hosted-space .piano-key.black-key { background: linear-gradient(#3A3048, #1D1626); color: #F4EEFB; border-color: #1D1626; }
+.hosted-space .piano-key.sounding { background: linear-gradient(#EADBFF, #C9A7F7); color: var(--ds-ink); box-shadow: inset 0 -8px 0 #8950DB; }
+.hosted-space .piano-key.black-key.sounding { background: linear-gradient(#9A72D8, #5D38A0); color: #fff; }
+.hosted-space .piano-key.selected { box-shadow: inset 0 -7px 0 #B08AF7; }
+.hosted-space select, .hosted-space input[type=search], .hosted-space input[type=text] { background: var(--ds-surface); color: var(--ds-ink); border: 1px solid var(--ds-line); border-radius: 12px; min-height: 44px; }
+.hosted-space .knowledge-entry, .hosted-space .story-card { color: var(--ds-ink); }
+.hosted-space .search-field input[type=search] { border: 0; background: transparent; min-height: 40px; box-shadow: none; }
+.interface-preferences > h2 { font-size: clamp(1.15rem, 2.4vw, 1.4rem); margin-bottom: .6rem; }

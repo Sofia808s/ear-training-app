@@ -66,7 +66,7 @@ export const IDENTITY = Object.freeze({
 
 /** SVG id prefixes used by the scenes → identity. Unknown prefixes get the neutral room. */
 const PREFIX = {lp: 'pulse', pulse: 'pulse', lt: 'thirds', thirds: 'thirds', ln: 'tonic', tonic: 'tonic',
-  li: 'inversions', inv: 'inversions', inversions: 'inversions', ld: 'dictation', dict: 'dictation', dictation: 'dictation', fx: 'festival'};
+  li: 'inversions', inv: 'inversions', inversions: 'inversions', ld: 'dictation', dict: 'dictation', dictation: 'dictation', fx: 'festival', em: 'tonic', eg: 'thirds', et: 'pulse', ex: 'dictation'};
 export const identityOf = prefix => IDENTITY[PREFIX[prefix] || 'neutral'];
 export const identityName = prefix => PREFIX[prefix] || 'neutral';
 

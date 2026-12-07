@@ -12,6 +12,7 @@ import {createExploreStore} from '../explore/state.js';
 import {TRANSFORMS, QUESTIONS} from '../explore/transform.js';
 import {motifScore} from '../explore/games.js';
 import {engrave} from '../lesson-art/engraver.js';
+import {exploreVignette} from '../design/vignettes.js';
 import {statistics} from '../personal/statistics.js';
 import {categorySkill} from '../personal/taxonomy.js';
 import ExploreGames from './ExploreGames.jsx';
@@ -69,7 +70,7 @@ function ExploreHub({go}) {
     <div className="explore-entries">
       {['music', 'games', 'trainer', 'experiments'].map(key =>
         <button key={key} className={`explore-entry entry-${key}`} onClick={() => go(key)}>
-          <span className="entry-mark" aria-hidden="true">{ENTRY_ICON[key]}</span>
+          <span className="entry-art" aria-hidden="true" dangerouslySetInnerHTML={{__html: exploreVignette(key)}}/>
           <strong>{t(`explore.entries.${key}.title`)}</strong>
           <span>{t(`explore.entries.${key}.text`)}</span>
         </button>)}

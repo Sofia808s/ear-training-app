@@ -165,3 +165,17 @@
 .subentry span { color: #5d4d70; font-size: 15px; }
 .subentry:hover { border-color: #c9adef; }
 .explore-subtitle { font-family: 'Montserrat', system-ui, sans-serif; font-size: 20px; margin: 18px 0 8px; }
+
+/* Explore entries with illustrated vignettes (design system). */
+.explore-entry { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; padding: 0 0 22px; overflow: hidden; gap: 0; }
+.explore-entry .entry-art { display: block; aspect-ratio: 560 / 240; margin-bottom: 16px; background: #efe5fd; }
+.explore-entry .entry-art svg { display: block; width: 100%; height: 100%; }
+.explore-entry strong, .explore-entry span:last-child { padding: 0 22px; }
+@media (max-width: 700px) {
+  .explore-entry { grid-template-columns: 1fr; padding: 0 0 18px; }
+  .explore-entry strong { font-size: 21px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .explore-entry .entry-art svg { transition: transform .4s ease; }
+  .explore-entry:hover .entry-art svg { transform: scale(1.02); }
+}

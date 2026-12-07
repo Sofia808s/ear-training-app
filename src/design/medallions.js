@@ -222,8 +222,7 @@ Object.assign(BY_LESSON, {
  * @param {string} id unique id for gradients
  * @param {{main:string, accent:string}} colors course colours
  */
-export function lessonMedallion(family, id, colors) {
-  const lessonId = String(id).replace(/^lesson-/, '');
+export function lessonMedallion(family, id, colors, lessonId = String(id).replace(/^lesson-/, '')) {
   const draw = BY_LESSON[lessonId] || DRAW[family] || DRAW.melody;
   return `<svg class="lesson-medallion" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
     ${plate(id, colors)}

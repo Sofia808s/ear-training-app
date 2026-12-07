@@ -187,3 +187,24 @@
   .production-pilot .production-keyboard { gap: 2px; padding-inline: 0; }
   .production-pilot .production-keyboard button { min-width: 0; font-size: 13px; padding: 4px 0; }
 }
+
+/* Summary additions: medallion reward, takeaways, the lesson's piece. */
+.summary-extras { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 18px 28px; align-items: start; margin: 22px 0 8px; text-align: left; }
+.summary-reward { display: flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 22px; background: linear-gradient(140deg, #FFFDF9, #F3EAFF); border: 1px solid #E3D5F3; }
+.summary-medal { width: 96px; height: 96px; flex: none; animation: medal-arrive .7s cubic-bezier(.2, .9, .3, 1.2) both; }
+.summary-reward p { margin: 0; display: grid; gap: 4px; }
+.summary-reward strong { font-size: 17px; color: #24163B; }
+.summary-reward span { font-size: 14px; color: #4F3F66; }
+.summary-takeaways h2 { font-size: 18px; margin: 0 0 8px; color: #24163B; }
+.summary-takeaways ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.summary-takeaways li { font-size: 15px; line-height: 1.45; color: #36264f; }
+.summary-piece { grid-column: 1 / -1; display: grid; gap: 2px; padding: 14px 20px; border-radius: 18px; text-decoration: none; color: #24163B; background: #FCFAF7; border: 1px solid #E3D5F3; box-shadow: inset 4px 0 0 #8950DB; min-height: 44px; }
+.summary-piece small { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8950DB; }
+.summary-piece strong { font-size: 18px; }
+.summary-piece span { font-size: 14px; color: #4F3F66; }
+.summary-piece:hover { background: #F7F2FF; }
+.summary-piece:focus-visible { outline: 3px solid #24163B; outline-offset: 3px; }
+@keyframes medal-arrive { from { transform: scale(.6) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .summary-medal { animation: none; } }
+html[data-reduced-motion] .summary-medal { animation: none; }
+@media (max-width: 700px) { .summary-extras { grid-template-columns: 1fr; } }

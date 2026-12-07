@@ -1,0 +1,21 @@
+/* Light shell: the warm ivory/lavender theme for every screen outside lessons.
+   Loaded globally (not with a lazy screen) so that direct links get it too.
+   Lessons keep their own styling and are never re-themed here (pitch-direction is accepted as is). */
+html[data-light-shell] {
+  color-scheme: light;
+  --bg: #fcfaf7; --surface: #fffdf9; --text: #2a1c3d; --muted: #5d4d70;
+  --accent: #8950db; --lav: #7a5aa8; --warm: #a8641f; --line: #e3d5f3;
+  --journey: #8950db; --rhythm: #b3562f; --melody: #7a4fc4; --harmony: #2f7d8a;
+}
+html[data-light-shell] body { background: radial-gradient(ellipse at 75% 0%, #f3eaff 0%, transparent 55%), #fcfaf7; color: #2a1c3d; }
+html[data-light-shell] .brand { color: #2a1c3d; }
+html[data-light-shell] .app-header nav button { color: #5d4d70; }
+html[data-light-shell] .app-header nav button:hover { background: #f3ebfc; }
+html[data-light-shell] .app-header nav [aria-current=page] { background: #efe4fb; color: #5a2fa6; }
+html[data-light-shell] .primary { background: #8950db; color: #fff; }
+html[data-light-shell] .primary:hover:not(:disabled) { background: #7a43c9; }
+html[data-light-shell] .secondary { border-color: #cdb8e6; color: #3e2a57; background: #fffdf9; }
+html[data-light-shell] :focus-visible { outline-color: #8950db; }
+@media (max-width: 760px) {
+  html[data-light-shell] .app-header nav { background: #fffdf9f5; border-top-color: #e3d5f3; }
+}

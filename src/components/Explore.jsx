@@ -13,6 +13,7 @@ import {engrave} from '../lesson-art/engraver.js';
 import {statistics} from '../personal/statistics.js';
 import {categorySkill} from '../personal/taxonomy.js';
 import ExploreGames from './ExploreGames.jsx';
+import {OneTimeHint} from './Settings.jsx';
 import '../explore/explore.css';
 
 const KEYS = [60, 62, 64, 65, 67, 69, 71, 72];
@@ -32,7 +33,7 @@ export default function Explore({section, navigate, services, store, catalog}) {
   else if (area === 'games' || area === 'game') body = <ExploreGames game={area === 'game' ? id : null} explore={explore} changed={changed} services={services} go={go}/>;
   else if (area === 'trainer') body = <TrainerSpace store={store} catalog={catalog} navigate={navigate}/>;
   else if (area === 'experiments') body = <ExperimentsSpace explore={explore} changed={changed} services={services} navigate={navigate}/>;
-  else body = <ExploreHub go={go}/>;
+  else body = <ExploreHub go={go} navigate={navigate}/>;
 
   return <section className="explore" data-area={area || 'hub'}>
     {area && <button className="quiet explore-back" onClick={() => go(area === 'piece' ? 'music' : area === 'game' ? 'games' : '')}>← {area === 'piece' ? t('explore.entries.music.title') : area === 'game' ? t('explore.entries.games.title') : t('explore.back')}</button>}
@@ -40,13 +41,14 @@ export default function Explore({section, navigate, services, store, catalog}) {
   </section>;
 }
 
-function ExploreHub({go}) {
+function ExploreHub({go, navigate}) {
   return <>
     <header className="explore-head">
       <span className="eyebrow">{t('explore.eyebrow')}</span>
       <h1>{t('explore.title')}</h1>
       <p>{t('explore.intro')}</p>
     </header>
+    <OneTimeHint id="explore-intro">{t('explore.hint')}</OneTimeHint>
     <div className="explore-entries">
       {['music', 'games', 'trainer', 'experiments'].map(key =>
         <button key={key} className={`explore-entry entry-${key}`} onClick={() => go(key)}>
@@ -55,6 +57,11 @@ function ExploreHub({go}) {
           <span>{t(`explore.entries.${key}.text`)}</span>
         </button>)}
     </div>
+    <nav className="explore-more" aria-label={t('explore.more.label')}>
+      <span>{t('explore.more.label')}:</span>
+      <button className="quiet" onClick={() => navigate('play')}>{t('explore.more.play')}</button>
+      <button className="quiet" onClick={() => navigate('world')}>{t('explore.more.world')}</button>
+    </nav>
   </>;
 }
 

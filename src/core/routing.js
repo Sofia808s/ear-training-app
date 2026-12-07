@@ -1,2 +1,2 @@
-export function parseRoute(hash){const [name,id]=(hash||'').replace(/^#/,'').split('/');return ['home','course','knowledge','lesson','practice','lab','profile','onboarding','play','events','world','explore','festival'].includes(name)?{name,id:id&&decodeURIComponent(id)}:{name:'home'};}
+export function parseRoute(hash){const [name,id]=(hash||'').replace(/^#/,'').split('/');return ['home','course','knowledge','lesson','practice','lab','profile','onboarding','play','events','world','explore','festival','settings'].includes(name)?{name,id:id&&decodeURIComponent(id)}:{name:'home'};}
 export function routeHash(name,id){return (['lesson','practice','profile','world','course','explore'].includes(name)&&id)?`#${name}/${encodeURIComponent(id)}`:`#${name}`;}

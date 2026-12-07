@@ -127,12 +127,6 @@
 @media (prefers-reduced-motion: reduce) { .explore * { transition: none !important; animation: none !important; } }
 [data-reduced-motion] .explore * { transition: none !important; animation: none !important; }
 
-/* Light shell for Explore (the rest of the legacy shell is still dark; see Block 7). */
-html[data-light-shell] { color-scheme: light; --bg: #fcfaf7; --surface: #fffdf9; --text: #2a1c3d; --muted: #5d4d70; --accent: #8950db; --lav: #7a5aa8; --warm: #b07a3a; --line: #e3d5f3; }
-html[data-light-shell] body { background: radial-gradient(ellipse at 75% 0%, #f3eaff 0%, transparent 55%), #fcfaf7; color: #2a1c3d; }
-html[data-light-shell] .app-header nav button { color: #5d4d70; }
-html[data-light-shell] .app-header nav [aria-current=page], html[data-light-shell] .app-header nav [data-route=explore] { background: #efe4fb; color: #5a2fa6; }
-html[data-light-shell] .brand { color: #2a1c3d; }
 .explore .explore-head { display: block; height: auto; border: 0; }
 .explore .primary { background: #8950db; color: #fff; border-radius: 14px; font-size: 17px; min-height: 52px; padding: 12px 24px; box-shadow: 0 6px 16px rgba(137, 80, 219, .25); }
 .explore .primary:disabled { background: #cdb8e6; box-shadow: none; }
@@ -146,10 +140,8 @@ html[data-light-shell] .brand { color: #2a1c3d; }
 .piece-page > *, .explore > * { min-width: 0; }
 /* Six navigation entries on phones (Explore added next to the legacy spaces until Block 7). */
 @media (max-width: 760px) {
-  .app-header nav { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+  .app-header nav { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; }
   .app-header nav button { font-size: 11px !important; padding-inline: 2px !important; }
-  html[data-light-shell] .app-header nav { background: #fffdf9f5; border-top-color: #e3d5f3; }
-  html[data-light-shell] .app-header nav button { color: #5d4d70; }
 }
 
 /* Festival */
@@ -162,3 +154,13 @@ html[data-light-shell] .brand { color: #2a1c3d; }
 .festival-chapters p { margin: 2px 0; }
 .chapter-number { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #fff3d6; border: 1px solid #e3c27a; font-weight: 700; color: #7a5410; }
 @media (max-width: 700px) { .festival-chapters li { grid-template-columns: 40px 1fr; } .festival-chapters li > :last-child { grid-column: 2; justify-self: start; } }
+
+/* Settings and one-time hints */
+.settings-group { border: 1px solid #eadff5; }
+.settings-group legend { font-family: 'Montserrat', system-ui, sans-serif; font-weight: 700; font-size: 18px; padding: 0 6px; color: #24173a; }
+.settings-range { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 17px; min-height: 44px; margin-bottom: 10px; }
+.settings-range input { width: min(320px, 100%); accent-color: #8950db; }
+.one-time-hint { display: flex; align-items: center; gap: 12px; justify-content: space-between; background: #f7f2ff; border: 1px solid #ddc9f5; border-radius: 16px; padding: 10px 10px 10px 18px; margin: 0 0 18px; color: #3e2f52; }
+.one-time-hint button { min-width: 44px; min-height: 44px; font-size: 22px; }
+.explore-more { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin-top: 22px; color: #5b4a70; }
+.explore-more button { min-height: 44px; }

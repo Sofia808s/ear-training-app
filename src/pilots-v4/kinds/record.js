@@ -134,7 +134,8 @@ export default {
     return dictationPicture({
       target: step.target, notes: l.notes, given: step.given ?? [0], beats: beatsOf(step),
       active: checked || !api.heard('melody') ? -1 : l.slot, frame, checked, spans,
-      barAfter: step.barAfter ?? -1, caption: step.caption ?? ''
+      barAfter: step.barAfter ?? -1, caption: step.caption ?? '',
+      direction: checked ? null : step.direction ?? null
     });
   },
 

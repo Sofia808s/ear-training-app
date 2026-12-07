@@ -1,5 +1,7 @@
 import {validState,PILOT_IDS} from '../pilots-v1/material.js';
 import {validPilot} from '../pitch-pilot/material.js';
+import {SCENARIOS as V4_SCENARIOS} from '../pilots-v4/scenarios/index.js';
+import {validState as validV4State} from '../pilots-v4/state.js';
 import { atlas } from '../pedagogy/atlas.js';
 import { pedagogyForLesson } from '../pedagogy/plans.js';
 import { courseLevels, curriculum } from '../course/curriculum.js';
@@ -26,6 +28,8 @@ for(const definition of curriculum.filter(item=>item.ready&&!item.existing)){
  lessons.push({...definition,description:definition.goal,ruleIds:[definition.rule.id],stages,validateCheckpoint:validCourseCheckpoint,create:createCourseLesson});
 }
 for(const lesson of lessons)if(PILOT_IDS.includes(lesson.id)){const previous=lesson.validateCheckpoint;lesson.validateCheckpoint=(snapshot,definition)=>validState(snapshot,lesson.id)||previous(snapshot,definition);}
+// Lessons of the shared V4/V5 engine resume their own checkpoints (version 7); older attempts stay valid for their old controller.
+for(const lesson of lessons)if(V4_SCENARIOS[lesson.id]){const previous=lesson.validateCheckpoint;lesson.validateCheckpoint=(snapshot,definition)=>validV4State(snapshot,V4_SCENARIOS[lesson.id])||previous(snapshot,definition);}
 for(const lesson of lessons){lesson.pedagogy=pedagogyForLesson(lesson);if(rules[lesson.ruleIds[0]])rules[lesson.ruleIds[0]].conceptIds=lesson.pedagogy.concepts;}
 for(const l of lessons){const rule=rules[l.ruleIds[0]];if(/0[–-]\d/.test(rule.text)){const c=atlas[l.pedagogy.concepts[0]];rule.text=c.definition+' '+c.structure[0];}}
 const priorConceptsByRule=Object.fromEntries(lessons.flatMap(l=>l.ruleIds.map(id=>[id,l.pedagogy.concepts])));for(const l of lessons)l.pedagogy.priorConceptsByRule=priorConceptsByRule;

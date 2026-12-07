@@ -37,7 +37,8 @@ export function resultOf(scenario, s) {
 
 export function summaryView(scenario, r, {lesson, xp, nextLesson, error}) {
   const ratio = r.total ? r.correct / r.total : 0;
-  const strong = ratio >= 0.8;
+  const creative = !r.total;
+  const strong = creative || ratio >= 0.8;
   const advice = scenario.advice?.(r) ?? '';
   const mission = scenario.missionGraded
     ? `<section class="v4-summary-mission"><h2>Музична місія</h2><strong>${esc(scenario.missionText ? scenario.missionText(r) : `${r.missionCorrect} із ${r.missionTotal}`)}</strong></section>`
@@ -48,11 +49,12 @@ export function summaryView(scenario, r, {lesson, xp, nextLesson, error}) {
   return `<section class="pilot-summary v4-summary">
     <div class="v4-summary-top">${completionArt()}<span class="summary-completed">Урок завершено</span><h1>${esc(lesson.title)}</h1></div>
     <div class="v4-summary-main">
-      <section class="v4-summary-score"><strong>${r.correct} із ${r.total}</strong><span>Самостійно, з першої спроби</span></section>
+      ${creative ? `<section class="v4-summary-score"><strong>Творчий урок</strong><span>${esc(scenario.creativeNote || 'Без балів за смак: важливо створити й послухати')}</span></section>` : `<section class="v4-summary-score"><strong>${r.correct} із ${r.total}</strong><span>Самостійно, з першої спроби</span></section>`}
       ${mission}
     </div>
     ${parts ? `<ul class="v4-summary-parts">${parts}</ul>` : ''}
     ${advice ? `<p class="v4-summary-advice">${esc(advice)}</p>` : ''}
+    ${scenario.piece ? `<p class="v4-summary-piece"><span>Музика зблизька</span> ${esc(scenario.piece.title)}${scenario.piece.by ? ' · ' + esc(scenario.piece.by) : ''}</p>` : ''}
     <p class="pilot-xp">+${xp} XP <small>за це проходження</small></p>
     <div class="pilot-summary-actions">${strong ? nextButton + practice : practice + nextButton}<button class="quiet" data-prod="exit">До курсу</button></div>
     ${error ? '<button data-prod="save-result">Спробувати зберегти ще</button>' : ''}

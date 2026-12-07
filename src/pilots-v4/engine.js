@@ -165,7 +165,7 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
         if (s.heard.includes(heardKey)) s.replays++;
         else s.heard.push(heardKey);
       }
-      if (tap) onDone?.(scoreTaps(stamps, tap.targets, tap.T));
+      if (tap) onDone?.((tap.scorer || scoreTaps)(stamps, tap.targets, tap.T));
       else onDone?.();
       save();
       if (!preview) render();
@@ -221,6 +221,8 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
 
   function stage(phase) {
     stop();
+    // A phase without steps (a creative lesson has no independent practice) is skipped.
+    while (['lab', 'guided', 'independent', 'mission'].includes(phase) && !scenario.steps(phase, s.plan).length) phase = PHASES[PHASES.indexOf(phase) + 1];
     s.phase = phase;
     s.index = 0;
     s.transition = true;

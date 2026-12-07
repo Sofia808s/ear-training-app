@@ -14,7 +14,7 @@ export default function LessonHost({ lesson, services, panels, onExit, onRule, o
   const host=useRef(null);
   const checkpoint=services.store.lesson(lesson.id).checkpoint;
   // V4 runtime (blocks C–E): new attempts and v7 checkpoints; a v5/v6 attempt is offered to continue in the old runtime.
-  const v4=useRef(V4_IDS.includes(lesson.id)&&(!checkpoint||isV4Checkpoint(checkpoint)||isProductionCheckpoint(checkpoint))).current;
+  const v4=useRef(V4_IDS.includes(lesson.id)&&(!checkpoint||isV4Checkpoint(checkpoint)||isProductionCheckpoint(checkpoint)||!PILOT_IDS.includes(lesson.id))).current;
   const production=useRef(!v4&&PILOT_IDS.includes(lesson.id)&&(!checkpoint||isProductionCheckpoint(checkpoint))).current||v4;
   const pilot=useRef(lesson.id==='pitch-direction'&&(!checkpoint||checkpoint.version===4)).current;
   useLayoutEffect(()=>{

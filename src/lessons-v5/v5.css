@@ -1,0 +1,79 @@
+/* V5 lessons: picture text and the controls of the new kinds. */
+.v5-picture { width: 100%; }
+.v5-picture svg { width: 100%; height: auto; display: block; }
+.v5-title { font: 800 26px Montserrat, sans-serif; fill: #24123e; }
+.v5-subtitle { font: 600 17px Nunito, sans-serif; fill: #4f3b66; }
+.v5-caption { font: 700 19px Nunito, sans-serif; fill: #4a2f72; }
+.v5-beat { font: 800 17px Nunito, sans-serif; fill: #6a5a7e; }
+.v5-ribbon-label { font: 800 18px Nunito, sans-serif; fill: #fff; }
+.v5-mark { font-weight: 900; }
+.v5-mark.right { fill: #2f6967; }
+.v5-mark.wrong { fill: #b2473f; }
+.v5-staff .note.is-sounding .head { stroke: #8950db; }
+.v5-staff .note.is-sounding .head.filled { fill: #8950db; }
+.v5-staff .note.is-sounding .stem, .v5-staff .note.is-sounding .flag, .v5-staff .note.is-sounding .beam { stroke: #8950db; fill: #8950db; }
+.v5-staff .note.is-wrong .head { stroke: #b2473f; }
+.v5-staff .note.is-wrong .head.filled { fill: #b2473f; }
+.v5-staff .note.is-focus .head { stroke: #8950db; stroke-width: 3; }
+.v5-staff .note.is-dim { opacity: .35; }
+@media (prefers-reduced-motion: no-preference) { .v5-staff .note .head { transition: fill .12s ease, stroke .12s ease; } }
+
+/* Rhythm cells */
+.v5-cells-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(38px, 1fr)); gap: 8px; width: min(760px, 100%); margin: 0 auto; }
+.v5-cell { min-height: 56px; border-radius: 12px; border: 2px solid #cbbfd8; background: #fffdf8; color: #4f3b66; font-weight: 800; position: relative; }
+.v5-cell.is-beat { border-color: #8a7aa0; border-width: 3px; }
+.v5-cell span { position: absolute; left: 6px; top: 3px; font-size: 13px; }
+.v5-cell.is-on { background: #b08af7; border-color: #8950db; color: #fff; }
+.v5-cell.is-right { box-shadow: inset 0 -5px 0 #397b79; }
+.v5-cell.is-wrong { box-shadow: inset 0 -5px 0 #b2473f; }
+.v5-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.v5-actions button { min-height: 48px; }
+.v5-more { color: #6a5a7e; }
+@media (max-width: 560px) { .v5-cells-row { gap: 6px; } .v5-cell { min-height: 48px; } .v5-actions { gap: 8px; } }
+.v4-source.is-selected { border-color: #8950db; background: #f1e8fc; }
+
+/* Lesson pictures keep the task, feedback and follow-up buttons above the action rail. */
+.v4-lesson .v4-graph:has(.v5-picture) { height: auto !important; min-height: 0; }
+.v4-lesson .v4-graph .v5-picture svg { max-height: clamp(170px, 32dvh, 360px); }
+@media (max-height: 760px) { .v4-lesson .v4-graph .v5-picture svg { max-height: clamp(150px, 28dvh, 300px); } }
+.v5-mini-label { font: 800 24px Montserrat, sans-serif; fill: #4a2f72; }
+.v5-syllable { font: 800 17px Nunito, sans-serif; fill: #6a5a7e; }
+.v5-syllable.is-on { fill: #fff; }
+.v5-tap-caption { font: 800 15px Nunito, sans-serif; fill: #6b5a7a; letter-spacing: .05em; text-transform: uppercase; }
+/* Rhythm echo: board, buttons and the tap field fit above the rail at 1440×900 and 375×812. */
+.v4-lesson .v4-echo .v4-tap-pad { height: clamp(72px, 9dvh, 92px); }
+.v4-lesson .v4-echo .v4-graph .v5-picture svg { max-height: clamp(140px, 25dvh, 250px); }
+@media (max-width: 700px) { .v4-lesson .v4-graph .v5-picture svg { max-height: clamp(140px, 30dvh, 300px); } }
+.v5-accent { font: 900 22px Nunito, sans-serif; fill: #4a2f72; }
+
+/* Once feedback appears, the picture yields room so the explanation stays above the rail. */
+.v4-lesson .v4-step:has(.v4-feedback .pilot-feedback) .v4-graph .v5-picture svg { max-height: clamp(150px, 26dvh, 300px); }
+.v4-lesson .v4-echo:has(.v4-feedback .pilot-feedback) .v4-graph .v5-picture svg { max-height: clamp(130px, 21dvh, 220px); }
+@media (max-width: 700px) {
+  .v4-lesson .v4-step:has(.v4-feedback .pilot-feedback) .v4-graph .v5-picture svg { max-height: clamp(120px, 21dvh, 200px); }
+  .v4-lesson .v4-options-positions .v4-option small { font-size: 11px; line-height: 1.1; }
+  .v4-lesson .v4-echo .v4-tap-pad { height: 68px; }
+}
+@media (max-width: 700px) { .v4-lesson .v4-echo .v5-actions { flex-wrap: nowrap; } .v4-lesson .v4-echo .v5-actions button { flex: 1 1 0; min-width: 0; padding-inline: 10px; } }
+/* Sketchbook note cards */
+.v5-note-cards { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.v5-note-card { min-width: 58px; min-height: 56px; border-radius: 12px; border: 2px solid #cbbfd8; background: #fffdf8; color: #3b2754; display: grid; place-items: center; padding: 4px 8px; }
+.v5-note-card strong { font: 800 17px Nunito, sans-serif; }
+.v5-note-card small { font-size: 13px; color: #6a5a7e; }
+.v5-note-card.is-selected, .v5-actions .is-selected { border-color: #8950db; background: #f1e8fc; box-shadow: 0 0 0 3px #e2d2fb; }
+@media (max-width: 560px) { .v5-note-card { min-width: 48px; min-height: 48px; } .v5-note-cards { gap: 6px; } }
+
+/* Dictation notebook (record kind, 1.9 and the 5.6 pilot): the notebook yields room to the keys and transport. */
+.v4-lesson.production-pilot .v4-record .production-art:has(> .lesson-svg),
+.v4-lesson .v4-record .production-art:has(> .lesson-svg) { height: clamp(150px, 24dvh, 300px); }
+@media (max-width: 700px) {
+  .v4-lesson.production-pilot .v4-record .production-art:has(> .lesson-svg),
+  .v4-lesson .v4-record .production-art:has(> .lesson-svg) { height: auto; }
+  .v4-lesson .v4-record .production-art > .lesson-svg { max-height: 30dvh; }
+}
+@media (max-width: 700px) {
+  .v4-lesson .v4-record .production-art > .lesson-svg { max-height: 26dvh; }
+  .v4-lesson .v4-sketch .v5-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
+  .v4-lesson .v4-sketch .v5-actions button { min-height: 44px; padding: 4px 6px; font-size: 15px; }
+  .v4-lesson .v4-sketch .v4-sources button { min-height: 44px; }
+}

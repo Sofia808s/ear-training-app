@@ -55,7 +55,7 @@ export default {
     const l = api.local;
     api.play(run.score, {
       name: 'tap',
-      tap: {targets: run.targets, T: run.T, countIn: run.countIn},
+      tap: {targets: run.targets, T: run.T, countIn: run.countIn, scorer: run.scorer},
       onDone(result) {
         l.attempts = (l.attempts ?? 0) + 1;
         l.last = {...result, T: run.T, targets: run.targets};

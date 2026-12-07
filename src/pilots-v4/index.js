@@ -10,19 +10,23 @@ import {createLessonEngine} from './engine.js';
 import {SCENARIOS} from './scenarios/index.js';
 import {VERSION} from './state.js';
 import {createProductionPilot} from '../pilots-v1/controller.js';
-import {isProductionCheckpoint} from '../pilots-v1/material.js';
+import {isProductionCheckpoint, PILOT_IDS} from '../pilots-v1/material.js';
 import './v4.css';
+import '../lessons-v5/v5.css';
 
 export const V4_IDS = Object.keys(SCENARIOS);
 export const isV4Checkpoint = c => c?.version === VERSION;
 
 export function createV4Pilot(args) {
   let inner = null;
+  // An unfinished attempt of the previous runtime is kept: the five pilots had the
+  // pilots-v1 controller, the other lessons their generic controller (lesson.create).
+  const pilot = PILOT_IDS.includes(args.lesson.id);
   const legacy = {
-    isCheckpoint: isProductionCheckpoint,
+    isCheckpoint: c => (pilot ? isProductionCheckpoint(c) : Boolean(c) && c.version !== VERSION && typeof args.lesson.create === 'function'),
     continue() {
       inner.destroy();
-      inner = createProductionPilot(args);
+      inner = pilot ? createProductionPilot(args) : args.lesson.create(args);
       inner.start();
     }
   };

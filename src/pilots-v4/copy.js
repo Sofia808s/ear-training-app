@@ -10,13 +10,14 @@ export function tapVerdictText(r) {
     // V5: when taps were there but landed between the beats, the main text says so;
     // the counts become a secondary diagnosis and never call every tap «extra».
     const n = r.expected?.length ?? (r.matched?.length ?? 0) + (r.missed ?? 0);
-    const offBeat = r.taps.length >= Math.max(2, n - 1) && r.missed > 0 && r.extras > 0;
-    if (offBeat) return 'Натискання не збіглися з пульсом. Спробуй рівніше.';
+    const offBeat = r.taps.length >= Math.max(2, n - 1) && r.missed > 0 && r.extras > 0 && (r.matched?.length ?? 0) < n / 2;
+    if (offBeat) return r.rhythm ? 'Натискання не збіглися зі звуками ритму. Тримай пульс і спробуй ще раз.' : 'Натискання не збіглися з пульсом. Спробуй рівніше.';
     const parts = [];
-    if (r.missed) parts.push(`Пропущено долей: ${r.missed}.`);
+    if (r.missed) parts.push(`${r.rhythm ? 'Пропущено звуків' : 'Пропущено долей'}: ${r.missed}.`);
     if (r.extras) parts.push(`Зайвих натискань: ${r.extras}.`);
-    return parts.join(' ') + ' Натискай один раз на кожну долю.';
+    return parts.join(' ') + ' ' + (r.rhythm ? 'Натискай один раз на кожен звук, паузи пропускай.' : 'Натискай один раз на кожну долю.');
   }
+  if (r.rhythm && r.verdict === 'pass') return 'Ритм повторено: кожне натискання збіглося зі звуком.';
   if (r.verdict === 'slow') return 'Натискання поступово сповільнювались.';
   if (r.verdict === 'fast') return 'Натискання поступово прискорювались.';
   if (r.verdict === 'uneven') return 'Усі долі на місці, але проміжки між натисканнями нерівні.';
@@ -34,7 +35,7 @@ export function tapProblem(results) {
 /** Secondary numbers under the main tap text (V5: diagnostics stay second). */
 export function tapDiagnosis(r) {
   if (!r || r.verdict !== 'count' || !r.taps?.length) return '';
-  const parts = [`Збіглося долей: ${r.matched?.length ?? 0} із ${r.expected?.length ?? 0}`];
+  const parts = [`${r.rhythm ? 'Збіглося звуків' : 'Збіглося долей'}: ${r.matched?.length ?? 0} із ${r.expected?.length ?? 0}`];
   if (r.missed) parts.push(`пропущено: ${r.missed}`);
   if (r.extras) parts.push(`зайвих: ${r.extras}`);
   return parts.join(' · ');

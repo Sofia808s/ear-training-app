@@ -1,0 +1,291 @@
+/**
+ * Pictures of the 54 lessons (V5 §2): an artistic layer and a teaching layer.
+ *
+ * Artistic layer — the course's own corner of the music room: a lit wall in
+ * the course colour, a desk, paper, an instrument. Each lesson picks its own
+ * composition (`scene`), so lessons of one course do not look alike.
+ *
+ * Teaching layer — real notation engraved from the very events that sound
+ * (lesson-art/engraver.js), brackets between concrete notes, piano keys,
+ * duration ribbons, rhythm cells, contour lines. Highlights follow the audio
+ * frame ({time, active}) only; before an answer the picture never shows it.
+ */
+import {svgFrame} from '../pilots-v1/art/common.js';
+import {wall, desk, paperSheet, pencil} from '../lesson-art/materials.js';
+import {engrave, noteSpan} from '../lesson-art/engraver.js';
+import {keyboard} from '../lesson-art/keyboard.js';
+import {metronome, pendulumAngle} from '../lesson-art/instruments.js';
+import {esc} from '../pilots-v4/html.js';
+import {nameOf} from './music.js';
+
+/** Course colours (curriculum accents) and a deeper ink for each. */
+export const COURSE = {
+  1: {accent: '#bce1d4', ink: '#2f6f5e', glow: '#dff2ea'},
+  2: {accent: '#bfc4f0', ink: '#3f4ea6', glow: '#e4e6fb'},
+  3: {accent: '#e4c292', ink: '#8a5a1c', glow: '#f6e8d2'},
+  4: {accent: '#d7b4cd', ink: '#7d3f6e', glow: '#f2e3ee'},
+  5: {accent: '#a9cce0', ink: '#2b6489', glow: '#e1eef6'},
+  6: {accent: '#d9d49d', ink: '#6e6a1f', glow: '#f2f0dc'}
+};
+
+export const narrow = () => typeof matchMedia === 'function' && matchMedia('(max-width: 700px)').matches;
+const f = n => Math.round(n * 10) / 10;
+
+/** Indices of events sounding at frame time (or listed as active by the engine). */
+export function soundingSet(frame, events) {
+  if (!frame || !(frame.time >= 0) || frame.sounding === false) return new Set();
+  if (frame.active?.length) return new Set(frame.active);
+  return new Set(events.map((e, i) => (frame.time >= e.at && frame.time < e.at + e.duration ? i : -1)).filter(i => i >= 0));
+}
+
+/** Has the event been heard already at frame time (null frame = still picture, all shown)? */
+export const heard = (e, frame) => !frame || !(frame.time >= 0) || frame.time >= e.at - 0.01;
+
+/* ---------------- backdrops ---------------- */
+
+/**
+ * The room. `variant` changes the composition so neighbouring lessons differ:
+ * 'desk' (paper on a desk), 'stand' (a music stand), 'shelf' (instrument on a shelf),
+ * 'window' (morning light), 'table' (top view, creative desk), 'atlas' (open book).
+ */
+function backdrop(p, W, H, course, variant) {
+  const c = COURSE[course] ?? COURSE[1];
+  const floor = variant === 'table' ? H * 0.06 : H * 0.8;
+  let room = `<rect width="${W}" height="${H}" fill="${c.glow}"/>`;
+  room += `<radialGradient id="${p}-cg" cx="${variant === 'window' ? '.2' : '.5'}" cy="0" r="1"><stop offset="0" stop-color="#fffdf7" stop-opacity=".95"/><stop offset=".55" stop-color="${c.accent}" stop-opacity=".35"/><stop offset="1" stop-color="${c.accent}" stop-opacity=".7"/></radialGradient>`;
+  room += `<rect width="${W}" height="${H}" fill="url(#${p}-cg)"/>`;
+  if (variant === 'window') room += `<g opacity=".55"><rect x="${W * 0.06}" y="${H * 0.08}" width="${W * 0.16}" height="${H * 0.5}" rx="10" fill="#fffaf0" stroke="${c.accent}" stroke-width="6"/><path d="M${W * 0.14} ${H * 0.08} V${H * 0.58} M${W * 0.06} ${H * 0.33} H${W * 0.22}" stroke="${c.accent}" stroke-width="5"/></g><path d="M${W * 0.06} ${H * 0.58} L${W * 0.42} ${H} L${W * 0.1} ${H}Z" fill="#fff6dc" opacity=".35"/>`;
+  if (variant === 'shelf') room += `<rect x="0" y="${H * 0.7}" width="${W}" height="16" fill="url(#${p}-walnut)"/><rect x="0" y="${H * 0.7 + 16}" width="${W}" height="8" fill="#3c2414" opacity=".14"/>`;
+  if (variant !== 'table') room += `<rect x="0" y="${floor}" width="${W}" height="${H - floor}" fill="url(#${p}-walnut)" opacity=".9"/><rect x="0" y="${floor}" width="${W}" height="${H - floor}" fill="url(#${p}-grain)"/><rect x="0" y="${floor}" width="${W}" height="5" fill="#fff" opacity=".25"/>`;
+  else room += `<rect x="0" y="0" width="${W}" height="${H}" fill="url(#${p}-grain)" opacity=".35"/>`;
+  return room;
+}
+
+/* ---------------- teaching layers ---------------- */
+
+/**
+ * A staff engraved from score events (q/qd in quarters).
+ * o: {events, meter, fifths, clef, pickup, frame, hide, names, brackets:[{a,b,label,below}],
+ *     marks: {index: 'right'|'wrong'|'focus'}, upTo (show events with index < upTo), labels(i)}
+ */
+function staffLayer(p, box, o) {
+  const evs = o.events.map((e, i) => ({at: e.q, duration: e.qd, value: e.qd, notes: e.notes, name: e.name, i}));
+  const on = soundingSet(o.frame, o.events);
+  const visible = (e, i) => !o.hide && (o.upTo === undefined || i < o.upTo) && (!o.progressive || heard(o.events[i], o.frame));
+  const shown = evs.filter((e, i) => visible(e, i));
+  const space = o.space ?? (narrow() ? 16 : 14);
+  const y = box.y + box.h / 2 - space * 2;
+  const meter = o.meter ?? [4, 4];
+  const barQ = meter[0] * 4 / meter[1];
+  const end = Math.max(...evs.map(e => e.at + e.duration), barQ);
+  const bars = o.bars ?? Math.max(1, Math.ceil(end / barQ - 1e-6));
+  const cls = i => {
+    const idx = shown[i]?.i;
+    const m = o.marks?.[idx];
+    return [on.has(idx) ? 'is-sounding' : '', m ? 'is-' + m : '', o.dim?.includes(idx) ? 'is-dim' : ''].join(' ');
+  };
+  const labels = i => (o.names ? nameOf(shown[i].notes[0]) : o.labels ? o.labels(shown[i].i) ?? '' : '');
+  const list = shown.length ? shown : [{at: 0, duration: barQ, value: barQ, notes: [71], i: -1}];
+  const eng = engrave({events: list, meter, fifths: o.fifths ?? 0, clef: o.clef ?? 'treble', x: box.x, y, width: box.w, space, pickup: o.pickup ?? 0, bars, cls, labels, showRests: shown.length > 0 && !o.progressive, showMeter: o.showMeter ?? true});
+  let svg = eng.svg;
+  if (!shown.length) svg = svg.replace(/<g class="note[^"]*"[^>]*>[\s\S]*?<\/g>/, '');
+  const pos = idx => eng.positions[shown.findIndex(e => e.i === idx)];
+  for (const b of o.brackets ?? []) {
+    const a = pos(b.a), c = pos(b.b);
+    if (a && c) svg += noteSpan(eng.staff, a, c, esc(b.label), {below: b.below, level: b.level ?? 0, cls: b.cls ?? ''});
+  }
+  if (o.line) {
+    // A pencil line through the heads of the heard notes: the melody's contour on the staff.
+    const pts = shown.map(e => pos(e.i)).filter(Boolean).map(q => `${f(q.x)} ${f(q.ys[0])}`);
+    if (pts.length > 1) svg += `<path class="v5-pencil-line" d="M${pts.join(' L')}" fill="none" stroke="${o.lineColor ?? '#7a6a8e'}" stroke-width="${o.lineWidth ?? 3.2}" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${o.lineDash ?? 'none'}" opacity=".8"/>`;
+  }
+  for (const [idx, mark] of Object.entries(o.marks ?? {})) {
+    const q = pos(Number(idx));
+    if (!q || !['right', 'wrong'].includes(mark)) continue;
+    svg += `<text class="v5-mark ${mark}" x="${q.x}" y="${eng.staff.y - space * 2.4}" text-anchor="middle" font-size="${space * 1.6}">${mark === 'right' ? '✓' : '×'}</text>`;
+  }
+  return {svg: `<g class="v5-staff">${svg}</g>`, eng, pos};
+}
+
+/**
+ * Miniature staves side by side (contour candidates, «як у диктанті»).
+ * o: {items: [{label, events, line, marks, caption}], space}
+ */
+function minisLayer(p, area, o, frame) {
+  // Side by side on wide screens; stacked on phones so each staff stays readable.
+  const n = o.items.length, stack = narrow(), gap = stack ? 16 : 40;
+  const w = stack ? area.w : (area.w - gap * (n - 1)) / n;
+  const h = stack ? (area.h - gap * (n - 1)) / n : area.h;
+  let svg = '';
+  o.items.forEach((it, k) => {
+    const x = stack ? area.x : area.x + k * (w + gap);
+    const box = {...area, y: stack ? area.y + k * (h + gap) : area.y, h};
+    const sel = it.state ? ` is-${it.state}` : '';
+    svg += `<g class="v5-mini${sel}"><rect x="${f(x)}" y="${box.y}" width="${f(w)}" height="${box.h}" rx="16" fill="#fffdf8" stroke="${it.state === 'right' ? '#397b79' : it.state === 'wrong' ? '#b2473f' : '#d8cbe6'}" stroke-width="${it.state ? 3.5 : 2}"/>`;
+    svg += `<text x="${f(x + 22)}" y="${box.y + 38}" class="v5-mini-label">${esc(it.label)}</text>`;
+    if (it.caption) svg += `<text x="${f(x + w - 18)}" y="${box.y + 36}" text-anchor="end" class="v5-subtitle">${esc(it.caption)}</text>`;
+    svg += staffLayer(p, {x: x + 18, y: box.y + 34, w: w - 36, h: box.h - 40}, {events: it.events, frame: it.frame ?? null, showMeter: false, line: it.line ?? true, lineColor: '#8950db', marks: it.marks, space: o.space ?? 15, bars: 1, meter: it.meter ?? [it.events.length, 4]}).svg + '</g>';
+  });
+  return svg;
+}
+
+/** Piano keys; `sounding` from the frame, `marked` keys stay lit softly. */
+function keysLayer(p, box, o, events, frame) {
+  const kb = keyboard(p, {x: box.x, y: box.y, width: box.w, height: box.h, low: o.low ?? 60, high: o.high ?? 72, labels: o.labels ?? true});
+  const on = soundingSet(frame, events);
+  const sounding = o.silent ? [] : [...on].flatMap(i => events[i]?.notes ?? []);
+  return `<g filter="url(#${p}-shadow)"><rect x="${box.x - 12}" y="${box.y - 14}" width="${box.w + 24}" height="${box.h + 26}" rx="14" fill="#2a2030"/></g>` + kb.svg({sounding, marked: o.marked ?? [], labelled: o.labelled ?? null});
+}
+
+/** Duration ribbons on a beat grid: [{start, length, label, tone}] in beats. */
+function ribbonsLayer(p, box, o, frame) {
+  const beats = o.beats ?? 4, unit = box.w / beats;
+  let svg = '';
+  for (let b = 0; b <= beats; b++) svg += `<line x1="${f(box.x + b * unit)}" x2="${f(box.x + b * unit)}" y1="${box.y}" y2="${box.y + box.h}" stroke="#bfae9a" stroke-width="${b % (o.group ?? 4) === 0 ? 2.5 : 1.2}" ${o.scale === false ? 'opacity="0"' : ''}/>`;
+  if (o.scale !== false && o.numbers !== false) for (let b = 0; b < beats; b++) svg += `<text x="${f(box.x + b * unit + unit / 2)}" y="${box.y + box.h + 26}" text-anchor="middle" class="v5-beat">${(b % (o.group ?? 4)) + 1}</text>`;
+  const rows = o.ribbons.length, rowH = Math.min(58, box.h / Math.max(1, rows) - 10);
+  o.ribbons.forEach((r, i) => {
+    const y = box.y + (box.h - rows * (rowH + 10)) / 2 + i * (rowH + 10);
+    const T = 60 / (o.bpm ?? 72);
+    let grow = 1;
+    if (frame && frame.time >= 0 && r.at !== undefined) grow = Math.max(0, Math.min(1, (frame.time - r.at) / (r.length * T)));
+    if (frame && frame.time >= 0 && r.at !== undefined && frame.time < r.at) grow = 0;
+    const w = r.length * unit * grow;
+    svg += `<rect x="${f(box.x + r.start * unit + 3)}" y="${f(y)}" width="${f(Math.max(0, w - 6))}" height="${f(rowH)}" rx="${f(rowH / 2)}" fill="${r.tone ?? '#b08af7'}" opacity="${r.dim ? 0.35 : 0.9}"/>`;
+    if (r.label && grow >= 1) svg += `<text x="${f(box.x + r.start * unit + 18)}" y="${f(y + rowH / 2 + 7)}" class="v5-ribbon-label">${esc(r.label)}</text>`;
+  });
+  return `<g class="v5-ribbons">${svg}</g>`;
+}
+
+/** Rhythm cells: pattern of 0/1 (cells per beat `per`), cursor from frame. */
+function cellsLayer(p, box, o, frame) {
+  const n = o.pattern.length, per = o.per ?? 2, gap = 8;
+  const w = (box.w - gap * (n - 1)) / n;
+  const T = 60 / (o.bpm ?? 80);
+  const cursor = frame && frame.time >= 0 && o.cursor !== false ? Math.floor((frame.time - (o.offset ?? 0) * T) / (T / per)) : -1;
+  const cellsSvg = o.pattern.map((raw, i) => {
+    const on = raw && !o.hide;
+    const x = box.x + i * (w + gap), beatStart = i % per === 0;
+    const now = cursor === i;
+    const mark = o.marks?.[i];
+    const strong = o.accents?.includes(i);
+    const fill = on ? (now ? '#8950db' : strong ? '#7a45c9' : '#b08af7') : (now ? '#efe4fd' : '#fffdf8');
+    const bar = o.barEvery && i && i % o.barEvery === 0 ? `<line x1="${f(x - gap / 2)}" x2="${f(x - gap / 2)}" y1="${box.y - 10}" y2="${box.y + box.h + 10}" stroke="#4a2f72" stroke-width="3"/>` : '';
+    const accent = strong && o.showAccents !== false ? `<text x="${f(x + w / 2)}" y="${box.y - 12}" text-anchor="middle" class="v5-accent">&gt;</text>` : '';
+    return bar + accent + `<rect x="${f(x)}" y="${f(strong ? box.y - 4 : o.accents ? box.y + 6 : box.y)}" width="${f(w)}" height="${f(strong ? box.h + 8 : o.accents ? box.h - 12 : box.h)}" rx="12" fill="${fill}" stroke="${mark === 'wrong' ? '#b2473f' : beatStart ? '#8a7aa0' : '#cbbfd8'}" stroke-width="${mark ? 3.5 : beatStart ? 3 : 2}"/>`
+      + (o.syllables?.[i] ? `<text x="${f(x + w / 2)}" y="${f(box.y + box.h / 2 + 7)}" text-anchor="middle" class="v5-syllable${on ? ' is-on' : ''}">${esc(o.syllables[i])}</text>` : '')
+      + (beatStart && o.numbers !== false ? `<text x="${f(x + w / 2)}" y="${box.y + box.h + 28}" text-anchor="middle" class="v5-beat">${i / per % (o.group ?? 4) + 1}</text>` : '');
+  }).join('');
+  // The learner's taps above the cells: a dot where each tap fell (time → cell position).
+  let taps = '';
+  if (o.taps) {
+    const step = T / per, X = t => box.x + (t / step) * (w + gap) + w / 2;
+    taps += `<text x="${box.x}" y="${box.y - 58}" class="v5-tap-caption">${esc(o.tapsLabel ?? 'Твої натискання')}</text>`;
+    for (const t of o.taps.list) {
+      const ok = o.taps.matched?.some(m => Math.abs(m - t) < 1e-6);
+      taps += `<circle cx="${f(X(t))}" cy="${box.y - 38}" r="9" fill="${ok ? '#397b79' : '#b2473f'}" stroke="#fff" stroke-width="2.5"/>`;
+    }
+  }
+  return `<g class="v5-cells">${taps}${cellsSvg}</g>`;
+}
+
+/** Contour: points over time (x by order, y by pitch), line drawn as notes are heard. */
+function contourLayer(p, box, o, events, frame) {
+  const pts = o.points ?? events.map(e => e.notes[0]);
+  const lo = Math.min(...pts) - 2, hi = Math.max(...pts) + 2;
+  const x = i => box.x + (pts.length === 1 ? box.w / 2 : i * box.w / (pts.length - 1));
+  const y = m => box.y + box.h - (m - lo) / (hi - lo) * box.h;
+  const on = soundingSet(frame, events);
+  let svg = '';
+  pts.forEach((m, i) => {
+    const seen = o.hide ? false : !frame || !(frame.time >= 0) || heard(events[i] ?? {at: 0}, frame);
+    if (i && seen && (o.lines !== false)) svg += `<path d="M${f(x(i - 1))} ${f(y(pts[i - 1]))} L${f(x(i))} ${f(y(m))}" stroke="${o.color ?? '#8950db'}" stroke-width="5" stroke-linecap="round" opacity=".75"/>`;
+  });
+  pts.forEach((m, i) => {
+    const seen = o.hide ? false : !frame || !(frame.time >= 0) || heard(events[i] ?? {at: 0}, frame);
+    const active = on.has(i);
+    svg += seen ? `<circle cx="${f(x(i))}" cy="${f(y(m))}" r="${active ? 17 : 12}" fill="${active ? '#8950db' : '#5b3a8e'}" stroke="#fff" stroke-width="3"/>` : `<circle cx="${f(x(i))}" cy="${f(box.y + box.h / 2)}" r="10" fill="none" stroke="#b9a3d3" stroke-width="2.5" stroke-dasharray="4 4"/>`;
+    if (o.numbers) svg += `<text x="${f(x(i))}" y="${f(box.y + box.h + 34)}" text-anchor="middle" class="v5-beat">${i + 1}</text>`;
+  });
+  return `<g class="v5-contour">${svg}</g>`;
+}
+
+/** A neutral listening field (before an answer): the strip glows only while sound plays. */
+function neutralLayer(p, box, label, frame) {
+  const active = frame && frame.time >= 0;
+  const bars = Array.from({length: 9}, (_, i) => {
+    const h = 18 + ((i * 37) % 5) * 9;
+    return `<rect x="${f(box.x + box.w / 2 - 110 + i * 26)}" y="${f(box.y + box.h / 2 - h / 2)}" width="12" height="${h}" rx="6" fill="${active ? '#8950db' : '#cdbbe6'}" opacity="${active ? 0.85 : 0.6}"/>`;
+  }).join('');
+  return `<g class="v5-neutral">${bars}<text x="${box.x + box.w / 2}" y="${box.y + box.h / 2 + 70}" text-anchor="middle" class="v5-caption">${esc(label ?? (active ? 'Слухай' : 'Музичний приклад'))}</text></g>`;
+}
+
+/* ---------------- the composer ---------------- */
+
+/**
+ * @param {object} o
+ * @param {number} o.course   1–6
+ * @param {string} o.scene    backdrop variant
+ * @param {string} o.id       unique id prefix (gradients)
+ * @param {object} o.frame    engine/story frame {time, active}
+ * @param {object[]} o.events the sounding events (for highlights)
+ * @param {object} o.staff    staff options (see staffLayer) or null
+ * @param {object} o.keys     keyboard options or null
+ * @param {object} o.ribbons  ribbon options or null
+ * @param {object} o.cells    rhythm cell options or null
+ * @param {object} o.contour  contour options or null
+ * @param {string} o.neutral  neutral listening label (hides the teaching layer)
+ * @param {string} o.caption  short caption under the picture
+ * @param {string} o.title    a heading on the paper (a piece's name)
+ * @param {string} o.extra    raw svg appended on top (custom objects)
+ * @param {boolean} o.metronome  a metronome at the side (only when it teaches)
+ */
+export function picture(o) {
+  const p = o.id ?? 'v5';
+  const nw = narrow();
+  const W = nw ? 720 : 1200;
+  const layers = ['staff', 'minis', 'keys', 'ribbons', 'cells', 'contour'].filter(k => o[k]);
+  const neutral = typeof o.neutral === 'string';
+  let H = neutral ? 300 : 80;
+  if (!neutral) {
+    if (o.staff) H += nw ? 210 : 190;
+    if (o.minis) H += nw ? (o.minis.items.length * 200) : 230;
+    if (o.keys) H += nw ? 170 : 150;
+    if (o.ribbons) H += Math.max(130, (o.ribbons.ribbons?.length ?? 1) * 70 + 50);
+    if (o.cells) H += 140 + (o.cells.taps ? 70 : 0);
+    if (o.contour) H += 190;
+    if (o.title) H += 40;
+    if (o.caption) H += 30;
+  }
+  H = Math.max(H, o.minHeight ?? 300);
+  const events = o.events ?? o.staff?.events ?? [];
+  let inner = backdrop(p, W, H, o.course ?? 1, o.scene ?? 'desk');
+  const margin = nw ? 30 : 70;
+  const paperX = margin, paperW = W - margin * 2 - (o.metronome ? 190 : 0);
+  let y = 30;
+  const paperTop = y, paperH = H - 60;
+  inner += paperSheet(p, {x: paperX, y: paperTop, width: paperW, height: paperH, rotate: o.scene === 'table' ? -0.6 : 0});
+  const innerX = paperX + (nw ? 26 : 44), innerW = paperW - (nw ? 52 : 88);
+  y += 18;
+  if (o.title) { inner += `<text x="${innerX}" y="${y + 18}" class="v5-title">${esc(o.title)}</text>${o.subtitle ? `<text x="${innerX + innerW}" y="${y + 18}" text-anchor="end" class="v5-subtitle">${esc(o.subtitle)}</text>` : ''}`; y += 40; }
+  if (neutral) {
+    inner += neutralLayer(p, {x: innerX, y, w: innerW, h: H - y - 70}, o.neutral, o.frame);
+  } else {
+    for (const k of layers) {
+      if (k === 'staff') { const h = nw ? 200 : 180; inner += staffLayer(p, {x: innerX, y, w: innerW, h}, {...o.staff, frame: o.frame}).svg; y += h + 10; }
+      if (k === 'minis') { const h = nw ? o.minis.items.length * 196 : 220; inner += minisLayer(p, {x: innerX, y, w: innerW, h}, o.minis, o.frame); y += h + 10; }
+      if (k === 'keys') { const h = nw ? 150 : 130; const kw = Math.min(innerW, (o.keys.width ?? (nw ? 640 : 760))); inner += keysLayer(p, {x: innerX + (innerW - kw) / 2, y: y + 6, w: kw, h: h - 20}, o.keys, events, o.frame); y += h + 10; }
+      if (k === 'ribbons') { const h = Math.max(90, (o.ribbons.ribbons?.length ?? 1) * 70); inner += ribbonsLayer(p, {x: innerX + 20, y, w: innerW - 40, h}, o.ribbons, o.frame); y += h + 50; }
+      if (k === 'cells') { if (o.cells.taps) y += 70; inner += cellsLayer(p, {x: innerX + 20, y, w: innerW - 40, h: 86}, o.cells, o.frame); y += 130; }
+      if (k === 'contour') { inner += contourLayer(p, {x: innerX + 40, y: y + 10, w: innerW - 80, h: 140}, o.contour, events, o.frame); y += 190; }
+    }
+  }
+  if (o.caption) inner += `<text x="${innerX + innerW / 2}" y="${H - 44}" text-anchor="middle" class="v5-caption">${esc(o.caption)}</text>`;
+  if (o.metronome) {
+    const angle = o.frame && o.frame.time >= 0 ? pendulumAngle(o.metronome.beats ?? [], o.frame.time) : 0;
+    inner += metronome(p, {x: W - margin - 170, base: H - 40, h: Math.min(260, H - 80), w: 150}, {angle, weight: 0.5});
+  }
+  if (o.extra) inner += typeof o.extra === 'function' ? o.extra({W, H, innerX, innerW}) : o.extra;
+  if (o.pencil) inner += pencil(p, {x: paperX + paperW - 260, y: paperTop + paperH - 26, length: 220, angle: -8});
+  return `<div class="v5-picture course-${o.course ?? 1}">${svgFrame(p, {w: W, h: H, label: o.label ?? 'Музична ілюстрація'}, inner)}</div>`;
+}

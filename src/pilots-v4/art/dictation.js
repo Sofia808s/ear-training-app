@@ -131,7 +131,7 @@ export function dictationPicture({target, notes, given = [0], beats = null, acti
       if (notes[a] == null || notes[b] == null) return;
       over += span(st, xs[a], xs[b], [st.yOf(spelled(notes[a])), st.yOf(spelled(notes[b]))], label, k % 2);
     });
-    if (direction) over += directionArrow(st, xs[direction.from], xs[direction.to], direction.dir);
+    for (const d of [].concat(direction ?? [])) over += directionArrow(st, xs[d.from], xs[d.to], d.dir);
   } else {
     // Two rows on the same columns: the learner's record and the melody.
     const space = narrow ? 18 : 16;

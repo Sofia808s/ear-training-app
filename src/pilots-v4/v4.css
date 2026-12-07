@@ -202,3 +202,5 @@
   .v4-lesson.pilot-screen .pilot-story-graph svg { max-height: 54dvh; }
 }
 .v4-lesson.pilot-screen .pilot-story-content [data-story-detail] { text-align: center; max-width: 60ch; margin: 0 auto; font-size: 18px; }
+.v4-summary-piece { margin: 0; text-align: center; color: #4f3b66; font-size: 16px; }
+.v4-summary-piece span { display: block; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #6a5a7e; }

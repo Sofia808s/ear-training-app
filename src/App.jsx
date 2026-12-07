@@ -1,6 +1,7 @@
 import {createAppAudio} from './audio/app-audio.js';
 import AudioPreparing from './components/AudioPreparing.jsx';
 import {isRepresentative} from './stage03/themes.js';
+import {V4_IDS} from './pilots-v4/index.js';
 import CourseRoute from './components/CourseRoute.jsx';
 import CourseIslands from './components/CourseIslands.jsx';
 import {t} from './i18n/index.js';
@@ -42,7 +43,7 @@ export default function App(){
   useEffect(()=>{const hide=()=>{if(document.hidden){services.audio.stop();document.querySelectorAll('[data-rule-position],[data-rule-pulse]').forEach(el=>el.classList.remove('active'));document.querySelectorAll('[data-example]').forEach(el=>{el.classList.remove('playing');el.setAttribute('aria-pressed','false');});}};document.addEventListener('visibilitychange',hide);window.addEventListener('pagehide',hide);return ()=>{document.removeEventListener('visibilitychange',hide);window.removeEventListener('pagehide',hide);};},[services]);
   const lesson=route.name==='lesson'?Catalog.getLesson(route.id):null,screen=route.name==='lesson'&&!lesson?'home':route.name;
   useLayoutEffect(()=>{setNow(new Date());panels?.close();services.audio.stop();if(live.current)live.current.textContent='';if(screen!=='lesson'){page.current?.focus({preventScroll:true});window.scrollTo(0,0);}},[route.name,route.id,screen,panels,services]);
-  const routeLevel=screen==='course'&&route.id?Catalog.levels.find(l=>String(l.number)===route.id):null,isPitchArt=isRepresentative(lesson?.id);
+  const routeLevel=screen==='course'&&route.id?Catalog.levels.find(l=>String(l.number)===route.id):null,isPitchArt=isRepresentative(lesson?.id)||V4_IDS.includes(lesson?.id);
   const isCourseMap=screen==='home'||screen==='course'&&!routeLevel,isArtShell=isCourseMap||Boolean(routeLevel)||isPitchArt;
   const pitchExit=useCallback(()=>navigate('course',String(lesson?.level||1)),[navigate,lesson?.level]);
   useLayoutEffect(()=>{document.documentElement.toggleAttribute('data-light-shell',['explore','festival'].includes(screen)||(!lesson&&screen!=='practice'&&resolvedTheme(preferences.read().theme)==='light'));return()=>document.documentElement.removeAttribute('data-light-shell');},[screen,revision,lesson]);

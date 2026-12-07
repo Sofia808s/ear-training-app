@@ -87,3 +87,18 @@ export function scoreTaps(taps, targets, T, rules = TAP_RULES) {
     : 'pass';
   return {good, taps: accepted, expected: [...targets], matched, missed, extras, medianIOI, spread, tempo, uneven, evenIntervals, verdict};
 }
+
+/**
+ * Tapping a rhythm (not a pulse): the same one-to-one matching and the same
+ * tolerance (±0.20 of a beat), every onset matched and no extra taps. The
+ * onsets are not evenly spaced, so the evenness test of the pulse does not apply.
+ */
+export function scoreRhythmTaps(taps, targets, T, rules = TAP_RULES) {
+  const accepted = [...taps].sort((x, y) => x - y);
+  const matched = matchTaps(accepted, targets, rules.matchTolerance * T);
+  const missed = targets.length - matched.length;
+  const extras = accepted.length - matched.length;
+  const good = targets.length > 0 && missed === 0 && extras === 0;
+  const verdict = !accepted.length ? 'none' : missed || extras ? 'count' : 'pass';
+  return {good, taps: accepted, expected: [...targets], matched, missed, extras, medianIOI: 0, spread: 0, tempo: '', uneven: false, evenIntervals: true, verdict, rhythm: true};
+}

@@ -7,5 +7,9 @@ import compose from './compose.js';
 import voicing from './voicing.js';
 import record from './record.js';
 import order from './order.js';
+import explore from './explore.js';
+import pattern from './pattern.js';
+import echo from './echo.js';
+import sketch from './sketch.js';
 
-export const KINDS = {listen, choice, tap, rhythm, compose, voicing, record, order};
+export const KINDS = {listen, choice, tap, rhythm, compose, voicing, record, order, explore, pattern, echo, sketch};

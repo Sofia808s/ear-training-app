@@ -1,48 +1,81 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {christmas} from '../src/festivals/christmas.js';
-import {chapterTasks, SHCHEDRYK_MOTIF, TASKS_PER_CHAPTER, giftScore} from '../src/festivals/activities.js';
-import {createFestivalStore, FESTIVAL_KEY} from '../src/festivals/store.js';
+import {chapterTasks, SHCHEDRYK_MOTIF, SHCHEDRYK_VARIANTS, DEMOS, ENDINGS, VERTEP, vertepScore, vertepTargets, giftScore} from '../src/festivals/activities.js';
+import {createFestivalStore, FESTIVAL_KEY, FESTIVAL_PREVIEW_KEY} from '../src/festivals/store.js';
+import {scoreTaps} from '../src/core/tap-scoring.js';
 import {festivalProgress, APPROVED_DATES} from '../src/festivals/model.js';
 import {REPERTOIRE} from '../src/lesson-art/repertoire.js';
 
 const memory = () => { const m = new Map(); return {getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), map: m}; };
 
-test('every listening chapter has four balanced one-tap tasks with valid audio', () => {
-  for (const c of christmas.chapters.filter(c => c.skill !== 'creative')) {
+const COUNTS = {star: 3, koliadka: 3, bells: 3, shchedryk: 3, 'carol-of-bells': 4};
+const valid = score => score.events.every(e => Number.isFinite(e.at) && e.duration > 0 && e.notes.every(n => Number.isInteger(n) && n >= 21 && n <= 108));
+
+test('every listening evening has its own task count, separate examples and valid audio', () => {
+  for (const [id, count] of Object.entries(COUNTS)) {
     for (let seed = 1; seed < 60; seed++) {
-      const tasks = chapterTasks(c.id, seed);
-      assert.equal(tasks.length, TASKS_PER_CHAPTER, c.id);
-      assert.deepEqual(chapterTasks(c.id, seed).map(t => t.answer), tasks.map(t => t.answer), 'same seed, same material');
+      const tasks = chapterTasks(id, seed);
+      assert.equal(tasks.length, count, id);
+      assert.deepEqual(chapterTasks(id, seed).map(t => t.answer), tasks.map(t => t.answer), 'same seed, same material');
       for (const t of tasks) {
-        assert.ok(t.options.some(o => o.id === t.answer), c.id);
-        assert.ok(t.why && t.prompt, c.id);
-        for (const e of t.score.events) {
-          assert.ok(Number.isFinite(e.at) && e.duration > 0 && e.notes.every(n => Number.isInteger(n) && n >= 21 && n <= 108), c.id);
-        }
+        assert.ok(t.options.some(o => o.id === t.answer), id);
+        assert.ok(t.why && t.prompt, id);
+        assert.ok(t.examples.length >= 1 && t.examples.every(e => e.id && e.label && valid(e.score)), id);
+        assert.equal(new Set(t.examples.map(e => e.id)).size, t.examples.length, id + ': example ids differ');
       }
-      if (c.id !== 'carol-of-bells') assert.ok(new Set(tasks.map(t => t.answer)).size === 2, c.id + ': both answers occur');
     }
   }
+  assert.deepEqual(chapterTasks('vertep', 1), [], 'the tap evening has its own screen');
+  for (const [id, demo] of Object.entries(DEMOS)) assert.ok(demo.text && demo.examples.every(e => valid(e.score)), id);
+  for (const c of christmas.chapters) assert.ok(ENDINGS[c.id], c.id + ' has an ending sentence');
 });
 
-test('the «Щедрик» motif is the verified excerpt; changed motifs differ in exactly one note', () => {
-  assert.deepEqual(SHCHEDRYK_MOTIF.map(([n]) => n), REPERTOIRE.shchedryk.staves.treble.slice(0, 4).map(e => e.notes[0]));
-  for (let seed = 1; seed < 80; seed++) for (const t of chapterTasks('carol-of-bells', seed)) {
-    const diff = t.motif.map(([n], i) => n !== SHCHEDRYK_MOTIF[i][0]);
-    assert.equal(diff.filter(Boolean).length, 1);
-    assert.equal(String(diff.indexOf(true)), t.answer);
-  }
-});
-
-test('carol phrases: "home" ends on the tonic До, "open" never does; thirds are exact', () => {
-  for (let seed = 1; seed < 60; seed++) {
-    for (const t of chapterTasks('koliadka', seed)) assert.equal(t.notes.at(-1) % 12 === 0, t.answer === 'home');
+test('evening 1 uses the three fixed pairs; evening 4 the three exact harmonic thirds', () => {
+  for (let seed = 1; seed < 40; seed++) {
+    const star = chapterTasks('star', seed);
+    assert.deepEqual(star.map(t => t.answer).sort(), ['down', 'same', 'up']);
+    for (const t of star) { const [a, b] = t.pair; assert.equal(t.answer, b > a ? 'up' : b < a ? 'down' : 'same'); }
     for (const t of chapterTasks('bells', seed)) {
-      const chord = t.score.events.at(-1).notes;
-      assert.equal(chord[1] - chord[0], Number(t.answer));
+      const chord = t.examples[0].score.events.at(-1).notes;
+      assert.equal(String(chord[1] - chord[0]), t.answer);
     }
   }
+});
+
+test('carol endings: the right answer ends on До, the other on Ре or Соль', () => {
+  for (let seed = 1; seed < 60; seed++) for (const t of chapterTasks('koliadka', seed)) {
+    const last = id => t.examples.find(e => e.id === id).score.events.at(-1).notes[0];
+    assert.equal(last(t.answer), 60);
+    assert.ok([62, 67].includes(last(t.answer === 'A' ? 'B' : 'A')));
+  }
+});
+
+test('the «Щедрик» motif is the verified excerpt; detective rounds change one note, every position once', () => {
+  assert.deepEqual(SHCHEDRYK_MOTIF.map(([n]) => n), REPERTOIRE.shchedryk.staves.treble.slice(0, 4).map(e => e.notes[0]));
+  for (let seed = 1; seed < 80; seed++) {
+    const rounds = chapterTasks('carol-of-bells', seed);
+    assert.deepEqual(rounds.map(t => t.answer).sort(), ['0', '1', '2', '3']);
+    for (const t of rounds) {
+      const diff = t.motif.map(([n], i) => n !== SHCHEDRYK_MOTIF[i][0]);
+      assert.equal(diff.filter(Boolean).length, 1);
+      assert.equal(String(diff.indexOf(true)), t.answer);
+      assert.deepEqual(t.motif.map(([, v]) => v), SHCHEDRYK_MOTIF.map(([, v]) => v), 'rhythm unchanged');
+    }
+    const same = chapterTasks('shchedryk', seed);
+    assert.deepEqual(same.map(t => t.answer).sort(), ['changed', 'same', 'same']);
+    for (const t of same) if (t.answer === 'changed') assert.ok(SHCHEDRYK_VARIANTS.some(v => v.join() === t.motif.map(([n]) => n).join()));
+  }
+});
+
+test('vertep: count-in 4 at 80 BPM, four steps with clicks and four alone are scored', () => {
+  const T = 60 / VERTEP.bpm, score = vertepScore(), targets = vertepTargets();
+  assert.equal(score.events.length, VERTEP.countIn + VERTEP.together);
+  assert.equal(targets.length, VERTEP.together + VERTEP.alone);
+  assert.ok(Math.abs(targets[0] - 4 * T) < 1e-9);
+  assert.ok(score.duration > targets.at(-1));
+  assert.equal(scoreTaps(targets.map(t => t + .02), targets, T).good, true);
+  assert.equal(scoreTaps(targets.slice(0, 6), targets, T).good, false, 'missed steps do not count');
 });
 
 test('progress is saved, resumes with the same seed, first answer is final, festival stays inactive', () => {
@@ -53,7 +86,7 @@ test('progress is saved, resumes with the same seed, first answer is final, fest
   const again = createFestivalStore(storage).attempt('christmas', 'star');
   assert.equal(again.seed, a.seed);
   assert.equal(again.answers.length, 1, 'second answer to the same task is ignored');
-  for (let i = 0; i < 4; i++) { if (i) store.answer('christmas', 'star', {id: 'up', correct: false}); store.next('christmas', 'star', 4); }
+  for (let i = 0; i < 3; i++) { if (i) store.answer('christmas', 'star', {id: 'up', correct: false}); store.next('christmas', 'star', 3); }
   assert.equal(store.record('christmas').chapters.star.completed, true);
   const fresh = store.attempt('christmas', 'star', {fresh: true});
   assert.notEqual(fresh.seed, a.seed);
@@ -63,5 +96,18 @@ test('progress is saved, resumes with the same seed, first answer is final, fest
   assert.equal(JSON.parse(storage.getItem(FESTIVAL_KEY)).version, 1);
   assert.equal(festivalProgress(christmas, store.record('christmas')).done, 2);
   assert.equal(APPROVED_DATES.christmas, undefined, 'no dates approved: the festival is not active');
-  assert.ok(giftScore([60, 64, 67]).events.length === 3);
+  const gift = giftScore([60, 64, 67]);
+  assert.equal(gift.events.length, 3);
+  assert.ok(gift.events[2].duration > gift.events[1].duration, 'the last note is longer');
+});
+
+test('preview progress and gift drafts are kept apart from the real record', () => {
+  const storage = memory();
+  const real = createFestivalStore(storage), preview = createFestivalStore(storage, FESTIVAL_PREVIEW_KEY);
+  preview.attempt('christmas', 'star');
+  preview.saveGiftDraft('christmas', [60, 62]);
+  assert.equal(storage.getItem(FESTIVAL_KEY), null, 'preview writes nothing to the real key');
+  assert.deepEqual(preview.record('christmas').giftDraft, [60, 62]);
+  assert.equal(preview.record('christmas').gift, null, 'a draft is not a saved gift');
+  assert.deepEqual(real.record('christmas').chapters, {});
 });

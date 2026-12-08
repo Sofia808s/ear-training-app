@@ -17,12 +17,16 @@ test('retired entry points lead into «Відкриття» or the profile', () 
   assert.equal(c('#lesson/thirds').name, 'lesson');
 });
 
-test('festival entry is temporary: approved festival first, earlier season only while it runs', () => {
-  const never = () => false, always = () => true;
-  assert.equal(festivalNavEntry(new Date('2026-12-21T12:00:00'), {approved: {}, legacyVisible: never}), null, 'nothing without approved dates');
-  assert.equal(festivalNavEntry(new Date('2026-12-21T12:00:00'), {approved: {}, legacyVisible: always}).route, 'events');
+test('festival entry is temporary: only approved dates or an explicit local preview', () => {
+  assert.equal(festivalNavEntry(new Date('2026-12-21T12:00:00'), {approved: {}}), null, 'nothing without approved dates, even in December');
   const approved = {christmas: {start: '2026-12-20', end: '2027-01-02'}};
-  assert.equal(festivalNavEntry(new Date('2026-12-21T12:00:00'), {approved, legacyVisible: always}).route, 'festival');
-  assert.equal(festivalNavEntry(new Date('2026-12-14T12:00:00'), {approved, legacyVisible: never}).route, 'festival', 'announce week');
-  assert.equal(festivalNavEntry(new Date('2027-03-10T12:00:00'), {approved, legacyVisible: never}), null);
+  assert.equal(festivalNavEntry(new Date('2026-12-21T12:00:00'), {approved}).route, 'festival');
+  assert.equal(festivalNavEntry(new Date('2026-12-14T12:00:00'), {approved}).route, 'festival', 'announce week');
+  assert.equal(festivalNavEntry(new Date('2027-03-10T12:00:00'), {approved}), null);
+  const preview = {id: 'christmas', dates: {start: '2026-12-20', end: '2027-01-02'}, now: new Date('2026-12-08T12:00:00')};
+  assert.equal(festivalNavEntry(new Date('2026-12-08T12:00:00'), {approved: {}, preview}).route, 'festival', 'preview shows the entry');
+});
+
+test('the retired calendar season route leads to the festival page', () => {
+  assert.deepEqual(canonicalRoute(parseRoute('#events')), {name: 'festival', id: undefined});
 });

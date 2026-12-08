@@ -106,3 +106,45 @@
 .v5-stack-label { font: 800 20px Montserrat, sans-serif; fill: #4a2f72; }
 .v5-stack-label.is-right { fill: #2f6f6d; }
 .v5-stack-label.is-wrong { fill: #a5413a; }
+
+/* Function cards (harmonize kind, 4.7–4.8): one column per slot. */
+.v5-harm { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; width: min(100%, 900px); margin-inline: auto; }
+.v5-harm-slot { flex: 1 1 150px; max-width: 210px; display: grid; gap: 8px; padding: 10px; border-radius: 16px; border: 2px dashed #c7b7d6; background: #fffdf8; }
+.v5-harm-slot.is-filled { border-style: solid; border-color: #b08af7; }
+.v5-harm-label { font: 800 15px Montserrat, sans-serif; color: #4f3b66; text-align: center; }
+.v5-harm-cards { display: grid; gap: 8px; }
+.v5-harm-cards .v5-harm-card { min-width: 0; max-width: none; min-height: 52px; }
+@media (max-width: 700px) {
+  .v5-harm { gap: 8px; }
+  .v5-harm-slot { flex: 1 1 calc(50% - 8px); padding: 8px; gap: 6px; }
+  .v5-harm-cards { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+  .v5-harm-cards .v5-harm-card { min-height: 52px; padding: 2px; font-size: 17px !important; }
+  .v5-harm-cards .v5-harm-card small { font-size: 12px; }
+}
+.v5-fn-letter { font: 900 52px Montserrat, sans-serif; }
+.v5-fn-name { font: 700 19px Nunito, sans-serif; fill: #4f3b66; }
+.v5-fn-name.is-on { fill: #fff; }
+.v5-map-label { font: 800 18px Montserrat, sans-serif; fill: #4f3b66; }
+.v5-map-cell { font: 800 20px Nunito, sans-serif; fill: #3b2560; }
+.v5-map-cell.is-on { fill: #5d2fa6; }
+@media (max-width: 700px) {
+  .v5-map-label { font-size: 25px; }
+  .v5-map-cell { font-size: 26px; }
+  .v5-fn-name { font-size: 24px; }
+}
+
+/* Mark kind (course 5): segments as toggles, marked after the check. */
+.v5-mark .v5-mark-seg { min-width: 96px; max-width: 170px; }
+.v5-mark .v5-mark-seg.is-right { border-color: #397b79; background: #f1faf7; color: #1f4d47; }
+.v5-mark .v5-mark-seg.is-wrong { border-color: #b2473f; background: #fdf3f1; color: #6d2620; }
+@media (max-width: 700px) { .v5-mark .v5-mark-seg { min-width: 0; flex: 1 1 calc(25% - 10px); } }
+
+/* Compose editor (6.7, 6.8): durations per place and saving a work with a name. */
+.v4-durations { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0; width: 100%; }
+.v4-durations .v4-option { min-height: 44px; padding: 8px 14px; }
+.v4-slot .v4-slot-dur { display: block; font-size: 1rem; line-height: 1; color: #5b2fa6; }
+.v4-save { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; margin-top: 12px; width: 100%; }
+.v4-save label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; color: #3c2a55; flex: 1 1 220px; }
+.v4-save input { min-height: 44px; border: 2px solid #d8cbe6; border-radius: 12px; padding: 8px 12px; font: inherit; background: #fffdf8; }
+.v4-save input:focus-visible { outline: 3px solid #8950db; outline-offset: 2px; }
+.v4-save .v4-note { flex-basis: 100%; }

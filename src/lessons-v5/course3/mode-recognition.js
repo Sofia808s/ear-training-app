@@ -116,7 +116,7 @@ const LAB = [
 const GUIDE = [
   {lead: 'Спершу звучить тоніка. Сходинки видно.', tonic: true, show: true},
   {lead: 'Спершу звучить тоніка. Сходинки сховано.', tonic: true, show: false},
-  {lead: 'Лише фраза. Знайди тоніку сам.', tonic: false, show: false}
+  {lead: 'Лише фраза. Знайди тоніку самостійно.', tonic: false, show: false}
 ];
 
 function modeItem(id, it, {graded, mode: m}) {

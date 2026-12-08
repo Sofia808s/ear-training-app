@@ -128,7 +128,7 @@ const guided = p => [
     title: 'Повтори два такти із сіткою.', lead: 'Почни рахувати з першого такту. Сітка видна весь час.'
   },
   ending('RC-G2', p.guided[1], {graded: false, lead: 'Пульс звучить разом із ритмом. Рахуй від першого такту.'}),
-  ending('RC-G3', p.guided[2], {graded: false, lead: 'Тепер без звукового пульсу — тримай його сам.', pulse: false})
+  ending('RC-G3', p.guided[2], {graded: false, lead: 'Тепер без звукового пульсу — тримай його самостійно.', pulse: false})
 ];
 
 const independent = p => p.items.map((t, i) => ending('RC-I0' + (i + 1), t, {graded: true}));

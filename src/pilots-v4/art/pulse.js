@@ -99,7 +99,7 @@ function pulseLane({clicks, targets, countIn, X, y, time, beats, reveal, tapMode
   if (!show) {
     // No visual aid: a neutral active zone only, no marks for the coming beats.
     const a = X(main[0] - 0.3 * (main[1] - main[0] || 0.75)), b = X(main.at(-1) + 0.3 * (main[1] - main[0] || 0.75));
-    return out + `<rect x="${a}" y="${f(y - 26)}" width="${f(b - a)}" height="52" rx="12" fill="#efe6ff" opacity=".7"/><text x="${f((a + b) / 2)}" y="${f(y + 6)}" text-anchor="middle" font-size="16" fill="#6b5a7a">тримай крок сам</text>`;
+    return out + `<rect x="${a}" y="${f(y - 26)}" width="${f(b - a)}" height="52" rx="12" fill="#efe6ff" opacity=".7"/><text x="${f((a + b) / 2)}" y="${f(y + 6)}" text-anchor="middle" font-size="16" fill="#6b5a7a">тримай крок самостійно</text>`;
   }
   main.forEach((at, i) => {
     const click = clicks.find(e => Math.abs(e.at - at) < 0.01);

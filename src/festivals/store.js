@@ -7,20 +7,22 @@
 import {newSeed} from '../explore/random.js';
 
 export const FESTIVAL_KEY = 'ear-training-festivals';
+/** Preview runs (?festival-preview=…) keep their own progress and never touch the real record. */
+export const FESTIVAL_PREVIEW_KEY = FESTIVAL_KEY + '-preview';
 const empty = () => ({version: 1, festivals: {}});
 
 export function validFestivalData(value) {
   return Boolean(value && value.version === 1 && value.festivals && typeof value.festivals === 'object');
 }
 
-export function createFestivalStore(storage = globalThis.localStorage) {
+export function createFestivalStore(storage = globalThis.localStorage, key = FESTIVAL_KEY) {
   const read = () => {
     try {
-      const value = JSON.parse(storage?.getItem(FESTIVAL_KEY) || 'null');
+      const value = JSON.parse(storage?.getItem(key) || 'null');
       return validFestivalData(value) ? value : empty();
     } catch { return empty(); }
   };
-  const write = value => { try { storage?.setItem(FESTIVAL_KEY, JSON.stringify(value)); return true; } catch { return false; } };
+  const write = value => { try { storage?.setItem(key, JSON.stringify(value)); return true; } catch { return false; } };
   const update = (festivalId, change) => {
     const data = read();
     const record = data.festivals[festivalId] || {chapters: {}, gift: null};
@@ -65,9 +67,14 @@ export function createFestivalStore(storage = globalThis.localStorage) {
         return record;
       }).chapters[chapterId];
     },
+    /** Unfinished gift: kept between visits, never counted as done. */
+    saveGiftDraft(festivalId, notes) {
+      return update(festivalId, record => { record.giftDraft = [...notes]; return record; });
+    },
     saveGift(festivalId, chapterId, notes) {
       return update(festivalId, record => {
         record.gift = [...notes];
+        record.giftDraft = [...notes];
         record.chapters[chapterId] = {...(record.chapters[chapterId] || {}), completed: true, finished: true, completedAt: new Date().toISOString()};
         return record;
       });

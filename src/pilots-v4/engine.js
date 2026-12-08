@@ -24,6 +24,7 @@ import {saveResult, loadProgress} from '../core/progress.js';
 import {lessonAwardDelta} from '../stage03/controller.js';
 import {rewards} from '../personal/rewards.js';
 import * as Catalog from '../core/catalog.js';
+import {COURSE_SKILLS} from '../design/courses.js';
 
 const PRACTICE = ['lab', 'guided', 'independent', 'mission'];
 /** *word* in a story text becomes the accent word (V5 §2: one key word highlighted, like 1.1). */
@@ -56,7 +57,8 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
   const rows = () => s.records[s.phase];
   const record = () => rows()?.[s.index] ?? null;
   const local = () => (s.local[key()] ??= {});
-  const graded = st => s.phase === 'independent' || Boolean(st?.graded);
+  // Independent steps are graded, except creative ones (6.7: an improvised answer has no right or wrong).
+  const graded = st => (s.phase === 'independent' && !st?.creative) || Boolean(st?.graded);
 
   function save() {
     // While the old attempt is offered, its checkpoint stays untouched.
@@ -85,7 +87,10 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
       },
       markAssisted() {
         if (graded(st) && !record()?.first) rows()[s.index] = {...record(), assisted: true};
-      }
+      },
+      /** Creative work (6.7, 6.8): the learner's melody goes to «Мої мелодії» (Explore → Experiments). */
+      saveMelody(value) { return store.saveMelody ? store.saveMelody(value) : false; },
+      melodies() { return store.labState ? store.labState().melodies : []; }
     };
   }
 
@@ -389,6 +394,15 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
     const over = fb.getBoundingClientRect().bottom - rail + 12;
     if (over > 0) window.scrollBy({top: over, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
   }
+  /** After the last lesson of a course: was the whole course (or the programme) completed? */
+  function courseEnding() {
+    const own = Catalog.lessons.filter(l => l.level === lesson.level);
+    if (own.at(-1)?.id !== id) return null;
+    const done = l => Boolean(loadProgress(store.adapter(l.id))?.completed) || (l.id === id && s.result?.completed);
+    if (!own.every(done)) return null;
+    return {level: lesson.level, programme: Catalog.lessons.every(done), skills: COURSE_SKILLS[lesson.level] || []};
+  }
+
   function render() {
     if (dead) return;
     player?.dispose();
@@ -412,7 +426,7 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
     } else if (s.phase === 'summary') {
       const xp = lessonAwardDelta(baseline, rewards(store.read(), Catalog), id);
       const nextLesson = Catalog.lessons[Catalog.lessons.findIndex(l => l.id === id) + 1];
-      body = summaryView(scenario, s.result ?? resultOf(scenario, s), {lesson, xp: error ? 0 : xp, nextLesson, error});
+      body = summaryView(scenario, s.result ?? resultOf(scenario, s), {lesson, xp: error ? 0 : xp, nextLesson, error, ending: courseEnding()});
     } else {
       body = progress() + exercise();
     }
@@ -507,6 +521,13 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
     }
   }
 
+  function input(e) {
+    const field = e.target.closest?.('[data-prod-input]');
+    const st = step();
+    if (!field || !st || !KINDS[st.kind]?.input) return;
+    KINDS[st.kind].input(field.dataset.prodInput, field.value, st, api());
+  }
+
   function visibility() {
     if (document.hidden) { paused = true; player?.pause(); stop(true); save(); }
     else if (paused && !panels.isOpen()) pause();
@@ -514,6 +535,8 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
 
   host.addEventListener('click', click);
   host.addEventListener('pointerdown', pointer);
+  // Text fields of a kind (a work's name in 6.8): kept in the step's local state, so a re-render never loses them.
+  host.addEventListener('input', input);
   document.addEventListener('keydown', keydown);
   document.addEventListener('visibilitychange', visibility);
 
@@ -525,6 +548,7 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
       player?.pause(); save(); dead = true; gate.dispose(); player?.dispose(); stop();
       host.removeEventListener('click', click);
       host.removeEventListener('pointerdown', pointer);
+      host.removeEventListener('input', input);
       document.removeEventListener('keydown', keydown);
       document.removeEventListener('visibilitychange', visibility);
     }

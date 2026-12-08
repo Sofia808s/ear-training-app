@@ -1,0 +1,109 @@
+// «Курси»: the home screen of the product (V5, app/01 §3).
+// A compact continue band, then six musical corners in course order (3×2 on desktop,
+// two columns on a tablet, compact rows on a phone). Each corner is one button that opens
+// the course; there is no second «Відкрити» inside the card and no fantasy island.
+// When all 60 lessons are done the band becomes the programme summary.
+import {courseMapState} from '../course-map/model.js';
+import {courseIdentity} from '../design/courses.js';
+import {rewards} from '../personal/rewards.js';
+import {formatNumber} from '../i18n/index.js';
+import '../course-map/course-home.css';
+
+const TEXT = {
+  title: 'Курси',
+  subtitle: 'Твоя музична подорож',
+  course: 'Курс',
+  lessons: (done, total) => `${done} із ${total} уроків`,
+  begin: 'Почати перший урок',
+  start: 'Почати урок',
+  resume: 'Продовжити',
+  next: 'Наступний урок',
+  current: 'Зараз тут',
+  done: 'Завершено',
+  xp: 'XP навчального досвіду',
+  programme: 'Програму завершено',
+  programmeText: 'Усі шість курсів пройдено. Повторюй уроки, тренуйся в тренажері й відкривай нову музику.',
+  medals: 'Колекція медальйонів',
+  stats: 'Статистика',
+  trainer: 'Тренажер'
+};
+
+function ContinueBand({course, lesson, resuming, fresh, start}) {
+  const identity = courseIdentity(course.number);
+  const label = resuming ? TEXT.resume : fresh ? TEXT.begin : TEXT.start;
+  return <section className="courses-band" style={{'--course-main': identity.colors.main, '--course-second': identity.colors.accent}} aria-labelledby="courses-band-title">
+    <div className="courses-band-copy">
+      <span className="courses-band-eyebrow">{TEXT.course} {course.number} · {course.title}</span>
+      <h2 id="courses-band-title">{lesson.title}</h2>
+    </div>
+    <div className="courses-band-progress">
+      <span className="course-corner-bar" aria-hidden="true"><span style={{width: `${course.total ? course.completed / course.total * 100 : 0}%`}}/></span>
+      <small>{TEXT.lessons(course.completed, course.total)}</small>
+    </div>
+    <button className="primary courses-band-action" onClick={() => start(lesson.id)}>{label}</button>
+  </section>;
+}
+
+function ProgrammeBand({navigate}) {
+  return <section className="courses-band courses-band-complete" aria-labelledby="courses-band-title">
+    <div className="courses-band-copy">
+      <span className="courses-band-eyebrow">60 / 60</span>
+      <h2 id="courses-band-title">{TEXT.programme}</h2>
+      <p>{TEXT.programmeText}</p>
+    </div>
+    <div className="courses-band-links">
+      <button className="secondary" onClick={() => navigate('profile', 'achievements')}>{TEXT.medals}</button>
+      <button className="secondary" onClick={() => navigate('profile', 'stats')}>{TEXT.stats}</button>
+      <button className="primary" onClick={() => navigate('explore', 'trainer')}>{TEXT.trainer}</button>
+    </div>
+  </section>;
+}
+
+function CourseCorner({course, index, navigate}) {
+  const identity = courseIdentity(course.number);
+  const status = course.done ? TEXT.done : course.current ? TEXT.current : '';
+  return <li>
+    <button className={`course-corner${course.current ? ' is-current' : ''}${course.done ? ' is-done' : ''}`}
+      style={{'--course-main': identity.colors.main, '--course-second': identity.colors.accent}}
+      aria-current={course.current ? 'step' : undefined}
+      aria-label={`${TEXT.course} ${course.number}. ${course.title}. ${TEXT.lessons(course.completed, course.total)}.${status ? ' ' + status + '.' : ''}`}
+      onClick={() => navigate('course', String(course.number))}>
+      <span className="course-corner-art" aria-hidden="true">
+        <img src={identity.art.src} alt="" width={identity.art.width} height={identity.art.height} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" draggable="false"/>
+        {status && <span className="course-corner-status">{course.done ? '✓ ' : ''}{status}</span>}
+      </span>
+      <span className="course-corner-copy" aria-hidden="true">
+        <span className="course-corner-number">{TEXT.course} {course.number}</span>
+        <span className="course-corner-title">{course.title}</span>
+        <span className="course-corner-skill">{identity.skill}</span>
+        <span className="course-corner-progress">
+          <span className="course-corner-bar"><span style={{width: `${course.total ? course.completed / course.total * 100 : 0}%`}}/></span>
+          <small>{TEXT.lessons(course.completed, course.total)}</small>
+        </span>
+      </span>
+    </button>
+  </li>;
+}
+
+export default function CourseHome({store, catalog, start, navigate, now}) {
+  const data = store.read();
+  const view = courseMapState(catalog, data);
+  const lesson = view.current ? catalog.getLesson(view.current) : null;
+  const course = view.courses.find(c => c.current);
+  const xp = rewards(data, catalog, now).xp;
+  const finished = view.total > 0 && view.completed === view.total;
+  return <section className="courses-home" aria-labelledby="courses-title">
+    <header className="courses-head">
+      <div>
+        <h1 id="courses-title">{TEXT.title}</h1>
+        <p>{TEXT.subtitle}</p>
+      </div>
+      {xp > 0 && <span className="courses-xp"><strong>{formatNumber(xp)}</strong> <small>{TEXT.xp}</small></span>}
+    </header>
+    {finished ? <ProgrammeBand navigate={navigate}/> : lesson && course &&
+      <ContinueBand course={course} lesson={lesson} resuming={course.resuming && course.recommended === lesson.id} fresh={view.completed === 0} start={start}/>}
+    <ol className="course-corners" aria-label={TEXT.title}>
+      {view.courses.map((c, i) => <CourseCorner key={c.number} course={c} index={i} navigate={navigate}/>)}
+    </ol>
+  </section>;
+}

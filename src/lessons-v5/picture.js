@@ -166,17 +166,21 @@ function ribbonsLayer(p, box, o, frame) {
 
 /** Rhythm cells: pattern of 0/1 (cells per beat `per`), cursor from frame. */
 function cellsLayer(p, box, o, frame) {
-  const n = o.pattern.length, per = o.per ?? 2, gap = 8;
+  // Long patterns (mixed divisions, 6 cells a beat) need narrower gaps to keep the cells readable.
+  const n = o.pattern.length, per = o.per ?? 2, gap = o.gap ?? (n > 16 ? 3 : 8);
   const w = (box.w - gap * (n - 1)) / n;
   const T = 60 / (o.bpm ?? 80);
   const cursor = frame && frame.time >= 0 && o.cursor !== false ? Math.floor((frame.time - (o.offset ?? 0) * T) / (T / per)) : -1;
+  // Held cells: after a sound, until the next one (o.hold) — drawn as the sound's light tail.
+  const held = new Set();
+  if (o.hold && !o.hide) o.pattern.forEach((raw, i) => { if (raw) for (let k = i + 1; k < o.pattern.length && !o.pattern[k]; k++) held.add(k); });
   const cellsSvg = o.pattern.map((raw, i) => {
     const on = raw && !o.hide;
     const x = box.x + i * (w + gap), beatStart = i % per === 0;
     const now = cursor === i;
     const mark = o.marks?.[i];
     const strong = o.accents?.includes(i);
-    const fill = on ? (now ? '#8950db' : strong ? '#7a45c9' : '#b08af7') : (now ? '#efe4fd' : '#fffdf8');
+    const fill = on ? (now ? '#8950db' : strong ? '#7a45c9' : '#b08af7') : (now ? '#efe4fd' : held.has(i) ? '#e9d9ff' : '#fffdf8');
     const bar = o.barEvery && i && i % o.barEvery === 0 ? `<line x1="${f(x - gap / 2)}" x2="${f(x - gap / 2)}" y1="${box.y - 10}" y2="${box.y + box.h + 10}" stroke="#4a2f72" stroke-width="3"/>` : '';
     const accent = strong && o.showAccents !== false ? `<text x="${f(x + w / 2)}" y="${box.y - 12}" text-anchor="middle" class="v5-accent">&gt;</text>` : '';
     return bar + accent + `<rect x="${f(x)}" y="${f(strong ? box.y - 4 : o.accents ? box.y + 6 : box.y)}" width="${f(w)}" height="${f(strong ? box.h + 8 : o.accents ? box.h - 12 : box.h)}" rx="12" fill="${fill}" stroke="${mark === 'wrong' ? '#b2473f' : beatStart ? '#8a7aa0' : '#cbbfd8'}" stroke-width="${mark ? 3.5 : beatStart ? 3 : 2}"/>`
@@ -291,6 +295,67 @@ function stackLayer(p, box, o, events, frame) {
   return `<g class="v5-stack">${svg}</g>`;
 }
 
+/**
+ * Function cards T / S / D under the chords (course 4: harmony). One card per
+ * chord, lit while its chord sounds (events carry `chord`). Each function has
+ * its own letter and tint, so the state is never colour alone; '?' hides it.
+ * o: {chords: [{fn: 'T'|'S'|'D'|'?'|'', name, state}], pull: {from, to, label}}
+ */
+const FN_TINT = {T: ['#fcfaf7', '#8950db'], S: ['#f6ead2', '#a0712a'], D: ['#efe4fd', '#5d2fa6'], '?': ['#ffffff', '#b8a6cc'], '': ['#ffffff', '#d8cbe6']};
+function functionsLayer(p, box, o, events, frame) {
+  const on = soundingSet(frame, events);
+  const lit = new Set([...on].map(i => events[i]?.chord).filter(v => v !== undefined));
+  const n = o.chords.length, gap = Math.min(28, box.w * 0.03);
+  const cw = Math.min(170, (box.w - gap * (n - 1)) / n), total = n * cw + (n - 1) * gap, x0 = box.x + (box.w - total) / 2;
+  const top = box.y + (o.pull ? 40 : 6), h = box.h - (o.pull ? 46 : 12);
+  let svg = '';
+  o.chords.forEach((c, k) => {
+    const x = x0 + k * (cw + gap), [fill, ink] = FN_TINT[c.fn] ?? FN_TINT[''];
+    const on = lit.has(k);
+    const stroke = c.state === 'right' ? '#397b79' : c.state === 'wrong' ? '#b2473f' : on ? '#5d2fa6' : ink;
+    svg += `<g class="v5-fn-card${on ? ' is-on' : ''}${c.state ? ' is-' + c.state : ''}"><rect x="${f(x)}" y="${f(top)}" width="${f(cw)}" height="${f(h)}" rx="18" fill="${on ? '#8950db' : fill}" stroke="${stroke}" stroke-width="${on || c.state ? 4 : 2.5}"/>`
+      + `<text x="${f(x + cw / 2)}" y="${f(top + h * 0.55)}" text-anchor="middle" class="v5-fn-letter${on ? ' is-on' : ''}" style="fill:${on ? '#fff' : ink}">${esc(c.fn ?? '')}</text>`
+      + (c.name ? `<text x="${f(x + cw / 2)}" y="${f(top + h - 14)}" text-anchor="middle" class="v5-fn-name${on ? ' is-on' : ''}">${esc(c.name)}</text>` : '') + '</g>';
+    if (k < n - 1) svg += `<path d="M${f(x + cw + gap * 0.25)} ${f(top + h / 2)} h${f(gap * 0.5)}" stroke="#b8a6cc" stroke-width="3" stroke-linecap="round"/>`;
+  });
+  if (o.pull) {
+    const a = x0 + o.pull.from * (cw + gap) + cw / 2, b = x0 + o.pull.to * (cw + gap) + cw / 2;
+    svg += `<path d="M${f(a)} ${f(top - 4)} Q${f((a + b) / 2)} ${f(top - 44)} ${f(b)} ${f(top - 4)}" fill="none" stroke="#8a5a1c" stroke-width="3.5" stroke-dasharray="${o.pull.open ? '8 7' : ''}" marker-end="url(#${p}-fnarrow)"/>`
+      + `<defs><marker id="${p}-fnarrow" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#8a5a1c"/></marker></defs>`
+      + (o.pull.label ? `<text x="${f((a + b) / 2)}" y="${f(top - 30)}" text-anchor="middle" class="v5-stack-gap is-frame">${esc(o.pull.label)}</text>` : '');
+  }
+  return `<g class="v5-functions">${svg}</g>`;
+}
+
+/**
+ * The harmonic map (4.10): rows of layers (bass, chord, top, function) over
+ * the chords as columns. The column of the sounding chord lights; a hidden
+ * cell shows an empty slot, a row can carry a state (right / wrong / focus).
+ * o: {rows: [{label, cells: [text], hidden, state}], columns}
+ */
+const MAP_ROW = () => (narrow() ? 58 : 48);
+function mapLayer(p, box, o, events, frame) {
+  const on = soundingSet(frame, events);
+  const lit = new Set([...on].map(i => events[i]?.chord).filter(v => v !== undefined));
+  const n = o.columns ?? Math.max(...o.rows.map(r => r.cells.length));
+  const lw = Math.min(170, box.w * 0.26), cw = (box.w - lw) / n, rh = MAP_ROW();
+  let svg = '';
+  for (let k = 0; k < n; k++) if (lit.has(k)) svg += `<rect x="${f(box.x + lw + k * cw + 3)}" y="${box.y}" width="${f(cw - 6)}" height="${o.rows.length * rh}" rx="12" fill="#efe4fd"/>`;
+  o.rows.forEach((r, i) => {
+    const y = box.y + i * rh;
+    const stroke = r.state === 'right' ? '#397b79' : r.state === 'wrong' ? '#b2473f' : r.state === 'focus' ? '#8a5a1c' : '#d8cbe6';
+    svg += `<rect x="${box.x}" y="${f(y + 4)}" width="${f(box.w)}" height="${rh - 8}" rx="12" fill="none" stroke="${stroke}" stroke-width="${r.state ? 3 : 1.5}"/>`;
+    svg += `<text x="${f(box.x + 16)}" y="${f(y + rh / 2 + 7)}" class="v5-map-label">${esc(r.label)}${r.state === 'right' ? ' ✓' : r.state === 'wrong' ? ' ×' : ''}</text>`;
+    r.cells.forEach((c, k) => {
+      const cx = box.x + lw + k * cw + cw / 2;
+      svg += r.hidden
+        ? `<rect x="${f(cx - Math.min(40, cw * 0.35))}" y="${f(y + 14)}" width="${f(Math.min(80, cw * 0.7))}" height="${rh - 28}" rx="8" fill="none" stroke="#c7b7d6" stroke-dasharray="5 5"/>`
+        : `<text x="${f(cx)}" y="${f(y + rh / 2 + 7)}" text-anchor="middle" class="v5-map-cell${lit.has(k) ? ' is-on' : ''}">${esc(c)}</text>`;
+    });
+  });
+  return `<g class="v5-map">${svg}</g>`;
+}
+
 /** A neutral listening field (before an answer): the strip glows only while sound plays. */
 function neutralLayer(p, box, label, frame) {
   const active = frame && frame.time >= 0;
@@ -325,7 +390,7 @@ export function picture(o) {
   const p = o.id ?? 'v5';
   const nw = narrow();
   const W = nw ? 720 : 1200;
-  const layers = ['staff', 'minis', 'stack', 'ladder', 'keys', 'ribbons', 'cells', 'contour'].filter(k => o[k]);
+  const layers = ['staff', 'minis', 'stack', 'functions', 'map', 'ladder', 'keys', 'ribbons', 'cells', 'contour'].filter(k => o[k]);
   const neutral = typeof o.neutral === 'string';
   let H = neutral ? 300 : 80;
   if (!neutral) {
@@ -337,6 +402,8 @@ export function picture(o) {
     if (o.contour) H += 190;
     if (o.ladder) H += nw ? 270 : 240;
     if (o.stack) H += stackHeight(o.stack) + 10;
+    if (o.map) H += o.map.rows.length * MAP_ROW() + 20;
+    if (o.functions) H += (nw ? 130 : 140) + (o.functions.pull ? 40 : 0);
     if (o.title) H += 40;
     if (o.caption) H += 30;
   }
@@ -361,6 +428,8 @@ export function picture(o) {
       if (k === 'ribbons') { const h = Math.max(90, (o.ribbons.ribbons?.length ?? 1) * 70); inner += ribbonsLayer(p, {x: innerX + 20, y, w: innerW - 40, h}, o.ribbons, o.frame); y += h + 50; }
       if (k === 'cells') { if (o.cells.taps) y += 70; inner += cellsLayer(p, {x: innerX + 20, y, w: innerW - 40, h: 86}, o.cells, o.frame); y += 130; }
       if (k === 'stack') { const h = stackHeight(o.stack); inner += stackLayer(p, {x: innerX, y, w: innerW, h}, o.stack, events, o.frame); y += h + 10; }
+      if (k === 'functions') { const h = (nw ? 120 : 130) + (o.functions.pull ? 40 : 0); inner += functionsLayer(p, {x: innerX, y, w: innerW, h}, o.functions, events, o.frame); y += h + 10; }
+      if (k === 'map') { const h = o.map.rows.length * MAP_ROW(); inner += mapLayer(p, {x: innerX, y, w: innerW, h}, o.map, events, o.frame); y += h + 20; }
       if (k === 'ladder') { const h = nw ? 260 : 230; inner += ladderLayer(p, {x: innerX + 10, y: y + (o.ladder.pulls ? 40 : 6), w: innerW - 20, h: h - (o.ladder.pulls ? 40 : 6)}, o.ladder, events, o.frame); y += h + 10; }
       if (k === 'contour') { inner += contourLayer(p, {x: innerX + 40, y: y + 10, w: innerW - 80, h: 140}, o.contour, events, o.frame); y += 190; }
     }

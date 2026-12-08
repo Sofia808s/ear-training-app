@@ -235,3 +235,26 @@
 .game-demo-text p { font-size: 16px; line-height: 1.5; }
 .game-scene .is-sounding .head { fill: #8950DB; stroke: #8950DB; }
 @media (max-width: 760px) { .game-demo { grid-template-columns: 1fr; } }
+
+/* V5 festival evenings: frame, separate listening buttons, tap field (app/04 F04–F06) */
+.festival-evening-frame { border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px #2e1a4d22; margin: 8px 0 18px; }
+.festival-evening-frame svg { display: block; width: 100%; height: auto; }
+.festival-evening-head .festival-story { font-size: 18px; line-height: 1.5; max-width: 62ch; }
+.festival-source { display: inline-block; color: #6c5a86; font-size: 14px; }
+.festival-label { display: inline-block; margin: 6px 0 0; padding: 6px 12px; border-radius: 10px; background: #fff6dc; color: #6b4d12; font-size: 14px; }
+.festival-listen { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.festival-listen .listen-button { min-height: 52px; min-width: 150px; padding: 0 20px; border-radius: 14px; border: 1px solid #8950db55; background: #f7f2ff; color: #3a2163; font: 600 17px 'Nunito', system-ui, sans-serif; cursor: pointer; }
+.festival-listen .listen-button small { font-weight: 500; color: #6c5a86; }
+.festival-listen .listen-button.is-playing { background: #8950db; color: #fff; border-color: #8950db; }
+.festival-listen .listen-button.is-playing small { color: #f1e8ff; }
+.festival-demo h2 { font-size: 20px; line-height: 1.45; font-weight: 600; max-width: 60ch; }
+.festival-tap-pad { display: grid; place-items: center; width: 100%; max-width: 520px; min-height: 160px; margin: 14px 0 4px; border-radius: 20px; border: 2px dashed #b08af7; background: #fcfaf7; color: #3a2163; font: 600 18px 'Nunito', system-ui, sans-serif; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.festival-tap-pad.is-count { border-style: solid; background: #f7f2ff; }
+.festival-tap-pad.is-go { border-style: solid; border-color: #8950db; background: #e9d9ff; }
+.festival-tap-pad:active { background: #d9c3ff; }
+@media (max-width: 600px) { .festival-listen .listen-button { flex: 1 1 100%; } .festival-tap-pad { min-height: 140px; } }
+@media (min-width: 1100px) {
+  .festival-chapters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .festival-chapters li { grid-template-columns: 48px 1fr; grid-template-rows: auto 1fr; align-items: start; }
+  .festival-chapters li > button, .festival-chapters li > small { grid-column: 1 / -1; justify-self: start; }
+}

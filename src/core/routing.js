@@ -10,5 +10,6 @@ export function canonicalRoute(route) {
   if (name === 'lab') return {name: 'explore', id: 'studio'};
   if (name === 'play') return {name: 'explore', id: 'trainer'};
   if (name === 'settings') return {name: 'profile', id: 'settings'};
+  if (name === 'events') return {name: 'festival', id: undefined};
   return route;
 }

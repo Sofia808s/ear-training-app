@@ -21,5 +21,6 @@ function buildIdentity() {
 export default defineConfig({
   plugins: [react()],
   define: {__BUILD_INFO__: JSON.stringify(buildIdentity())},
-  build: {rolldownOptions: {output:{codeSplitting:{groups:[{name:'vendor',test:/node_modules/}]}},input: {main:fileURLToPath(new URL('./index.html',import.meta.url)),audioLab:fileURLToPath(new URL('./audio-lab/index.html',import.meta.url))}}}
+  // Audio Lab stays a dev-only page (npm run dev → /audio-lab/); it is not part of the public build (V5 app/05 §4).
+  build: {rolldownOptions: {output:{codeSplitting:{groups:[{name:'vendor',test:/node_modules/}]}},input: {main:fileURLToPath(new URL('./index.html',import.meta.url))}}}
 });

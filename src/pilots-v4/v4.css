@@ -204,3 +204,10 @@
 .v4-lesson.pilot-screen .pilot-story-content [data-story-detail] { text-align: center; max-width: 60ch; margin: 0 auto; font-size: 18px; }
 .v4-summary-piece { margin: 0; text-align: center; color: #4f3b66; font-size: 16px; }
 .v4-summary-piece span { display: block; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #6a5a7e; }
+/* End of a course or of the whole programme (V5 app/01 §3). */
+.v4-summary-ending { margin: 0 auto; max-width: 560px; padding: 10px 16px; border-radius: 16px; background: #f2f8f3; border: 1px solid #4f8a5c40; text-align: left; }
+.v4-summary-ending h2 { margin: 0 0 4px; font-size: 17px; color: #2f5b39; }
+.v4-summary-ending p { margin: 0; font-size: 14px; color: #4a3a60; }
+.v4-summary-ending ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.45; color: #33204f; }
+.v4-summary-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
+.v4-summary-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: #5b3a92; }

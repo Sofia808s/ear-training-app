@@ -62,7 +62,7 @@ function pulseScene(p, step) {
   };
   const labels = `<text x="214" y="246" text-anchor="middle" font-size="19" fill="#4F3F66">відлік</text>
     <text x="358" y="246" text-anchor="middle" font-size="19" fill="#4F3F66">з метрономом</text>
-    <text x="502" y="246" text-anchor="middle" font-size="19" font-weight="700" fill="${ACCENT}">сам</text>`;
+    <text x="502" y="246" text-anchor="middle" font-size="19" font-weight="700" fill="${ACCENT}">самостійно</text>`;
   return frame(p, 'Метроном і дванадцять позначок долі: відлік, разом із метрономом, далі самостійно', `
     ${metronome(p, {x: 70, base: 236, h: 170, w: 84}, {angle: swing, weight: .5})}
     <path d="M150 200 H594" stroke="#d9cbb8" stroke-width="3"/>${Array.from({length: 12}, (_, i) => mark(i)).join('')}${labels}`);

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {PIECES, COLLECTIONS, searchPieces, excerptOf, pieceById} from '../src/explore/catalog.js';
+import {PIECES, PUBLISHED, UNPUBLISHED, COLLECTIONS, searchPieces, excerptOf, pieceById} from '../src/explore/catalog.js';
 import {trailRounds, scoreTrail, pulseRound, scorePulse, memoryDeck, detectiveRounds, detectiveScore, melodyScore, motifScore} from '../src/explore/games.js';
 import {transposeDiatonic, mirrorDiatonic, mirrorChromatic, retrograde, scaleRhythm, TRANSFORMS, QUESTIONS} from '../src/explore/transform.js';
 import {createExploreStore, EXPLORE_KEY} from '../src/explore/state.js';
@@ -9,9 +9,11 @@ import {toScore} from '../src/lesson-art/repertoire.js';
 
 const memory = () => { const m = new Map(); return {getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)), map: m}; };
 
-test('music catalogue: 20 canonical pieces, 4 collections, every piece in at least one collection, no Russian repertoire', () => {
-  assert.equal(PIECES.length, 20);
-  assert.equal(new Set(PIECES.map(p => p.id)).size, 20);
+test('music catalogue: 24 canonical pieces (published only with verified excerpts), 4 collections, no Russian repertoire', () => {
+  assert.equal(PIECES.length, 24);
+  assert.equal(new Set(PIECES.map(p => p.id)).size, 24);
+  assert.equal(PUBLISHED.length, 12, 'only pieces with verified notation are public');
+  assert.ok(PUBLISHED.every(p => p.excerpt) && UNPUBLISHED.every(p => !p.excerpt));
   assert.deepEqual(COLLECTIONS.map(c => c.id), ['ukraine', 'classics', 'motion', 'world']);
   for (const p of PIECES) {
     assert.ok(p.collections.length >= 1 && p.collections.every(c => COLLECTIONS.some(x => x.id === c)), p.id);
@@ -24,16 +26,17 @@ test('search finds by title and author, filters by collection and favorites', ()
   assert.deepEqual(searchPieces('бетховен').map(p => p.id).sort(), ['fur-elise', 'ode-to-joy']);
   assert.ok(searchPieces('щедрик').some(p => p.id === 'shchedryk'));
   assert.ok(searchPieces('', {collection: 'world'}).every(p => p.collections.includes('world')));
-  assert.deepEqual(searchPieces('', {collection: 'favorites', favorites: ['saints']}).map(p => p.id), ['saints']);
+  assert.deepEqual(searchPieces('', {collection: 'favorites', favorites: ['frere-jacques']}).map(p => p.id), ['frere-jacques']);
+  assert.deepEqual(searchPieces('', {collection: 'favorites', favorites: ['saints']}), [], 'an unpublished favourite is not listed');
 });
 
 test('pieces with excerpts produce valid audio scores from the same staves that are engraved', () => {
   const withData = PIECES.filter(p => p.excerpt);
-  assert.deepEqual(withData.map(p => p.id).sort(), ['bach-prelude', 'frere-jacques', 'fur-elise', 'mozart-k265', 'ode-to-joy', 'oi-khodyt-son', 'pachelbel-canon', 'shchedryk']);
+  assert.deepEqual(withData.map(p => p.id).sort(), ['bach-invention-1', 'bach-prelude', 'chopin-prelude-20', 'frere-jacques', 'fur-elise', 'joplin-entertainer', 'mozart-k265', 'ode-to-joy', 'oi-khodyt-son', 'pachelbel-canon', 'satie-gymnopedie-1', 'shchedryk']);
   for (const p of withData) {
     const ex = excerptOf(p), {score} = toScore(ex.staves, ex.bpm);
     validateScore(score);
-    assert.ok(ex.meter && ex.staves.treble.length, p.id);
+    assert.ok(ex.meter && Object.values(ex.staves).every(list => list.length), p.id);
   }
   assert.deepEqual(Object.keys(excerptOf('fur-elise').staves), ['treble', 'bass'], 'Für Elise has two real layers');
   assert.equal(excerptOf('grieg-morning'), null, 'no invented data for pieces still in preparation');

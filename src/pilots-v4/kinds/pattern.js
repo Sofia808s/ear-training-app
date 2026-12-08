@@ -18,10 +18,12 @@
 import {esc} from '../html.js';
 import {makeScore, VELOCITY, CLICK_NOTE} from '../music.js';
 
-function cellsScore(pattern, {bpm, per = 2, midi = 67, pulse = true}) {
+function cellsScore(pattern, {bpm, per = 2, midi = 67, pulse = true, hold = false}) {
   const T = 60 / bpm, step = T / per, beats = pattern.length / per;
   const events = [];
-  pattern.forEach((on, i) => { if (on) events.push({at: i * step, duration: Math.min(step * 0.9, 0.5), notes: [midi], velocity: VELOCITY.melody, role: 'rhythm', cell: i, q: i / per, qd: 1 / per, index: i}); });
+  // hold: a sound lasts until the next one (syncopation and dotted rhythms are heard as long notes).
+  const span = i => { let k = i + 1; while (k < pattern.length && !pattern[k]) k++; return k - i; };
+  pattern.forEach((on, i) => { if (on) events.push({at: i * step, duration: hold ? Math.min(span(i) * step * 0.92, 1.4) : Math.min(step * 0.9, 0.5), notes: [midi], velocity: VELOCITY.melody, role: 'rhythm', cell: i, q: i / per, qd: (hold ? span(i) : 1) / per, index: i}); });
   if (pulse) for (let b = 0; b < beats; b++) events.push({at: b * T, duration: 0.08, notes: [CLICK_NOTE], velocity: b % 4 === 0 ? 0.5 : 0.3, role: 'beat', q: b, qd: 0.25});
   if (!events.length) events.push({at: 0, duration: 0.08, notes: [CLICK_NOTE], velocity: 0.3, role: 'beat'});
   return makeScore(events, beats * T + 0.3);
@@ -73,7 +75,7 @@ export default {
 
   action(name, value, step, api) {
     const l = st(step, api);
-    const opts = {bpm: step.bpm ?? 80, per: step.per ?? 2, midi: step.midi ?? 67, pulse: step.pulse !== false};
+    const opts = {bpm: step.bpm ?? 80, per: step.per ?? 2, midi: step.midi ?? 67, pulse: step.pulse !== false, hold: Boolean(step.hold)};
     if (name === 'cell') {
       const i = Number(value);
       if (step.mode === 'dictation' && !api.heard('target')) return true;

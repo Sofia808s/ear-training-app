@@ -1,0 +1,139 @@
+// Profile parts from V5 app/05: «Мої роботи й обране» (PR05–PR06), «Про застосунок» (S08)
+// and «Скинути прогрес» (S06). Nothing plays by itself; deleting always asks once more.
+import {useEffect, useMemo, useState} from 'react';
+import {createExploreStore} from '../explore/state.js';
+import {createFestivalStore} from '../festivals/store.js';
+import {PUBLISHED} from '../explore/catalog.js';
+import {motifScore} from '../explore/games.js';
+import {giftScore} from '../festivals/activities.js';
+import {usePlayer} from '../explore/use-player.js';
+import {buildLabel} from '../core/build-info.js';
+import {offlineStatus, offlineText} from '../personal/offline.js';
+import '../theme/onboarding.css';
+
+const NAMES = ['До', 'До♯', 'Ре', 'Мі♭', 'Мі', 'Фа', 'Фа♯', 'Соль', 'Ля♭', 'Ля', 'Сі♭', 'Сі'];
+const noteName = midi => NAMES[((midi % 12) + 12) % 12];
+const melodyScore = melody => {
+  const T = 60 / melody.bpm;
+  let at = 0;
+  const events = melody.notes.map(n => {
+    const e = {at, duration: Math.max(.1, n.beats * T * .92), notes: [n.midi], velocity: .6};
+    at += n.beats * T;
+    return e;
+  });
+  return {events, duration: at + .3};
+};
+
+/** One explicit delete: the first press asks, the second deletes. */
+function DeleteButton({label, onDelete}) {
+  const [asking, setAsking] = useState(false);
+  if (!asking) return <button type="button" className="quiet" onClick={() => setAsking(true)}>Видалити</button>;
+  return <span className="profile-confirm-inline">
+    <button type="button" className="secondary" onClick={() => { setAsking(false); onDelete(); }} aria-label={`Так, видалити: ${label}`}>Так, видалити</button>
+    <button type="button" className="quiet" onClick={() => setAsking(false)}>Скасувати</button>
+  </span>;
+}
+
+export function CollectionPanel({data, audio, navigate}) {
+  const explore = useMemo(() => createExploreStore(), []);
+  const festival = useMemo(() => createFestivalStore(), []);
+  const [, refresh] = useState(0);
+  const player = usePlayer(audio);
+  const [playingId, setPlayingId] = useState(null);
+  const state = explore.read();
+  const favourites = state.favorites.map(id => PUBLISHED.find(p => p.id === id)).filter(Boolean);
+  const motifs = state.motifs;
+  const melodies = (data.creations?.melodies ?? []).slice().sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+  const gift = festival.record('christmas').gift;
+
+  async function play(id, score) {
+    if (playingId === id && player.playing) { player.stop(); setPlayingId(null); return; }
+    setPlayingId(id);
+    await player.play(score);
+    setPlayingId(current => current === id ? null : current);
+  }
+  const playLabel = id => playingId === id && player.playing ? '◼ Зупинити' : '▶ Послухати';
+
+  return <section className="profile-collection">
+    <section className="piece-section">
+      <h2>Мої роботи</h2>
+      <p className="section-note">Мотиви з «Експериментів», мелодії з уроків і фестивальний подарунок. Усе зберігається лише на цьому пристрої.</p>
+      {!motifs.length && !melodies.length && !gift && <p>Поки що збережених робіт немає. Мотив можна скласти й зберегти у «Відкритті» → «Експерименти».</p>}
+      <ul className="profile-works">
+        {motifs.map(m => <li key={'m' + m.at}>
+          <div><strong>Мотив · {m.notes.map(noteName).join(' · ')}</strong><small>Експерименти · {new Date(m.at).toLocaleDateString('uk-UA')}</small></div>
+          <div className="profile-work-actions">
+            <button type="button" className="secondary" onClick={() => play('m' + m.at, motifScore(m))}>{playLabel('m' + m.at)}</button>
+            <button type="button" className="quiet" onClick={() => navigate('explore', 'experiments')}>Відкрити в Експериментах</button>
+            <DeleteButton label={'мотив ' + m.notes.map(noteName).join(' ')} onDelete={() => { explore.removeMotif(m.at); refresh(n => n + 1); }}/>
+          </div>
+        </li>)}
+        {melodies.map(m => <li key={'l' + m.id}>
+          <div><strong>{m.name}</strong><small>Урок · {m.notes.length} звуків · {new Date(m.updatedAt).toLocaleDateString('uk-UA')}</small></div>
+          <div className="profile-work-actions">
+            <button type="button" className="secondary" onClick={() => play('l' + m.id, melodyScore(m))}>{playLabel('l' + m.id)}</button>
+          </div>
+        </li>)}
+        {gift && <li>
+          <div><strong>Різдвяний подарунок · {gift.map(noteName).join(' · ')}</strong><small>Фестиваль</small></div>
+          <div className="profile-work-actions">
+            <button type="button" className="secondary" onClick={() => play('gift', giftScore(gift))}>{playLabel('gift')}</button>
+          </div>
+        </li>}
+      </ul>
+      {melodies.length > 0 && <p className="section-note">Мелодії з уроків звучать у фінальних історіях курсу 6, тому тут їх лише слухають. Переписати мелодію можна, пройшовши урок ще раз.</p>}
+    </section>
+    <section className="piece-section">
+      <h2>Обране</h2>
+      {favourites.length
+        ? <ul className="profile-favourites">{favourites.map(p => <li key={p.id}>
+          <a href={`#explore/piece:${p.id}`}><strong>{p.title}</strong><small>{p.author}</small></a>
+        </li>)}</ul>
+        : <p>Познач твір сердечком на його сторінці у «Відкритті» → «Музика», і він з’явиться тут.</p>}
+    </section>
+  </section>;
+}
+
+export function AboutPanel() {
+  const [offline, setOffline] = useState('');
+  useEffect(() => { let live = true; offlineStatus().then(s => { if (live) setOffline(offlineText(s)); }); return () => { live = false; }; }, []);
+  return <section className="profile-about piece-section">
+    <h2>Про застосунок</h2>
+    <p><strong>Ear Training</strong> — застосунок для розвитку музичного слуху: шість курсів, шістдесят уроків, «Відкриття» з музикою, іграми й тренажером. Створено в Україні.</p>
+    <p>Версія: {buildLabel()}</p>
+    <h3>Без інтернету</h3>
+    <p>{offline || 'Перевіряємо, що збережено на пристрої…'}</p>
+    <h3>Звук</h3>
+    <p>Фортепіано: семпли Salamander Grand Piano (Yamaha C5) і VCSL (Steinway B). <a href="/audio-credits.html">Фортепіано · джерела та ліцензії</a></p>
+    <h3>Музика</h3>
+    <p>Фрагменти творів записано нотами для застосунку за першоджерелами у суспільному надбанні. Народні мелодії подано у звірених варіантах; де варіант ще звіряється, на сторінці твору є примітка. Сучасних захищених редакцій і фонограм немає.</p>
+    <h3>Приватність</h3>
+    <p>Облікового запису немає. Прогрес, налаштування, роботи й обране зберігаються лише в цьому браузері на цьому пристрої. Застосунок не використовує мікрофон, рекламу чи аналітику. Дані можна експортувати або видалити тут, у налаштуваннях.</p>
+  </section>;
+}
+
+export function ResetPanel({store, onDone}) {
+  const [open, setOpen] = useState(false);
+  const [confirmed, setConfirmed] = useState(false);
+  const [message, setMessage] = useState('');
+  function reset() {
+    const result = store.resetProgress({confirmed});
+    if (result.ok) { setOpen(false); setConfirmed(false); onDone(); }
+    else setMessage(result.error);
+  }
+  return <section className="profile-reset piece-section">
+    <h2>Скинути прогрес</h2>
+    {!open && <><p>Почати навчання з нуля на цьому пристрої. Перед цим варто зберегти резервну копію.</p>
+      <button type="button" className="secondary" onClick={() => setOpen(true)}>Скинути прогрес…</button></>}
+    {open && <div className="profile-reset-box" role="group" aria-label="Підтвердження скидання">
+      <p><strong>Буде видалено:</strong> проходження всіх уроків і незавершені спроби, XP, досягнення, скарбничку, історію практики й результати тренажера.</p>
+      <p><strong>Залишиться:</strong> ім’я, налаштування, мелодії з уроків, обране, мотиви з «Експериментів» і поступ фестивалю.</p>
+      <label className="check-label"><input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)}/>Розумію, що прогрес не можна буде повернути без резервної копії.</label>
+      <div className="actions">
+        <button type="button" className="primary" disabled={!confirmed} onClick={reset}>Скинути прогрес</button>
+        <button type="button" className="quiet" onClick={() => { setOpen(false); setConfirmed(false); }}>Скасувати</button>
+      </div>
+      {message && <p role="status">{message}</p>}
+    </div>}
+  </section>;
+}

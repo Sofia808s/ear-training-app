@@ -56,7 +56,7 @@ function intro() {
     part('Тривалість міряємо *долями* пульсу.', measured, f => view(measured, f, {beats: 4, labels: true}), {length: 7}),
     part('Довгий звук займає більше кроків пульсу.', both, f => view(both, f, {beats: 6, labels: true}), {length: 8}),
     part('Гучніший звук не означає довший.', loud, f => view(loud, f, {beats: 6, labels: true, caption: 'перший гучніший, другий довший'}), {length: 8}),
-    part('Спробуй розтягнути звук сам.', null, () => view(held(60, 2), null, {beats: 4, labels: true}), {length: 4})
+    part('Спробуй розтягнути звук самостійно.', null, () => view(held(60, 2), null, {beats: 4, labels: true}), {length: 4})
   ]);
 }
 

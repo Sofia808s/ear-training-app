@@ -2,6 +2,7 @@ import { object,validProfile } from './profile.js';
 import { validDate } from './calendar.js';
 import { validActivity } from './activity.js';
 import { validateResult,validProgress } from '../core/progress.js';
+import { validateExtras } from './backup-extras.js';
 import { validPracticeResult,validMelody } from '../core/workspace-store.js';
 export const BACKUP_LIMIT=8*1024*1024;
 function safeTree(value,depth=0){if(depth>90)throw Error('Резервна копія має надто складну структуру.');if(value&&typeof value==='object')for(const [key,v]of Object.entries(value)){if(['__proto__','constructor','prototype'].includes(key))throw Error('Недопустимі поля резервної копії.');safeTree(v,depth+1);}}
@@ -18,5 +19,6 @@ export function validateBackupData(data){
  if(data.mentor!==undefined&&(!object(data.mentor)||!object(data.mentor.concepts)||!object(data.mentor.pairs)||!Array.isArray(data.mentor.events)))throw Error('Некоректна пам’ять наставника.');
  return data;
 }
-export function makeBackup(data,now=new Date()){validateBackupData(data);return {format:'ear-training-backup',version:1,exportedAt:new Date(now).toISOString(),data:JSON.parse(JSON.stringify(data))};}
-export function parseBackup(input){let value;if(typeof input==='string'){if(new TextEncoder().encode(input).length>BACKUP_LIMIT)throw Error('Файл перевищує 8 МБ.');try{value=JSON.parse(input);}catch{throw Error('Це не коректний JSON-файл.');}}else value=input;if(!object(value)||value.format!=='ear-training-backup'||value.version!==1||!validDate(value.exportedAt))throw Error('Це не підтримувана резервна копія Ear Training.');validateBackupData(value.data);return JSON.parse(JSON.stringify(value));}
+// `extras` (optional, same format version): Explore, festival and interface data from their own keys.
+export function makeBackup(data,now=new Date(),extras){validateBackupData(data);const out={format:'ear-training-backup',version:1,exportedAt:new Date(now).toISOString(),data:JSON.parse(JSON.stringify(data))};if(extras&&Object.keys(extras).length){safeTree(extras);out.extras=JSON.parse(JSON.stringify(validateExtras(extras)));}return out;}
+export function parseBackup(input){let value;if(typeof input==='string'){if(new TextEncoder().encode(input).length>BACKUP_LIMIT)throw Error('Файл перевищує 8 МБ.');try{value=JSON.parse(input);}catch{throw Error('Це не коректний JSON-файл.');}}else value=input;if(!object(value)||value.format!=='ear-training-backup'||value.version!==1||!validDate(value.exportedAt))throw Error('Це не підтримувана резервна копія Ear Training.');validateBackupData(value.data);if(value.extras!==undefined){safeTree(value.extras);validateExtras(value.extras);}return JSON.parse(JSON.stringify(value));}

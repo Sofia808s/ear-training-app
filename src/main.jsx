@@ -10,12 +10,14 @@ announceBuild(document, {dev: import.meta.env.DEV});
 playbackLog.enabled = showsBuildBadge({dev: import.meta.env.DEV, search: location.search});
 window.__earPlaybackLog = playbackLog.enabled ? playbackLog : undefined;
 createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);
-// Retire only this application's previous worker. Never cache Vite source modules.
+// Retire only this application's previous worker. Never cache Vite source modules:
+// the offline worker (/app-sw.js) is registered in the production build only.
 if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(registrations=>{
   for(const registration of registrations){
     const url=registration.active?.scriptURL || registration.waiting?.scriptURL;
     if(url===new URL('/sw.js',location.origin).href) registration.unregister();
   }
+  if (import.meta.env.PROD) return navigator.serviceWorker.register('/app-sw.js');
 }).catch(()=>{});
 
 import './experience/experience.css';

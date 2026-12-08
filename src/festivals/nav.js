@@ -1,15 +1,14 @@
 // Which temporary festival entry the navigation shows, if any.
-// A new festival (approved dates, announce or active) wins. Until one is approved,
-// the earlier seasonal event stays reachable while its own season runs, so saved
-// progress in it is never stranded. Nothing here activates anything.
+// Only a festival with dates approved by the author (APPROVED_DATES) appears, while it is
+// announced or running; or any festival in an explicit local preview (?festival-preview=…).
+// The earlier calendar-driven «winter season» no longer gets a menu item (V5: no seasonal
+// event is activated automatically); its saved practice records stay in the data and backups.
 import {currentFestival} from './model.js';
 import {christmas} from './christmas.js';
-import {festivalVisible} from '../course-map/model.js';
 import {t} from '../i18n/index.js';
 
-export function festivalNavEntry(now = new Date(), {festivals = [christmas], approved, legacyVisible = festivalVisible} = {}) {
-  const found = currentFestival(festivals, approved, now);
-  if (found && ['announce', 'active'].includes(found.state.phase)) return {route: 'festival', label: t('nav.festival')};
-  if (legacyVisible(now)) return {route: 'events', label: t('nav.festival')};
+export function festivalNavEntry(now = new Date(), {festivals = [christmas], approved, preview = null} = {}) {
+  const found = currentFestival(festivals, approved, now, preview);
+  if (found && (found.preview || ['announce', 'active'].includes(found.state.phase))) return {route: 'festival', label: t('nav.festival')};
   return null;
 }

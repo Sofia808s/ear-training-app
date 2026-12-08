@@ -48,3 +48,8 @@
 .ink .note.graphite .stem, .ink .note.graphite .flag { stroke: #5f5866; }
 .ink .note.mark .head { stroke: #7a3fd0; }
 .ink .note.mark .head.filled { fill: #7a3fd0; }
+/* Augmentation dots in the dictation notebook follow the note's ink. */
+.ink .note .dot { fill: #2b1d3d; }
+.ink .note.graphite .dot { fill: #5f5866; }
+.ink .note.mark .dot { fill: #7a3fd0; }
+.ink .note.wrong .dot { fill: #b95146; }

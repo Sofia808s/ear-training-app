@@ -93,7 +93,13 @@ export function blocks(list, {length = 1.5, gap = 0.35, velocity = VELOCITY.melo
 }
 
 /** Arpeggio first, then the same chord together (the lab's standard order). */
-export const brokenThenBlock = c => chain([blocks([c], {arpeggio: true}), blocks([c], {length: 1.8})], 0.6);
+export function brokenThenBlock(c) {
+  const broken = blocks([c], {arpeggio: true}), block = blocks([c], {length: 1.8});
+  const q0 = Math.max(...broken.events.map(e => e.q + e.qd));
+  // The block chord follows the arpeggio on the staff too (chain shifts time, not quarters).
+  const sc = chain([broken, {...block, events: block.events.map(e => ({...e, q: e.q + q0}))}], 0.6);
+  return sc;
+}
 
 /**
  * The chord picture: a staff with the chords, and stacks with the thirds.

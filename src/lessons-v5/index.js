@@ -28,6 +28,31 @@ import meterTwoThree from './course3/meter-two-three.js';
 import meterFour from './course3/meter-four.js';
 import tonalityMission from './course3/tonality-mission.js';
 import chordConcept from './course4/chord-concept.js';
+import majorMinorChords from './course4/major-minor-chords.js';
+import alteredTriads from './course4/altered-triads.js';
+import hearBass from './course4/hear-bass.js';
+import seventhChords from './course4/seventh-chords.js';
+import harmonicGravity from './course4/harmonic-gravity.js';
+import harmonicProgressions from './course4/harmonic-progressions.js';
+import chordArpeggios from './course4/chord-arpeggios.js';
+import harmonyMission from './course4/harmony-mission.js';
+import motifPhrase from './course5/motif-phrase.js';
+import melodyDevelopment from './course5/melody-development.js';
+import syncopation from './course5/syncopation.js';
+import dottedRhythm from './course5/dotted-rhythm.js';
+import triplets from './course5/triplets.js';
+import rhythmicDictation from './course5/rhythmic-dictation.js';
+import twoVoices from './course5/two-voices.js';
+import languageMission from './course5/language-mission.js';
+import musicianIntervals from './course6/musician-intervals.js';
+import musicianModes from './course6/musician-modes.js';
+import musicianHarmony from './course6/musician-harmony.js';
+import rhythmMastery from './course6/rhythm-mastery.js';
+import melodyMastery from './course6/melody-mastery.js';
+import combinedDictation from './course6/combined-dictation.js';
+import improvisation from './course6/improvisation.js';
+import createPhrase from './course6/create-phrase.js';
+import finalMission from './course6/final-mission.js';
 
 export const V5_SCENARIOS = {
   'sound-duration': soundDuration,
@@ -58,5 +83,30 @@ export const V5_SCENARIOS = {
   'meter-two-three': meterTwoThree,
   'meter-four': meterFour,
   'tonality-mission': tonalityMission,
-  'chord-concept': chordConcept
+  'chord-concept': chordConcept,
+  'major-minor-chords': majorMinorChords,
+  'altered-triads': alteredTriads,
+  'hear-bass': hearBass,
+  'seventh-chords': seventhChords,
+  'harmonic-gravity': harmonicGravity,
+  'harmonic-progressions': harmonicProgressions,
+  'chord-arpeggios': chordArpeggios,
+  'harmony-mission': harmonyMission,
+  'motif-phrase': motifPhrase,
+  'melody-development': melodyDevelopment,
+  syncopation,
+  'dotted-rhythm': dottedRhythm,
+  triplets,
+  'rhythmic-dictation': rhythmicDictation,
+  'two-voices': twoVoices,
+  'language-mission': languageMission,
+  'musician-intervals': musicianIntervals,
+  'musician-modes': musicianModes,
+  'musician-harmony': musicianHarmony,
+  'rhythm-mastery': rhythmMastery,
+  'melody-mastery': melodyMastery,
+  'combined-dictation': combinedDictation,
+  improvisation,
+  'create-phrase': createPhrase,
+  'final-mission': finalMission
 };

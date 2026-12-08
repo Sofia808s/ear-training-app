@@ -122,7 +122,7 @@ const GUIDED = [
   },
   {
     id: 'R15', kind: 'tap', title: 'Продовж чотири долі в тиші.',
-    lead: 'Після чотирьох вступних ударів звук замовкне. Продовж крок сам.',
+    lead: 'Після чотирьох вступних ударів звук замовкне. Продовж крок самостійно.',
     run: () => tapRun({bpm: 80, count: 4, mode: 'silent'}),
     explain: r => teach(r, {silent: true}),
     art: tapArt(() => tapRun({bpm: 80, count: 4, mode: 'silent'}), {beats: false})

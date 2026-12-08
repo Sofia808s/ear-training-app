@@ -17,6 +17,7 @@
  *   grid: 'show' | 'count' (hidden after the count-in) | 'none',
  *   syllables: [text per cell] (mission: the words of a rhyme),
  *   explain(result, api) → teaching text (laboratory / guided),
+ *   report(result, api) → an extra concrete note shown in every mode (e.g. where the misses were),
  *   picture(api, frame, {result, running, stage}) → optional custom art
  * }
  */
@@ -40,7 +41,7 @@ export function echoRun(step) {
   return {score: makeScore(events, (COUNT_IN + beats + 0.5) * T), T, countIn: COUNT_IN, targets, scorer: scoreRhythmTaps};
 }
 
-export const echoListen = step => cellsScore(step.pattern, {bpm: step.bpm ?? 80, per: step.per ?? 2, midi: step.midi ?? 67, pulse: true});
+export const echoListen = step => cellsScore(step.pattern, {bpm: step.bpm ?? 80, per: step.per ?? 2, midi: step.midi ?? 67, pulse: true, hold: Boolean(step.hold)});
 
 /** A concrete teaching sentence for the typical rhythm errors (laboratory, guided). */
 export function echoTeach(result, step) {
@@ -72,7 +73,7 @@ function art(step, api, frame, {result, running}) {
   const taps = !running && result ? {list: result.taps.map(t => t - COUNT_IN * T), matched: (result.matched ?? []).map(p => p.tap - COUNT_IN * T)} : null;
   return picture({
     id: 'v5ec', course: step.course ?? 1, scene: step.scene ?? 'table', frame: frame && frame.time >= 0 ? frame : null,
-    cells: {pattern: step.pattern, per, bpm, offset, hide, syllables: step.syllables, taps, cursor: Boolean(frame && frame.time >= 0)},
+    cells: {pattern: step.pattern, per, bpm, offset, hide, syllables: step.syllables, taps, hold: step.hold, group: step.group, cursor: Boolean(frame && frame.time >= 0)},
     caption: hide && tapping ? 'Сітка схована: тримай пульс і відстукуй звуки' : counting ? 'Відлік: 1 · 2 · 3 · 4' : ''
   });
 }
@@ -109,7 +110,9 @@ export default {
     } else if (teach) text += ' ' + teach;
     const note = graded && first && api.local.attempts > 1 ? `<small class="v4-note">Зараховано першу спробу: ${first.correct ? 'ритм повторено' : 'не зараховано'}. Повторення — для тренування.</small>` : '';
     const diagnosis = offBeat ? tapDiagnosis(result) : '';
-    return `<p class="pilot-feedback ${result.good ? 'positive' : 'coral'}">${esc(text)}</p>${diagnosis ? `<small class="v4-note">${esc(diagnosis)}</small>` : ''}${note}`;
+    // A step may add a concrete report (6.4: where the misses were), graded or not.
+    const report = step.report ? step.report(result, api) : '';
+    return `<p class="pilot-feedback ${result.good ? 'positive' : 'coral'}">${esc(text)}</p>${diagnosis ? `<small class="v4-note">${esc(diagnosis)}</small>` : ''}${report ? `<small class="v4-note">${esc(report)}</small>` : ''}${note}`;
   },
 
   graph(step, api, frame) {

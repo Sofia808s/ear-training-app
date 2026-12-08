@@ -38,6 +38,8 @@ export function defineLesson(spec) {
     help: {default: spec.help?.default ?? 'Послухай ще раз і порівнюй звук за звуком.', ...spec.help},
     story(kind) {
       if (kind === 'intro') return (intro ??= spec.intro());
+      // A closing story built from the learner's own work (6.7, 6.8) is rebuilt every time.
+      if (spec.dynamicOutro) return spec.outro();
       return (outro ??= spec.outro());
     },
     advice: spec.advice ?? (r => {

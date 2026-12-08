@@ -1,23 +1,22 @@
-// «Різдвяна мандрівка»: the festival's own musical activities, one per chapter.
+// «Різдвяна мандрівка»: the musical activity of each evening (V5, app/04 §2, F11–F75).
 //
-// Every activity asks only for skills taught in the first pilots: direction of a sound,
-// steady pulse, major or minor third, the tonic, memory of a short motif. Answers are one
-// tap; the first answer is final and is followed by a short explanation. The creative
-// chapter has no right answer. The festival never gives course XP.
+// Every evening has a short demonstration, then its own action. Compared fragments are
+// separate examples with their own buttons («Приклад A», «Приклад B», «Оригінал»,
+// «Завдання»), never one long autoplay. Answers are one tap; the first answer is final,
+// a short explanation follows, and «Далі» is always available: nothing demands 3/3.
+// The festival never gives course XP.
 //
-// Music: the «Щедрик» motif comes from the verified excerpt (REPERTOIRE.shchedryk). All other
-// melodies are the app's own short phrases «у характері колядки», named as such; no folk
-// tune is presented as verified notation before it has been checked.
+// Music: the «Щедрик» motif comes from the verified excerpt (REPERTOIRE.shchedryk). Evening 2
+// uses the app's own phrases labelled «Навчальний приклад» until a verified variant of
+// «Нова радість стала» exists (blocker M07); they are never called a carol.
 //
-// Tasks are rebuilt from a seed, so a resumed chapter continues with exactly the same material;
+// Tasks are rebuilt from a seed, so a resumed evening continues with exactly the same material;
 // a new attempt gets a new seed.
 
 import {rng} from '../explore/random.js';
 
-export const TASKS_PER_CHAPTER = 4;
-
 /** Audio score in seconds from [midi | midi[], quarters] steps. */
-export function phrase(steps, {bpm = 84, velocity = .62, start = 0} = {}) {
+export function phrase(steps, {bpm = 80, velocity = .62, start = 0} = {}) {
   const k = 60 / bpm;
   let at = start;
   const events = steps.map(([notes, quarters]) => {
@@ -30,138 +29,154 @@ export function phrase(steps, {bpm = 84, velocity = .62, start = 0} = {}) {
 
 // The verified «Щедрик» motif: Сі♭4–Ля4–Сі♭4–Соль4 (crotchet, two quavers, crotchet), 3/4.
 export const SHCHEDRYK_MOTIF = Object.freeze([[70, 1], [69, .5], [70, .5], [67, 1]]);
+const motifScore = motif => phrase(motif, {bpm: 80});
+const withNotes = (notes, rhythm = SHCHEDRYK_MOTIF) => notes.map((n, i) => [n, rhythm[i][1]]);
 
-const DIRECTION = {up: 'Вище', down: 'Нижче'};
+const tone = (a, b) => phrase([[a, 1.2], [null, .3], [b, 1.6]].filter(([n]) => n !== null), {bpm: 72});
+const together = (a, b) => phrase([[[a, b], 2.5]], {bpm: 72, velocity: .6});
 
-/** Chapter 1 «Перша зірка»: is the second star-signal higher or lower? */
+/** Evening 1 «Перша зірка»: three pairs (F13–15), in seeded order. */
 function starTasks(r) {
-  const directions = r.shuffle(['up', 'up', 'down', 'down']);
-  return directions.map(direction => {
-    const first = r.int(62, 72), step = r.int(3, 7) * (direction === 'up' ? 1 : -1);
-    return {
-      prompt: 'Друга зірка засвітилася вище чи нижче за першу?',
-      options: [{id: 'up', label: DIRECTION.up}, {id: 'down', label: DIRECTION.down}],
-      answer: direction,
-      score: phrase([[first, 1.5], [first + step, 2]]),
-      why: direction === 'up' ? 'Другий звук вищий: мелодія піднялася.' : 'Другий звук нижчий: мелодія спустилася.'
-    };
-  });
+  const label = {up: 'Вище', down: 'Нижче', same: 'Так само'};
+  const pairs = r.shuffle([[64, 60, 'down'], [62, 67, 'up'], [65, 65, 'same']]);
+  return pairs.map(([a, b, answer]) => ({
+    prompt: 'Другий звук вищий, нижчий чи такий самий?',
+    examples: [{id: 'task', label: 'Завдання', score: tone(a, b)}],
+    options: ['up', 'down', 'same'].map(id => ({id, label: label[id]})),
+    answer, pair: [a, b],
+    why: `Другий звук ${answer === 'up' ? 'вищий' : answer === 'down' ? 'нижчий' : 'такий самий'}.`
+  }));
 }
 
-// Chapter 2: short phrases in the character of a carol (the app's own), in C major.
-// "home" ends on the tonic До; "open" ends on Ре or Соль, so the phrase still waits.
-const CAROL_PHRASES = [
-  {notes: [67, 67, 69, 67, 65, 64, 62], value: [1, 1, 1, 1, .5, .5, 2]},
-  {notes: [64, 65, 67, 67, 65, 64, 62], value: [1, 1, 1, 1, 1, 1, 2]},
-  {notes: [60, 64, 67, 65, 64, 62, 64], value: [1, 1, 1, .5, .5, 1, 2]},
-  {notes: [67, 65, 64, 62, 64, 65, 62], value: [1, .5, .5, 1, 1, 1, 2]}
+// Evening 2: the app's own phrases in C major (until M07 is verified). Each task compares the
+// same phrase with two endings: on the tonic До, or on Ре / Соль, so it stays open.
+const PRACTICE_PHRASES = [
+  {notes: [67, 67, 69, 67, 65, 64, 62, 60], value: [1, 1, 1, 1, .5, .5, 1, 2]},
+  {notes: [64, 65, 67, 67, 65, 64, 62, 60], value: [1, 1, 1, 1, 1, 1, 1, 2]},
+  {notes: [60, 64, 67, 65, 64, 62, 64, 60], value: [1, 1, 1, .5, .5, 1, 1, 2]}
 ];
-
-/** Chapter 2 «Колядники»: does the phrase come home to the tonic or stay open? */
 function carolTasks(r) {
-  const endings = r.shuffle(['home', 'home', 'open', 'open']);
-  return r.shuffle(CAROL_PHRASES).map((base, i) => {
-    const ending = endings[i], notes = [...base.notes];
-    notes[notes.length - 1] = ending === 'home' ? 60 : r.pick([62, 67]);
-    const context = [[[48, 52, 55], 2]];   // До-мажорний тризвук задає тональність
+  return r.shuffle(PRACTICE_PHRASES).map(base => {
+    const homeFirst = r.next() < .5, open = r.pick([62, 67]);
+    const build = last => phrase(base.notes.map((n, k) => [k === base.notes.length - 1 ? last : n, base.value[k]]), {bpm: 80});
+    const home = build(60), away = build(open);
     return {
-      prompt: 'Колядка повернулася додому, до тоніки, чи залишилася відкритою?',
-      options: [{id: 'home', label: 'Повернулася додому'}, {id: 'open', label: 'Залишилася відкритою'}],
-      answer: ending,
-      score: phrase([...context, ...notes.map((n, k) => [n, base.value[k]])]),
-      notes,
-      why: ending === 'home' ? 'Остання нота — До, тоніка до мажору: фраза спокійно завершилася.' : 'Остання нота не тоніка: фраза ніби чекає продовження.'
+      prompt: 'Яке закінчення повертає фразу до опори?',
+      examples: [{id: 'A', label: 'Приклад A', score: homeFirst ? home : away}, {id: 'B', label: 'Приклад B', score: homeFirst ? away : home}],
+      options: [{id: 'A', label: 'A'}, {id: 'B', label: 'B'}],
+      answer: homeFirst ? 'A' : 'B',
+      notes: base.notes, open,
+      why: `Опора — До. Фраза ${homeFirst ? 'A' : 'B'} закінчується на До, а інша зупиняється на ${open === 62 ? 'Ре' : 'Соль'} і ніби чекає продовження.`
     };
   });
 }
 
-/** Chapter 3 «Вертеп»: is the procession's step steady or does it stumble? */
-function vertepTasks(r) {
-  const kinds = r.shuffle(['steady', 'steady', 'uneven', 'uneven']);
-  return kinds.map(kind => {
-    const beat = r.pick([.6, .66, .72]), count = 8, wrong = r.int(4, 6);
-    const events = Array.from({length: count}, (_, i) => {
-      const shift = kind === 'uneven' && i >= wrong ? beat * .38 : 0;
-      return {at: i * beat + shift, duration: .14, notes: [i % 4 === 0 ? 45 : 52], velocity: i % 4 === 0 ? .7 : .5};
-    });
-    return {
-      prompt: 'Вертепна хода йде рівно чи збилася з кроку?',
-      options: [{id: 'steady', label: 'Рівно'}, {id: 'uneven', label: 'Збилася'}],
-      answer: kind,
-      score: {events, duration: count * beat + 1},
-      why: kind === 'steady' ? 'Усі кроки на однаковій відстані: пульс рівний.' : 'Після кількох рівних кроків один запізнився — пульс зламався.'
-    };
-  });
-}
-
-/** Chapter 4 «Дзвони над селом»: two bells together, a major or a minor third? */
+/** Evening 4 «Дзвони»: three harmonic thirds (F43–45), seeded order. */
 function bellTasks(r) {
-  const sizes = r.shuffle([4, 4, 3, 3]);
-  return sizes.map(size => {
-    const low = r.int(57, 69);
+  const pairs = r.shuffle([[62, 65], [65, 69], [67, 70]]);
+  return pairs.map(([a, b]) => {
+    const size = b - a;
     return {
-      prompt: 'Два дзвони вдарили разом. Між ними велика чи мала терція?',
-      options: [{id: '4', label: 'Велика терція'}, {id: '3', label: 'Мала терція'}],
-      answer: String(size),
-      score: phrase([[low, 1], [low + size, 1], [[low, low + size], 3]], {velocity: .6}),
-      why: size === 4 ? 'Велика терція світліша й ширша: чотири півтони.' : 'Мала терція темніша й тісніша: три півтони.'
+      prompt: 'Два дзвони вдарили разом. Терція мала чи велика?',
+      examples: [{id: 'task', label: 'Завдання', score: together(a, b)}],
+      options: [{id: '3', label: 'Мала'}, {id: '4', label: 'Велика'}],
+      answer: String(size), pair: [a, b],
+      why: size === 4 ? 'Велика терція: звуки ширше, звучання світліше.' : 'Мала терція: звуки тісніше, звучання темніше.'
     };
   });
 }
 
-/** Variants of the «Щедрик» motif with one changed note (never the same as the original). */
-function changedMotif(r) {
-  const position = r.int(0, 3), motif = SHCHEDRYK_MOTIF.map(([n, v]) => [n, v]);
-  const shift = r.pick([-2, -1, 1, 2]);
-  motif[position][0] += shift;
-  if (motif[position][0] === SHCHEDRYK_MOTIF[position][0]) motif[position][0] += 1;
-  return {motif, position};
-}
-
-/** Chapter 5 «Щедрий вечір»: is this the «Щедрик» motif exactly? */
+// Evening 5: the author's two changed variants (F53–55): the 2nd or the 4th note differs.
+export const SHCHEDRYK_VARIANTS = Object.freeze([[70, 68, 70, 67], [70, 69, 70, 65]]);
 function shchedrykTasks(r) {
-  const kinds = r.shuffle(['same', 'same', 'changed', 'changed']);
+  const kinds = r.shuffle(['same', 'same', 'changed']);
+  const variant = r.pick(SHCHEDRYK_VARIANTS);
   return kinds.map(kind => {
-    const {motif} = kind === 'same' ? {motif: SHCHEDRYK_MOTIF} : changedMotif(r);
+    const notes = kind === 'same' ? SHCHEDRYK_MOTIF.map(([n]) => n) : variant;
     return {
-      prompt: 'Це мотив «Щедрика» чи в ньому щось змінилося?',
-      options: [{id: 'same', label: 'Мотив «Щедрика»'}, {id: 'changed', label: 'Щось змінилося'}],
-      answer: kind,
-      score: phrase([...SHCHEDRYK_MOTIF, [null, 1], ...motif].filter(([n]) => n !== null), {bpm: 92}),
-      reference: true,
-      why: kind === 'same' ? 'Сі♭, Ля, Сі♭, Соль — точно як у «Щедрику».' : 'Один звук інший, тому мотив звучить уже не так.'
+      prompt: 'Приклад B — той самий мотив, що й A, чи інший?',
+      examples: [{id: 'A', label: 'Приклад A', score: motifScore(SHCHEDRYK_MOTIF)}, {id: 'B', label: 'Приклад B', score: motifScore(withNotes(notes))}],
+      options: [{id: 'same', label: 'Той самий мотив'}, {id: 'changed', label: 'Інший'}],
+      answer: kind, motif: withNotes(notes),
+      why: kind === 'same' ? 'Сі♭, Ля, Сі♭, Соль — обидва приклади однакові.' : `У прикладі B змінився ${notes[1] !== 69 ? 'другий' : 'четвертий'} звук.`
     };
   });
 }
 
-/** Chapter 6 «Як "Щедрик" облетів світ»: which of the four notes changed? (tap the note) */
+/** A motif with exactly one changed note at `position`, the rhythm unchanged. */
+export function changedMotif(position, shift) {
+  const motif = SHCHEDRYK_MOTIF.map(([n, v]) => [n, v]);
+  motif[position][0] += shift || 1;
+  return motif;
+}
+
+/** Evening 6: four rounds, the changed position differs every time (F63–66). */
 function detectiveTasks(r) {
-  return Array.from({length: TASKS_PER_CHAPTER}, () => {
-    const {motif, position} = changedMotif(r);
+  const positions = r.shuffle([0, 1, 2, 3]);
+  return positions.map(position => {
+    const motif = changedMotif(position, r.pick([-2, -1, 1, 2]));
     return {
-      prompt: 'Послухай мотив і знайди звук, який змінився. Торкнися його в нотах.',
+      prompt: 'Спершу оригінал, потім переписаний мотив. Торкнися звука, який змінився.',
       kind: 'note',
+      examples: [{id: 'original', label: 'Оригінал', score: motifScore(SHCHEDRYK_MOTIF)}, {id: 'task', label: 'Завдання', score: motifScore(motif)}],
       options: [0, 1, 2, 3].map(i => ({id: String(i), label: `${i + 1}-й звук`})),
       answer: String(position),
       motif,
-      score: phrase(motif, {bpm: 92}),
-      why: `Змінився ${position + 1}-й звук: у «Щедрику» на цьому місці ${['Сі♭', 'Ля', 'Сі♭', 'Соль'][position]}.`
+      why: `Змінився ${position + 1}-й звук: в оригіналі на цьому місці ${['Сі♭', 'Ля', 'Сі♭', 'Соль'][position]}.`
     };
   });
 }
 
-const BUILDERS = {star: starTasks, koliadka: carolTasks, vertep: vertepTasks, bells: bellTasks, shchedryk: shchedrykTasks, 'carol-of-bells': detectiveTasks};
+const BUILDERS = {star: starTasks, koliadka: carolTasks, bells: bellTasks, shchedryk: shchedrykTasks, 'carol-of-bells': detectiveTasks};
 
-/** Tasks of a chapter for a seed (the creative chapter has none: it is a composer). */
+/** Tasks of an evening for a seed (the tap and the creative evenings have their own screens). */
 export function chapterTasks(chapterId, seed) {
   const build = BUILDERS[chapterId];
-  return build ? build(rng(seed)).slice(0, TASKS_PER_CHAPTER) : [];
+  return build ? build(rng(seed)) : [];
+}
+
+/** The guided mini example before the tasks (F12, F23, F32, F42, F52, F62, F72). */
+export const DEMOS = Object.freeze({
+  star: {text: 'Перший звук — До, другий — Соль: другий вищий, і зірка засвічується вище.', examples: [{id: 'demo', label: 'Послухати приклад', score: tone(60, 67)}], marks: ['До', 'Соль ↑']},
+  koliadka: {text: 'Та сама фраза двічі: спершу закінчується на До й звучить завершено, потім зупиняється на Ре — відкрито.',
+    examples: [{id: 'home', label: 'Завершена', score: phrase(PRACTICE_PHRASES[0].notes.map((n, k) => [n, PRACTICE_PHRASES[0].value[k]]))}, {id: 'open', label: 'Відкрита', score: phrase(PRACTICE_PHRASES[0].notes.map((n, k) => [k === 7 ? 62 : n, PRACTICE_PHRASES[0].value[k]]))}]},
+  vertep: {text: 'Один крок на кожну долю: чотири рівні удари, 80 ударів за хвилину.', examples: [{id: 'demo', label: 'Послухати кроки', score: phrase([[76, 1], [76, 1], [76, 1], [76, 1]], {bpm: 80, velocity: .5})}]},
+  bells: {text: 'До і Мі♭ разом — мала терція. До і Мі разом — велика: на пів тону ширше.',
+    examples: [{id: 'minor', label: 'До + Мі♭', score: together(60, 63)}, {id: 'major', label: 'До + Мі', score: together(60, 64)}]},
+  shchedryk: {text: 'Мотив «Щедрика»: Сі♭, Ля, Сі♭, Соль — чотири звуки на три долі.', examples: [{id: 'demo', label: 'Послухати мотив', score: motifScore(SHCHEDRYK_MOTIF)}]},
+  'carol-of-bells': {text: 'Оригінал, а потім той самий мотив, де другий звук на пів тону нижчий.',
+    examples: [{id: 'original', label: 'Оригінал', score: motifScore(SHCHEDRYK_MOTIF)}, {id: 'changed', label: 'Змінений', score: motifScore(changedMotif(1, -1))}]},
+  gift: {text: 'Торкнися клавіші: звук пролунає, а нота стане в перше вільне місце листівки.', examples: []}
+});
+
+// Evening 3 «Вертеп»: count-in 4, four steps with the clicks, four steps alone (F33).
+export const VERTEP = Object.freeze({bpm: 80, countIn: 4, together: 4, alone: 4});
+export function vertepScore({bpm, countIn, together: withClicks} = VERTEP) {
+  const T = 60 / bpm, events = [];
+  for (let i = 0; i < countIn; i++) events.push({at: i * T, duration: .12, notes: [i === 0 ? 84 : 79], velocity: i === 0 ? .7 : .5});
+  for (let i = 0; i < withClicks; i++) events.push({at: (countIn + i) * T, duration: .12, notes: [76], velocity: .45});
+  return {events, duration: (countIn + withClicks + VERTEP.alone) * T + .3};
+}
+export function vertepTargets({bpm, countIn, together: withClicks, alone} = VERTEP) {
+  const T = 60 / bpm;
+  return Array.from({length: withClicks + alone}, (_, i) => (countIn + i) * T);
 }
 
 export const GIFT_KEYS = Object.freeze([60, 62, 64, 65, 67, 69, 71, 72]);
 export const GIFT_LENGTH = 6;
 
-/** A wish-motif from the creative chapter, played on the 8 keys До4–До5. */
+/** A wish-motif from the creative evening: 1 beat each, the last 2 beats, tempo 80 (F73). */
 export function giftScore(notes) {
-  return phrase(notes.map((n, i) => [n, i === notes.length - 1 ? 2 : 1]), {bpm: 96});
+  return phrase(notes.map((n, i) => [n, i === notes.length - 1 ? 2 : 1]), {bpm: 80});
 }
+
+/** The one-sentence ending of each evening (F06). */
+export const ENDINGS = Object.freeze({
+  star: 'Перша зірка засвітилася.',
+  koliadka: 'Пісня дісталася наступного вікна.',
+  vertep: 'Хода рушає далі.',
+  bells: 'Дзвін лунає над селом.',
+  shchedryk: 'Побажання пролунало.',
+  'carol-of-bells': 'Мелодія знову звучить правильно.',
+  gift: 'Твій подарунок збережено.'
+});

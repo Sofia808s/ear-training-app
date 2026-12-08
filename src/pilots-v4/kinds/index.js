@@ -12,5 +12,7 @@ import pattern from './pattern.js';
 import echo from './echo.js';
 import sketch from './sketch.js';
 import sort from './sort.js';
+import harmonize from './harmonize.js';
+import mark from './mark.js';
 
-export const KINDS = {listen, choice, tap, rhythm, compose, voicing, record, order, explore, pattern, echo, sketch, sort};
+export const KINDS = {listen, choice, tap, rhythm, compose, voicing, record, order, explore, pattern, echo, sketch, sort, harmonize, mark};

@@ -34,9 +34,16 @@ function flag(st, p, cx) {
   return `<path class="flag" d="M${x} ${tip} c${st.space * 0.2} ${-st.space * 1.1} ${st.space * 1.4} ${-st.space * 1.2} ${st.space * 0.9} ${-st.space * 2.6}" fill="none" stroke-width="2.2"/>`;
 }
 
+/** Dotted values (1.5 → dotted quarter, 3 → dotted half): a dot right of the head, in a space. */
+function dot(st, p, cx) {
+  const y = st.yOf(p) - (p.step % 2 === 0 ? st.space * 0.5 : 0);
+  return `<circle class="dot" cx="${cx + st.space * 1.35}" cy="${y}" r="${Math.max(2.6, st.space * 0.2)}"/>`;
+}
+
 function engraved(st, midi, x, beats, cls) {
   const p = spelled(midi);
-  return `<g class="note-wrap ${cls}">${note(st, p, x, {kind: shapeOf(beats), cls})}${beats < 1 ? `<g class="note ${cls}">${flag(st, p, x)}</g>` : ''}</g>`;
+  const dotted = Math.abs(beats - 1.5) < 1e-6 || Math.abs(beats - 3) < 1e-6;
+  return `<g class="note-wrap ${cls}">${note(st, p, x, {kind: shapeOf(beats), cls})}${beats < 1 ? `<g class="note ${cls}">${flag(st, p, x)}</g>` : ''}${dotted ? `<g class="note ${cls}">${dot(st, p, x)}</g>` : ''}</g>`;
 }
 
 function emptyPlace(st, x, number, active) {

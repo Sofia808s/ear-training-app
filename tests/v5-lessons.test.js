@@ -87,6 +87,25 @@ for (const [id, sc] of Object.entries(V5_SCENARIOS)) {
           assert.ok(kind.done(st, api), `${st.id}: sorted`);
           if (api.graded) assert.equal(api.record.first.correct, st.items.every(it => st.answer[it.id] === st.groups[0].id), `${st.id}: first check graded`);
         }
+        if (st.kind === 'harmonize') {
+          if (st.melody) kind.action('harm-melody', '', st, api);
+          st.slots.forEach((sl, i) => { if (sl.fixed === undefined) kind.action('harm-pick', `${i}|${sl.cards.at(-1)}`, st, api); });
+          kind.action('harm-play', '', st, api);
+          assert.ok(kind.done(st, api), `${st.id}: harmonized`);
+          assert.equal(api.record.created, true, `${st.id}: creative, not graded`);
+          assert.equal(api.record.first, undefined, `${st.id}: no first answer`);
+        }
+        if (st.kind === 'mark') {
+          if (st.reference) kind.action('mark-reference', '', st, api);
+          kind.action('mark-listen', '', st, api);
+          const wrong = st.segments.find(sg => !st.answer.includes(sg.id)) ?? st.segments[0];
+          kind.action('mark-toggle', wrong.id, st, api);
+          kind.action('mark-check', '', st, api);
+          assert.ok(kind.done(st, api), `${st.id}: marked`);
+          if (api.graded) assert.equal(api.record.first.correct, false, `${st.id}: wrong marking graded`);
+          kind.action('mark-toggle', st.answer[0], st, api);
+          if (api.graded) assert.equal(api.record.first.correct, false, `${st.id}: first check immutable`);
+        }
         if (st.kind === 'sketch') {
           for (let n = 0; n < (st.need ?? 1); n++) {
             kind.action('sketch-select', String(n), st, api);

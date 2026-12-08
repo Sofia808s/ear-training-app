@@ -4,6 +4,7 @@
 import {t} from '../i18n/index.js';
 import {Avatar} from './PersonalArt.jsx';
 import {festivalNavEntry} from '../festivals/nav.js';
+import {previewFromLocation} from '../festivals/preview.js';
 import '../theme/app-nav.css';
 
 const COURSE_SCREENS = ['home', 'course'];
@@ -16,7 +17,7 @@ function Icon({name}) {
 }
 
 export default function AppNav({screen, navigate, now, profile}) {
-  const festival = festivalNavEntry(now);
+  const festival = festivalNavEntry(now, {preview: previewFromLocation()});
   const items = [
     {id: 'courses', route: 'home', label: t('nav.courses'), current: COURSE_SCREENS.includes(screen)},
     {id: 'explore', route: 'explore', label: t('nav.explore'), current: screen === 'explore'},
@@ -29,7 +30,7 @@ export default function AppNav({screen, navigate, now, profile}) {
     </button>
     <ul>
       {items.map(item => <li key={item.id}>
-        <button className={`app-nav-item${item.temporary ? ' is-temporary' : ''}`} aria-current={item.current ? 'page' : undefined} onClick={() => navigate(item.route)}>
+        <button className={`app-nav-item${item.temporary ? ' is-temporary' : ''}`} data-nav-id={item.id} aria-current={item.current ? 'page' : undefined} onClick={() => navigate(item.route)}>
           <span className="app-nav-icon">{item.id === 'profile' ? <Avatar kind={profile?.avatar} size={28}/> : <Icon name={item.id}/>}</span>
           <span className="app-nav-label">{item.label}</span>
         </button>

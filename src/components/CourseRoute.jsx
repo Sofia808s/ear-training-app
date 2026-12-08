@@ -1,22 +1,81 @@
-import {themeVars,objectFamily} from '../stage03/themes.js';
-import {stageCopy} from '../stage03/copy.js';
-import {routeEntries,lessonRoutePath,bends,scrollEdges} from '../course-map/lesson-route.js';
-import {useLayoutEffect,useRef,useState,useCallback} from 'react';
-import {availableLessons,selectHomeState,safeCheckpoint} from '../core/home-state.js';
-import {loadProgress} from '../core/progress.js';
-import {musicalObject} from '../lesson-art/objects.js';
-import {pitchArtCopy as text} from '../lesson-art/copy.js';
-import {courseIdentity} from '../design/courses.js';
+// Course page (V5, app/01 §3): header «Курс X · Назва», progress, then the lessons in order
+// as medallions with real notation and a readable status. Desktop reads left to right in
+// rows that wrap (no horizontal scrolling); a phone shows one vertical list. A click starts
+// the lesson directly, or resumes the saved attempt. Nothing is locked.
+// A completed course shows a short summary of what was practised and the way on.
+import {routeEntries} from '../course-map/lesson-route.js';
+import {objectFamily} from '../stage03/themes.js';
+import {courseIdentity, COURSE_SKILLS} from '../design/courses.js';
 import {lessonMedallion} from '../design/medallions.js';
-import {courseMapCopy} from '../course-map/copy.js';
-export default function CourseRoute({catalog,store,level,start,navigate}){
- const [edges,setEdges]=useState({left:false,right:true});
- const list=routeEntries(catalog,store.read(),level.number),scroll=useRef(null),current=list.findIndex(e=>e.current),totalWidth=list.length*230+60,totalHeight=list.length*210+50;
- const updateEdges=useCallback(()=>{const el=scroll.current;if(!el)return;const next=scrollEdges(el.scrollLeft,el.clientWidth,el.scrollWidth);setEdges(previous=>previous.left===next.left&&previous.right===next.right?previous:next);},[]);
- useLayoutEffect(()=>{window.addEventListener('resize',updateEdges);return()=>window.removeEventListener('resize',updateEdges);},[updateEdges]);
- useLayoutEffect(()=>{scroll.current?.querySelector('[aria-current="step"]')?.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'});updateEdges();},[level.number,current,updateEdges]);
- function move(direction){const el=scroll.current,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.hasAttribute('data-reduced-motion');el.scrollBy({left:direction*el.clientWidth*.7,behavior:reduced?'auto':'smooth'});}
- function keys(e,index){if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const delta=['ArrowRight','ArrowDown'].includes(e.key)?1:-1,n=Math.max(0,Math.min(list.length-1,index+delta)),node=scroll.current.querySelector(`[data-route-index="${n}"]`);node?.focus({preventScroll:true});node?.scrollIntoView({inline:'center',block:'nearest',behavior:'auto'});}
- const identity=courseIdentity(level.number),next=list.find(e=>e.current)||list.find(e=>!e.completed);
- return <section className="course-route" style={{...themeVars(level.number),'--course-main':identity.colors.main,'--course-second':identity.colors.accent}} aria-labelledby="route-title"><header className="course-route-heading"><button className="route-back" onClick={()=>navigate('home')}>← {text.back}</button><div className="route-identity"><span>{courseMapCopy.level} {level.number}</span><h1 id="route-title">{level.title}</h1><p className="route-skill">{identity.skill}</p></div>{next&&<button className="route-continue" onClick={()=>start(next.lesson.id)}><small>{next.pending?courseMapCopy.resume:courseMapCopy.begin}</small><strong>{next.lesson.title}</strong></button>}<span className="route-total">{text.count}: {list.filter(e=>e.completed).length} / {list.length}</span><div className="route-scroll-controls"><button aria-label={text.previous} disabled={!edges.left} onClick={()=>move(-1)}>←</button><button aria-label={text.next} disabled={!edges.right} onClick={()=>move(1)}>→</button></div></header><div className="course-route-scroll" ref={scroll} onScroll={updateEdges}><div className="lesson-landscape" style={{'--route-width':totalWidth+'px','--route-height':totalHeight+'px'}}><svg className="lesson-path horizontal-path" viewBox={`0 0 ${totalWidth} 600`} preserveAspectRatio="none" aria-hidden="true"><path d={lessonRoutePath(list.length)}/></svg><svg className="lesson-path vertical-path" viewBox={`0 0 1000 ${totalHeight}`} preserveAspectRatio="none" aria-hidden="true"><path d={lessonRoutePath(list.length,true)}/></svg>{list.map(({lesson,completed,pending,current},i)=><button className={`lesson-object ${completed?'lesson-done':''} ${current?'lesson-current':''}`} key={lesson.id} data-route-index={i} style={{'--node-x':145+i*230+'px','--node-y':bends[i%bends.length]+'%','--node-v-x':(i%2?57:43)+'%','--node-v-y':130+i*210+'px'}} aria-current={current?'step':undefined} onClick={()=>start(lesson.id)} onKeyDown={e=>keys(e,i)}><span className="lesson-sculpture" dangerouslySetInnerHTML={{__html:lessonMedallion(objectFamily(lesson),'lesson-'+lesson.id,identity.colors)}}/><span className="lesson-object-title">{lesson.title}</span><span className="lesson-object-status">{completed?'✓ '+text.completed:pending?text.pending:text.available}{completed&&pending&&<small className="lesson-attempt-status">{stageCopy.pending}</small>}</span></button>)}</div></div></section>;
+import '../course-map/course-route.css';
+
+const TEXT = {
+  back: 'Курси',
+  course: 'Курс',
+  done: (n, total) => `${n} із ${total} завершено`,
+  status: {done: 'Завершено', practise: 'Потренувати', pending: 'Продовжити', next: 'Рекомендовано', open: 'Відкрито'},
+  doneTitle: 'Курс завершено',
+  doneLead: 'Що ти тепер практикуєш:',
+  nextCourse: n => `Далі: курс ${n}`,
+  allCourses: 'До всіх курсів',
+  repeat: 'Будь-який урок можна пройти ще раз. Глобальні досягнення й XP при цьому зберігаються.'
+};
+
+function statusOf(entry, recommended) {
+  if (entry.pending) return 'pending';
+  if (entry.completed) return entry.practise ? 'practise' : 'done';
+  if (recommended) return 'next';
+  return 'open';
+}
+const ICON = {done: '✓', practise: '↻', pending: '▶', next: '●', open: ''};
+
+export default function CourseRoute({catalog, store, level, start, navigate}) {
+  const list = routeEntries(catalog, store.read(), level.number);
+  const identity = courseIdentity(level.number);
+  const completed = list.filter(e => e.completed).length;
+  const recommendedId = (list.find(e => e.pending) || list.find(e => e.current) || list.find(e => !e.completed))?.lesson.id;
+  const finished = list.length > 0 && completed === list.length;
+  const nextLevel = catalog.levels.find(l => l.number === level.number + 1);
+  return <section className="course-page" style={{'--course-main': identity.colors.main, '--course-second': identity.colors.accent}} aria-labelledby="course-page-title">
+    <header className="course-page-head">
+      <button className="course-page-back" onClick={() => navigate('home')}>← {TEXT.back}</button>
+      <h1 id="course-page-title">{TEXT.course} {level.number} · {level.title}</h1>
+      <p className="course-page-skill">{identity.skill}</p>
+      <div className="course-page-progress">
+        <span className="course-corner-bar" aria-hidden="true"><span style={{width: `${list.length ? completed / list.length * 100 : 0}%`}}/></span>
+        <span>{TEXT.done(completed, list.length)}</span>
+      </div>
+    </header>
+
+    {finished && <section className="course-complete" aria-labelledby="course-complete-title">
+      <div>
+        <h2 id="course-complete-title">✓ {TEXT.doneTitle}</h2>
+        <p>{TEXT.doneLead}</p>
+        <ul>{(COURSE_SKILLS[level.number] || []).map(s => <li key={s}>{s}</li>)}</ul>
+        <p className="course-complete-note">{TEXT.repeat}</p>
+      </div>
+      <div className="course-complete-actions">
+        {nextLevel
+          ? <button className="primary" onClick={() => navigate('course', String(nextLevel.number))}>{TEXT.nextCourse(nextLevel.number)}</button>
+          : <button className="primary" onClick={() => navigate('home')}>{TEXT.allCourses}</button>}
+      </div>
+    </section>}
+
+    <ol className="course-lessons">
+      {list.map((entry, i) => {
+        const status = statusOf(entry, entry.lesson.id === recommendedId);
+        return <li key={entry.lesson.id} className={`course-lesson is-${status}`}>
+          <button onClick={() => start(entry.lesson.id)} aria-current={entry.lesson.id === recommendedId ? 'step' : undefined}
+            aria-label={`${level.number}.${i + 1}. ${entry.lesson.title}. ${TEXT.status[status]}.`}>
+            <span className="course-lesson-medal" aria-hidden="true" dangerouslySetInnerHTML={{__html: lessonMedallion(objectFamily(entry.lesson), 'route-' + entry.lesson.id, identity.colors, entry.lesson.id)}}/>
+            <span className="course-lesson-copy" aria-hidden="true">
+              <span className="course-lesson-number">{level.number}.{i + 1}</span>
+              <span className="course-lesson-title">{entry.lesson.title}</span>
+              <span className="course-lesson-status">{ICON[status] && <b>{ICON[status]}</b>} {TEXT.status[status]}</span>
+            </span>
+          </button>
+        </li>;
+      })}
+    </ol>
+  </section>;
 }

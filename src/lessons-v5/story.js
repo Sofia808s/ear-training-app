@@ -38,7 +38,7 @@ export function closeUp(o) {
   const staff = extra => ({events: o.score.events, ...o.staff, ...extra});
   const parts = [
     part(o.listen ?? 'Послухай фрагмент цілком.', o.score, frame => picture({...base, frame, events: o.score.events, staff: staff({progressive: true}), caption: o.caption}), {length: 6, tail: 1.6}),
-    part(o.feature.text, o.feature.score ?? null, frame => picture({...base, frame, events: (o.feature.score ?? o.score).events, staff: staff(o.feature.staff ?? {}), keys: o.feature.keys, contour: o.feature.contour, ribbons: o.feature.ribbons, cells: o.feature.cells, caption: o.feature.caption, extra: o.feature.extra}), {length: o.feature.length ?? 7, tail: 1.2}),
+    part(o.feature.text, o.feature.score ?? null, frame => picture({...base, frame, events: (o.feature.score ?? o.score).events, staff: staff(o.feature.staff ?? {}), keys: o.feature.keys, contour: o.feature.contour, ribbons: o.feature.ribbons, cells: o.feature.cells, ladder: o.feature.ladder, caption: o.feature.caption, extra: o.feature.extra}), {length: o.feature.length ?? 7, tail: 1.2}),
     part(o.again ?? 'Тепер почуй усе разом ще раз.', o.score, frame => picture({...base, frame, events: o.score.events, staff: staff(o.feature.staff ?? {}), caption: o.caption}), {length: 6, tail: 1.8})
   ];
   return story(o.lesson, 'outro', parts);

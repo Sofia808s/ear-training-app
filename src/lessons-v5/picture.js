@@ -17,6 +17,13 @@ import {keyboard} from '../lesson-art/keyboard.js';
 import {metronome, pendulumAngle} from '../lesson-art/instruments.js';
 import {esc} from '../pilots-v4/html.js';
 import {nameOf} from './music.js';
+import {pitch, ukName} from '../lesson-art/notation.js';
+
+/** The name under a note: its written spelling when the event carries one (Мі♭, not Ре♯). */
+const spelledName = e => {
+  const n = e.names?.[0] ?? e.name;
+  return n ? ukName(pitch(n), {octave: false}) : nameOf(e.notes[0]);
+};
 
 /** Course colours (curriculum accents) and a deeper ink for each. */
 export const COURSE = {
@@ -69,7 +76,7 @@ function backdrop(p, W, H, course, variant) {
  *     marks: {index: 'right'|'wrong'|'focus'}, upTo (show events with index < upTo), labels(i)}
  */
 function staffLayer(p, box, o) {
-  const evs = o.events.map((e, i) => ({at: e.q, duration: e.qd, value: e.qd, notes: e.notes, name: e.name, i}));
+  const evs = o.events.map((e, i) => ({at: e.q, duration: e.qd, value: e.qd, notes: e.notes, name: e.name, names: e.names, i}));
   const on = soundingSet(o.frame, o.events);
   const visible = (e, i) => !o.hide && (o.upTo === undefined || i < o.upTo) && (!o.progressive || heard(o.events[i], o.frame));
   const shown = evs.filter((e, i) => visible(e, i));
@@ -84,7 +91,7 @@ function staffLayer(p, box, o) {
     const m = o.marks?.[idx];
     return [on.has(idx) ? 'is-sounding' : '', m ? 'is-' + m : '', o.dim?.includes(idx) ? 'is-dim' : ''].join(' ');
   };
-  const labels = i => (o.names ? nameOf(shown[i].notes[0]) : o.labels ? o.labels(shown[i].i) ?? '' : '');
+  const labels = i => (o.names ? spelledName(shown[i]) : o.labels ? o.labels(shown[i].i) ?? '' : '');
   const list = shown.length ? shown : [{at: 0, duration: barQ, value: barQ, notes: [71], i: -1}];
   const eng = engrave({events: list, meter, fifths: o.fifths ?? 0, clef: o.clef ?? 'treble', x: box.x, y, width: box.w, space, pickup: o.pickup ?? 0, bars, cls, labels, showRests: shown.length > 0 && !o.progressive, showMeter: o.showMeter ?? true});
   let svg = eng.svg;
@@ -124,7 +131,7 @@ function minisLayer(p, area, o, frame) {
     svg += `<g class="v5-mini${sel}"><rect x="${f(x)}" y="${box.y}" width="${f(w)}" height="${box.h}" rx="16" fill="#fffdf8" stroke="${it.state === 'right' ? '#397b79' : it.state === 'wrong' ? '#b2473f' : '#d8cbe6'}" stroke-width="${it.state ? 3.5 : 2}"/>`;
     svg += `<text x="${f(x + 22)}" y="${box.y + 38}" class="v5-mini-label">${esc(it.label)}</text>`;
     if (it.caption) svg += `<text x="${f(x + w - 18)}" y="${box.y + 36}" text-anchor="end" class="v5-subtitle">${esc(it.caption)}</text>`;
-    svg += staffLayer(p, {x: x + 18, y: box.y + 34, w: w - 36, h: box.h - 40}, {events: it.events, frame: it.frame ?? null, showMeter: false, line: it.line ?? true, lineColor: '#8950db', marks: it.marks, space: o.space ?? 15, bars: 1, meter: it.meter ?? [it.events.length, 4]}).svg + '</g>';
+    svg += staffLayer(p, {x: x + 18, y: box.y + 34, w: w - 36, h: box.h - 40}, {events: it.events, frame: it.frame ?? (o.followFrame ? frame : null), showMeter: false, line: it.line ?? true, lineColor: '#8950db', marks: it.marks, space: o.space ?? 15, bars: it.bars ?? 1, meter: it.meter ?? [it.events.length, 4], clef: it.clef, fifths: it.fifths, pickup: it.pickup, brackets: it.brackets, hide: it.hide}).svg + '</g>';
   });
   return svg;
 }
@@ -210,6 +217,80 @@ function contourLayer(p, box, o, events, frame) {
   return `<g class="v5-contour">${svg}</g>`;
 }
 
+/**
+ * Scale-degree ladder (course 3): steps rising from the tonic, numbered.
+ * o: {count (steps, 8), from (first degree, 1), names: {deg: text}, marks: {deg: 'stable'|'focus'|'dim'},
+ *     pulls: [{from, to}] arrows of attraction, hideNumbers}
+ * A step glows while an event with that `degree` sounds.
+ */
+function ladderLayer(p, box, o, events, frame) {
+  const n = o.count ?? 8, from = o.from ?? 1, gap = 8;
+  const w = (box.w - gap * (n - 1)) / n, base = 84, rise = (box.h - base - 8) / Math.max(1, n - 1);
+  const on = soundingSet(frame, events);
+  const active = new Set([...on].map(i => events[i]?.degree).filter(d => d !== undefined));
+  const top = k => box.y + box.h - base - rise * k;
+  const cx = k => box.x + k * (w + gap) + w / 2;
+  let svg = '';
+  for (let k = 0; k < n; k++) {
+    const deg = from + k, x = box.x + k * (w + gap), y = top(k), h = box.y + box.h - y;
+    const mark = o.marks?.[deg];
+    const lit = active.has(deg);
+    const fill = lit ? '#8950db' : mark === 'stable' ? '#e9d9ff' : mark === 'focus' ? '#f1e3c4' : '#f7efe3';
+    svg += `<g class="v5-step${lit ? ' is-on' : ''}${mark ? ' is-' + mark : ''}" opacity="${mark === 'dim' ? 0.45 : 1}">`
+      + `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" rx="10" fill="${fill}" stroke="${lit ? '#5d2fa6' : '#c9b48e'}" stroke-width="${lit ? 3 : 2}"/>`
+      + `<rect x="${f(x + 4)}" y="${f(y + 4)}" width="${f(w - 8)}" height="7" rx="3.5" fill="#fff" opacity="${lit ? 0.35 : 0.7}"/>`;
+    if (!o.hideNumbers) svg += `<text x="${f(x + w / 2)}" y="${f(y + 46)}" text-anchor="middle" class="v5-degree${lit ? ' is-on' : ''}">${o.labels?.[deg] ?? ((deg - 1) % 7 + 7) % 7 + 1}</text>`;
+    const name = o.names?.[deg];
+    if (name) svg += `<text x="${f(x + w / 2)}" y="${f(y + 72)}" text-anchor="middle" class="v5-degree-name${lit ? ' is-on' : ''}">${esc(name)}</text>`;
+    svg += '</g>';
+  }
+  for (const pull of o.pulls ?? []) {
+    const a = pull.from - from, b = pull.to - from;
+    if (a < 0 || b < 0 || a >= n || b >= n) continue;
+    const x1 = cx(a), x2 = cx(b), y1 = top(a) - 10, y2 = top(b) - 10, ym = Math.min(y1, y2) - 34;
+    svg += `<path class="v5-pull" d="M${f(x1)} ${f(y1)} Q${f((x1 + x2) / 2)} ${f(ym)} ${f(x2)} ${f(y2)}" fill="none" stroke="#8a5a1c" stroke-width="3" stroke-linecap="round" marker-end="url(#${p}-arrow)"/>`;
+  }
+  const defs = `<defs><marker id="${p}-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#8a5a1c"/></marker></defs>`;
+  return `<g class="v5-ladder">${defs}${svg}</g>`;
+}
+
+/**
+ * Chord stacks: each chord a column of note blocks from the bass up, with the
+ * interval between neighbours written in the gap (м.3, в.3 …) and, optionally,
+ * the frame between the outer notes. A block lights while its pitch sounds.
+ * o: {chords: [{notes: [midi], names: [text], gaps: [text], frame: text, label, state, dim: [i], focus: [i]}]}
+ */
+const stackStep = n => (n > 4 ? {bh: 32, gap: 12} : {bh: 40, gap: 30});
+const stackHeight = o => { const n = Math.max(...o.chords.map(c => c.notes.length)); const {bh, gap} = stackStep(n); return 60 + n * (bh + gap); };
+
+function stackLayer(p, box, o, events, frame) {
+  const on = soundingSet(frame, events);
+  const sounding = new Set([...on].flatMap(i => events[i]?.notes ?? []));
+  const n = o.chords.length, colW = Math.min(230, box.w / n), x0 = box.x + (box.w - colW * n) / 2;
+  let svg = '';
+  o.chords.forEach((c, k) => {
+    const count = c.notes.length;
+    const {bh, gap} = stackStep(Math.max(...o.chords.map(x => x.notes.length)));
+    const cx = x0 + colW * k + colW / 2, bw = Math.min(150, colW - 70);
+    const top = box.y + box.h - 34 - count * bh - (count - 1) * gap;
+    c.notes.forEach((m, i) => {
+      const y = box.y + box.h - 34 - (i + 1) * bh - i * gap;
+      const lit = sounding.has(m);
+      const focus = c.focus?.includes(i), dim = c.dim?.includes(i);
+      svg += `<g class="v5-stack-note${lit ? ' is-on' : ''}" opacity="${dim ? 0.4 : 1}"><rect x="${f(cx - bw / 2)}" y="${f(y)}" width="${f(bw)}" height="${bh}" rx="12" fill="${lit ? '#8950db' : focus ? '#f1e3c4' : '#f7f2ff'}" stroke="${lit ? '#5d2fa6' : focus ? '#b08a3e' : '#b08af7'}" stroke-width="${lit || focus ? 3 : 2}"/>`
+        + `<text x="${f(cx)}" y="${f(y + bh / 2 + 7)}" text-anchor="middle" class="v5-stack-name${lit ? ' is-on' : ''}" style="font-size:${bh < 40 ? 18 : 21}px">${esc(c.names?.[i] ?? '')}</text></g>`;
+      if (i < count - 1 && c.gaps?.[i]) svg += `<text x="${f(cx + bw / 2 + 10)}" y="${f(y - gap / 2 + 7)}" class="v5-stack-gap">${esc(c.gaps[i])}</text>`;
+    });
+    if (c.frame) {
+      const yb = box.y + box.h - 34 - bh / 2, yt = top + bh / 2, xl = cx - bw / 2 - 16;
+      svg += `<path d="M${f(xl + 8)} ${f(yt)} H${f(xl)} V${f(yb)} H${f(xl + 8)}" fill="none" stroke="#8a5a1c" stroke-width="3" stroke-linecap="round"/>`
+        + `<text x="${f(xl - 8)}" y="${f((yt + yb) / 2 + 7)}" text-anchor="end" class="v5-stack-gap is-frame">${esc(c.frame)}</text>`;
+    }
+    if (c.label) svg += `<text x="${f(cx)}" y="${f(box.y + box.h - 4)}" text-anchor="middle" class="v5-stack-label${c.state ? ' is-' + c.state : ''}">${esc(c.label)}</text>`;
+  });
+  return `<g class="v5-stack">${svg}</g>`;
+}
+
 /** A neutral listening field (before an answer): the strip glows only while sound plays. */
 function neutralLayer(p, box, label, frame) {
   const active = frame && frame.time >= 0;
@@ -244,7 +325,7 @@ export function picture(o) {
   const p = o.id ?? 'v5';
   const nw = narrow();
   const W = nw ? 720 : 1200;
-  const layers = ['staff', 'minis', 'keys', 'ribbons', 'cells', 'contour'].filter(k => o[k]);
+  const layers = ['staff', 'minis', 'stack', 'ladder', 'keys', 'ribbons', 'cells', 'contour'].filter(k => o[k]);
   const neutral = typeof o.neutral === 'string';
   let H = neutral ? 300 : 80;
   if (!neutral) {
@@ -254,6 +335,8 @@ export function picture(o) {
     if (o.ribbons) H += Math.max(130, (o.ribbons.ribbons?.length ?? 1) * 70 + 50);
     if (o.cells) H += 140 + (o.cells.taps ? 70 : 0);
     if (o.contour) H += 190;
+    if (o.ladder) H += nw ? 270 : 240;
+    if (o.stack) H += stackHeight(o.stack) + 10;
     if (o.title) H += 40;
     if (o.caption) H += 30;
   }
@@ -277,6 +360,8 @@ export function picture(o) {
       if (k === 'keys') { const h = nw ? 150 : 130; const kw = Math.min(innerW, (o.keys.width ?? (nw ? 640 : 760))); inner += keysLayer(p, {x: innerX + (innerW - kw) / 2, y: y + 6, w: kw, h: h - 20}, o.keys, events, o.frame); y += h + 10; }
       if (k === 'ribbons') { const h = Math.max(90, (o.ribbons.ribbons?.length ?? 1) * 70); inner += ribbonsLayer(p, {x: innerX + 20, y, w: innerW - 40, h}, o.ribbons, o.frame); y += h + 50; }
       if (k === 'cells') { if (o.cells.taps) y += 70; inner += cellsLayer(p, {x: innerX + 20, y, w: innerW - 40, h: 86}, o.cells, o.frame); y += 130; }
+      if (k === 'stack') { const h = stackHeight(o.stack); inner += stackLayer(p, {x: innerX, y, w: innerW, h}, o.stack, events, o.frame); y += h + 10; }
+      if (k === 'ladder') { const h = nw ? 260 : 230; inner += ladderLayer(p, {x: innerX + 10, y: y + (o.ladder.pulls ? 40 : 6), w: innerW - 20, h: h - (o.ladder.pulls ? 40 : 6)}, o.ladder, events, o.frame); y += h + 10; }
       if (k === 'contour') { inner += contourLayer(p, {x: innerX + 40, y: y + 10, w: innerW - 80, h: 140}, o.contour, events, o.frame); y += 190; }
     }
   }

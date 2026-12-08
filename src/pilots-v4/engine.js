@@ -373,6 +373,22 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
    * own player into a fresh container.
    */
   let lastView = '';
+  let lastFeedback = '';
+  /**
+   * When an explanation appears and the page is taller than the screen, the
+   * window scrolls just enough to show it above the fixed rail (once per new
+   * explanation; nothing moves inside the page).
+   */
+  function revealFeedback(moved) {
+    const fb = host.querySelector('.v4-feedback');
+    const text = fb?.textContent.trim() ?? '';
+    const fresh = text && text !== lastFeedback && !moved;
+    lastFeedback = text;
+    if (!fresh || typeof window === 'undefined') return;
+    const rail = host.querySelector('.v4-rail')?.getBoundingClientRect().top ?? window.innerHeight;
+    const over = fb.getBoundingClientRect().bottom - rail + 12;
+    if (over > 0) window.scrollBy({top: over, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  }
   function render() {
     if (dead) return;
     player?.dispose();
@@ -402,6 +418,7 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
     }
     // A new screen replaces the old one; a state change of the same screen morphs it.
     if (moved) { host.innerHTML = shell(body); resetPatch(host); } else patchHTML(host, shell(body));
+    revealFeedback(moved);
     if (offerLegacy) return;
     if (s.transition && !review) gate.request('stage:' + s.phase, TRANSITION_MS);
     save();

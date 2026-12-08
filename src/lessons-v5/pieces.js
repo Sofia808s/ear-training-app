@@ -15,7 +15,7 @@ export function fromRepertoire(key, {staves = ['treble'], bpm = null, until = nu
   const events = [];
   for (const name of staves) for (const e of r.staves[name] ?? []) {
     if (until !== null && e.at >= until) continue;
-    events.push({at: e.at * k, duration: Math.max(0.08, e.duration * k * 0.92), notes: e.notes, velocity: VELOCITY.melody, q: e.at, qd: e.duration, name: e.name, staff: name});
+    events.push({at: e.at * k, duration: Math.max(0.08, e.duration * k * 0.92), notes: e.notes, velocity: VELOCITY.melody, q: e.at, qd: e.duration, name: e.name, names: e.names, staff: name});
   }
   events.sort((a, b) => a.at - b.at);
   events.forEach((e, i) => { e.index = i; });

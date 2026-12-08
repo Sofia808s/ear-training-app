@@ -79,6 +79,14 @@ for (const [id, sc] of Object.entries(V5_SCENARIOS)) {
           assert.ok(kind.done(st, api), `${st.id}: tapped`);
         }
         if (st.kind === 'tap') { kind.action('tap-start', '', st, api); assert.ok(kind.done(st, api), `${st.id}: tapped`); }
+        if (st.kind === 'sort') {
+          for (const it of st.items) kind.action('sort-listen', it.id, st, api);
+          // First placement: everything into the first group (wrong unless all belong there), then check.
+          for (const it of st.items) kind.action('sort-place', `${it.id}|${st.groups[0].id}`, st, api);
+          kind.action('sort-check', '', st, api);
+          assert.ok(kind.done(st, api), `${st.id}: sorted`);
+          if (api.graded) assert.equal(api.record.first.correct, st.items.every(it => st.answer[it.id] === st.groups[0].id), `${st.id}: first check graded`);
+        }
         if (st.kind === 'sketch') {
           for (let n = 0; n < (st.need ?? 1); n++) {
             kind.action('sketch-select', String(n), st, api);

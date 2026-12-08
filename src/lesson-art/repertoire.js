@@ -129,6 +129,93 @@ export const REPERTOIRE = {
     endAt: 32
   },
 
+  inventionOne: {
+    title: 'Інвенція №1',
+    composer: 'Й. С. Бах, BWV 772',
+    source: 'Bach-Gesellschaft; нотний текст Mutopia Project (bach-invention-01.ly, CC BY-SA 3.0), такти 1–2.',
+    status: 'Справжні такти 1–2 обох голосів; прикраси (трель) не виконуються.',
+    meter: [4, 4], fifths: 0, bpm: 60,
+    layerNames: {treble: 'Верхній голос', bass: 'Нижній голос'},
+    staves: {
+      treble: [
+        ...line(0.25, [[60, .25], [62, .25], [64, .25], [65, .25], [62, .25], [64, .25], [60, .25], [67, .5], [72, .5], [71, .5], [72, .5]]),
+        ...line(4, [[74, .25], [67, .25], [69, .25], [71, .25], [72, .25], [69, .25], [71, .25], [67, .25], [74, .5], [79, .5], [77, .5], [79, .5]])
+      ],
+      bass: [
+        ...line(2.25, [[48, .25], [50, .25], [52, .25], [53, .25], [50, .25], [52, .25], [48, .25]]),
+        ...line(4, [[55, .5], [43, .5]]),
+        ...line(6.25, [[55, .25], [57, .25], [59, .25], [60, .25], [57, .25], [59, .25], [55, .25]])
+      ]
+    }
+  },
+
+  entertainer: {
+    title: 'The Entertainer',
+    composer: 'Скотт Джоплін, 1902',
+    source: 'Репродукція першого видання (1902); нотний текст Mutopia Project (entertainer.ly), вступ, такти 1–2, верхній голос.',
+    status: 'Справжні такти 1–2 вступу (2/4), верхній голос; у першому виданні нижній голос дублює мелодію.',
+    meter: [2, 4], fifths: 0, bpm: 72,
+    staves: {
+      treble: [
+        ...line(0, [[86, .25], [88, .25], [84, .25], [81, .5], [83, .25], [79, .5]]),
+        ...line(2, [[74, .25], [76, .25], [72, .25], [69, .5], [71, .25], [67, .5]])
+      ]
+    }
+  },
+
+  chopinPrelude20: {
+    title: 'Прелюдія до мінор',
+    composer: 'Фридерик Шопен, op. 28 №20',
+    source: 'Edition Peters; нотний текст Mutopia Project (chopin.prelude.op28.no20.ly, public domain), такти 1–2, обидві руки.',
+    status: 'Справжні такти 1–2 (Largo); затримання на третій долі записано окремим голосом. Педаль не відтворюється.',
+    meter: [4, 4], fifths: -3, bpm: 46,
+    layerNames: {upper: 'Права рука', inner: 'Права рука, нижній голос', lower: 'Ліва рука'},
+    // Bar 1: c – f7 (A♭ over F) – G7 with E♭–D, G–F suspension – c. Bar 2: A♭ – D♭ – E♭7 with C–B♭, E♭–D♭ – A♭.
+    chords: ['до мінор', 'фа мінор (септакорд)', 'соль мажор (D7)', 'до мінор', 'ля♭ мажор', 'ре♭ мажор', 'мі♭ мажор (D7)', 'ля♭ мажор'],
+    staves: {
+      upper: [
+        {at: 0, duration: 1, value: 1, notes: [55, 60, 63, 67], names: ['G3', 'C4', 'Eb4', 'G4']},
+        {at: 1, duration: 1, value: 1, notes: [56, 60, 63, 68], names: ['Ab3', 'C4', 'Eb4', 'Ab4']},
+        {at: 2, duration: .75, value: .75, notes: [63, 67], names: ['Eb4', 'G4']},
+        {at: 2.75, duration: .25, value: .25, notes: [62, 65]},
+        {at: 3, duration: 1, value: 1, notes: [51, 55, 60, 63], names: ['Eb3', 'G3', 'C4', 'Eb4']},
+        {at: 4, duration: 1, value: 1, notes: [51, 56, 60, 63], names: ['Eb3', 'Ab3', 'C4', 'Eb4']},
+        {at: 5, duration: 1, value: 1, notes: [53, 56, 61, 65], names: ['F3', 'Ab3', 'Db4', 'F4']},
+        {at: 6, duration: .75, value: .75, notes: [60, 63], names: ['C4', 'Eb4']},
+        {at: 6.75, duration: .25, value: .25, notes: [58, 61], names: ['Bb3', 'Db4']},
+        {at: 7, duration: 1, value: 1, notes: [48, 51, 56, 60], names: ['C3', 'Eb3', 'Ab3', 'C4']}
+      ],
+      inner: [
+        {at: 2, duration: 1, value: 1, notes: [55, 59]},
+        {at: 6, duration: 1, value: 1, notes: [49, 51, 55], names: ['Db3', 'Eb3', 'G3']}
+      ],
+      lower: [
+        {at: 0, duration: 1, value: 1, notes: [36, 48]}, {at: 1, duration: 1, value: 1, notes: [29, 41]},
+        {at: 2, duration: 1, value: 1, notes: [31, 43]}, {at: 3, duration: 1, value: 1, notes: [36, 43, 48]},
+        {at: 4, duration: 1, value: 1, notes: [32, 44], names: ['Ab1', 'Ab2']}, {at: 5, duration: 1, value: 1, notes: [25, 37], names: ['Db1', 'Db2']},
+        {at: 6, duration: 1, value: 1, notes: [27, 39], names: ['Eb1', 'Eb2']}, {at: 7, duration: 1, value: 1, notes: [32, 44], names: ['Ab1', 'Ab2']}
+      ]
+    }
+  },
+
+  gymnopedie1: {
+    title: 'Гімнопедія №1',
+    composer: 'Ерік Саті, 1888',
+    source: 'Нотний текст Mutopia Project (gymnopedie_1.ly), такти 1–9: бас, акорди й мелодія.',
+    status: 'Справжні такти 1–9 (Lent et douloureux), темп навчальний; педаль не відтворюється.',
+    meter: [3, 4], fifths: 2, bpm: 66,
+    layerNames: {melody: 'Мелодія', chords: 'Акорди', bass: 'Бас'},
+    // G2 + B3 D4 F♯4 = соль мажорний септакорд; D3 + A3 C♯4 F♯4 = ре мажорний септакорд.
+    staves: {
+      melody: [
+        ev(13, 78, 1), ev(14, 81, 1), ev(15, 79, 1), ev(16, 78, 1), ev(17, 73, 1),
+        ev(18, 71, 1), ev(19, 73, 1), ev(20, 74, 1), ev(21, 69, 3), ev(24, 66, 3)
+      ],
+      chords: Array.from({length: 9}, (_, b) => ({at: b * 3 + 1, duration: 2, value: 2, notes: b % 2 ? [57, 61, 66] : [59, 62, 66]})),
+      bass: Array.from({length: 9}, (_, b) => ev(b * 3, b % 2 ? 50 : 43, 3))
+    }
+  },
+
   pachelbelCanon: {
     title: 'Канон ре мажор',
     composer: 'Йоганн Пахельбель',

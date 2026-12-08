@@ -5,6 +5,9 @@
 .v5-subtitle { font: 600 17px Nunito, sans-serif; fill: #4f3b66; }
 .v5-caption { font: 700 19px Nunito, sans-serif; fill: #4a2f72; }
 .v5-beat { font: 800 17px Nunito, sans-serif; fill: #6a5a7e; }
+.v5-degree { font: 800 36px Montserrat, sans-serif; fill: #6b4a1f; }
+.v5-degree.is-on, .v5-degree-name.is-on { fill: #fff; }
+.v5-degree-name { font: 800 20px Nunito, sans-serif; fill: #6a5a7e; }
 .v5-ribbon-label { font: 800 18px Nunito, sans-serif; fill: #fff; }
 .v5-mark { font-weight: 900; }
 .v5-mark.right { fill: #2f6967; }
@@ -49,6 +52,8 @@
 /* Once feedback appears, the picture yields room so the explanation stays above the rail. */
 .v4-lesson .v4-step:has(.v4-feedback .pilot-feedback) .v4-graph .v5-picture svg { max-height: clamp(150px, 26dvh, 300px); }
 .v4-lesson .v4-echo:has(.v4-feedback .pilot-feedback) .v4-graph .v5-picture svg { max-height: clamp(130px, 21dvh, 220px); }
+.v4-lesson .v4-pattern:has(.v4-feedback .pilot-feedback) .v4-graph .v5-picture svg,
+.v4-lesson .v4-sort:has(.v4-feedback .pilot-feedback) .v4-graph .v5-picture svg { max-height: clamp(130px, 20dvh, 220px); }
 @media (max-width: 700px) {
   .v4-lesson .v4-step:has(.v4-feedback .pilot-feedback) .v4-graph .v5-picture svg { max-height: clamp(120px, 21dvh, 200px); }
   .v4-lesson .v4-options-positions .v4-option small { font-size: 11px; line-height: 1.1; }
@@ -77,3 +82,27 @@
   .v4-lesson .v4-sketch .v5-actions button { min-height: 44px; padding: 4px 6px; font-size: 15px; }
   .v4-lesson .v4-sketch .v4-sources button { min-height: 44px; }
 }
+
+/* Sort kind: a listening button, the group buttons and a verdict per row. */
+.v5-sort { display: grid; gap: 10px; width: min(100%, 760px); margin-inline: auto; }
+.v5-sort-row { display: grid; grid-template-columns: minmax(150px, 1.2fr) 2fr 28px; gap: 10px; align-items: center; padding: 6px 10px; border-radius: 14px; border: 2px solid transparent; }
+.v5-sort-row.is-right { border-color: #9cc9c1; background: #f1faf7; }
+.v5-sort-row.is-wrong { border-color: #e2b2ac; background: #fdf3f1; }
+.v5-sort-groups { display: flex; gap: 8px; }
+.v5-sort-groups button { flex: 1 1 0; min-height: 48px; }
+/* The learner's placement stays visible after the check (not only by colour: bold and a border). */
+.v5-sort-groups button.is-selected, .v5-sort-groups button.is-selected:disabled { background: #e9d9ff; color: #3b2560; border: 2px solid #8950db; font-weight: 800; opacity: 1; }
+.v5-sort-mark { font: 900 22px Nunito, sans-serif; color: #2f6f5e; text-align: center; }
+.v5-sort-row.is-wrong .v5-sort-mark { color: #b2473f; }
+@media (max-width: 560px) {
+  .v5-sort-row { grid-template-columns: 1fr 24px; }
+  .v5-sort-row > .v4-source { grid-column: 1 / -1; }
+}
+
+/* Chord stacks (course 4): note blocks with the thirds between them. */
+.v5-stack-name { font: 800 21px Nunito, sans-serif; fill: #3b2560; }
+.v5-stack-name.is-on { fill: #fff; }
+.v5-stack-gap { font: 800 19px Nunito, sans-serif; fill: #8a5a1c; }
+.v5-stack-label { font: 800 20px Montserrat, sans-serif; fill: #4a2f72; }
+.v5-stack-label.is-right { fill: #2f6f6d; }
+.v5-stack-label.is-wrong { fill: #a5413a; }

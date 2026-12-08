@@ -11,5 +11,6 @@ import explore from './explore.js';
 import pattern from './pattern.js';
 import echo from './echo.js';
 import sketch from './sketch.js';
+import sort from './sort.js';
 
-export const KINDS = {listen, choice, tap, rhythm, compose, voicing, record, order, explore, pattern, echo, sketch};
+export const KINDS = {listen, choice, tap, rhythm, compose, voicing, record, order, explore, pattern, echo, sketch, sort};

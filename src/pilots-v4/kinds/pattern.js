@@ -11,6 +11,7 @@
  *                    the learner may correct and listen again.
  *
  * step: {kind: 'pattern', mode, title, lead, cells, per, bpm, start: [0/1],
+ *        source(api) → score to hear instead of the target cells, targetLabel, mine: false (no «Мій запис»),
  *        target: [0/1] (dictation), midi, pulse (audible beat under the cells),
  *        picture(api, frame, {pattern, result}) → svg, explain(api, result) → text}
  */
@@ -42,8 +43,8 @@ export default {
     let actions;
     if (step.mode === 'dictation') {
       const heard = api.heard('target');
-      actions = `<button class="${heard ? 'secondary' : 'primary'}" data-prod="pattern-target">▶ ${heard ? 'Послухати ще раз' : 'Послухати ритм'}</button>
-        <button class="secondary" data-prod="pattern-mine" ${!heard || !l.pattern.some(Boolean) ? 'disabled' : ''}>▶ Мій запис</button>
+      actions = `<button class="${heard ? 'secondary' : 'primary'}" data-prod="pattern-target">▶ ${heard ? 'Послухати ще раз' : esc(step.targetLabel ?? 'Послухати ритм')}</button>
+        ${step.mine === false ? '' : `<button class="secondary" data-prod="pattern-mine" ${!heard || !l.pattern.some(Boolean) ? 'disabled' : ''}>▶ Мій запис</button>`}
         <button class="${heard && l.touched && !l.result ? 'primary' : 'secondary'}" data-prod="pattern-check" ${!heard || !l.touched || busy ? 'disabled' : ''}>Перевірити</button>`;
     } else {
       actions = `<button class="${l.touched && !l.heardAfter ? 'primary' : 'secondary'}" data-prod="pattern-listen" ${!l.pattern.some(Boolean) ? 'disabled' : ''}>▶ Послухати ритм</button>
@@ -101,7 +102,8 @@ export default {
       return true;
     }
     if (name === 'pattern-target') {
-      api.play(cellsScore(step.target, opts), {name: 'target'});
+      // A dictation may listen to real music (`source`) instead of the cells themselves.
+      api.play(step.source ? step.source(api) : cellsScore(step.target, opts), {name: 'target'});
       return true;
     }
     if (name === 'pattern-mine') {

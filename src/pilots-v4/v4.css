@@ -211,3 +211,8 @@
 .v4-summary-ending ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.45; color: #33204f; }
 .v4-summary-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 8px; }
 .v4-summary-links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: #5b3a92; }
+/* Short viewports (landscape phones, zoom 200 %): the story picture must leave the controls visible. */
+@media (max-height: 560px) {
+  .v4-lesson.pilot-screen .pilot-story-graph svg { max-height: 38dvh; }
+  .v4-lesson.pilot-screen .pilot-story-content h1 { font-size: 22px; margin-block: 4px 8px; }
+}

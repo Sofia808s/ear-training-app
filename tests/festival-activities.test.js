@@ -111,3 +111,11 @@ test('preview progress and gift drafts are kept apart from the real record', () 
   assert.equal(preview.record('christmas').gift, null, 'a draft is not a saved gift');
   assert.deepEqual(real.record('christmas').chapters, {});
 });
+
+test('festival days follow the Kyiv calendar', async () => {
+  const {festivalPhase} = await import('../src/festivals/model.js');
+  const dates = {start: '2026-12-24', end: '2027-01-02'};
+  // 22:30 UTC on 23 December is already 24 December in Kyiv (UTC+2).
+  assert.notEqual(festivalPhase(christmas, dates, new Date('2026-12-23T22:30:00Z')).phase, 'announce');
+  assert.equal(festivalPhase(christmas, dates, new Date('2026-12-23T21:30:00Z')).phase, 'announce');
+});

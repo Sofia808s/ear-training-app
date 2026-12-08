@@ -12,7 +12,21 @@ export const APPROVED_DATES = Object.freeze({
 
 const DAY = 86400000;
 const dayIndex = iso => Math.floor(Date.parse(iso + 'T00:00:00Z') / DAY);
-const localIso = now => { const d = new Date(now); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+// Festival days follow the Kyiv calendar (V5 QA), whatever the device time zone is.
+// Older engines know the zone only as Europe/Kiev; without Intl time zones the device date is used.
+const kyivFormat = (() => {
+  for (const timeZone of ['Europe/Kyiv', 'Europe/Kiev']) {
+    try { return new Intl.DateTimeFormat('en-CA', {timeZone, year: 'numeric', month: '2-digit', day: '2-digit'}); } catch { /* unknown zone */ }
+  }
+  return null;
+})();
+const deviceIso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const localIso = now => {
+  const d = new Date(now);
+  if (!kyivFormat) return deviceIso(d);
+  const parts = Object.fromEntries(kyivFormat.formatToParts(d).map(p => [p.type, p.value]));
+  return `${parts.year}-${parts.month}-${parts.day}`;
+};
 
 export function validDates({start, end} = {}) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(start || '') || !/^\d{4}-\d{2}-\d{2}$/.test(end || '')) return false;

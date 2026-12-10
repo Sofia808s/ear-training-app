@@ -196,6 +196,7 @@ export const exploreText = {
     allRoles: 'Усі ролі',
     lastRole: 'Хоча б одна роль має звучати. Спершу увімкни іншу.',
     measures: 'такти {from}–{to}',
+    measure: 'такт {n}',
     fragmentPlay: 'Слухати фрагмент «{label}»',
     fragmentPause: 'Пауза у фрагменті «{label}»',
     voicesTitle: 'Голоси',

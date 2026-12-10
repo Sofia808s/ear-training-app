@@ -263,9 +263,12 @@ function StepProgress({steps, state, onPick}) {
  */
 function laneRows(step, resolved, timeline, context) {
   // «такти 3–4» only where the source has a reliable meter (never invented).
-  const measuresOf = range => (resolved.showMeasures
-    ? t('explore.exploration.measures', {from: timeline.map.measureAt(range.startBeat), to: timeline.map.measureAt(range.endBeat - 1e-3)})
-    : '');
+  const measuresOf = range => {
+    if (!resolved.showMeasures) return '';
+    const from = timeline.map.measureAt(range.startBeat);
+    const to = timeline.map.measureAt(range.endBeat - 1e-3);
+    return from === to ? t('explore.exploration.measure', {n: from}) : t('explore.exploration.measures', {from, to});
+  };
   const cardOf = id => resolved.harmonyCards.find(card => card.window === id) || null;
   if (context && step.context) {
     // The optional context (W03): its own window with every voice, nothing counted.
@@ -287,7 +290,8 @@ function Lanes({timeline, step, resolved, state, transport, exploration}) {
   const width = useWidth(host);
   const narrow = width > 0 && width < 560;
   const laneHeight = narrow ? 40 : 56;
-  const weights = resolved.config.visualization?.laneWeights || {};
+  // Stable across renders: a fresh {} would rebuild the picture (and its rAF loop) every time.
+  const weights = useMemo(() => resolved.config.visualization?.laneWeights || {}, [resolved]);
   const roleMode = roles(resolved.config);
   const rows = useMemo(() => laneRows(step, resolved, timeline, state.context), [step, resolved, timeline, state.context]);
   const longest = Math.max(...rows.map(r => r.range.endBeat - r.range.startBeat));
@@ -347,7 +351,9 @@ function Lanes({timeline, step, resolved, state, transport, exploration}) {
       });
       frame = requestAnimationFrame(draw);
     };
-    draw();
+    // The first frame waits for the browser: tick() may notify, and a state update inside
+    // this effect must never run synchronously (it would re-enter the effect).
+    frame = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(frame);
   }, [pictures, rows, transport, exploration]);
 

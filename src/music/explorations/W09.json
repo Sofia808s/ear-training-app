@@ -1,0 +1,317 @@
+{
+ "schema": "eartraining.music.exploration.v1",
+ "id": "W09-exploration",
+ "workId": "W09",
+ "edition": "MIDI",
+ "specEdition": "R6 baseline",
+ "editionNote": "MIDI source; piano rendering",
+ "template": "B",
+ "templateVersion": 1,
+ "locale": "uk",
+ "title": "Один довгий звук — рухома гармонія",
+ "question": "Як змінюється звучання довгої мелодичної ноти?",
+ "entry": {
+  "label": "Спробувати почути",
+  "text": "Чотири короткі кроки музичного дослідження. Без оцінок і без поспіху."
+ },
+ "about": "Прелюдія op.28 №4 — Фридерик Шопен. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+ "timelineKind": "full",
+ "graded": false,
+ "xp": false,
+ "voices": {
+  "melody": {
+   "layer": "1",
+   "label": "Мелодія",
+   "display": "Мелодія / верхня партія"
+  },
+  "support": {
+   "layer": "2",
+   "label": "Акомпанемент"
+  }
+ },
+ "voiceGroups": {
+  "melody": [
+   "melody"
+  ],
+  "support": [
+   "support"
+  ],
+  "all": [
+   "melody",
+   "support"
+  ]
+ },
+ "windows": {
+  "first": {
+   "startBeat": 1,
+   "endBeat": 4
+  },
+  "main": {
+   "startBeat": 1,
+   "endBeat": 13
+  },
+  "ending": {
+   "startBeat": 95,
+   "endBeat": 103
+  }
+ },
+ "visualization": {
+  "defaultMode": "melody-accompaniment",
+  "source": "actual-timeline",
+  "showMeasureLines": true,
+  "showPlayhead": true,
+  "fadeMutedVoices": true,
+  "voiceOrder": [
+   "melody",
+   "support"
+  ],
+  "voiceColors": {
+   "melody": "#8950DB",
+   "support": "#B6802C"
+  }
+ },
+ "steps": [
+  {
+   "id": "held",
+   "title": "Почуй довгу ноту",
+   "instruction": "Послухай сі, яке триває три чверті.",
+   "window": "first",
+   "audibleGroups": [
+    "melody"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Один звук може тривати довше за багато атак супроводу."
+  },
+  {
+   "id": "chords",
+   "title": "Простеж співзвуччя",
+   "instruction": "Послухай повторювані акордові атаки акомпанементу.",
+   "window": "main",
+   "audibleGroups": [
+    "support"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Повторюваний ритм супроводу поєднується зі змінами висот."
+  },
+  {
+   "id": "combine",
+   "title": "Поверни гармонію",
+   "instruction": "Додай супровід до мелодії під час звучання.",
+   "window": "main",
+   "audibleGroups": [
+    "melody"
+   ],
+   "playbackMode": "loop",
+   "action": "enable-voice-group",
+   "actionLabel": "Поєднати",
+   "completion": "hear-combined-voices",
+   "discovery": "Гармонія надає мелодії різного забарвлення.",
+   "actionGroup": "support",
+   "preservePosition": true,
+   "minimumCombinedListeningSeconds": 2
+  },
+  {
+   "id": "free",
+   "title": "Досліджуй самостійно",
+   "instruction": "Послухай два фінальні співзвуччя. Порівняй верхню й нижню партії; повторюй лише за бажанням.",
+   "window": "ending",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "free-exploration",
+   "actionLabel": "Досліджувати",
+   "completion": "user-choice",
+   "discovery": "",
+   "optional": true
+  }
+ ],
+ "controls": {
+  "minimumAudibleVoices": 1,
+  "mute": true,
+  "solo": true,
+  "resetVoices": true,
+  "speed": true,
+  "seek": true,
+  "loop": true
+ },
+ "exit": {
+  "label": "Повернутися до твору",
+  "restoreExcerpt": true,
+  "restorePreviousPosition": true,
+  "autoplay": false
+ },
+ "sourceEvidence": {
+  "canonicalPath": "content/W09/timeline.json",
+  "edition": "MIDI source; piano rendering",
+  "durationBeat": 103,
+  "meter": [
+   {
+    "beat": 0,
+    "numerator": 2,
+    "denominator": 2
+   }
+  ],
+  "sourceSHA256AtAuthoring": "b788c3555cbc28ca107023005cd1e21eb287944e0ec4516b0715266c3134a982",
+  "releaseReady": false
+ },
+ "focusEvidence": {
+  "heldNoteIds": [
+   "n2"
+  ]
+ },
+ "windowEvidence": {
+  "first": {
+   "noteIds": {
+    "melody": [
+     "n2"
+    ],
+    "support": [
+     "n3",
+     "n4",
+     "n5",
+     "n6",
+     "n7",
+     "n8",
+     "n9",
+     "n10",
+     "n11",
+     "n12",
+     "n13",
+     "n14",
+     "n15",
+     "n16",
+     "n17",
+     "n18",
+     "n19",
+     "n20"
+    ]
+   },
+   "noteCounts": {
+    "melody": 1,
+    "support": 18
+   }
+  },
+  "main": {
+   "noteIds": {
+    "melody": [
+     "n2",
+     "n21",
+     "n28",
+     "n47",
+     "n54",
+     "n73"
+    ],
+    "support": [
+     "n3",
+     "n4",
+     "n5",
+     "n6",
+     "n7",
+     "n8",
+     "n9",
+     "n10",
+     "n11",
+     "n12",
+     "n13",
+     "n14",
+     "n15",
+     "n16",
+     "n17",
+     "n18",
+     "n19",
+     "n20",
+     "n22",
+     "n23",
+     "n24",
+     "n25",
+     "n26",
+     "n27",
+     "n29",
+     "n30",
+     "n31",
+     "n32",
+     "n33",
+     "n34",
+     "n35",
+     "n36",
+     "n37",
+     "n38",
+     "n39",
+     "n40",
+     "n41",
+     "n42",
+     "n43",
+     "n44",
+     "n45",
+     "n46",
+     "n48",
+     "n49",
+     "n50",
+     "n51",
+     "n52",
+     "n53",
+     "n55",
+     "n56",
+     "n57",
+     "n58",
+     "n59",
+     "n60",
+     "n61",
+     "n62",
+     "n63",
+     "n64",
+     "n65",
+     "n66",
+     "n67",
+     "n68",
+     "n69",
+     "n70",
+     "n71",
+     "n72",
+     "n74",
+     "n75",
+     "n76",
+     "n77",
+     "n78",
+     "n79"
+    ]
+   },
+   "noteCounts": {
+    "melody": 6,
+    "support": 72
+   }
+  },
+  "ending": {
+   "noteIds": {
+    "melody": [
+     "n591",
+     "n592",
+     "n593",
+     "n594",
+     "n598",
+     "n599",
+     "n600",
+     "n601"
+    ],
+    "support": [
+     "n595",
+     "n596",
+     "n597",
+     "n602",
+     "n603"
+    ]
+   },
+   "noteCounts": {
+    "melody": 8,
+    "support": 5
+   }
+  }
+ }
+}

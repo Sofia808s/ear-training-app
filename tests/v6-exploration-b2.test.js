@@ -29,7 +29,7 @@ async function load(id) {
   return {config, full, study, resolved: resolveExploration(config, study)};
 }
 
-export const B_WORKS = ['UA04', 'UA06', 'UA07', 'UA12'];
+export const B_WORKS = ['UA04', 'UA06', 'UA07', 'UA12', 'W04', 'W09'];
 
 for (const id of B_WORKS) {
   test(`${id}: template B config resolves; window evidence, voices and colours as specified; no XP`, async () => {
@@ -111,6 +111,39 @@ test('UA12 Їхав козак за Дунай: G4–F#4 pair repeats at the sta
   assert.deepEqual(bass.slice(0, 5), ['G2', 'G3', 'G2', 'A2', 'C3']);
 });
 
+test('W04 Бах BWV 846: the upper figure repeats each half measure; lower notes are held; pitch-class cards per measure', async () => {
+  const {config, full, resolved} = await load('W04');
+  const shape = (from, to) => notes(full, '2', from, to).map(e => [e.startBeat - from, e.midi]);
+  assert.deepEqual(shape(0, 2), shape(2, 4), 'the same figure twice in measure 1');
+  assert.deepEqual(notes(full, '2', 0, 2).map(e => nameOf(e.midi)), ['G4', 'C5', 'E5', 'G4', 'C5', 'E5']);
+  const lower = notes(full, '1', 0, 12).map(e => e.endBeat - e.startBeat);
+  const upper = notes(full, '2', 0, 12).map(e => e.endBeat - e.startBeat);
+  assert.ok(Math.min(...lower) > Math.max(...upper), 'the lower notes are held longer');
+  assert.deepEqual(resolved.harmonyCards.map(c => [c.window, c.pitchClasses]), [['first', [0, 4, 7]], ['second', [0, 2, 5, 9]], ['third', [2, 5, 7, 11]]]);
+  // The upper figure is not called a melody anywhere on the page.
+  const texts = [config.title, config.laneNote, ...config.steps.flatMap(s => [s.title, s.instruction, s.discovery])].join(' ');
+  assert.doesNotMatch(texts.replace('не окрема мелодія', ''), /мелоді/i);
+  const wrong = structuredClone(config);
+  wrong.harmonyCards[1].pitchClasses = [0, 4, 7];
+  assert.throws(() => resolveExploration(wrong, full), /harmonyCards second/);
+  const step = resolved.steps.find(s => s.action === 'compare');
+  assert.deepEqual(step.fragments.map(f => f.id), ['first', 'second']);
+});
+
+test('W09 Шопен op.28 №4: B4 held for three quarters over repeated chords; the final sonorities are chords in both parts', async () => {
+  const {config, full, resolved} = await load('W09');
+  const held = full.byId.get('n2');
+  assert.deepEqual([nameOf(held.midi), held.startBeat, held.endBeat - held.startBeat, held.layer], ['B4', 1, 3, '1']);
+  assert.deepEqual(resolved.focusIds, ['n2']);
+  const attacks = [...new Set(notes(full, '2', 1, 4).map(e => e.startBeat))];
+  assert.deepEqual(attacks, [1, 1.5, 2, 2.5, 3, 3.5], 'six chord attacks under one melody note');
+  const ending = notes(full, '1', 95, 103);
+  assert.deepEqual([...new Set(ending.map(e => e.startBeat))], [95, 97]);
+  assert.ok(ending.filter(e => e.startBeat === 95).length > 1, 'the upper part is a chord, not a single line');
+  const free = config.steps.find(s => s.action === 'free-exploration');
+  assert.equal(free.playbackMode, 'once', 'the final sonorities play once, no forced loop');
+});
+
 function setup(study, config) {
   const kit = fakeMusicAudio();
   const transport = createMusicTransport(kit.audio, {timers: kit.timers, now: kit.now});
@@ -138,6 +171,18 @@ for (const id of B_WORKS) {
       assert.equal(exploration.getState().statuses[step.id], STEP_STATUS.completed, step.id);
     }
     const combineIndex = resolved.steps.findIndex(s => s.action === 'enable-voice-group');
+    const compareIndex = resolved.steps.findIndex(s => s.action === 'compare');
+    if (compareIndex >= 0) {
+      const step = resolved.steps[compareIndex];
+      await exploration.goTo(compareIndex);
+      await exploration.playFragment(step.fragments[0].id);
+      run(step.fragments[0].range.end - step.fragments[0].range.start + 0.5);
+      assert.equal(transport.getState().status, 'ended', 'the second fragment never starts by itself');
+      await exploration.playFragment(step.fragments[1].id);
+      run(step.fragments[1].range.end - step.fragments[1].range.start + 0.5);
+      assert.equal(exploration.getState().statuses[step.id], STEP_STATUS.completed);
+    }
+    if (combineIndex < 0) return;
     await exploration.goTo(combineIndex);
     await exploration.listen();
     run(0.8);

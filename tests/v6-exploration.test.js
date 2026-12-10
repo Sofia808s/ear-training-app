@@ -321,8 +321,9 @@ test('Explore store: explorations saved next to favourites; older data stays val
 });
 
 test('explorations exist only for the ordered works; release gates unchanged; no XP anywhere', () => {
-  // 02.A.2: UA01, UA03. 02.A.3: UA10, W06, W12 (template A complete). 03.B.1: W03 (template B pilot).
-  const ordered = ['UA01.json', 'UA02.json', 'UA03.json', 'UA10.json', 'W03.json', 'W06.json', 'W12.json'];
+  // 02.A: UA01–UA03, UA10, W06, W12. 03.B–05.D: the 18 other Music works (24 library works).
+  const ordered = [...Array.from({length: 12}, (_, i) => `UA${String(i + 1).padStart(2, '0')}.json`),
+    ...Array.from({length: 12}, (_, i) => `W${String(i + 1).padStart(2, '0')}.json`)];
   const present = readdirSync(new URL('../src/music/explorations/', import.meta.url)).filter(f => f.endsWith('.json')).sort();
   assert.ok(present.every(f => ordered.includes(f)), `unexpected exploration: ${present.join(', ')}`);
   const source = readFileSync(new URL('../src/music/exploration.js', import.meta.url), 'utf8')

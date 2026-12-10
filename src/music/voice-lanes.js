@@ -15,11 +15,15 @@
  * Optional marks, all computed and verified by src/music/exploration.js:
  *  - spans: brackets under one lane (W06 bass cycles «коло 1/2», W03 triplet groups);
  *  - chordBeats + chordLayers: a thin line through those lanes at each common attack (UA10);
- *  - heights: a lane height per voice (template B gives the melody more room).
+ *  - heights: a lane height per voice (template B gives the melody more room);
+ *  - focusIds: notes the specification highlights (UA04 held middle note, W09 long B);
+ *  - showMeasures false: the source has no reliable meter, so no measure lines or numbers.
+ * A lane whose brackets carry words keeps a strip under its notes for them (W06 «коло 1»).
  */
 const LANE_PAD = 10;
 const BAR_HEIGHT = 10;
 const AXIS = 20;
+const SPAN_TEXT = 14;
 const EPSILON = 1e-6;
 
 const round = value => Math.round(value * 10) / 10;
@@ -44,7 +48,7 @@ export function measureLines(timeline, startBeat, endBeat) {
  * Notes overlapping [startBeat, endBeat) are drawn, clipped to the window.
  */
 export function voiceLanes(timeline, {startBeat, endBeat, voices, width, laneHeight = 60, heights = null, title = '', entries = [], entryLabel = '',
-  spans = [], spanLabel = null, chordBeats = [], chordLayers = []}) {
+  spans = [], spanLabel = null, chordBeats = [], chordLayers = [], focusIds = [], showMeasures = true}) {
   const span = endBeat - startBeat;
   const innerWidth = Math.max(120, width);
   const pxPerBeat = innerWidth / span;
@@ -53,6 +57,9 @@ export function voiceLanes(timeline, {startBeat, endBeat, voices, width, laneHei
   const tops = laneHeights.map((_, index) => AXIS + laneHeights.slice(0, index).reduce((sum, h) => sum + h, 0));
   const height = AXIS + laneHeights.reduce((sum, h) => sum + h, 0);
 
+  const focus = new Set(focusIds);
+  // Lanes with labelled brackets keep room under the notes, so words never cross a note.
+  const labelled = new Set(spans.filter(item => spanLabel?.(item)).map(item => item.layerId));
   const inWindow = timeline.events.filter(e => e.startBeat < endBeat - EPSILON && e.endBeat > startBeat + EPSILON);
   const lanes = voices.map((voice, index) => {
     const top = tops[index];
@@ -62,7 +69,7 @@ export function voiceLanes(timeline, {startBeat, endBeat, voices, width, laneHei
     const low = pitches.length ? Math.min(...pitches) : 60;
     const high = pitches.length ? Math.max(...pitches) : 60;
     const range = Math.max(4, high - low);
-    const usable = laneHeight - 2 * LANE_PAD - BAR_HEIGHT;
+    const usable = laneHeight - 2 * LANE_PAD - BAR_HEIGHT - (labelled.has(voice.layerId) ? SPAN_TEXT : 0);
     const yOf = pitch => round(top + LANE_PAD + (high - pitch + (range - (high - low)) / 2) / range * usable);
     const bars = notes.map(e => {
       const from = Math.max(e.startBeat, startBeat);
@@ -72,7 +79,7 @@ export function voiceLanes(timeline, {startBeat, endBeat, voices, width, laneHei
       const y = yOf(e.midi);
       const attack = e.startBeat >= startBeat - EPSILON;
       const continues = e.endBeat > endBeat + EPSILON;
-      const cls = `vn${attack ? '' : ' from-before'}${continues ? ' to-after' : ''}`;
+      const cls = `vn${attack ? '' : ' from-before'}${continues ? ' to-after' : ''}${focus.has(e.id) ? ' is-focus' : ''}`;
       const mark = attack ? `<rect class="va" x="${x}" y="${round(y - 3)}" width="3" height="${BAR_HEIGHT + 6}" rx="1.5" fill="${voice.color}"/>` : '';
       return `<g class="${cls}" data-id="${escape(e.id)}" data-layer="${escape(voice.layerId)}">`
         + `<rect class="vb" x="${x}" y="${y}" width="${w}" height="${BAR_HEIGHT}" rx="5" fill="${voice.color}"/>${mark}</g>`;
@@ -81,11 +88,11 @@ export function voiceLanes(timeline, {startBeat, endBeat, voices, width, laneHei
     return `<g class="lane" data-layer="${escape(voice.layerId)}">${band}${bars}</g>`;
   }).join('');
 
-  const measures = measureLines(timeline, startBeat, endBeat);
+  const measures = showMeasures ? measureLines(timeline, startBeat, endBeat) : [];
   const firstMeasure = timeline.map.measureAt(startBeat);
   // Measure numbers never collide: a number is skipped when it would touch the previous one.
   let lastLabelX = -Infinity;
-  const labels = [{beat: startBeat, measure: firstMeasure}, ...measures]
+  const labels = (showMeasures ? [{beat: startBeat, measure: firstMeasure}, ...measures] : [])
     .filter(m => m.measure !== null)
     .filter(m => {
       const x = xOf(m.beat);
@@ -120,7 +127,8 @@ export function voiceLanes(timeline, {startBeat, endBeat, voices, width, laneHei
     const x2 = round(xOf(Math.min(item.endBeat, endBeat)) - 2);
     const y = tops[index] + laneHeights[index] - 4;
     const label = spanLabel?.(item);
-    const text = label ? `<text class="span-text" x="${round((x1 + x2) / 2)}" y="${y - 4}" text-anchor="middle">${escape(label)}</text>` : '';
+    // The word sits in the strip kept free under the notes, just above the bracket line.
+    const text = label ? `<text class="span-text" x="${round((x1 + x2) / 2)}" y="${y - 3}" text-anchor="middle">${escape(label)}</text>` : '';
     return `<g class="lane-span is-${escape(item.kind || 'span')}" data-start="${item.startBeat}" data-end="${item.endBeat}">`
       + `<path d="M${x1} ${y - 4} V${y} H${x2} V${y - 4}" fill="none" stroke="${voices[index].color}"/>${text}</g>`;
   }).join('');

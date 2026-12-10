@@ -256,7 +256,13 @@
 .ve-notice { margin: 0; padding: 8px 12px; border-radius: 12px; background: #fff6e6; color: #6b4a10; font-size: 15px; animation: ve-in .3s ease both; }
 
 /* Package 02.A.3–03.B.1 marks: cycles, attack groups, chord changes, context, scene note. */
-.ve-scene-note { margin: 2px 0 0; font-size: 13.5px; line-height: 1.35; color: #5c4c70; font-weight: 500; }
+.ve-scene-note { position: relative; display: flex; align-items: center; gap: 2px; margin: 2px 0 0; font-size: 13.5px; line-height: 1.35; color: #5c4c70; font-weight: 500; }
+.ve-scene-note > p { margin: 0; font: inherit; color: inherit; }
+.ve-scene-note .ve-info p { top: calc(100% + 4px); bottom: auto; font-weight: 500; }
+/* A note the step speaks about (focusEvidence): an outline, not only a colour. */
+.lanes-svg .vn.is-focus .vb { stroke: #24163b; stroke-width: 1.6; opacity: .95; }
+/* W04: the pitch classes of a measure, as names. */
+.ve-card { display: inline-block; margin-left: 8px; padding: 1px 10px; border-radius: 999px; background: #f7f2ff; border: 1px solid #e3d5f3; color: #3c2a58; font-weight: 700; font-size: 13px; }
 .lanes-svg .lane-span path { stroke-width: 1.5; opacity: .45; transition: opacity .2s ease, stroke-width .2s ease; }
 .lanes-svg .lane-span .span-text { font: 700 11px 'Nunito', system-ui, sans-serif; fill: #6b5a80; opacity: .8; }
 .lanes-svg .lane-span.is-current path { opacity: 1; stroke-width: 3; }
@@ -332,17 +338,19 @@
   .ve-lanes figcaption { font-size: 13px; }
   .ve-caption-more { display: none; }
   /* Long names (Гармонія 1, Скрипка III): the state goes under the name instead of colliding. */
-  .ve-voice.is-static { flex-wrap: wrap; row-gap: 0; min-width: 0; }
-  .ve-voice.is-static .ve-voice-name { white-space: nowrap; }
-  .ve-voice.is-static .ve-voice-state { white-space: nowrap; }
-  .ve-voice.is-static:not(.is-silent) .ve-voice-state { display: none; }
+  /* Phones: dot and name on the first line (the name may wrap), the state under the name —
+     «звучить», «увімкнено» (not entered yet) or «вимкнено» always stays readable. */
+  .ve-voice.is-static { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 6px; row-gap: 0; align-items: center; min-width: 0; }
+  .ve-voice.is-static > i { grid-row: 1; }
+  .ve-voice.is-static .ve-voice-name { white-space: normal; line-height: 1.15; overflow-wrap: anywhere; }
+  .ve-voice.is-static .ve-voice-state { grid-column: 2; white-space: nowrap; margin-left: 0; font-size: 12.5px; }
   /* Template B: three short role names fit one row; in the free step each role stacks its two buttons. */
   .is-roles .ve-voices ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .is-roles .ve-voice.is-static { gap: 5px; }
   .is-roles .ve-voice.is-static .ve-voice-name { font-size: 13.5px; }
   .is-roles .ve-voices.is-free .ve-voice { flex-direction: column; }
   .is-roles .ve-voices.is-free .ve-voice-solo { width: auto; }
-  .ve-voice.is-static .ve-voice-state::before { content: '— '; }
+  .ve-voice.is-static .ve-voice-state::before { content: none; }
   .ve-main { padding: 8px 16px; gap: 6px; }
   .ve-time { font-size: 13px; }
   .ve-discovery { padding: 10px 12px 10px 16px; }

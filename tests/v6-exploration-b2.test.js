@@ -1,0 +1,158 @@
+// Package 03.B.2–03.B.5 — the other seven template-B works, from the V6 BCD specifications
+// adapted by tools/music-v6/adapt-bcd-spec.mjs. Each config is resolved against its real score,
+// its specification evidence is verified note for note, and each work's own musical claim is
+// checked from the timeline. The guided steps run on the shared transport.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {prepareTimeline} from '../src/music/timeline.js';
+import {createMusicTransport} from '../src/music/transport.js';
+import {resolveExploration, createVoiceExploration, STEP_STATUS} from '../src/music/exploration.js';
+import {studyTimelineFor} from '../src/music/study-timeline.js';
+import {voiceLanes} from '../src/music/voice-lanes.js';
+import {fakeMusicAudio} from './helpers/fake-audio.js';
+
+const ROOT = new URL('../', import.meta.url);
+const read = path => JSON.parse(readFileSync(new URL(path, ROOT), 'utf8'));
+const configOf = id => read(`src/music/explorations/${id}.json`);
+const fullOf = id => prepareTimeline(read(`music/v6/package/content/${id}/timeline.json`), 'full');
+const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+const nameOf = midi => `${NAMES[midi % 12]}${Math.floor(midi / 12) - 1}`;
+const notes = (timeline, layer, from, to) => timeline.events
+  .filter(e => e.layer === layer && e.startBeat >= from - 1e-6 && e.startBeat < to - 1e-6)
+  .sort((a, b) => a.startBeat - b.startBeat || a.midi - b.midi);
+
+async function load(id) {
+  const config = configOf(id);
+  const full = fullOf(id);
+  const study = await studyTimelineFor(config, full, {});
+  return {config, full, study, resolved: resolveExploration(config, study)};
+}
+
+export const B_WORKS = ['UA04', 'UA06'];
+
+for (const id of B_WORKS) {
+  test(`${id}: template B config resolves; window evidence, voices and colours as specified; no XP`, async () => {
+    const {config, resolved} = await load(id);
+    assert.equal(config.template, 'B');
+    assert.equal(config.graded, false);
+    assert.equal(config.xp, false);
+    assert.equal(resolved.steps.length, 4);
+    assert.deepEqual(resolved.steps.map(s => s.action).slice(-1), ['free-exploration']);
+    assert.ok(config.windowEvidence && Object.keys(config.windowEvidence).length, 'specification evidence is kept');
+    // The page shows the specification's names; the score's own labels stay for the checks.
+    for (const voice of resolved.voices) assert.ok(voice.label && voice.fullLabel);
+    assert.equal(config.sourceEvidence.sourceSHA256AtAuthoring.length, 64);
+  });
+
+  test(`${id}: a stale window evidence is refused`, async () => {
+    const {config, study} = await load(id);
+    const stale = structuredClone(config);
+    const [windowId, evidence] = Object.entries(stale.windowEvidence)[0];
+    const [voiceKey] = Object.keys(evidence.noteIds);
+    evidence.noteIds[voiceKey] = [...evidence.noteIds[voiceKey], 'no-such-note'];
+    assert.throws(() => resolveExploration(stale, study), new RegExp(`windowEvidence ${windowId}`));
+  });
+}
+
+test('UA04 Елегія R13: the middle voice enters on beat 15 with one held F4 (three quarters) under a moving melody', async () => {
+  const {full, resolved} = await load('UA04');
+  const inner = notes(full, '3', 0, 18);
+  assert.deepEqual(inner.map(e => [e.id, nameOf(e.midi), e.startBeat, e.endBeat - e.startBeat]), [['UA04-p4-v3-n99', 'F4', 15, 3]]);
+  assert.equal(notes(full, '1', 15, 18).length, 3, 'the melody moves meanwhile');
+  assert.equal(notes(full, '3', 0, 9).length, 0, 'not required in the opening window');
+  const step = resolved.steps.find(s => s.id === 'inner');
+  assert.deepEqual(step.entries.map(e => [e.key, e.beat]), [['inner', 15]]);
+  assert.deepEqual(resolved.focusIds, ['UA04-p4-v3-n99']);
+  const lanes = voiceLanes(full, {startBeat: 13.5, endBeat: 18, voices: resolved.voices, width: 700, focusIds: resolved.focusIds});
+  assert.equal((lanes.svg.match(/is-focus/g) || []).length, 1);
+});
+
+for (const id of ['UA06']) {
+  test(`${id}: track 3 is silent in every window and left out; no meter, so no measure numbers`, async () => {
+    const {config, full, resolved} = await load(id);
+    assert.deepEqual(resolved.scope.excludedSourceLayers, ['3']);
+    for (const w of Object.values(config.windows)) {
+      assert.equal(full.events.filter(e => e.layer === '3' && e.startBeat < w.endBeat && e.endBeat > w.startBeat).length, 0);
+    }
+    assert.equal(resolved.showMeasures, false);
+    const w = resolved.windows.main;
+    const lanes = voiceLanes(full, {startBeat: w.startBeat, endBeat: w.endBeat, voices: resolved.voices, width: 700, showMeasures: resolved.showMeasures});
+    assert.doesNotMatch(lanes.svg, /lane-measure|lane-bar/);
+    const sounding = structuredClone(config);
+    sounding.scope.excludedSourceLayers = ['2'];
+    assert.throws(() => resolveExploration(sounding, full), /scope/);
+  });
+}
+
+test('UA06 Ой ходить сон: repeated C#5, then a longer C#5 and a rest in the first phrase', async () => {
+  const {full} = await load('UA06');
+  const melody = notes(full, '1', 0.25, 6.25);
+  assert.deepEqual(melody.map(e => nameOf(e.midi)), ['C#5', 'C#5', 'A4', 'C#5']);
+  const last = melody.at(-1);
+  assert.ok(last.endBeat - last.startBeat > 1.5, 'the last sound is longer');
+  assert.ok(last.endBeat < 6.25 - 0.5, 'a rest follows before the answer');
+});
+
+function setup(study, config) {
+  const kit = fakeMusicAudio();
+  const transport = createMusicTransport(kit.audio, {timers: kit.timers, now: kit.now});
+  transport.load({workId: config.workId, kind: study.kind, timeline: study});
+  const resolved = resolveExploration(config, study);
+  const exploration = createVoiceExploration({transport, resolved, store: null});
+  const run = seconds => {
+    const end = kit.audio.context.currentTime + seconds;
+    while (kit.audio.context.currentTime < end - 1e-9) { kit.advance(0.04); exploration.tick(); }
+  };
+  return {...kit, transport, resolved, exploration, run};
+}
+
+for (const id of B_WORKS) {
+  test(`${id}: guided steps on the shared transport — no autoplay, once completes, combine by gain only`, async () => {
+    const {config, study} = await load(id);
+    const {exploration, transport, run, audio, resolved} = setup(study, config);
+    await exploration.enter();
+    assert.equal(transport.getState().status, 'ready', 'no autoplay');
+    for (const [index, step] of resolved.steps.entries()) {
+      if (step.action !== 'listen') continue;
+      await exploration.goTo(index);
+      await exploration.listen();
+      run(step.windowRange.end - step.windowRange.start + 0.5);
+      assert.equal(exploration.getState().statuses[step.id], STEP_STATUS.completed, step.id);
+    }
+    const combineIndex = resolved.steps.findIndex(s => s.action === 'enable-voice-group');
+    await exploration.goTo(combineIndex);
+    await exploration.listen();
+    run(0.8);
+    const before = transport.frame().positionSeconds;
+    const version = audio.version;
+    exploration.combine();
+    assert.ok(Math.abs(transport.frame().positionSeconds - before) < 1e-9);
+    assert.equal(audio.version, version, 'no rescheduling');
+    run(2.6);
+    assert.equal(exploration.getState().statuses[resolved.steps[combineIndex].id], STEP_STATUS.completed);
+  });
+}
+
+test('minor fixes of 02.A: W12 short note + info, UA10 inner voice names, W06 cycle words off the notes, «увімкнено» state', async () => {
+  const w12 = configOf('W12');
+  assert.equal(w12.sceneNote, 'Навчальна побудова канону');
+  assert.match(w12.sceneInfo, /не історична багатоголосна редакція/);
+  const ua10 = configOf('UA10');
+  assert.deepEqual([ua10.voices.upper.display, ua10.voices.middle.display], ['Верхній голос', 'Середній голос']);
+  // W06: the bass lane keeps a strip under its notes for «коло 1/2».
+  const {full, resolved} = await load('W06');
+  const step = resolved.steps[0];
+  const voices = resolved.voices;
+  const args = {startBeat: 0, endBeat: 16, voices, width: 800, laneHeight: 56};
+  const plain = voiceLanes(full, args);
+  const marked = voiceLanes(full, {...args, spans: step.spans, spanLabel: item => `коло ${item.index}`});
+  const bass = voices.findIndex(v => v.key === 'bass');
+  const ys = svg => [...svg.matchAll(/data-layer="4"><rect class="vb" x="[\d.]+" y="([\d.]+)"/g)].map(m => Number(m[1]));
+  assert.ok(ys(marked.svg).length >= 16, "bass notes drawn");
+  const lowest = svg => Math.max(...[...svg.matchAll(/data-layer="4"><rect class="vb" x="[\d.]+" y="([\d.]+)"/g)].map(m => Number(m[1])));
+  assert.ok(lowest(marked.svg) + 10 <= marked.tops[bass] + marked.heights[bass] - 4 - 14, 'notes end above the words');
+  assert.ok(lowest(marked.svg) < lowest(plain.svg));
+  const i18n = readFileSync(new URL('src/i18n/uk-explore.js', ROOT), 'utf8');
+  assert.match(i18n, /voiceOn: 'увімкнено'/);
+});

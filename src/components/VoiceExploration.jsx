@@ -24,6 +24,28 @@ const clock = seconds => {
 const speedText = value => String(value).replace('.', ',');
 const MAIN_SPEEDS = [1, 0.75];
 
+/**
+ * Layers that really have a sounding note now (audio clock), as a stable array: a voice can be
+ * switched on and still be silent until it enters (UA01, W06, W12, UA04).
+ */
+function useSoundingLayers(transport) {
+  const [sounding, setSounding] = useState([]);
+  useEffect(() => {
+    let frame = 0;
+    let last = '';
+    const read = () => {
+      const f = transport.getState().status === 'playing' ? transport.frame() : null;
+      const ids = f ? [...new Set(f.activeLayerIds)].sort() : [];
+      const key = ids.join('|');
+      if (key !== last) { last = key; setSounding(ids); }
+      frame = requestAnimationFrame(read);
+    };
+    read();
+    return () => cancelAnimationFrame(frame);
+  }, [transport]);
+  return sounding;
+}
+
 function useWidth(ref) {
   const [width, setWidth] = useState(0);
   useEffect(() => {
@@ -100,6 +122,7 @@ function Scene({setup, state, transport, onExit}) {
   const playing = state.transport.status === 'playing';
   const preparing = state.transport.status === 'preparing';
   const heading = useRef(null);
+  const sounding = useSoundingLayers(transport);
 
   // Keyboard: Space listens or pauses (not while a button or input has focus).
   useEffect(() => {
@@ -142,7 +165,7 @@ function Scene({setup, state, transport, onExit}) {
     <div className="ve-stage" key={step.id}>
       <p className="ve-instruction" aria-live="polite"><strong>{step.title}.</strong> {step.instruction}</p>
       <Lanes timeline={timeline} step={step} resolved={resolved} state={state} transport={transport} exploration={exploration}/>
-      <Voices resolved={resolved} state={state} free={free} exploration={exploration}/>
+      <Voices resolved={resolved} state={state} free={free} exploration={exploration} sounding={sounding}/>
       <TransportBar step={step} state={state} free={free} transport={transport} exploration={exploration} roleMode={roles(config)}/>
 
       {state.notice && <p className="ve-notice" role="status">{state.notice === 'last-voice'
@@ -169,6 +192,15 @@ function Scene({setup, state, transport, onExit}) {
 
 /** Template B speaks of musical roles, template A of voices. */
 const roles = config => config.template === 'B';
+
+/**
+ * W04 harmony cards: the pitch classes of a measure as Ukrainian note names. Only the white
+ * keys are named here (all W04 cards); any other class is refused rather than spelled at random.
+ */
+const NATURALS = {0: 'до', 2: 'ре', 4: 'мі', 5: 'фа', 7: 'соль', 9: 'ля', 11: 'сі'};
+function pitchClassNames(card) {
+  return card.pitchClasses.map(pc => NATURALS[pc] ?? '?').join(' · ');
+}
 
 /** «Почути: сопрано і альт» — the label of the button that starts a combine step. */
 function startLabel(step, state) {
@@ -197,7 +229,13 @@ function SceneHead({config, state, steps, heading, onExit}) {
       </p>
     </div>
     <h2 id="ve-title" ref={heading} tabIndex={-1}>{config.title}</h2>
-    {config.sceneNote && <p className="ve-scene-note">{config.sceneNote}</p>}
+    {config.sceneNote && <div className="ve-scene-note">
+      <p>{config.sceneNote}</p>
+      {config.sceneInfo && <details className="ve-info">
+        <summary aria-label={t('explore.exploration.sceneInfo')}><span aria-hidden="true">i</span></summary>
+        <p>{config.sceneInfo}</p>
+      </details>}
+    </div>}
   </div>;
 }
 
@@ -224,21 +262,22 @@ function StepProgress({steps, state, onPick}) {
  * one row per fragment with the compared voices only, on one time scale.
  */
 function laneRows(step, resolved, timeline, context) {
+  // «такти 3–4» only where the source has a reliable meter (never invented).
+  const measuresOf = range => (resolved.showMeasures
+    ? t('explore.exploration.measures', {from: timeline.map.measureAt(range.startBeat), to: timeline.map.measureAt(range.endBeat - 1e-3)})
+    : '');
+  const cardOf = id => resolved.harmonyCards.find(card => card.window === id) || null;
   if (context && step.context) {
     // The optional context (W03): its own window with every voice, nothing counted.
     const range = step.context.range;
-    const measures = t('explore.exploration.measures', {from: timeline.map.measureAt(range.startBeat), to: timeline.map.measureAt(range.endBeat - 1e-3)});
+    const measures = measuresOf(range);
     return [{id: `context-${step.id}`, range, voices: resolved.voices, entries: [], spans: [], label: step.context.label, measures}];
   }
   if (step.action !== 'compare') {
     return [{id: step.window, range: step.windowRange, voices: resolved.voices, entries: step.entries, spans: step.spans || [], label: ''}];
   }
   const voices = resolved.voices.filter(v => step.audibleKeys.includes(v.key));
-  return step.fragments.map(f => {
-    const first = timeline.map.measureAt(f.range.startBeat);
-    const last = timeline.map.measureAt(f.range.endBeat - 1e-3);
-    return {id: f.id, range: f.range, voices, entries: [], spans: [], label: f.label, measures: t('explore.exploration.measures', {from: first, to: last})};
-  });
+  return step.fragments.map(f => ({id: f.id, range: f.range, voices, entries: [], spans: [], label: f.label, measures: measuresOf(f.range), card: cardOf(f.id)}));
 }
 
 function Lanes({timeline, step, resolved, state, transport, exploration}) {
@@ -267,7 +306,9 @@ function Lanes({timeline, step, resolved, state, transport, exploration}) {
     spans: row.spans,
     spanLabel: item => (item.kind === 'cycle' ? t('explore.exploration.cycle', {n: item.index}) : ''),
     chordBeats: row.id === step.window ? step.chordBeats || [] : [],
-    chordLayers: step.chordLayers || []
+    chordLayers: step.chordLayers || [],
+    focusIds: resolved.focusIds,
+    showMeasures: resolved.showMeasures
   })) : [], [timeline, rows, width, laneHeight, longest, weights, roleMode, step]);
 
   // One rAF loop: the exploration counts heard time, the picture follows the audio clock.
@@ -323,7 +364,8 @@ function Lanes({timeline, step, resolved, state, transport, exploration}) {
   return <figure className={`ve-lanes${rows.length > 1 ? ' is-compare' : ''}`}>
     <div ref={host} className="ve-lanes-rows">
       {rows.map((row, index) => <div key={row.id} className={`ve-lanes-row${row.id === state.fragment ? ' is-active' : ''}`}>
-        {row.label && <p className="ve-row-label"><strong>{row.label}</strong> <span>{row.measures}</span></p>}
+        {row.label && <p className="ve-row-label"><strong>{row.label}</strong> {row.measures && <span>{row.measures}</span>}
+          {row.card && <span className="ve-card" aria-label={t('explore.exploration.pitchClassesLabel', {notes: pitchClassNames(row.card)})}>{pitchClassNames(row.card)}</span>}</p>}
         <div className="ve-lanes-frame" style={pictures[index] ? {width: `${pictures[index].width}px`} : undefined}>
           <div ref={el => { rowHosts.current[index] = el; }} dangerouslySetInnerHTML={{__html: pictures[index]?.svg || ''}}/>
           {pictures[index] && row.voices.map((v, lane) => {
@@ -338,18 +380,21 @@ function Lanes({timeline, step, resolved, state, transport, exploration}) {
       <span><strong>{t(roleMode ? 'explore.exploration.roles' : 'explore.exploration.lanes')}</strong><span className="ve-caption-more">{t(roleMode ? 'explore.exploration.rolesShort' : 'explore.exploration.lanesShort')}</span></span>
       <details className="ve-info">
         <summary aria-label={t(roleMode ? 'explore.exploration.rolesInfo' : 'explore.exploration.lanesInfo')}><span aria-hidden="true">i</span></summary>
-        <p>{t(roleMode ? 'explore.exploration.rolesNote' : 'explore.exploration.lanesNote')}</p>
+        <p>{resolved.config.laneNote ? `${resolved.config.laneNote} ` : ''}{t(roleMode ? 'explore.exploration.rolesNote' : 'explore.exploration.lanesNote')}</p>
       </details>
     </figcaption>
   </figure>;
 }
 
-function Voices({resolved, state, free, exploration}) {
+function Voices({resolved, state, free, exploration, sounding}) {
   const roleMode = roles(resolved.config);
+  // «звучить» only while the voice has a note now; switched on but silent is «увімкнено».
+  const stateOf = v => (!v.audible ? t('explore.exploration.voiceQuiet')
+    : sounding.includes(v.layerId) ? t('explore.exploration.voiceSounds') : t('explore.exploration.voiceOn'));
   return <div className={`ve-voices${free ? ' is-free' : ''}`} role="group" aria-label={t(roleMode ? 'explore.exploration.rolesTitle' : 'explore.exploration.voicesTitle')}>
     <ul style={{'--voices': state.voices.length}}>
       {state.voices.map(v => {
-        const status = v.audible ? t('explore.exploration.voiceSounds') : t('explore.exploration.voiceQuiet');
+        const status = stateOf(v);
         if (!free) {
           // Guided steps: a plain status line, not a control (nothing here can be pressed).
           return <li key={v.key} className={`ve-voice is-static${v.audible ? '' : ' is-silent'}`} style={{'--voice': v.color}}>

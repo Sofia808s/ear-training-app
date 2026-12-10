@@ -32,6 +32,17 @@
  *  - step.chordLines: marks the common attacks of several voices (UA10 harmony).
  *  - step.context: an optional short context the user may start; it never counts as heard.
  *  - entryBeats may include the window's first attack (W06, W12); later entries must be named.
+ *
+ * Package 03.B–05.D (17 works from the V6 BCD specifications), still backward compatible:
+ *  - windowEvidence {window: {noteIds: {voice: [id]}}}: the notes each voice sounds in each
+ *    window, held notes included. Verified id for id; a stale specification is refused.
+ *  - focusEvidence {name: [id]}: notes to highlight (never new sound); ids must exist.
+ *  - scope.excludedSourceLayers: score layers left out of the study; each must be silent in
+ *    every window and no voice may use it (UA06, UA07, UA12: track 3).
+ *  - meterPolicy "unknown-no-measure-labels" / visualization.showMeasureLines false: the source
+ *    has no reliable meter, so no measure lines or numbers are drawn.
+ *  - harmonyCards [{window, pitchClasses, noteIds}]: the pitch classes of the notes that start
+ *    in a window (W04). A set of pitch classes, not a claim of simultaneous sounding.
  */
 
 export const EXPLORATION_SCHEMA = 'eartraining.music.exploration.v1';
@@ -146,6 +157,60 @@ function resolveMarks(step, window, timeline, layerOf, fail) {
     }
   }
   return out;
+}
+
+const NO_METER = 'unknown-no-measure-labels';
+const sameSet = (a, b) => a.length === b.length && [...a].sort().join('|') === [...b].sort().join('|');
+
+/**
+ * Evidence written into a specification, checked against the timeline actually loaded:
+ * window notes, highlighted notes, the layers left out and the pitch-class cards.
+ */
+function resolveEvidence(config, timeline, windows, layerOf, fail) {
+  for (const [name, evidence] of Object.entries(config.windowEvidence || {})) {
+    const range = windows[name];
+    if (!range) { fail(`windowEvidence: вікна ${name} немає`); continue; }
+    for (const [key, ids] of Object.entries(evidence?.noteIds || {})) {
+      const layerId = layerOf.get(key);
+      if (!layerId) { fail(`windowEvidence ${name}: невідомий голос ${key}`); continue; }
+      const real = notesIn(timeline, [layerId], range.startBeat, range.endBeat).map(e => e.id);
+      if (!sameSet(real, ids)) fail(`windowEvidence ${name}.${key}: у партитурі ${real.length} нот, у специфікації ${ids.length}`);
+    }
+  }
+
+  const focus = {};
+  for (const [name, ids] of Object.entries(config.focusEvidence || {})) {
+    const missing = (ids || []).filter(id => !timeline.byId?.get(id));
+    if (!ids?.length || missing.length) fail(`focusEvidence ${name}: немає нот ${missing.join(', ')}`);
+    else focus[name] = [...ids];
+  }
+
+  const excluded = (config.scope?.excludedSourceLayers || []).map(String);
+  const used = new Set(layerOf.values());
+  for (const layerId of excluded) {
+    if (!timeline.layers.some(layer => layer.id === layerId)) fail(`scope: шару ${layerId} немає`);
+    if (used.has(layerId)) fail(`scope: шар ${layerId} виключено, але він є голосом`);
+    for (const range of Object.values(windows)) {
+      if (notesIn(timeline, [layerId], range.startBeat, range.endBeat).length) fail(`scope: шар ${layerId} звучить у вікні ${range.id}`);
+    }
+  }
+
+  // Pitch classes of the notes that start in a window: what the card shows is what sounds.
+  const harmonyCards = (config.harmonyCards || []).map(card => {
+    const range = windows[card.window];
+    if (!range) { fail(`harmonyCards: вікна ${card.window} немає`); return null; }
+    const starting = timeline.events.filter(e => e.startBeat >= range.startBeat - EPSILON && e.startBeat < range.endBeat - EPSILON);
+    const classes = [...new Set(starting.map(e => e.midi % 12))].sort((x, y) => x - y);
+    const declared = [...new Set(card.pitchClasses || [])].sort((x, y) => x - y);
+    if (!sameSet(starting.map(e => e.id), card.noteIds || [])) fail(`harmonyCards ${card.window}: ноти не збігаються`);
+    if (classes.join() !== declared.join()) fail(`harmonyCards ${card.window}: класи висот ${classes.join(',')}, а не ${declared.join(',')}`);
+    // The page names white-key classes only; another class would need a spelling decision.
+    if (classes.some(pc => ![0, 2, 4, 5, 7, 9, 11].includes(pc))) fail(`harmonyCards ${card.window}: альтеровані класи висот не підтримано`);
+    return {window: card.window, pitchClasses: classes, noteIds: starting.map(e => e.id)};
+  }).filter(Boolean);
+
+  const showMeasures = config.meterPolicy !== NO_METER && config.visualization?.showMeasureLines !== false;
+  return {focus, focusIds: [...new Set(Object.values(focus).flat())], scope: {excludedSourceLayers: excluded}, harmonyCards, showMeasures};
 }
 
 /** Throws an Error listing every problem; returns the config resolved against the timeline. */
@@ -304,9 +369,11 @@ export function resolveExploration(config, timeline) {
     return null;
   }).filter(Boolean);
 
+  const evidence = resolveEvidence(config, timeline, windows, layerOf, fail);
+
   if (problems.length) throw Error(problems.join('; '));
   return Object.freeze({
-    config, timeline, voices, groups, windows, steps, layerOf,
+    config, timeline, voices, groups, windows, steps, layerOf, ...evidence,
     // `comparison` keeps its 02.A.2 shape (one voice); `comparisons` carries every claim.
     comparison: comparisons[0] ? {windows: comparisons[0].windows, voice: comparisons[0].voice, layerId: comparisons[0].layerId, notes: comparisons[0].notes} : null,
     comparisons});

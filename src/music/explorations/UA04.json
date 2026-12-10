@@ -1,0 +1,312 @@
+{
+ "schema": "eartraining.music.exploration.v1",
+ "id": "UA04-exploration",
+ "workId": "UA04",
+ "edition": "R13",
+ "specEdition": "R13",
+ "editionNote": "R13 — visual score review of R12, mm. 1–11 and 17",
+ "template": "B",
+ "templateVersion": 1,
+ "locale": "uk",
+ "title": "Мелодія та прихований середній голос",
+ "question": "Що відбувається під мелодією, коли один звук продовжує звучати?",
+ "entry": {
+  "label": "Спробувати почути",
+  "text": "Чотири короткі кроки музичного дослідження. Без оцінок і без поспіху."
+ },
+ "about": "Елегія op.41 №3 — Микола Лисенко. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+ "timelineKind": "full",
+ "graded": false,
+ "xp": false,
+ "voices": {
+  "melody": {
+   "layer": "1",
+   "label": "Мелодія"
+  },
+  "accompaniment": {
+   "layer": "2",
+   "label": "Супровід"
+  },
+  "inner": {
+   "layer": "3",
+   "label": "Витриманий середній голос",
+   "display": "Середній голос"
+  }
+ },
+ "voiceGroups": {
+  "melody": [
+   "melody"
+  ],
+  "accompaniment": [
+   "accompaniment"
+  ],
+  "inner": [
+   "inner"
+  ],
+  "support": [
+   "accompaniment",
+   "inner"
+  ],
+  "all": [
+   "melody",
+   "accompaniment",
+   "inner"
+  ]
+ },
+ "windows": {
+  "opening": {
+   "startBeat": 0,
+   "endBeat": 9
+  },
+  "inner": {
+   "startBeat": 13.5,
+   "endBeat": 18
+  },
+  "main": {
+   "startBeat": 0,
+   "endBeat": 18
+  }
+ },
+ "visualization": {
+  "defaultMode": "melody-accompaniment",
+  "source": "actual-timeline",
+  "showMeasureLines": true,
+  "showPlayhead": true,
+  "fadeMutedVoices": true,
+  "voiceOrder": [
+   "melody",
+   "accompaniment",
+   "inner"
+  ],
+  "voiceColors": {
+   "melody": "#8950DB",
+   "accompaniment": "#B6802C",
+   "inner": "#297E80"
+  }
+ },
+ "steps": [
+  {
+   "id": "melody",
+   "title": "Почуй мелодичну фразу",
+   "instruction": "Послухай початкові довгі й короткі звуки мелодії.",
+   "window": "opening",
+   "audibleGroups": [
+    "melody"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Мелодія має власний рисунок і тривалості."
+  },
+  {
+   "id": "inner",
+   "title": "Знайди витриманий звук",
+   "instruction": "Послухай супровід та середній голос. На долі 15 з’являється витримане фа.",
+   "window": "inner",
+   "audibleGroups": [
+    "support"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Фа середнього голосу триває три чверті, навіть коли верхній голос рухається.",
+   "entryBeats": [
+    15
+   ]
+  },
+  {
+   "id": "combine",
+   "title": "Поверни мелодію",
+   "instruction": "Додай мелодію до супроводу під час звучання.",
+   "window": "inner",
+   "audibleGroups": [
+    "support"
+   ],
+   "playbackMode": "loop",
+   "action": "enable-voice-group",
+   "actionLabel": "Поєднати",
+   "completion": "hear-combined-voices",
+   "discovery": "Середній голос і рухлива мелодія можуть накладатися.",
+   "actionGroup": "melody",
+   "preservePosition": true,
+   "minimumCombinedListeningSeconds": 2
+  },
+  {
+   "id": "free",
+   "title": "Досліджуй самостійно",
+   "instruction": "Змінюй поєднання та повторюй фрагмент за бажанням.",
+   "window": "main",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "loop",
+   "action": "free-exploration",
+   "actionLabel": "Досліджувати",
+   "completion": "user-choice",
+   "discovery": "",
+   "optional": true
+  }
+ ],
+ "controls": {
+  "minimumAudibleVoices": 1,
+  "mute": true,
+  "solo": true,
+  "resetVoices": true,
+  "speed": true,
+  "seek": true,
+  "loop": true
+ },
+ "exit": {
+  "label": "Повернутися до твору",
+  "restoreExcerpt": true,
+  "restorePreviousPosition": true,
+  "autoplay": false
+ },
+ "sourceEvidence": {
+  "canonicalPath": "content/UA04/timeline.json",
+  "edition": "R13 — visual score review of R12, mm. 1–11 and 17",
+  "durationBeat": 81,
+  "meter": [
+   {
+    "beat": 0,
+    "numerator": 9,
+    "denominator": 8
+   }
+  ],
+  "sourceSHA256AtAuthoring": "380bbbcd419ff3219b282d38c9f9e70627542e4a638b368b2803274f5708d51b",
+  "releaseReady": false
+ },
+ "focusEvidence": {
+  "innerNoteIds": [
+   "UA04-p4-v3-n99"
+  ]
+ },
+ "windowEvidence": {
+  "opening": {
+   "noteIds": {
+    "melody": [
+     "UA04-p1-v1-n1",
+     "UA04-p1-v1-n2",
+     "UA04-p1-v1-n3",
+     "UA04-p1-v1-n4",
+     "UA04-p1-v1-n5",
+     "UA04-p1-v1-n6",
+     "UA04-p2-v1-n11",
+     "UA04-p2-v1-n12",
+     "UA04-p2-v1-n13",
+     "UA04-p2-v1-n14"
+    ],
+    "accompaniment": [
+     "UA04-p1-v2-n8",
+     "UA04-p1-v2-n7",
+     "UA04-p1-v2-n10",
+     "UA04-p1-v2-n9",
+     "UA04-p2-v2-n16",
+     "UA04-p2-v2-n15",
+     "UA04-p2-v2-n18",
+     "UA04-p2-v2-n17",
+     "UA04-p2-v2-n20",
+     "UA04-p2-v2-n19"
+    ],
+    "inner": []
+   },
+   "noteCounts": {
+    "melody": 10,
+    "accompaniment": 10,
+    "inner": 0
+   }
+  },
+  "inner": {
+   "noteIds": {
+    "melody": [
+     "UA04-p4-v1-n31",
+     "UA04-p4-v1-n32",
+     "UA04-p4-v1-n33",
+     "UA04-p4-v1-n34",
+     "UA04-p4-v1-n35",
+     "UA04-p4-v1-n36"
+    ],
+    "accompaniment": [
+     "UA04-p4-v2-n37",
+     "UA04-p4-v2-n38",
+     "UA04-p4-v2-n39",
+     "UA04-p4-v2-n40",
+     "UA04-p4-v2-n41",
+     "UA04-p4-v2-n42",
+     "UA04-p4-v2-n43",
+     "UA04-p4-v2-n44"
+    ],
+    "inner": [
+     "UA04-p4-v3-n99"
+    ]
+   },
+   "noteCounts": {
+    "melody": 6,
+    "accompaniment": 8,
+    "inner": 1
+   }
+  },
+  "main": {
+   "noteIds": {
+    "melody": [
+     "UA04-p1-v1-n1",
+     "UA04-p1-v1-n2",
+     "UA04-p1-v1-n3",
+     "UA04-p1-v1-n4",
+     "UA04-p1-v1-n5",
+     "UA04-p1-v1-n6",
+     "UA04-p2-v1-n11",
+     "UA04-p2-v1-n12",
+     "UA04-p2-v1-n13",
+     "UA04-p2-v1-n14",
+     "UA04-p3-v1-n21",
+     "UA04-p3-v1-n22",
+     "UA04-p3-v1-n23",
+     "UA04-p3-v1-n24",
+     "UA04-p3-v1-n25",
+     "UA04-p3-v1-n26",
+     "UA04-p4-v1-n31",
+     "UA04-p4-v1-n32",
+     "UA04-p4-v1-n33",
+     "UA04-p4-v1-n34",
+     "UA04-p4-v1-n35",
+     "UA04-p4-v1-n36"
+    ],
+    "accompaniment": [
+     "UA04-p1-v2-n8",
+     "UA04-p1-v2-n7",
+     "UA04-p1-v2-n10",
+     "UA04-p1-v2-n9",
+     "UA04-p2-v2-n16",
+     "UA04-p2-v2-n15",
+     "UA04-p2-v2-n18",
+     "UA04-p2-v2-n17",
+     "UA04-p2-v2-n20",
+     "UA04-p2-v2-n19",
+     "UA04-p3-v2-n28",
+     "UA04-p3-v2-n27",
+     "UA04-p3-v2-n30",
+     "UA04-p3-v2-n29",
+     "UA04-p4-v2-n37",
+     "UA04-p4-v2-n38",
+     "UA04-p4-v2-n39",
+     "UA04-p4-v2-n40",
+     "UA04-p4-v2-n41",
+     "UA04-p4-v2-n42",
+     "UA04-p4-v2-n43",
+     "UA04-p4-v2-n44"
+    ],
+    "inner": [
+     "UA04-p4-v3-n99"
+    ]
+   },
+   "noteCounts": {
+    "melody": 22,
+    "accompaniment": 22,
+    "inner": 1
+   }
+  }
+ }
+}

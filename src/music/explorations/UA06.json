@@ -1,0 +1,289 @@
+{
+ "schema": "eartraining.music.exploration.v1",
+ "id": "UA06-exploration",
+ "workId": "UA06",
+ "edition": "MIDI",
+ "specEdition": "R6 baseline",
+ "editionNote": "MIDI source; piano rendering",
+ "template": "B",
+ "templateVersion": 1,
+ "locale": "uk",
+ "title": "Колискова: мелодія й м’яка опора",
+ "question": "Як супровід підтримує спокійну мелодію?",
+ "sceneNote": "Метр у цьому MIDI-джерелі не позначено, тому номерів тактів немає.",
+ "entry": {
+  "label": "Спробувати почути",
+  "text": "Чотири короткі кроки музичного дослідження. Без оцінок і без поспіху."
+ },
+ "about": "Ой ходить сон коло вікон — Традиційна. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+ "timelineKind": "full",
+ "graded": false,
+ "xp": false,
+ "meterPolicy": "unknown-no-measure-labels",
+ "scope": {
+  "excludedSourceLayers": [
+   "3"
+  ],
+  "reason": "Доріжка 3 не має нот у вибраних вікнах; поза дослідженням canonical повністю збережено."
+ },
+ "voices": {
+  "melody": {
+   "layer": "1",
+   "label": "Доріжка 1",
+   "display": "Верхня мелодія"
+  },
+  "inner": {
+   "layer": "2",
+   "label": "Доріжка 2",
+   "display": "Внутрішні звуки"
+  },
+  "bass": {
+   "layer": "4",
+   "label": "Доріжка 4",
+   "display": "Бас"
+  }
+ },
+ "voiceGroups": {
+  "melody": [
+   "melody"
+  ],
+  "inner": [
+   "inner"
+  ],
+  "bass": [
+   "bass"
+  ],
+  "support": [
+   "inner",
+   "bass"
+  ],
+  "all": [
+   "melody",
+   "inner",
+   "bass"
+  ]
+ },
+ "windows": {
+  "first": {
+   "startBeat": 0.25,
+   "endBeat": 6.25
+  },
+  "answer": {
+   "startBeat": 6.25,
+   "endBeat": 12.25
+  },
+  "main": {
+   "startBeat": 0.25,
+   "endBeat": 12.25
+  }
+ },
+ "visualization": {
+  "defaultMode": "melody-accompaniment",
+  "source": "actual-timeline",
+  "showMeasureLines": false,
+  "showPlayhead": true,
+  "fadeMutedVoices": true,
+  "voiceOrder": [
+   "melody",
+   "inner",
+   "bass"
+  ],
+  "voiceColors": {
+   "melody": "#8950DB",
+   "inner": "#B6802C",
+   "bass": "#297E80"
+  }
+ },
+ "steps": [
+  {
+   "id": "melody",
+   "title": "Почуй колискову",
+   "instruction": "Послухай першу коротку фразу без нижніх звуків.",
+   "window": "first",
+   "audibleGroups": [
+    "melody"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Повторені звуки переходять у довший звук і паузу."
+  },
+  {
+   "id": "support",
+   "title": "Почуй нижні звуки",
+   "instruction": "Послухай внутрішні співзвуччя та бас другої фрази.",
+   "window": "answer",
+   "audibleGroups": [
+    "support"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Нижні звуки змінюються разом із фразою."
+  },
+  {
+   "id": "combine",
+   "title": "Поверни м’яку опору",
+   "instruction": "Додай внутрішні співзвуччя й бас до мелодії.",
+   "window": "main",
+   "audibleGroups": [
+    "melody"
+   ],
+   "playbackMode": "loop",
+   "action": "enable-voice-group",
+   "actionLabel": "Поєднати",
+   "completion": "hear-combined-voices",
+   "discovery": "Мелодія зберігається, але звучання стає повнішим.",
+   "actionGroup": "support",
+   "preservePosition": true,
+   "minimumCombinedListeningSeconds": 2
+  },
+  {
+   "id": "free",
+   "title": "Досліджуй самостійно",
+   "instruction": "Порівняй обидві фрази з опорою й без неї.",
+   "window": "main",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "loop",
+   "action": "free-exploration",
+   "actionLabel": "Досліджувати",
+   "completion": "user-choice",
+   "discovery": "",
+   "optional": true
+  }
+ ],
+ "controls": {
+  "minimumAudibleVoices": 1,
+  "mute": true,
+  "solo": true,
+  "resetVoices": true,
+  "speed": true,
+  "seek": true,
+  "loop": true
+ },
+ "exit": {
+  "label": "Повернутися до твору",
+  "restoreExcerpt": true,
+  "restorePreviousPosition": true,
+  "autoplay": false
+ },
+ "sourceEvidence": {
+  "canonicalPath": "content/UA06/timeline.json",
+  "edition": "MIDI source; piano rendering",
+  "durationBeat": 149.1015625,
+  "meter": [],
+  "sourceSHA256AtAuthoring": "80bc32469b364a975dd3d1e064b5dbfe1f782917c8720811bced474d80600404",
+  "releaseReady": false
+ },
+ "windowEvidence": {
+  "first": {
+   "noteIds": {
+    "melody": [
+     "n0",
+     "n4",
+     "n7",
+     "n11"
+    ],
+    "inner": [
+     "n1",
+     "n2",
+     "n5",
+     "n6",
+     "n8",
+     "n9",
+     "n12",
+     "n13"
+    ],
+    "bass": [
+     "n3",
+     "n10",
+     "n14"
+    ]
+   },
+   "noteCounts": {
+    "melody": 4,
+    "inner": 8,
+    "bass": 3
+   }
+  },
+  "answer": {
+   "noteIds": {
+    "melody": [
+     "n15",
+     "n19",
+     "n22",
+     "n26"
+    ],
+    "inner": [
+     "n16",
+     "n17",
+     "n20",
+     "n21",
+     "n23",
+     "n24",
+     "n27",
+     "n28"
+    ],
+    "bass": [
+     "n18",
+     "n25",
+     "n29"
+    ]
+   },
+   "noteCounts": {
+    "melody": 4,
+    "inner": 8,
+    "bass": 3
+   }
+  },
+  "main": {
+   "noteIds": {
+    "melody": [
+     "n0",
+     "n4",
+     "n7",
+     "n11",
+     "n15",
+     "n19",
+     "n22",
+     "n26"
+    ],
+    "inner": [
+     "n1",
+     "n2",
+     "n5",
+     "n6",
+     "n8",
+     "n9",
+     "n12",
+     "n13",
+     "n16",
+     "n17",
+     "n20",
+     "n21",
+     "n23",
+     "n24",
+     "n27",
+     "n28"
+    ],
+    "bass": [
+     "n3",
+     "n10",
+     "n14",
+     "n18",
+     "n25",
+     "n29"
+    ]
+   },
+   "noteCounts": {
+    "melody": 8,
+    "inner": 16,
+    "bass": 6
+   }
+  }
+ }
+}

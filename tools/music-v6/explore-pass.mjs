@@ -99,7 +99,10 @@ async function shot(name, scrollSelector = '.voice-exploration') {
 const KINDS = {
   UA01: ['once', 'once', 'combine', 'free'], UA02: ['once', 'once', 'combine', 'free'], UA03: ['once', 'compare', 'combine', 'free'],
   UA10: ['once', 'once', 'combine', 'free-once'], W06: ['once', 'once', 'combine', 'free'], W12: ['once', 'once', 'combine', 'free'],
-  W03: ['once', 'once-context', 'combine', 'free-context']
+  W03: ['once', 'once-context', 'combine', 'free-context'],
+  UA04: ['once', 'once', 'combine', 'free'], UA06: ['once', 'once', 'combine', 'free'],
+  UA07: ['once', 'once', 'combine', 'free'], UA12: ['once', 'once', 'combine', 'free'],
+  W04: ['once', 'once', 'compare', 'free'], W09: ['once', 'once', 'combine', 'free-once'], W11: ['once', 'once', 'combine', 'free-once']
 };
 const waitEnded = `${HELPERS} for (let i = 0; i < 80 && tr.getState().status !== 'ended'; i++) await sleep(500); await sleep(700); return tr.getState().status;`;
 

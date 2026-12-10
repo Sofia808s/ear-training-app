@@ -320,8 +320,9 @@ test('Explore store: explorations saved next to favourites; older data stays val
   assert.equal(createExploreStore(storage).readExploration('UA02-voice-exploration').steps.foundation, 'completed');
 });
 
-test('template A is applied only to UA02; release gates unchanged; no XP anywhere', () => {
-  assert.deepEqual(readdirSync(new URL('../src/music/explorations/', import.meta.url)).filter(f => f.endsWith('.json')), ['UA02.json']);
+test('template A is applied only to UA01, UA02, UA03; release gates unchanged; no XP anywhere', () => {
+  // Package 02.A.2 adds UA01 and UA03; UA10, W06, W12 and template B wait for the next order.
+  assert.deepEqual(readdirSync(new URL('../src/music/explorations/', import.meta.url)).filter(f => f.endsWith('.json')).sort(), ['UA01.json', 'UA02.json', 'UA03.json']);
   const source = readFileSync(new URL('../src/music/exploration.js', import.meta.url), 'utf8')
     + readFileSync(new URL('../src/components/VoiceExploration.jsx', import.meta.url), 'utf8');
   assert.doesNotMatch(source, /awardXp|addXp|\.xp\s*[+=]|store\.record|completeLesson/);

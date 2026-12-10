@@ -128,6 +128,7 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": null,
    "aliases": [],
    "lessons": [
     "5.1"
@@ -231,6 +232,7 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": null,
    "aliases": [],
    "lessons": [
     "6.4"
@@ -335,6 +337,7 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": null,
    "aliases": [],
    "lessons": [
     "2.6",
@@ -420,6 +423,7 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": null,
    "aliases": [],
    "lessons": [
     "4.9"
@@ -504,6 +508,7 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": null,
    "aliases": [],
    "lessons": [
     "6.3"
@@ -588,6 +593,7 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": null,
    "aliases": [],
    "lessons": [
     "3.7",
@@ -685,6 +691,7 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": null,
    "aliases": [],
    "lessons": [
     "5.4"
@@ -777,6 +784,7 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": null,
    "aliases": [],
    "lessons": [
     "2.6"
@@ -880,6 +888,7 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": null,
    "aliases": [],
    "lessons": [
     "2.7"
@@ -972,6 +981,7 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": null,
    "aliases": [
     "scarborough"
    ],
@@ -1075,6 +1085,7 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": null,
    "aliases": [],
    "lessons": [
     "2.5"
@@ -1244,6 +1255,11 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": {
+    "melody": "folk",
+    "melodyNote": "народна щедрівка",
+    "arrangement": "Микола Леонтович"
+   },
    "aliases": [
     "shchedryk"
    ],
@@ -1407,6 +1423,11 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": {
+    "melody": "folk",
+    "melodyNote": "народна пісня-жарт",
+    "arrangement": "Микола Леонтович"
+   },
    "aliases": [
     "dudaryk"
    ],
@@ -1566,6 +1587,11 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": {
+    "melody": "folk",
+    "melodyNote": "народна пісня-гра",
+    "arrangement": "Микола Леонтович"
+   },
    "aliases": [],
    "lessons": []
   },
@@ -1709,6 +1735,11 @@
      "не раніше 2027-01-01",
      "слухове приймання авторкою не проведено"
     ]
+   },
+   "origin": {
+    "melody": "composed",
+    "melodyNote": "",
+    "arrangement": null
    },
    "aliases": [
     "lysenko-elegy"
@@ -1862,6 +1893,11 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": {
+    "melody": "composed",
+    "melodyNote": "",
+    "arrangement": null
+   },
    "aliases": [],
    "lessons": []
   },
@@ -1977,6 +2013,11 @@
      "rightsClearedForPublicRelease=false",
      "слухове приймання авторкою не проведено"
     ]
+   },
+   "origin": {
+    "melody": "folk",
+    "melodyNote": "традиційна колискова",
+    "arrangement": null
    },
    "aliases": [
     "oi-khodyt-son"
@@ -2098,6 +2139,11 @@
      "rightsClearedForPublicRelease=false",
      "слухове приймання авторкою не проведено"
     ]
+   },
+   "origin": {
+    "melody": "folk",
+    "melodyNote": "традиційна коляда",
+    "arrangement": null
    },
    "aliases": [
     "nova-radist"
@@ -2224,6 +2270,11 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": {
+    "melody": "folk",
+    "melodyNote": "традиційна коляда",
+    "arrangement": null
+   },
    "aliases": [],
    "lessons": []
   },
@@ -2342,6 +2393,11 @@
      "правовий статус HOLD",
      "слухове приймання авторкою не проведено"
     ]
+   },
+   "origin": {
+    "melody": "folk",
+    "melodyNote": "традиційна гра",
+    "arrangement": null
    },
    "aliases": [],
    "lessons": [
@@ -2484,6 +2540,11 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": {
+    "melody": "folk",
+    "melodyNote": "народна пісня",
+    "arrangement": "нова навчальна гармонізація R8"
+   },
    "aliases": [
     "vyshnevyi-sad"
    ],
@@ -2613,6 +2674,11 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": {
+    "melody": "folk",
+    "melodyNote": "традиційна пісня",
+    "arrangement": null
+   },
    "aliases": [],
    "lessons": []
   },
@@ -2728,6 +2794,11 @@
      "rightsClearedForPublicRelease=false",
      "слухове приймання авторкою не проведено"
     ]
+   },
+   "origin": {
+    "melody": "folk",
+    "melodyNote": "традиційна; пов'язується із Семеном Климовським, авторство не встановлене",
+    "arrangement": null
    },
    "aliases": [],
    "lessons": [
@@ -2850,6 +2921,11 @@
      "rightsClearedForPublicRelease=false",
      "слухове приймання авторкою не проведено"
     ]
+   },
+   "origin": {
+    "melody": "composed",
+    "melodyNote": "",
+    "arrangement": null
    },
    "aliases": [
     "fur-elise"
@@ -2978,6 +3054,11 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": {
+    "melody": "composed",
+    "melodyNote": "",
+    "arrangement": null
+   },
    "aliases": [
     "ode-to-joy"
    ],
@@ -3102,6 +3183,11 @@
      "rightsClearedForPublicRelease=false",
      "слухове приймання авторкою не проведено"
     ]
+   },
+   "origin": {
+    "melody": "composed",
+    "melodyNote": "",
+    "arrangement": null
    },
    "aliases": [],
    "lessons": [
@@ -3232,6 +3318,11 @@
      "rightsClearedForPublicRelease=false",
      "слухове приймання авторкою не проведено"
     ]
+   },
+   "origin": {
+    "melody": "composed",
+    "melodyNote": "",
+    "arrangement": null
    },
    "aliases": [
     "bach-prelude"
@@ -3368,6 +3459,11 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": {
+    "melody": "composed",
+    "melodyNote": "авторські варіації; тема — французька пісня XVIII ст. «Ah, vous dirai-je, maman», її походження паспорт не документує (відкрите питання для авторки)",
+    "arrangement": null
+   },
    "aliases": [
     "mozart-k265"
    ],
@@ -3503,6 +3599,11 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": {
+    "melody": "composed",
+    "melodyNote": "",
+    "arrangement": null
+   },
    "aliases": [
     "pachelbel-canon"
    ],
@@ -3628,6 +3729,11 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": {
+    "melody": "composed",
+    "melodyNote": "",
+    "arrangement": null
+   },
    "aliases": [
     "satie-gymnopedie-1"
    ],
@@ -3751,6 +3857,11 @@
      "rightsClearedForPublicRelease=false",
      "слухове приймання авторкою не проведено"
     ]
+   },
+   "origin": {
+    "melody": "composed",
+    "melodyNote": "",
+    "arrangement": null
    },
    "aliases": [
     "joplin-entertainer"
@@ -3876,6 +3987,11 @@
      "rightsClearedForPublicRelease=false",
      "слухове приймання авторкою не проведено"
     ]
+   },
+   "origin": {
+    "melody": "composed",
+    "melodyNote": "",
+    "arrangement": null
    },
    "aliases": [],
    "lessons": [
@@ -4017,6 +4133,11 @@
      "слухове приймання авторкою не проведено"
     ]
    },
+   "origin": {
+    "melody": "composed",
+    "melodyNote": "",
+    "arrangement": null
+   },
    "aliases": [
     "grieg-morning"
    ],
@@ -4131,6 +4252,11 @@
      "rightsClearedForPublicRelease=false",
      "слухове приймання авторкою не проведено"
     ]
+   },
+   "origin": {
+    "melody": "composed",
+    "melodyNote": "",
+    "arrangement": null
    },
    "aliases": [],
    "lessons": [
@@ -4257,6 +4383,11 @@
      "rightsClearedForPublicRelease=false",
      "слухове приймання авторкою не проведено"
     ]
+   },
+   "origin": {
+    "melody": "folk",
+    "melodyNote": "традиційна французька мелодія",
+    "arrangement": null
    },
    "aliases": [
     "frere-jacques"

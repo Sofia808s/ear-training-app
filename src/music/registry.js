@@ -120,11 +120,12 @@ export function musicRegistry() {
 export const SEGMENTS = Object.freeze(['all', 'ua', 'world', 'folk', 'favorites']);
 
 /**
- * Folk material by the work's own metadata (composer «Традиційна…», «…народна пісня…»),
- * not by country. Composers' arrangements (Леонтович) stay under their composer.
+ * Folk material by the origin of the melody (registry `origin.melody`, from
+ * music/v6/work-origins.json and the source passports), never by the composer's name.
+ * An arrangement of a folk song (Леонтович «Щедрик») is folk and still names its arranger.
  */
 export function isFolk(work) {
-  return /традиційн|народн/i.test(work?.composer || '');
+  return work?.origin?.melody === 'folk';
 }
 
 /** Case and apostrophe variants (' ’ ʼ ` ′) compare equal. */

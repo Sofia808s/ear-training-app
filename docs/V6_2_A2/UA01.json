@@ -1,0 +1,193 @@
+{
+  "schema": "eartraining.music.exploration.v1",
+  "id": "UA01-exploration",
+  "workId": "UA01",
+  "edition": "R7",
+  "editionNote": "R7 — редакційна звірка SATB, 37 записаних тактів",
+  "template": "A",
+  "templateVersion": 1,
+  "locale": "uk",
+  "title": "Від мотиву до багатоголосся",
+  "question": "Як один короткий мотив поступово стає багатоголоссям?",
+  "entry": {
+    "label": "Спробувати почути",
+    "text": "Чотири короткі кроки: мотив, вступи нових голосів і повна фактура. Без оцінок і без поспіху."
+  },
+  "about": "Обробка української народної щедрівки для мішаного хору. Тут чотири хорові голоси — сопрано, альт, тенор і бас — звучать як фортепіанна адаптація.",
+  "timelineKind": "full",
+  "graded": false,
+  "xp": false,
+  "voices": {
+    "soprano": {
+      "layer": "1",
+      "label": "Сопрано"
+    },
+    "alto": {
+      "layer": "2",
+      "label": "Альт"
+    },
+    "tenor": {
+      "layer": "3",
+      "label": "Тенор"
+    },
+    "bass": {
+      "layer": "4",
+      "label": "Бас"
+    }
+  },
+  "voiceGroups": {
+    "soprano": [
+      "soprano"
+    ],
+    "alto": [
+      "alto"
+    ],
+    "tenor": [
+      "tenor"
+    ],
+    "bass": [
+      "bass"
+    ],
+    "upper": [
+      "soprano",
+      "alto"
+    ],
+    "lower": [
+      "tenor",
+      "bass"
+    ],
+    "all": [
+      "soprano",
+      "alto",
+      "tenor",
+      "bass"
+    ],
+    "other": [
+      "alto",
+      "tenor",
+      "bass"
+    ]
+  },
+  "windows": {
+    "motif": {
+      "startBeat": 0,
+      "endBeat": 12
+    },
+    "duet": {
+      "startBeat": 12,
+      "endBeat": 24
+    },
+    "trio": {
+      "startBeat": 24,
+      "endBeat": 36
+    },
+    "quartet": {
+      "startBeat": 36,
+      "endBeat": 48
+    },
+    "build": {
+      "startBeat": 0,
+      "endBeat": 48
+    }
+  },
+  "visualization": {
+    "defaultMode": "voice-lanes",
+    "source": "actual-timeline",
+    "showMeasureLines": true,
+    "showPlayhead": true,
+    "fadeMutedVoices": true,
+    "voiceOrder": [
+      "soprano",
+      "alto",
+      "tenor",
+      "bass"
+    ],
+    "voiceColors": {
+      "soprano": "#8950DB",
+      "alto": "#B6802C",
+      "tenor": "#297E80",
+      "bass": "#A64B6D"
+    }
+  },
+  "steps": [
+    {
+      "id": "motif",
+      "title": "Упізнай чотири звуки",
+      "instruction": "Послухай, як сопрано повторює той самий рисунок.",
+      "window": "motif",
+      "audibleGroups": [
+        "soprano"
+      ],
+      "playbackMode": "once",
+      "action": "listen",
+      "actionLabel": "Почути мотив",
+      "completion": "window-ended",
+      "discovery": "Сі-бемоль — ля — сі-бемоль — соль: той самий мотив із чотирьох звуків звучить чотири рази поспіль."
+    },
+    {
+      "id": "entrances",
+      "title": "Почуй нові голоси",
+      "instruction": "Стеж за вступами альта, тенора й баса. Їхні звуки інші, ніж у сопрано.",
+      "window": "build",
+      "audibleGroups": [
+        "all"
+      ],
+      "playbackMode": "once",
+      "action": "listen",
+      "actionLabel": "Почути вступи",
+      "completion": "window-ended",
+      "discovery": "Голоси вступають по черзі: альт у 5-му такті, тенор у 9-му, бас у 13-му. З 13-го такту всі чотири голоси звучать у ритмі мотиву.",
+      "entryBeats": [
+        12,
+        24,
+        36
+      ]
+    },
+    {
+      "id": "combine",
+      "title": "Поверни інші партії",
+      "instruction": "Поки звучить сопрано, додай інші голоси та порівняй фактуру.",
+      "window": "quartet",
+      "audibleGroups": [
+        "soprano"
+      ],
+      "playbackMode": "loop",
+      "action": "enable-voice-group",
+      "actionLabel": "Додати голоси",
+      "completion": "hear-combined-voices",
+      "discovery": "Той самий мотив звучить інакше, коли під ним з’являються інші голоси.",
+      "actionGroup": "other",
+      "preservePosition": true,
+      "minimumCombinedListeningSeconds": 2
+    },
+    {
+      "id": "free",
+      "title": "Досліджуй самостійно",
+      "instruction": "Змінюй поєднання голосів, повторюй і порівнюй.",
+      "window": "quartet",
+      "audibleGroups": [
+        "all"
+      ],
+      "playbackMode": "loop",
+      "action": "free-exploration",
+      "actionLabel": "Досліджувати",
+      "completion": "user-choice",
+      "optional": true
+    }
+  ],
+  "controls": {
+    "minimumAudibleVoices": 1,
+    "mute": true,
+    "solo": true,
+    "resetVoices": true,
+    "speed": true,
+    "seek": true,
+    "loop": true
+  },
+  "exit": {
+    "label": "Повернутися до твору",
+    "restoreExcerpt": true,
+    "restorePreviousPosition": true,
+    "autoplay": false
+  }
+}

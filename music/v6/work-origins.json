@@ -1,0 +1,30 @@
+{
+ "schema": "eartraining.music.work-origins.v1",
+ "note": "Походження мелодії окремо від автора обробки чи гармонізації (Package 02.A.2 §7). Джерело кожного запису — паспорт у ~/Desktop/V6_MUSIC_SOURCE_COLLECTION/catalog/<id>/SOURCE_PASSPORT.md, поля «Автор / походження» і «Традиційна мелодія чи обробка». Фільтр «Народні» читає лише melody, не ім'я композитора.",
+ "works": {
+  "UA01": {"melody": "folk", "melodyNote": "народна щедрівка", "arrangement": "Микола Леонтович", "evidence": "catalog/UA01/SOURCE_PASSPORT.md: «Народна щедрівка (мелодія) ≠ хорова обробка Леонтовича»"},
+  "UA02": {"melody": "folk", "melodyNote": "народна пісня-жарт", "arrangement": "Микола Леонтович", "evidence": "catalog/UA02/SOURCE_PASSPORT.md: «Народна пісня-жарт ≠ хорова обробка Леонтовича»"},
+  "UA03": {"melody": "folk", "melodyNote": "народна пісня-гра", "arrangement": "Микола Леонтович", "evidence": "catalog/UA03/SOURCE_PASSPORT.md: «Обробка Леонтовича (PDF ОНМА) ≠ народний варіант (співаник 1929)»"},
+  "UA04": {"melody": "composed", "arrangement": null, "evidence": "catalog/UA04/SOURCE_PASSPORT.md: «Автор / походження: Микола Лисенко»"},
+  "UA05": {"melody": "composed", "arrangement": null, "evidence": "catalog/UA05/SOURCE_PASSPORT.md: «Автор / походження: Микола Лисенко»"},
+  "UA06": {"melody": "folk", "melodyNote": "традиційна колискова", "arrangement": null, "evidence": "catalog/UA06/SOURCE_PASSPORT.md: «Традиційна колискова»"},
+  "UA07": {"melody": "folk", "melodyNote": "традиційна коляда", "arrangement": null, "evidence": "catalog/UA07/SOURCE_PASSPORT.md: «Мелодія народна»"},
+  "UA08": {"melody": "folk", "melodyNote": "традиційна коляда", "arrangement": null, "evidence": "catalog/UA08/SOURCE_PASSPORT.md: «Традиційна коляда»"},
+  "UA09": {"melody": "folk", "melodyNote": "традиційна гра", "arrangement": null, "evidence": "catalog/UA09/SOURCE_PASSPORT.md: «Народна мелодія»"},
+  "UA10": {"melody": "folk", "melodyNote": "народна пісня", "arrangement": "нова навчальна гармонізація R8", "evidence": "catalog/UA10/SOURCE_PASSPORT.md: «Народна мелодія»; catalog.json composer"},
+  "UA11": {"melody": "folk", "melodyNote": "традиційна пісня", "arrangement": null, "evidence": "catalog/UA11/SOURCE_PASSPORT.md: «Традиційна»; timeline rights «Традиційна мелодія»"},
+  "UA12": {"melody": "folk", "melodyNote": "традиційна; пов'язується із Семеном Климовським, авторство не встановлене", "arrangement": null, "evidence": "catalog/UA12/SOURCE_PASSPORT.md: «Традиційна; пов’язується із Семеном Климовським»"},
+  "W01": {"melody": "composed", "arrangement": null, "evidence": "catalog.json composer"},
+  "W02": {"melody": "composed", "arrangement": null, "evidence": "catalog.json composer"},
+  "W03": {"melody": "composed", "arrangement": null, "evidence": "catalog.json composer"},
+  "W04": {"melody": "composed", "arrangement": null, "evidence": "catalog.json composer"},
+  "W05": {"melody": "composed", "melodyNote": "авторські варіації; тема — французька пісня XVIII ст. «Ah, vous dirai-je, maman», її походження паспорт не документує (відкрите питання для авторки)", "arrangement": null, "evidence": "catalog/W05/SOURCE_PASSPORT.md: «Автор / походження: В. А. Моцарт»"},
+  "W06": {"melody": "composed", "arrangement": null, "evidence": "catalog.json composer"},
+  "W07": {"melody": "composed", "arrangement": null, "evidence": "catalog.json composer"},
+  "W08": {"melody": "composed", "arrangement": null, "evidence": "catalog.json composer"},
+  "W09": {"melody": "composed", "arrangement": null, "evidence": "catalog.json composer"},
+  "W10": {"melody": "composed", "arrangement": null, "evidence": "catalog.json composer"},
+  "W11": {"melody": "composed", "arrangement": null, "evidence": "catalog.json composer"},
+  "W12": {"melody": "folk", "melodyNote": "традиційна французька мелодія", "arrangement": null, "evidence": "catalog/W12/SOURCE_PASSPORT.md: «Мелодія традиційна»"}
+ }
+}

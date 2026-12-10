@@ -1,7 +1,9 @@
-// Template A — guided voice exploration (pilot: UA02 «Дударик», «Рух і звукова опора»).
-// One learning surface: title, step progress, one instruction, voice lanes, compact voices,
-// transport right under the scene, a short discovery and the way on. The work page's main
-// player is hidden meanwhile: there is one transport and one playback interface.
+// Template A — guided voice exploration (UA02 «Дударик», UA01 «Щедрик», UA03 «Гра в зайчика»).
+// One learning surface: a compact top row (way back, step), title, one instruction, voice
+// lanes, compact voices, transport right under the scene, a short discovery and the way on.
+// The work page's main player is hidden meanwhile: one transport, one playback interface.
+// Individual mechanics come from the config only: later entries (entryBeats) and A/B
+// fragments (action "compare") use the same scene, lanes and transport.
 
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {t} from '../i18n/index.js';
@@ -124,7 +126,7 @@ function Scene({setup, state, transport, onExit}) {
   }
 
   return <section className="voice-exploration" aria-labelledby="ve-title">
-    <SceneHead config={config} state={state} heading={heading} onExit={onExit}/>
+    <SceneHead config={config} state={state} steps={resolved.steps} heading={heading} onExit={onExit}/>
     <StepProgress steps={resolved.steps} state={state} onPick={index => exploration.goTo(index)}/>
 
     <div className="ve-stage" key={step.id}>
@@ -133,7 +135,9 @@ function Scene({setup, state, transport, onExit}) {
       <Voices resolved={resolved} state={state} free={free} exploration={exploration}/>
       <TransportBar step={step} state={state} free={free} transport={transport} exploration={exploration}/>
 
-      {state.notice && <p className="ve-notice" role="status">{state.notice === 'last-voice' ? t('explore.exploration.lastVoice') : t('explore.exploration.startFirst')}</p>}
+      {state.notice && <p className="ve-notice" role="status">{state.notice === 'last-voice'
+        ? t('explore.exploration.lastVoice')
+        : t('explore.exploration.startFirst', {start: startLabel(step, state), action: step.actionLabel})}</p>}
 
       {state.phase === 'discovery' && <div className="ve-discovery" role="status">
         <h3>{t('explore.exploration.discoveryTitle')}</h3>
@@ -153,15 +157,33 @@ function Scene({setup, state, transport, onExit}) {
   </section>;
 }
 
-function SceneHead({config, state, heading, onExit}) {
+/** «Почути: сопрано і альт» — the label of the button that starts a combine step. */
+function startLabel(step, state) {
+  const names = state.voices.filter(v => step.audibleKeys.includes(v.key)).map(v => v.label.toLocaleLowerCase('uk'));
+  return t('explore.exploration.startGroup', {voices: names.join(' і ')});
+}
+
+/**
+ * Compact top row: the way back on the left, the step on the right, so the title keeps the
+ * whole width below. On phones a slim progress strip stands between them (decorative: the
+ * step text and the step list carry the same information).
+ */
+function SceneHead({config, state, steps, heading, onExit}) {
+  const exitLabel = config.exit?.label || t('explore.exploration.exit');
   return <div className="ve-head">
-    <div>
-      <p className="ve-tag">{t('explore.exploration.tag')} · {t('explore.exploration.step', {n: state.stepIndex + 1, total: state.stepCount})}</p>
-      <h2 id="ve-title" ref={heading} tabIndex={-1}>{config.title}</h2>
+    <div className="ve-top">
+      <button className="quiet ve-exit" onClick={onExit} aria-label={exitLabel}>
+        <span aria-hidden="true">←</span> <span className="ve-exit-long">{exitLabel}</span><span className="ve-exit-short">{t('explore.exploration.exitShort')}</span>
+      </button>
+      {state.phase !== 'completed' && <span className="ve-mini" aria-hidden="true">
+        {steps.map((s, index) => <i key={s.id} data-state={state.statuses[s.id]} className={index === state.stepIndex ? 'is-current' : ''}/>)}
+      </span>}
+      <p className="ve-count">
+        <span className="ve-count-long">{t('explore.exploration.tag')} · {t('explore.exploration.step', {n: state.stepIndex + 1, total: state.stepCount})}</span>
+        <span className="ve-count-short">{t('explore.exploration.stepShort', {n: state.stepIndex + 1, total: state.stepCount})}</span>
+      </p>
     </div>
-    <button className="quiet ve-exit" onClick={onExit} aria-label={config.exit?.label || t('explore.exploration.exit')}>
-      ← <span className="ve-exit-long">{config.exit?.label || t('explore.exploration.exit')}</span><span className="ve-exit-short">{t('explore.exploration.exitShort')}</span>
-    </button>
+    <h2 id="ve-title" ref={heading} tabIndex={-1}>{config.title}</h2>
   </div>;
 }
 
@@ -177,70 +199,114 @@ function StepProgress({steps, state, onPick}) {
           <span className="ve-step-title">{s.title}</span>
           {status === STEP_STATUS.skipped && !current && <span className="ve-step-skip">{t('explore.exploration.stepState.skipped')}</span>}
         </button>
+        <span className="ve-step-bar" aria-hidden="true"/>
       </li>;
     })}
   </ol>;
 }
 
+/**
+ * The rows of the picture. A usual step: one row, all voices, the step window. An A/B step:
+ * one row per fragment with the compared voices only, on one time scale.
+ */
+function laneRows(step, resolved, timeline) {
+  if (step.action !== 'compare') {
+    return [{id: step.window, range: step.windowRange, voices: resolved.voices, entries: step.entries, label: ''}];
+  }
+  const voices = resolved.voices.filter(v => step.audibleKeys.includes(v.key));
+  return step.fragments.map(f => {
+    const first = timeline.map.measureAt(f.range.startBeat);
+    const last = timeline.map.measureAt(f.range.endBeat - 1e-3);
+    return {id: f.id, range: f.range, voices, entries: [], label: f.label, measures: t('explore.exploration.measures', {from: first, to: last})};
+  });
+}
+
 function Lanes({timeline, step, resolved, state, transport, exploration}) {
   const host = useRef(null);
-  const svgHost = useRef(null);
-  const playhead = useRef(null);
+  const rowHosts = useRef([]);
+  const playheads = useRef([]);
   const width = useWidth(host);
   const narrow = width > 0 && width < 560;
-  const range = step.windowRange;
+  const laneHeight = narrow ? 40 : 56;
+  const rows = useMemo(() => laneRows(step, resolved, timeline), [step, resolved, timeline]);
+  const longest = Math.max(...rows.map(r => r.range.endBeat - r.range.startBeat));
 
-  const picture = useMemo(() => width && voiceLanes(timeline, {
-    startBeat: range.startBeat,
-    endBeat: range.endBeat,
-    voices: resolved.voices,
-    width,
-    laneHeight: narrow ? 46 : 60,
-    title: t('explore.exploration.lanes')
-  }), [timeline, range, resolved.voices, width, narrow]);
+  const pictures = useMemo(() => width ? rows.map(row => voiceLanes(timeline, {
+    startBeat: row.range.startBeat,
+    endBeat: row.range.endBeat,
+    voices: row.voices,
+    // Equal beats take equal width in every row, so A/B fragments compare on one scale.
+    width: width * (row.range.endBeat - row.range.startBeat) / longest,
+    laneHeight,
+    title: row.label ? `${t('explore.exploration.lanes')}: ${row.label}` : t('explore.exploration.lanes'),
+    entries: row.entries,
+    entryLabel: t('explore.exploration.entry')
+  })) : [], [timeline, rows, width, laneHeight, longest]);
 
   // One rAF loop: the exploration counts heard time, the picture follows the audio clock.
   useEffect(() => {
-    if (!picture) return undefined;
+    if (!pictures.length) return undefined;
     let frame = 0;
     let lit = new Set();
-    const svg = () => svgHost.current;
-    const note = id => svg()?.querySelector(`[data-id="${CSS.escape(id)}"]`);
+    const find = selector => rowHosts.current.map(el => el?.querySelector(selector)).filter(Boolean);
     const draw = () => {
       exploration.tick();
       const f = transport.frame();
       const now = new Set(f.activeNoteIds);
-      for (const id of lit) if (!now.has(id)) note(id)?.classList.remove('on');
-      for (const id of now) note(id)?.classList.add('on');
+      for (const id of lit) if (!now.has(id)) find(`[data-id="${CSS.escape(id)}"]`).forEach(el => el.classList.remove('on'));
+      for (const id of now) find(`[data-id="${CSS.escape(id)}"]`).forEach(el => el.classList.add('on'));
       lit = now;
-      const beat = Math.min(Math.max(f.positionBeat, range.startBeat), range.endBeat);
-      playhead.current?.style.setProperty('--x', `${picture.xOf(beat)}px`);
+      const active = exploration.getState().fragment;
+      rows.forEach((row, index) => {
+        const head = playheads.current[index];
+        if (!head) return;
+        const inside = f.positionBeat >= row.range.startBeat - 1e-6 && f.positionBeat <= row.range.endBeat + 1e-6;
+        const shown = rows.length === 1 || (row.id === active && inside);
+        head.style.opacity = shown ? '1' : '0';
+        const beat = Math.min(Math.max(f.positionBeat, row.range.startBeat), row.range.endBeat);
+        head.style.setProperty('--x', `${pictures[index].xOf(beat)}px`);
+        // An entry lights up once the audio clock has reached it (never by a mute switch).
+        rowHosts.current[index]?.querySelectorAll('.lane-entry').forEach(mark => {
+          mark.classList.toggle('is-reached', f.positionBeat >= Number(mark.dataset.beat) - 1e-6);
+        });
+      });
       frame = requestAnimationFrame(draw);
     };
     draw();
     return () => cancelAnimationFrame(frame);
-  }, [picture, transport, exploration, range]);
+  }, [pictures, rows, transport, exploration]);
 
   // Silent voices stay visible but fade (shape + text in the panel say it too).
   useEffect(() => {
-    const root = svgHost.current;
-    if (!root) return;
-    for (const v of state.voices) {
-      root.querySelectorAll(`.lane[data-layer="${CSS.escape(v.layerId)}"]`).forEach(el => el.classList.toggle('is-silent', !v.audible));
+    for (const root of rowHosts.current) {
+      if (!root) continue;
+      for (const v of state.voices) {
+        root.querySelectorAll(`.lane[data-layer="${CSS.escape(v.layerId)}"]`).forEach(el => el.classList.toggle('is-silent', !v.audible));
+      }
     }
-  }, [state.voices, picture]);
+  }, [state.voices, pictures]);
 
-  const laneHeight = narrow ? 46 : 60;
-  return <figure className="ve-lanes">
-    <div className="ve-lanes-frame" ref={host}>
-      <div ref={svgHost} dangerouslySetInnerHTML={{__html: picture?.svg || ''}}/>
-      {picture && resolved.voices.map((v, index) => {
-        const audible = state.voices[index]?.audible;
-        return <span key={v.key} className={`ve-lane-label${audible ? '' : ' is-silent'}`} style={{top: `${20 + index * laneHeight + 2}px`, '--voice': v.color}}>{v.label}</span>;
-      })}
-      <span className="ve-playhead" ref={playhead} aria-hidden="true"/>
+  return <figure className={`ve-lanes${rows.length > 1 ? ' is-compare' : ''}`}>
+    <div ref={host} className="ve-lanes-rows">
+      {rows.map((row, index) => <div key={row.id} className={`ve-lanes-row${row.id === state.fragment ? ' is-active' : ''}`}>
+        {row.label && <p className="ve-row-label"><strong>{row.label}</strong> <span>{row.measures}</span></p>}
+        <div className="ve-lanes-frame" style={pictures[index] ? {width: `${pictures[index].width}px`} : undefined}>
+          <div ref={el => { rowHosts.current[index] = el; }} dangerouslySetInnerHTML={{__html: pictures[index]?.svg || ''}}/>
+          {pictures[index] && row.voices.map((v, lane) => {
+            const audible = state.voices.find(x => x.key === v.key)?.audible;
+            return <span key={v.key} className={`ve-lane-label${audible ? '' : ' is-silent'}`} style={{top: `${20 + lane * laneHeight + 2}px`, '--voice': v.color}}>{v.label}</span>;
+          })}
+          <span className="ve-playhead" ref={el => { playheads.current[index] = el; }} aria-hidden="true"/>
+        </div>
+      </div>)}
     </div>
-    <figcaption><strong>{t('explore.exploration.lanes')}.</strong> {t('explore.exploration.lanesNote')}</figcaption>
+    <figcaption>
+      <span><strong>{t('explore.exploration.lanes')}</strong><span className="ve-caption-more">{t('explore.exploration.lanesShort')}</span></span>
+      <details className="ve-info">
+        <summary aria-label={t('explore.exploration.lanesInfo')}><span aria-hidden="true">i</span></summary>
+        <p>{t('explore.exploration.lanesNote')}</p>
+      </details>
+    </figcaption>
   </figure>;
 }
 
@@ -250,8 +316,9 @@ function Voices({resolved, state, free, exploration}) {
       {state.voices.map(v => {
         const status = v.audible ? t('explore.exploration.voiceSounds') : t('explore.exploration.voiceQuiet');
         if (!free) {
-          return <li key={v.key} className={`ve-voice${v.audible ? '' : ' is-silent'}`} style={{'--voice': v.color}}>
-            <span className="ve-voice-name"><i aria-hidden="true"/>{v.label}</span>
+          // Guided steps: a plain status line, not a control (nothing here can be pressed).
+          return <li key={v.key} className={`ve-voice is-static${v.audible ? '' : ' is-silent'}`} style={{'--voice': v.color}}>
+            <i aria-hidden="true"/><span className="ve-voice-name">{v.label}</span>
             <span className="ve-voice-state">{status}</span>
           </li>;
         }
@@ -268,13 +335,12 @@ function Voices({resolved, state, free, exploration}) {
         </li>;
       })}
     </ul>
-    {free && <button className="quiet ve-all" onClick={() => exploration.allVoices()}
-      disabled={state.voices.every(v => v.audible) && !state.soloKey}>{t('explore.exploration.allVoices')}</button>}
   </div>;
 }
 
 function TransportBar({step, state, free, transport, exploration}) {
-  const range = step.windowRange;
+  const compareStep = step.action === 'compare';
+  const range = compareStep ? (step.fragments.find(f => f.id === state.fragment) || step.fragments[0]).range : step.windowRange;
   const timeText = useRef(null);
   const meter = useRef(null);
   const slider = useRef(null);
@@ -301,7 +367,20 @@ function TransportBar({step, state, free, transport, exploration}) {
   const combineStep = step.action === 'enable-voice-group';
   const discovered = state.phase === 'discovery';
   let main;
-  if (combineStep && playing && !state.combined) {
+  if (compareStep) {
+    // A/B: each fragment has its own button and plays once; nothing starts the other one.
+    main = <div className="ve-ab" role="group" aria-label={step.actionLabel}>
+      {state.fragments.map(f => {
+        const on = active && state.fragment === f.id;
+        return <button key={f.id} className={`ve-ab-button${on ? ' is-playing' : ''}${f.heard ? ' is-heard' : ''}`}
+          aria-label={t(on ? 'explore.exploration.fragmentPause' : 'explore.exploration.fragmentPlay', {label: f.label}) + (f.heard ? `, ${t('explore.exploration.stepState.completed')}` : '')}
+          onClick={() => (on ? exploration.pause() : exploration.playFragment(f.id))}>
+          <span aria-hidden="true">{on ? '❚❚' : '▶'}</span> {f.label}
+          {f.heard && <span className="ve-ab-mark" aria-hidden="true">✓</span>}
+        </button>;
+      })}
+    </div>;
+  } else if (combineStep && playing && !state.combined) {
     main = <button className="primary ve-main" onClick={() => exploration.combine()}>{step.actionLabel}</button>;
   } else if (active) {
     main = <button className={combineStep && !discovered ? 'secondary ve-main' : 'primary ve-main'} onClick={() => exploration.pause()}>
@@ -311,7 +390,7 @@ function TransportBar({step, state, free, transport, exploration}) {
     main = <button className="secondary ve-main" onClick={() => exploration.again()}><span aria-hidden="true">↺</span> {t('explore.exploration.heardAgain')}</button>;
   } else {
     main = <button className="primary ve-main" onClick={() => exploration.listen()}>
-      <span aria-hidden="true">▶</span> {free ? t('explore.work.play') : combineStep ? t('explore.exploration.startGroup', {voices: state.voices.filter(v => step.audibleKeys.includes(v.key)).map(v => v.label.toLocaleLowerCase('uk')).join(' і ')}) : step.actionLabel}
+      <span aria-hidden="true">▶</span> {free ? t('explore.work.play') : combineStep ? startLabel(step, state) : step.actionLabel}
     </button>;
   }
 
@@ -320,7 +399,7 @@ function TransportBar({step, state, free, transport, exploration}) {
       {main}
       {combineStep && playing && !state.combined && <button className="secondary" onClick={() => exploration.pause()}><span aria-hidden="true">❚❚</span> {t('explore.exploration.pause')}</button>}
       {combineStep && state.combined && !discovered && playing && <span className="ve-hint" role="status">{t('explore.exploration.combinedHint')}</span>}
-      {!active && !discovered && state.phase === 'paused' && !free && <button className="quiet" onClick={() => exploration.again()}><span aria-hidden="true">↺</span> {t('explore.exploration.again')}</button>}
+      {!active && !discovered && state.phase === 'paused' && !free && !compareStep && <button className="quiet" onClick={() => exploration.again()}><span aria-hidden="true">↺</span> {t('explore.exploration.again')}</button>}
       <span className="ve-time" ref={timeText}/>
     </div>
     {free
@@ -331,6 +410,8 @@ function TransportBar({step, state, free, transport, exploration}) {
           onPointerUp={() => { dragging.current = false; }}
           onChange={event => transport.seek(Number(event.target.value))}/>
         <div className="ve-free-row">
+          <button className="ve-repeat ve-all" onClick={() => exploration.allVoices()}
+            disabled={state.voices.every(v => v.audible) && !state.soloKey}>{t('explore.exploration.allVoices')}</button>
           <button className="ve-repeat" aria-pressed={Boolean(state.transport.loopRange?.repeat)}
             onClick={() => exploration.setRepeat(!state.transport.loopRange?.repeat)}>↻ {t('explore.exploration.repeat')}</button>
           <SpeedChoice speed={state.transport.speed} onPick={value => transport.setSpeed(value)}/>

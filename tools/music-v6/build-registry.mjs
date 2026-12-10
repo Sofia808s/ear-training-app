@@ -194,6 +194,8 @@ function build() {
   const r5 = parseR5(readFileSync(path.join(ROOT, 'music/v6/legacy/RIGHTS_AND_CREDITS_R5.md'), 'utf8'));
   const additional = Object.fromEntries(json('docs/reference_specs_R4/additional-R3.json').map(a => [a.id, a]));
   const libraryIds = catalog.map(c => c.id);
+  // Melody origin, kept apart from the arranger (Package 02.A.2 §7): music/v6/work-origins.json.
+  const origins = JSON.parse(readFileSync(path.join(ROOT, 'music/v6/work-origins.json'), 'utf8')).works;
   const contentIds = readdirSync(path.join(PACKAGE, 'content')).sort();
   const lessonsByWork = {};
   for (const entry of lessonMap) for (const ref of entry.references) (lessonsByWork[ref.id] ||= []).push(entry.lesson);
@@ -260,6 +262,7 @@ function build() {
           'слухове приймання авторкою не проведено'
         ]
       },
+      origin: origins[id] ? {melody: origins[id].melody, melodyNote: origins[id].melodyNote || '', arrangement: origins[id].arrangement || null} : null,
       aliases: V5_ALIASES[id] || [],
       lessons: lessonsByWork[id] || []
     };

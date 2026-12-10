@@ -1,0 +1,202 @@
+{
+  "schema": "eartraining.music.exploration.v1",
+  "id": "UA03-exploration",
+  "workId": "UA03",
+  "edition": "R11",
+  "editionNote": "R11 — targeted manual score corrections",
+  "template": "A",
+  "templateVersion": 1,
+  "locale": "uk",
+  "title": "Та сама мелодія — інша фактура",
+  "question": "Чи впізнаєш мелодію, коли навколо неї змінюється фактура?",
+  "entry": {
+    "label": "Спробувати почути",
+    "text": "Чотири короткі кроки: два верхні голоси, та сама мелодія в другому куплеті і нова фактура. Без оцінок і без поспіху."
+  },
+  "about": "Обробка української народної пісні-гри для мішаного хору. Тут чотири хорові голоси — сопрано, альт, тенор і бас — звучать як фортепіанна адаптація.",
+  "timelineKind": "full",
+  "graded": false,
+  "xp": false,
+  "voices": {
+    "soprano": {
+      "layer": "1",
+      "label": "Сопрано"
+    },
+    "alto": {
+      "layer": "2",
+      "label": "Альт"
+    },
+    "tenor": {
+      "layer": "3",
+      "label": "Тенор"
+    },
+    "bass": {
+      "layer": "4",
+      "label": "Бас"
+    }
+  },
+  "voiceGroups": {
+    "soprano": [
+      "soprano"
+    ],
+    "alto": [
+      "alto"
+    ],
+    "tenor": [
+      "tenor"
+    ],
+    "bass": [
+      "bass"
+    ],
+    "upper": [
+      "soprano",
+      "alto"
+    ],
+    "lower": [
+      "tenor",
+      "bass"
+    ],
+    "all": [
+      "soprano",
+      "alto",
+      "tenor",
+      "bass"
+    ],
+    "other": [
+      "alto",
+      "tenor",
+      "bass"
+    ]
+  },
+  "windows": {
+    "first": {
+      "startBeat": 0,
+      "endBeat": 12
+    },
+    "second": {
+      "startBeat": 24,
+      "endBeat": 36
+    },
+    "transition": {
+      "startBeat": 18,
+      "endBeat": 30
+    },
+    "extended": {
+      "startBeat": 24,
+      "endBeat": 48
+    }
+  },
+  "visualization": {
+    "defaultMode": "voice-lanes",
+    "source": "actual-timeline",
+    "showMeasureLines": true,
+    "showPlayhead": true,
+    "fadeMutedVoices": true,
+    "voiceOrder": [
+      "soprano",
+      "alto",
+      "tenor",
+      "bass"
+    ],
+    "voiceColors": {
+      "soprano": "#8950DB",
+      "alto": "#B6802C",
+      "tenor": "#297E80",
+      "bass": "#A64B6D"
+    }
+  },
+  "steps": [
+    {
+      "id": "pair",
+      "title": "Два верхні голоси",
+      "instruction": "Послухай початок: сопрано й альт утворюють легку рухливу фактуру.",
+      "window": "first",
+      "audibleGroups": [
+        "upper"
+      ],
+      "playbackMode": "once",
+      "action": "listen",
+      "actionLabel": "Почути початок",
+      "completion": "window-ended",
+      "discovery": "Перший куплет звучить лише у двох верхніх голосах — і це вже багатоголосся."
+    },
+    {
+      "id": "return",
+      "title": "Упізнай мелодію",
+      "instruction": "Послухай сопрано на початку першого і другого куплетів — кожен фрагмент окремою кнопкою. Чи впізнаєш той самий рисунок?",
+      "window": "second",
+      "audibleGroups": [
+        "soprano"
+      ],
+      "playbackMode": "once",
+      "action": "compare",
+      "actionLabel": "Порівняти",
+      "completion": "compare-heard",
+      "discovery": "Висоти, ритм і початки звуків сопрано в обох фрагментах збігаються: це та сама мелодія.",
+      "compare": {
+        "windows": [
+          "first",
+          "second"
+        ],
+        "labels": [
+          "Куплет 1",
+          "Куплет 2"
+        ]
+      }
+    },
+    {
+      "id": "combine",
+      "title": "Додай нижні голоси",
+      "instruction": "Під час звучання верхніх голосів увімкни тенор і бас.",
+      "window": "second",
+      "audibleGroups": [
+        "upper"
+      ],
+      "playbackMode": "loop",
+      "action": "enable-voice-group",
+      "actionLabel": "Додати голоси",
+      "completion": "hear-combined-voices",
+      "discovery": "У другому куплеті до сопрано й альта приєднуються тенор і бас: мелодія та сама, а фактура стає чотириголосною.",
+      "actionGroup": "lower",
+      "preservePosition": true,
+      "minimumCombinedListeningSeconds": 2
+    },
+    {
+      "id": "free",
+      "title": "Досліджуй самостійно",
+      "instruction": "Змінюй поєднання голосів, повторюй і порівнюй.",
+      "window": "extended",
+      "audibleGroups": [
+        "all"
+      ],
+      "playbackMode": "loop",
+      "action": "free-exploration",
+      "actionLabel": "Досліджувати",
+      "completion": "user-choice",
+      "optional": true
+    }
+  ],
+  "controls": {
+    "minimumAudibleVoices": 1,
+    "mute": true,
+    "solo": true,
+    "resetVoices": true,
+    "speed": true,
+    "seek": true,
+    "loop": true
+  },
+  "exit": {
+    "label": "Повернутися до твору",
+    "restoreExcerpt": true,
+    "restorePreviousPosition": true,
+    "autoplay": false
+  },
+  "comparison": {
+    "windows": [
+      "first",
+      "second"
+    ],
+    "voice": "soprano",
+    "match": "relative-start-pitch-duration"
+  }
+}

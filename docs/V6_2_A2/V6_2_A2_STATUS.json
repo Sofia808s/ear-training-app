@@ -1,0 +1,113 @@
+{
+ "package": "Package 02.A.2 / template A refinement + UA01 Щедрик R7 + UA03 Гра в зайчика R11",
+ "date": "2026-12-10",
+ "baseCommit": "7e147ad",
+ "boundary": "template A applied to UA01, UA02, UA03 only; UA10, W06, W12 and template B not started",
+ "configs": [
+  "src/music/explorations/UA01.json",
+  "src/music/explorations/UA02.json (unchanged)",
+  "src/music/explorations/UA03.json"
+ ],
+ "schemaExtensions": [
+  "step.entryBeats (verified against first attacks)",
+  "action compare + step.compare + completion compare-heard",
+  "config.comparison (verified note by note)",
+  "editionNote"
+ ],
+ "sharedRules": {
+  "minimumAudibleVoices": 1,
+  "heardShare": 0.85,
+  "heardCountsOnlyWithActiveNotes": true,
+  "combinedSeconds": 2,
+  "combinedNeedsActiveNotesOfBothGroups": true,
+  "loopEndsAtBoundary": true,
+  "skippedNotHeard": true,
+  "excerptRestoredOnExit": true,
+  "autoplay": false,
+  "xp": false,
+  "graded": false
+ },
+ "UA01": {
+  "motif": "Bb4-A4-Bb4-G4 x4 in beats 0-12, soprano only",
+  "entries": {
+   "soprano": 0,
+   "alto": 12,
+   "tenor": 24,
+   "bass": 36
+  },
+  "steps": [
+   "motif",
+   "entrances",
+   "combine",
+   "free"
+  ],
+  "textChanges": [
+   "step 2 instruction second sentence",
+   "step 2 discovery in measures"
+  ]
+ },
+ "UA03": {
+  "comparison": "soprano 0-12 == 24-36, 24 notes (relative start, pitch, duration); alto differs, not claimed",
+  "firstVerse": "soprano+alto only; tenor/bass from beat 24",
+  "steps": [
+   "pair",
+   "return (A/B compare)",
+   "combine",
+   "free"
+  ]
+ },
+ "folkFilter": {
+  "source": "music/v6/work-origins.json from source passports",
+  "folk": [
+   "UA01",
+   "UA02",
+   "UA03",
+   "UA06",
+   "UA07",
+   "UA08",
+   "UA09",
+   "UA10",
+   "UA11",
+   "UA12",
+   "W12"
+  ],
+  "openQuestion": "W05 theme origin (OC-10)"
+ },
+ "buildBadge": "never in public build; in flow, no overlap, in dev/preview ?build",
+ "notationMicroscope": "OC-08 open; no pseudo-score, no button",
+ "checks": {
+  "npmTest": "539/539",
+  "build": "ok, public index 0 works, no UA01-03 exploration texts",
+  "buildPreview": "ok, chunks UA01/UA02/UA03",
+  "diffCheck": "ok",
+  "samples": "219/219",
+  "musicPackage": "unchanged",
+  "releaseGates": "unchanged",
+  "browser": "15 passes (UA01/UA02/UA03 x 320/375/768/1440/1920): no overflow, no targets <44px, no template leaks, 0 console errors, exit restores excerpt at 3.5 s ready, re-entry silent, route change stops sound"
+ },
+ "mobileSceneHeight": {
+  "375": {
+   "UA01": "547-573",
+   "UA02": "547-552",
+   "UA03": "570-633"
+  },
+  "320": {
+   "UA01": "570-617",
+   "UA02": "547-594",
+   "UA03": "591-711"
+  },
+  "free": "793-868",
+  "note": "guided steps without discovery block"
+ },
+ "notDone": [
+  "screencast with audio",
+  "owner listening/art acceptance"
+ ],
+ "openChecks": [
+  "OC-06",
+  "OC-07",
+  "OC-08",
+  "OC-09",
+  "OC-10"
+ ]
+}

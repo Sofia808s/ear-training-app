@@ -38,7 +38,7 @@ export function measureLines(timeline, startBeat, endBeat) {
  * voices: [{key, layerId, label, color}] top to bottom.
  * Notes overlapping [startBeat, endBeat) are drawn, clipped to the window.
  */
-export function voiceLanes(timeline, {startBeat, endBeat, voices, width, laneHeight = 60, title = ''}) {
+export function voiceLanes(timeline, {startBeat, endBeat, voices, width, laneHeight = 60, title = '', entries = [], entryLabel = ''}) {
   const span = endBeat - startBeat;
   const innerWidth = Math.max(120, width);
   const pxPerBeat = innerWidth / span;
@@ -74,12 +74,35 @@ export function voiceLanes(timeline, {startBeat, endBeat, voices, width, laneHei
 
   const measures = measureLines(timeline, startBeat, endBeat);
   const firstMeasure = timeline.map.measureAt(startBeat);
+  // Measure numbers never collide: a number is skipped when it would touch the previous one.
+  let lastLabelX = -Infinity;
   const labels = [{beat: startBeat, measure: firstMeasure}, ...measures]
     .filter(m => m.measure !== null)
+    .filter(m => {
+      const x = xOf(m.beat);
+      if (x - lastLabelX < String(m.measure).length * 7 + 8 || x > innerWidth - 14) return false;
+      lastLabelX = x;
+      return true;
+    })
     .map(m => `<text class="lane-measure" x="${round(xOf(m.beat) + 4)}" y="14">${m.measure}</text>`).join('');
   const grid = measures.map(m => `<line class="lane-bar" x1="${round(xOf(m.beat))}" x2="${round(xOf(m.beat))}" y1="${AXIS - 2}" y2="${height}"/>`).join('');
 
+  // Later entries (template A, UA01): a mark at the real first attack of the entering voice.
+  const marks = entries.map(entry => {
+    const index = voices.findIndex(v => v.layerId === entry.layerId);
+    if (index < 0 || entry.beat < startBeat || entry.beat >= endBeat) return '';
+    const x = round(xOf(entry.beat));
+    const top = AXIS + index * laneHeight;
+    // The word sits left of the mark when there is room past the lane's name, else right of it.
+    const roomLeft = x - 4 - entryLabel.length * 6.5 > 84;
+    const text = !entryLabel ? '' : roomLeft
+      ? `<text class="entry-text" x="${round(x - 4)}" y="${top + 13}" text-anchor="end">${escape(entryLabel)}</text>`
+      : `<text class="entry-text" x="${round(x + 5)}" y="${top + laneHeight - 5}">${escape(entryLabel)}</text>`;
+    return `<g class="lane-entry" data-beat="${entry.beat}" data-layer="${escape(entry.layerId)}">`
+      + `<line x1="${x}" x2="${x}" y1="${top + 2}" y2="${top + laneHeight - 2}" stroke="${voices[index].color}"/>${text}</g>`;
+  }).join('');
+
   const svg = `<svg class="lanes-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${round(innerWidth)} ${height}" width="${round(innerWidth)}" height="${height}" role="img" aria-label="${escape(title)}">`
-    + `${lanes}<g class="lane-grid">${grid}</g><g class="lane-axis">${labels}</g></svg>`;
+    + `${lanes}<g class="lane-grid">${grid}</g><g class="lane-entries">${marks}</g><g class="lane-axis">${labels}</g></svg>`;
   return {svg, width: innerWidth, height, xOf, pxPerBeat, measures};
 }

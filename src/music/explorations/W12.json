@@ -1,0 +1,271 @@
+{
+ "schema": "eartraining.music.exploration.v1",
+ "id": "W12-exploration",
+ "workId": "W12",
+ "edition": "Навчальна побудова з W12 (три вступи)",
+ "editionNote": "Навчальна побудова канону з одноголосної традиційної мелодії W12",
+ "template": "A",
+ "templateVersion": 1,
+ "locale": "uk",
+ "title": "Одна мелодія, три вступи",
+ "question": "Як одна мелодія може звучати разом сама з собою?",
+ "sceneNote": "Навчальна побудова канону: та сама мелодія вступає тричі. Це не історична багатоголосна редакція.",
+ "entry": {
+  "label": "Спробувати почути",
+  "text": "Навчальна побудова канону з тієї самої мелодії: один голос, три вступи, канон і вільне дослідження. Без оцінок і без поспіху."
+ },
+ "about": "Традиційна французька пісня. В дослідженні звучить навчальна побудова канону: та сама одноголосна мелодія вступає тричі, щоразу на два такти пізніше. Це не історична багатоголосна редакція.",
+ "timelineKind": "derived",
+ "graded": false,
+ "xp": false,
+ "derivedTimeline": {
+  "file": "W12-canon-lab.timeline.json",
+  "sourceWorkId": "W12",
+  "offsetBeats": [
+   0,
+   8,
+   16
+  ],
+  "kind": "educational-derived",
+  "canonicalUnchanged": true
+ },
+ "voices": {
+  "first": {
+   "layer": "1",
+   "label": "Голос 1"
+  },
+  "second": {
+   "layer": "2",
+   "label": "Голос 2"
+  },
+  "third": {
+   "layer": "3",
+   "label": "Голос 3"
+  }
+ },
+ "voiceGroups": {
+  "first": [
+   "first"
+  ],
+  "second": [
+   "second"
+  ],
+  "third": [
+   "third"
+  ],
+  "others": [
+   "second",
+   "third"
+  ],
+  "all": [
+   "first",
+   "second",
+   "third"
+  ]
+ },
+ "windows": {
+  "melody": {
+   "startBeat": 0,
+   "endBeat": 32
+  },
+  "entries": {
+   "startBeat": 0,
+   "endBeat": 24
+  },
+  "overlap": {
+   "startBeat": 16,
+   "endBeat": 32
+  },
+  "whole": {
+   "startBeat": 0,
+   "endBeat": 48
+  },
+  "copy2": {
+   "startBeat": 8,
+   "endBeat": 40
+  },
+  "copy3": {
+   "startBeat": 16,
+   "endBeat": 48
+  },
+  "p1a": {
+   "startBeat": 0,
+   "endBeat": 4
+  },
+  "p1b": {
+   "startBeat": 4,
+   "endBeat": 8
+  },
+  "p2a": {
+   "startBeat": 8,
+   "endBeat": 12
+  },
+  "p2b": {
+   "startBeat": 12,
+   "endBeat": 16
+  },
+  "p3a": {
+   "startBeat": 16,
+   "endBeat": 20
+  },
+  "p3b": {
+   "startBeat": 20,
+   "endBeat": 24
+  },
+  "p4a": {
+   "startBeat": 24,
+   "endBeat": 28
+  },
+  "p4b": {
+   "startBeat": 28,
+   "endBeat": 32
+  }
+ },
+ "visualization": {
+  "defaultMode": "voice-lanes",
+  "source": "actual-timeline",
+  "showMeasureLines": true,
+  "showPlayhead": true,
+  "fadeMutedVoices": true,
+  "voiceOrder": [
+   "first",
+   "second",
+   "third"
+  ],
+  "voiceColors": {
+   "first": "#8950DB",
+   "second": "#B6802C",
+   "third": "#297E80"
+  }
+ },
+ "steps": [
+  {
+   "id": "melody",
+   "title": "Запам'ятай мелодію",
+   "instruction": "Послухай мелодію одного голосу.",
+   "window": "melody",
+   "audibleGroups": [
+    "first"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Мелодія складається з коротких фраз, і кожна звучить двічі поспіль."
+  },
+  {
+   "id": "entries",
+   "title": "Почуй вступи",
+   "instruction": "Стеж за трьома голосами: кожен починає ту саму мелодію пізніше.",
+   "window": "entries",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Другий голос вступає через два такти після першого, третій — ще через два, і кожен починає ту саму мелодію.",
+   "entryBeats": [
+    0,
+    8,
+    16
+   ]
+  },
+  {
+   "id": "combine",
+   "title": "Створи канон",
+   "instruction": "Під час звучання першого голосу додай другий і третій.",
+   "window": "overlap",
+   "audibleGroups": [
+    "first"
+   ],
+   "playbackMode": "loop",
+   "action": "enable-voice-group",
+   "actionLabel": "Додати голоси",
+   "completion": "hear-combined-voices",
+   "discovery": "Одна мелодія звучить одночасно різними своїми частинами: перший голос співає її кінець, другий — середину, третій — початок.",
+   "actionGroup": "others",
+   "preservePosition": true,
+   "minimumCombinedListeningSeconds": 2
+  },
+  {
+   "id": "free",
+   "title": "Досліджуй самостійно",
+   "instruction": "Вмикай і вимикай голоси, повторюй і порівнюй.",
+   "window": "whole",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "loop",
+   "action": "free-exploration",
+   "actionLabel": "Досліджувати",
+   "completion": "user-choice",
+   "discovery": "",
+   "optional": true
+  }
+ ],
+ "controls": {
+  "minimumAudibleVoices": 1,
+  "mute": true,
+  "solo": true,
+  "resetVoices": true,
+  "speed": true,
+  "seek": true,
+  "loop": true
+ },
+ "exit": {
+  "label": "Повернутися до твору",
+  "restoreExcerpt": true,
+  "restorePreviousPosition": true,
+  "autoplay": false
+ },
+ "comparisons": [
+  {
+   "windows": [
+    "melody",
+    "copy2",
+    "copy3"
+   ],
+   "voices": [
+    "first",
+    "second",
+    "third"
+   ],
+   "match": "relative-start-pitch-duration"
+  },
+  {
+   "windows": [
+    "p1a",
+    "p1b"
+   ],
+   "voice": "first",
+   "match": "relative-start-pitch-duration"
+  },
+  {
+   "windows": [
+    "p2a",
+    "p2b"
+   ],
+   "voice": "first",
+   "match": "relative-start-pitch-duration"
+  },
+  {
+   "windows": [
+    "p3a",
+    "p3b"
+   ],
+   "voice": "first",
+   "match": "relative-start-pitch-duration"
+  },
+  {
+   "windows": [
+    "p4a",
+    "p4b"
+   ],
+   "voice": "first",
+   "match": "relative-start-pitch-duration"
+  }
+ ],
+ "creditsNote": "Навчальна побудова канону з одноголосної традиційної мелодії W12; не історична багатоголосна редакція."
+}

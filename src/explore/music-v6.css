@@ -256,7 +256,7 @@
 .ve-notice { margin: 0; padding: 8px 12px; border-radius: 12px; background: #fff6e6; color: #6b4a10; font-size: 15px; animation: ve-in .3s ease both; }
 
 /* Package 02.A.3–03.B.1 marks: cycles, attack groups, chord changes, context, scene note. */
-.ve-scene-note { margin: 2px 0 0; font-size: 14px; color: #6c47b0; font-weight: 600; }
+.ve-scene-note { margin: 2px 0 0; font-size: 13.5px; line-height: 1.35; color: #5c4c70; font-weight: 500; }
 .lanes-svg .lane-span path { stroke-width: 1.5; opacity: .45; transition: opacity .2s ease, stroke-width .2s ease; }
 .lanes-svg .lane-span .span-text { font: 700 11px 'Nunito', system-ui, sans-serif; fill: #6b5a80; opacity: .8; }
 .lanes-svg .lane-span.is-current path { opacity: 1; stroke-width: 3; }

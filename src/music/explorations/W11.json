@@ -1,0 +1,334 @@
+{
+ "schema": "eartraining.music.exploration.v1",
+ "id": "W11-exploration",
+ "workId": "W11",
+ "edition": "MIDI",
+ "specEdition": "R6 baseline",
+ "editionNote": "MIDI source; piano rendering",
+ "template": "B",
+ "templateVersion": 1,
+ "locale": "uk",
+ "title": "Співуча лінія серед голосів",
+ "question": "Як почути мелодію, коли та сама рука грає інші звуки?",
+ "sceneNote": "Ролі в тактах 1–3 — навчальна класифікація нот, не авторська розмітка голосів.",
+ "entry": {
+  "label": "Спробувати почути",
+  "text": "Чотири короткі кроки музичного дослідження. Без оцінок і без поспіху."
+ },
+ "about": "Мрії op.15 №7 — Роберт Шуман. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+ "timelineKind": "projection",
+ "graded": false,
+ "xp": false,
+ "voices": {
+  "melody": {
+   "layer": "melody",
+   "label": "Мелодична лінія"
+  },
+  "inner": {
+   "layer": "inner",
+   "label": "Внутрішні звуки"
+  },
+  "bass": {
+   "layer": "bass",
+   "label": "Нижня партія"
+  }
+ },
+ "voiceGroups": {
+  "melody": [
+   "melody"
+  ],
+  "inner": [
+   "inner"
+  ],
+  "bass": [
+   "bass"
+  ],
+  "support": [
+   "inner",
+   "bass"
+  ],
+  "all": [
+   "melody",
+   "inner",
+   "bass"
+  ]
+ },
+ "windows": {
+  "main": {
+   "startBeat": 0,
+   "endBeat": 10
+  },
+  "overlap": {
+   "startBeat": 1,
+   "endBeat": 10
+  },
+  "rise": {
+   "startBeat": 3.5,
+   "endBeat": 8
+  }
+ },
+ "visualization": {
+  "defaultMode": "melody-accompaniment",
+  "source": "actual-timeline",
+  "showMeasureLines": true,
+  "showPlayhead": true,
+  "fadeMutedVoices": true,
+  "voiceOrder": [
+   "melody",
+   "inner",
+   "bass"
+  ],
+  "voiceColors": {
+   "melody": "#8950DB",
+   "inner": "#B6802C",
+   "bass": "#297E80"
+  }
+ },
+ "roleProjection": {
+  "sourceWindow": [
+   0,
+   10
+  ],
+  "noteIdsByRole": {
+   "melody": [
+    "n0",
+    "n1",
+    "n7",
+    "n8",
+    "n9",
+    "n10",
+    "n11",
+    "n15",
+    "n17",
+    "n19",
+    "n21",
+    "n24"
+   ],
+   "inner": [
+    "n3",
+    "n4",
+    "n14"
+   ],
+   "bass": [
+    "n2",
+    "n5",
+    "n6",
+    "n12",
+    "n13",
+    "n16",
+    "n18",
+    "n20",
+    "n22",
+    "n23"
+   ]
+  }
+ },
+ "roleProjectionNote": "Навчальна редакторська класифікація 0–10, не авторська розмітка голосів; перед прийманням перевірити слухом.",
+ "steps": [
+  {
+   "id": "rise",
+   "title": "Почуй підйом",
+   "instruction": "Послухай, як мелодична лінія піднімається від мі до фа вищої октави.",
+   "window": "rise",
+   "audibleGroups": [
+    "melody"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Мелодія утворює висхідну дугу і затримується на верхньому фа."
+  },
+  {
+   "id": "inner",
+   "title": "Почуй внутрішні звуки",
+   "instruction": "Послухай інші звуки правої руки разом із нижньою партією.",
+   "window": "overlap",
+   "audibleGroups": [
+    "support"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Права рука не завжди виконує лише мелодію."
+  },
+  {
+   "id": "combine",
+   "title": "З’єднай лінії",
+   "instruction": "Поверни внутрішні звуки й нижню партію до мелодії.",
+   "window": "overlap",
+   "audibleGroups": [
+    "melody"
+   ],
+   "playbackMode": "loop",
+   "action": "enable-voice-group",
+   "actionLabel": "Поєднати",
+   "completion": "hear-combined-voices",
+   "discovery": "Співуча лінія вирізняється всередині багатошарової фактури.",
+   "actionGroup": "support",
+   "preservePosition": true,
+   "minimumCombinedListeningSeconds": 2
+  },
+  {
+   "id": "free",
+   "title": "Досліджуй самостійно",
+   "instruction": "Змінюй поєднання та повторюй фрагмент за бажанням.",
+   "window": "main",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "free-exploration",
+   "actionLabel": "Досліджувати",
+   "completion": "user-choice",
+   "discovery": "",
+   "optional": true
+  }
+ ],
+ "controls": {
+  "minimumAudibleVoices": 1,
+  "mute": true,
+  "solo": true,
+  "resetVoices": true,
+  "speed": true,
+  "seek": true,
+  "loop": true
+ },
+ "exit": {
+  "label": "Повернутися до твору",
+  "restoreExcerpt": true,
+  "restorePreviousPosition": true,
+  "autoplay": false
+ },
+ "sourceEvidence": {
+  "canonicalPath": "content/W11/timeline.json",
+  "edition": "MIDI source; piano rendering",
+  "durationBeat": 97,
+  "meter": [
+   {
+    "beat": 0,
+    "numerator": 4,
+    "denominator": 4
+   },
+   {
+    "beat": 0,
+    "numerator": 4,
+    "denominator": 4
+   }
+  ],
+  "sourceSHA256AtAuthoring": "64e4c39035598d9c44993ea7a40a1becf3de7787bd2849a2b30376d0bb5e99ee",
+  "releaseReady": false
+ },
+ "windowEvidence": {
+  "main": {
+   "noteIds": {
+    "melody": [
+     "n0",
+     "n1",
+     "n7",
+     "n8",
+     "n9",
+     "n10",
+     "n11",
+     "n15",
+     "n17",
+     "n19",
+     "n21",
+     "n24"
+    ],
+    "inner": [
+     "n3",
+     "n4",
+     "n14"
+    ],
+    "bass": [
+     "n2",
+     "n5",
+     "n6",
+     "n12",
+     "n13",
+     "n16",
+     "n18",
+     "n20",
+     "n22",
+     "n23"
+    ]
+   },
+   "noteCounts": {
+    "melody": 12,
+    "inner": 3,
+    "bass": 10
+   }
+  },
+  "overlap": {
+   "noteIds": {
+    "melody": [
+     "n1",
+     "n7",
+     "n8",
+     "n9",
+     "n10",
+     "n11",
+     "n15",
+     "n17",
+     "n19",
+     "n21",
+     "n24"
+    ],
+    "inner": [
+     "n3",
+     "n4",
+     "n14"
+    ],
+    "bass": [
+     "n2",
+     "n5",
+     "n6",
+     "n12",
+     "n13",
+     "n16",
+     "n18",
+     "n20",
+     "n22",
+     "n23"
+    ]
+   },
+   "noteCounts": {
+    "melody": 11,
+    "inner": 3,
+    "bass": 10
+   }
+  },
+  "rise": {
+   "noteIds": {
+    "melody": [
+     "n7",
+     "n8",
+     "n9",
+     "n10",
+     "n11",
+     "n15"
+    ],
+    "inner": [
+     "n3",
+     "n4",
+     "n14"
+    ],
+    "bass": [
+     "n2",
+     "n5",
+     "n6",
+     "n12",
+     "n13",
+     "n16"
+    ]
+   },
+   "noteCounts": {
+    "melody": 6,
+    "inner": 3,
+    "bass": 6
+   }
+  }
+ }
+}

@@ -29,7 +29,7 @@ async function load(id) {
   return {config, full, study, resolved: resolveExploration(config, study)};
 }
 
-export const B_WORKS = ['UA04', 'UA06', 'UA07', 'UA12', 'W04', 'W09'];
+export const B_WORKS = ['UA04', 'UA06', 'UA07', 'UA12', 'W04', 'W09', 'W11'];
 
 for (const id of B_WORKS) {
   test(`${id}: template B config resolves; window evidence, voices and colours as specified; no XP`, async () => {
@@ -142,6 +142,28 @@ test('W09 Шопен op.28 №4: B4 held for three quarters over repeated chords
   assert.ok(ending.filter(e => e.startBeat === 95).length > 1, 'the upper part is a chord, not a single line');
   const free = config.steps.find(s => s.action === 'free-exploration');
   assert.equal(free.playbackMode, 'once', 'the final sonorities play once, no forced loop');
+});
+
+test('W11 Шуман «Мрії»: roles by exact note ids in 0–10 (12/3/10), only the layer changes; the line rises E4 → F5', async () => {
+  const {config, full, study, resolved} = await load('W11');
+  const byRole = config.roleProjection.noteIdsByRole;
+  assert.deepEqual(Object.fromEntries(Object.entries(byRole).map(([k, v]) => [k, v.length])), {melody: 12, inner: 3, bass: 10});
+  const all = Object.values(byRole).flat();
+  assert.equal(new Set(all).size, 25, 'no note in two roles');
+  assert.equal(full.events.filter(e => e.startBeat < 10).length, 25, 'every note starting in 0–10 has a role');
+  assert.equal(study.kind, 'projection');
+  assert.equal(study.projection.clipped, 0, 'no note crosses beat 10: nothing cut, no extra attack');
+  for (const e of study.events) {
+    const original = full.byId.get(e.id);
+    for (const key of ['midi', 'velocity', 'startBeat', 'endBeat', 'start', 'end']) assert.equal(e[key], original[key], `${e.id} ${key}`);
+  }
+  assert.equal(study.map, full.map, 'the same tempo map');
+  // Inner notes are right-hand notes that are not the line: an editorial study classification.
+  assert.deepEqual(byRole.inner.map(id => full.byId.get(id).layer), ['1', '1', '1']);
+  const rise = notes(study, 'melody', 3.5, 8).map(e => nameOf(e.midi));
+  assert.deepEqual(rise, ['E4', 'F4', 'A4', 'C5', 'F5', 'F5']);
+  assert.match(config.sceneNote, /навчальна класифікація/);
+  assert.deepEqual(resolved.voices.map(v => v.key), ['melody', 'inner', 'bass']);
 });
 
 function setup(study, config) {

@@ -43,7 +43,14 @@
  *    has no reliable meter, so no measure lines or numbers are drawn.
  *  - harmonyCards [{window, pitchClasses, noteIds}]: the pitch classes of the notes that start
  *    in a window (W04). A set of pitch classes, not a claim of simultaneous sounding.
+ *  - template "C" (pulse): config.rhythm is checked by src/music/pulse.js; action "pulse-tap"
+ *    (pulseMode guided | independent) completes as "pulse-listened" after 85 % of the window was
+ *    really heard. Taps are optional, recorded on the audio clock, never scored, never XP; a
+ *    guided step starts with a one-bar count-in; the metronome is gain-only clicks of the shared
+ *    transport. A step heard without taps is «прослухано», with taps «відстукано».
  */
+
+import {resolveRhythm} from './pulse.js';
 
 export const EXPLORATION_SCHEMA = 'eartraining.music.exploration.v1';
 
@@ -218,7 +225,7 @@ export function resolveExploration(config, timeline) {
   const problems = [];
   const fail = message => problems.push(message);
   if (config?.schema !== EXPLORATION_SCHEMA) fail(`schema: очікується ${EXPLORATION_SCHEMA}`);
-  if (!['A', 'B'].includes(config?.template)) fail('template: очікується A або B');
+  if (!['A', 'B', 'C'].includes(config?.template)) fail('template: очікується A, B або C');
   if (config?.graded !== false || config?.xp !== false) fail('дослідження не оцінюється й не дає XP');
   if (!timeline?.events?.length) fail('немає партитури');
   if (problems.length) throw Error(problems.join('; '));
@@ -281,6 +288,12 @@ export function resolveExploration(config, timeline) {
     if (!audibleKeys.length) fail(`крок ${step.id}: жоден голос не звучить`);
     if (!['once', 'loop'].includes(step.playbackMode)) fail(`крок ${step.id}: playbackMode`);
     if (step.action === 'enable-voice-group' && !groups[step.actionGroup]) fail(`крок ${step.id}: actionGroup`);
+    if (step.action === 'pulse-tap') {
+      if (config.template !== 'C' || !config.rhythm) fail(`крок ${step.id}: pulse-tap лише в шаблоні C`);
+      if (!['guided', 'independent'].includes(step.pulseMode)) fail(`крок ${step.id}: pulseMode`);
+      if (step.completion !== 'pulse-listened') fail(`крок ${step.id}: completion pulse-listened`);
+    }
+    if (config.template === 'C' && !config.rhythm?.pulsePositionsByWindow?.[step.window]) fail(`крок ${step.id}: немає пульсу для вікна ${step.window}`);
     const audibleLayers = audibleKeys.map(key => layerOf.get(key));
     // Every audible voice must have notes in the window (not necessarily from its first beat).
     const silentIn = (range, keys) => keys.filter(key => !notesIn(timeline, [layerOf.get(key)], range.startBeat, range.endBeat).length);
@@ -370,10 +383,12 @@ export function resolveExploration(config, timeline) {
   }).filter(Boolean);
 
   const evidence = resolveEvidence(config, timeline, windows, layerOf, fail);
+  const rhythm = resolveRhythm(config, timeline, windows, fail);
+  if (config.template === 'C' && !rhythm) fail('шаблон C без rhythm');
 
   if (problems.length) throw Error(problems.join('; '));
   return Object.freeze({
-    config, timeline, voices, groups, windows, steps, layerOf, ...evidence,
+    config, timeline, voices, groups, windows, steps, layerOf, ...evidence, rhythm,
     // `comparison` keeps its 02.A.2 shape (one voice); `comparisons` carries every claim.
     comparison: comparisons[0] ? {windows: comparisons[0].windows, voice: comparisons[0].voice, layerId: comparisons[0].layerId, notes: comparisons[0].notes} : null,
     comparisons});
@@ -404,24 +419,29 @@ export function createVoiceExploration({transport, resolved, store = null}) {
   let stepIndex = Math.min(Math.max(0, saved?.step ?? 0), steps.length - 1);
   const statuses = Object.fromEntries(steps.map(s => [s.id, saved?.steps?.[s.id] === STEP_STATUS.completed ? STEP_STATUS.completed : saved?.steps?.[s.id] === STEP_STATUS.skipped ? STEP_STATUS.skipped : STEP_STATUS.pending]));
   let finished = Boolean(saved?.finished);
+  // Template C: pulse steps the learner also tapped along (else they were «прослухано»).
+  const tapped = {...(saved?.tapped || {})};
+  const rhythm = resolved.rhythm || null;
   let generation = 0;
   let disposed = false;
 
   // One listening run of the current step.
   let run = freshRun();
   function freshRun() {
-    return {heard: 0, combined: 0, combinedOn: false, discovered: false, lastPosition: null, soloKey: null, notice: '', started: false, fragment: null, fragmentHeard: {}, context: false};
+    return {heard: 0, combined: 0, combinedOn: false, discovered: false, lastPosition: null, soloKey: null, notice: '', started: false, fragment: null, fragmentHeard: {}, context: false,
+      taps: [], lastTapMs: -Infinity, metronome: false};
   }
 
   const current = () => steps[stepIndex];
   const isFree = step => step.action === 'free-exploration';
   const isCompare = step => step.action === 'compare';
+  const isPulse = step => step.action === 'pulse-tap';
   const fragmentOf = (step, id) => step.fragments.find(f => f.id === id) || null;
   const fragmentDone = fragment => (run.fragmentHeard[fragment.id] || 0) >= fragment.soundingSeconds * HEARD_SHARE;
   const layerIds = keys => keys.map(key => resolved.layerOf.get(key));
 
   function persist() {
-    store?.write?.({step: stepIndex, steps: {...statuses}, finished});
+    store?.write?.({step: stepIndex, steps: {...statuses}, finished, ...(rhythm ? {tapped: {...tapped}} : {})});
   }
 
   function snapshot() {
@@ -450,6 +470,12 @@ export function createVoiceExploration({transport, resolved, store = null}) {
       notice: run.notice,
       fragment: run.fragment,
       context: run.context,
+      taps: [...run.taps],
+      metronome: run.metronome,
+      countIn: rhythm ? transport.countIn?.() ?? null : null,
+      tapped: {...tapped},
+      // Independent pulse: the grid is shown only after the step was really heard.
+      pulseShown: Boolean(rhythm) && !(isPulse(step) && step.pulseMode === 'independent' && statuses[step.id] !== STEP_STATUS.completed),
       fragments: step.fragments.map(f => ({id: f.id, label: f.label, heard: fragmentDone(f), share: Math.min(1, (run.fragmentHeard[f.id] || 0) / (f.soundingSeconds || 1))})),
       voices: voices.map(v => ({...v, audible: Boolean(t.voices?.[v.layerId]?.audible)})),
       transport: t
@@ -483,6 +509,12 @@ export function createVoiceExploration({transport, resolved, store = null}) {
     applyStepVoices(step);
     const range = isCompare(step) ? step.fragments[0].range : step.windowRange;
     run.fragment = isCompare(step) ? step.fragments[0].id : null;
+    if (rhythm) {
+      // The pulse of this window rides on the same schedule; guided steps start with it audible.
+      const grid = rhythm.byWindow[step.window];
+      run.metronome = isPulse(step) && step.pulseMode === 'guided';
+      transport.setPulse({beats: grid.beats, accents: grid.accents, audible: run.metronome});
+    }
     await transport.setLoop({start: range.start, end: range.end, repeat: step.playbackMode === 'loop' && !isCompare(step)});
     if (myGeneration !== generation) return;
     transport.stop();
@@ -501,10 +533,43 @@ export function createVoiceExploration({transport, resolved, store = null}) {
     if (run.discovered && !isFree(step)) return false;
     const t = transport.getState();
     if (t.status === 'playing' || t.status === 'preparing') return true;
+    const fromStart = Math.abs(t.positionSeconds - step.windowRange.start) < 0.02;
     run.started = true;
     run.lastPosition = null;
     notify();
+    // A guided pulse step counts one bar in before the music, only after this explicit Play.
+    if (rhythm && isPulse(step) && step.pulseMode === 'guided' && fromStart) {
+      return transport.play({countIn: {pulses: rhythm.countInPulses, pulseBeat: rhythm.pulseBeat}});
+    }
     return transport.play();
+  }
+
+  /**
+   * One tap (Space, the tap field). Recorded at the beat heard now, from the audio clock; not
+   * during the count-in, not outside the window, never scored. Returns true when recorded.
+   */
+  function tap(atMs = globalThis.performance?.now?.() ?? Date.now()) {
+    const step = current();
+    if (!rhythm || transport.getState().status !== 'playing' || transport.countIn?.()) return false;
+    if (atMs - run.lastTapMs < 70) return false; // one press, one tap
+    const beat = transport.beatNow();
+    const range = run.context && step.context ? step.context.range : step.windowRange;
+    if (beat < range.startBeat - 1e-6 || beat > range.endBeat + 1e-6) return false;
+    run.lastTapMs = atMs;
+    // A new pass of a repeated window starts a fresh row of taps.
+    if (run.taps.length && beat < run.taps.at(-1) - rhythm.pulseBeat) run.taps = [];
+    run.taps.push(Math.round(beat * 1000) / 1000);
+    notify();
+    return true;
+  }
+
+  /** The audible pulse (metronome) on or off: gain only. */
+  function setMetronome(on) {
+    if (!rhythm) return false;
+    run.metronome = Boolean(on);
+    transport.setPulseAudible(run.metronome);
+    notify();
+    return true;
   }
 
   /** Replays the step window from its start with the step's own voices. */
@@ -603,7 +668,7 @@ export function createVoiceExploration({transport, resolved, store = null}) {
     if (t.status !== 'playing') {
       run.lastPosition = null;
       if (t.status === 'ended' && !run.discovered) {
-        if (step.completion === 'window-ended' && run.heard >= step.soundingSeconds * HEARD_SHARE) complete(step);
+        if (['window-ended', 'pulse-listened'].includes(step.completion) && run.heard >= step.soundingSeconds * HEARD_SHARE) complete(step);
         if (isCompare(step) && step.fragments.every(fragmentDone)) complete(step);
         // A free step that plays once (UA10 ending) may show its observation after a real pass.
         if (isFree(step) && step.discovery && !run.context && run.heard >= step.soundingSeconds * HEARD_SHARE) {
@@ -651,6 +716,7 @@ export function createVoiceExploration({transport, resolved, store = null}) {
   function complete(step) {
     run.discovered = true;
     statuses[step.id] = STEP_STATUS.completed;
+    if (isPulse(step) && run.taps.length) tapped[step.id] = true;
     persist();
     notify();
   }
@@ -688,6 +754,7 @@ export function createVoiceExploration({transport, resolved, store = null}) {
   async function restartExploration() {
     finished = false;
     for (const s of steps) statuses[s.id] = STEP_STATUS.pending;
+    for (const key of Object.keys(tapped)) delete tapped[key];
     return show(0);
   }
 
@@ -760,6 +827,8 @@ export function createVoiceExploration({transport, resolved, store = null}) {
   return {
     enter: () => show(stepIndex),
     listen,
+    tap,
+    setMetronome,
     playFragment,
     playContext,
     leaveContext,

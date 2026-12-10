@@ -60,7 +60,7 @@ const REPORT = `${HELPERS}
   const s = tr.getState(); const f = tr.frame();
   const scene = document.querySelector('.voice-exploration');
   const r = scene?.getBoundingClientRect();
-  const lanes = document.querySelector('.ve-lanes-frame')?.getBoundingClientRect();
+  const lanes = document.querySelector('.ve-lanes-frame, .pulse-frame')?.getBoundingClientRect();
   const voices = document.querySelector('.ve-voices')?.getBoundingClientRect();
   return {
     step: document.querySelector('.ve-steps .is-current .ve-step-title')?.textContent || null,
@@ -79,6 +79,10 @@ const REPORT = `${HELPERS}
     titleWidth: Math.round(document.querySelector('.ve-head h2')?.getBoundingClientRect().width || 0),
     entries: [...document.querySelectorAll('.lane-entry')].map(m => m.dataset.beat + (m.classList.contains('is-reached') ? '✓' : '')).join(' '),
     fragments: [...document.querySelectorAll('.ve-ab-button')].map(b => b.textContent.trim()).join(' | '),
+    tapPad: document.querySelector('.tap-pad-text')?.textContent || null,
+    tapCount: document.querySelector('.tap-pad-count')?.textContent || null,
+    pulseDots: document.querySelectorAll('.rp').length, taps: document.querySelectorAll('.r-tap').length,
+    pulseState: document.querySelector('.ve-pulse-state')?.textContent || null,
     voiceStates: [...document.querySelectorAll('.ve-voice .ve-voice-state')].map(s => s.textContent).join(','),
     badge: Boolean(document.querySelector('.build-badge')),
     overflowX: document.documentElement.scrollWidth > innerWidth,
@@ -102,6 +106,8 @@ const KINDS = {
   W03: ['once', 'once-context', 'combine', 'free-context'],
   UA04: ['once', 'once', 'combine', 'free'], UA06: ['once', 'once', 'combine', 'free'],
   UA07: ['once', 'once', 'combine', 'free'], UA12: ['once', 'once', 'combine', 'free'],
+  W08: ['once', 'pulse', 'pulse', 'free'], UA05: ['once', 'pulse', 'pulse', 'free'],
+  UA09: ['once', 'pulse', 'pulse', 'free'], W07: ['once', 'pulse', 'pulse', 'free'],
   W04: ['once', 'once', 'compare', 'free'], W09: ['once', 'once', 'combine', 'free-once'], W11: ['once', 'once', 'combine', 'free-once']
 };
 const waitEnded = `${HELPERS} for (let i = 0; i < 80 && tr.getState().status !== 'ended'; i++) await sleep(500); await sleep(700); return tr.getState().status;`;
@@ -136,6 +142,17 @@ try {
         await shot(`0${n}d-step${n}-context`);
         results.push({name: `step${n}-context`, status: await evaluate(waitEnded)});
       }
+    } else if (kind === 'pulse') {
+      // Play (count-in in a guided step), then real taps by pointerdown on the tap field.
+      await evaluate(`${HELPERS} main().click(); await sleep(250); return true;`);
+      await shot(`0${n}b-step${n}-count-in`);
+      await evaluate(`${HELPERS} for (let i = 0; i < 40 && document.querySelector('.tap-pad-text')?.textContent.startsWith('Відлік'); i++) await sleep(100);
+        const pad = document.querySelector('.tap-pad');
+        for (let i = 0; i < 4; i++) { pad.dispatchEvent(new PointerEvent('pointerdown', {bubbles: true, button: 0})); await sleep(600); }
+        return true;`);
+      await shot(`0${n}c-step${n}-tapping`);
+      results.push({name: `step${n}-ended`, status: await evaluate(waitEnded)});
+      await shot(`0${n}d-step${n}-discovery`);
     } else if (kind === 'compare') {
       await evaluate(`${HELPERS} document.querySelectorAll('.ve-ab-button')[0].click(); await sleep(2500); return true;`);
       await shot(`0${n}b-step${n}-fragment-a`);
@@ -177,7 +194,7 @@ try {
       await evaluate(`${HELPERS} document.querySelector('.ve-all').click(); [...document.querySelectorAll('.ve-voice-toggle')][1].click(); document.querySelector('.ve-transport .speed-more summary').click(); await sleep(300); return true;`);
       await shot(`0${n}c-step${n}-free-menu`);
       await evaluate(`${HELPERS} document.querySelector('.ve-info summary').click(); await sleep(300); return true;`);
-      await shot(`0${n}d-step${n}-info`, '.ve-lanes');
+      await shot(`0${n}d-step${n}-info`, '.ve-lanes, .pulse-picture');
       await evaluate(`${HELPERS} document.querySelector('.ve-info summary').click(); [...document.querySelectorAll('.ve-transport .speed-menu button')][0].click(); await sleep(1500); btn('Завершити дослідження').click(); await sleep(600); return true;`);
       await shot('05-completed');
       break;

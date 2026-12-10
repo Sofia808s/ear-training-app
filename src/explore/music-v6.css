@@ -394,3 +394,53 @@
   .work-card, .contour-svg .cn { transition: none; }
   .work-card:hover { transform: none; }
 }
+
+/* ---------------------------------------------------------------- template C: pulse and rhythm */
+.pulse-picture { margin: 0; display: grid; gap: 6px; }
+.pulse-frame-host { width: 100%; min-width: 0; }
+.pulse-frame { position: relative; border-radius: 16px; overflow: hidden; max-width: 100%;
+  background: linear-gradient(180deg, #fffcf6 0%, #f7f2ff 100%); box-shadow: inset 0 0 0 1px #e9d9ff, inset 0 8px 18px rgba(150, 120, 70, .06); }
+.pulse-frame svg { display: block; }
+.rhythm-svg .r-band { fill: transparent; }
+.rhythm-svg .r-band.is-pulse { fill: rgba(233, 217, 255, .45); }
+.rhythm-svg .r-band.is-taps { fill: rgba(252, 250, 247, .9); }
+.rhythm-svg .rb { opacity: .35; transition: opacity .12s ease; }
+.rhythm-svg .rb.on { opacity: .9; }
+.rhythm-svg .ra rect { transition: transform .12s ease; transform-box: fill-box; transform-origin: center bottom; }
+.rhythm-svg .ra.is-now rect { transform: scaleY(1.35); }
+.rhythm-svg .ra.is-focus rect { stroke: #24163b; stroke-width: 1.2; }
+.rhythm-svg .r-voice.is-silent { opacity: .3; }
+.rhythm-svg .rp circle { fill: #fcfaf7; stroke: #8950db; stroke-width: 1.6; transition: fill .1s ease; }
+.rhythm-svg .rp.is-strong circle { stroke-width: 2.4; }
+.rhythm-svg .rp.is-now circle { fill: #b08af7; }
+.rhythm-svg .rp text { font: 700 10px Montserrat, sans-serif; fill: #5c4c70; }
+.rhythm-svg .rp.is-strong text { fill: #3f3150; }
+.rhythm-svg .r-sub { stroke: #c9b4ee; stroke-width: 1; }
+.rhythm-svg .r-tap { stroke: #3f3150; stroke-width: 2.5; stroke-linecap: round; }
+.rhythm-svg .r-bar { stroke: #d8c7f3; stroke-width: 1; stroke-dasharray: 2 3; }
+.rhythm-svg .r-measure { font: 600 10px Montserrat, sans-serif; fill: #8a7aa0; }
+.pulse-label { position: absolute; left: 8px; font-size: 11.5px; line-height: 14px; font-weight: 700; color: var(--voice, #5c4c70);
+  background: rgba(252, 250, 247, .9); padding: 0 5px; border-radius: 6px; pointer-events: none; }
+.pulse-label.is-pulse, .pulse-label.is-taps { color: #5c4c70; }
+.pulse-hidden { margin: 0 2px; font-size: 13px; color: #5c4c70; }
+.pulse-picture figcaption { display: flex; align-items: center; gap: 4px; font-size: 13.5px; color: #5c4c70; margin: 0 2px; line-height: 1.35; position: relative; }
+.pulse-picture figcaption strong { font-weight: 700; color: #3f3150; }
+.tap-pad-wrap { display: flex; justify-content: center; }
+.tap-pad { width: 100%; max-width: 520px; min-height: 88px; border-radius: 20px; border: 2px solid #b08af7;
+  background: radial-gradient(circle at 50% 30%, #ffffff 0%, #f7f2ff 70%); color: #3f3150; display: grid; place-content: center; gap: 2px;
+  font: 700 18px Montserrat, sans-serif; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+  box-shadow: 0 6px 16px rgba(137, 80, 219, .12); transition: transform .08s ease, background .08s ease; }
+.tap-pad.is-live { border-color: #8950db; }
+.tap-pad.is-pressed { transform: scale(.98); background: radial-gradient(circle at 50% 30%, #e9d9ff 0%, #d9c3ff 80%); }
+.tap-pad:focus-visible { outline: 3px solid #8950db; outline-offset: 3px; }
+.tap-pad-count { font: 600 12.5px Nunito, sans-serif; color: #5c4c70; }
+.ve-pulse-state { font-weight: 700; color: #3f3150; }
+.ve-metronome[aria-pressed="true"] { background: #e9d9ff; }
+@media (prefers-reduced-motion: reduce) {
+  .tap-pad, .rhythm-svg .ra rect, .rhythm-svg .rb, .rhythm-svg .rp circle { transition: none; }
+  .rhythm-svg .ra.is-now rect { transform: none; }
+}
+@media (max-width: 520px) {
+  .tap-pad { min-height: 76px; font-size: 16px; }
+  .pulse-picture figcaption { font-size: 13px; }
+}

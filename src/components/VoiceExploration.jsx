@@ -16,6 +16,7 @@ import {studyTimelineFor} from '../music/study-timeline.js';
 import {resolveExploration, createVoiceExploration, STEP_STATUS} from '../music/exploration.js';
 import {voiceLanes} from '../music/voice-lanes.js';
 import {SPEEDS} from '../music/transport.js';
+import {RhythmPicture, TapPad, MetronomeSwitch} from './PulseScene.jsx';
 
 const clock = seconds => {
   const s = Math.max(0, Math.floor(seconds + 1e-6));
@@ -124,18 +125,30 @@ function Scene({setup, state, transport, onExit}) {
   const heading = useRef(null);
   const sounding = useSoundingLayers(transport);
 
-  // Keyboard: Space listens or pauses (not while a button or input has focus).
+  const pulseTemplate = config.template === 'C';
+  const tapStep = pulseTemplate && (step.action === 'pulse-tap' || free);
+
+  // Keyboard: Space listens or pauses (not while a button or input has focus). In a template C
+  // step with the tap field, Space is a tap while the music plays (never a second action).
   useEffect(() => {
     const onKey = event => {
       const tag = event.target?.tagName;
-      if (['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'SUMMARY'].includes(tag) || event.target?.isContentEditable) return;
-      if (event.code !== 'Space') return;
+      if (event.code !== 'Space' || event.repeat) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) || event.target?.isContentEditable) return;
+      if (tapStep && playing) {
+        if (event.target?.classList?.contains('tap-pad') || !['BUTTON', 'SUMMARY'].includes(tag)) {
+          event.preventDefault();
+          exploration.tap();
+        }
+        return;
+      }
+      if (['BUTTON', 'SUMMARY'].includes(tag)) return;
       event.preventDefault();
       if (playing || preparing) exploration.pause(); else exploration.listen();
     };
     globalThis.addEventListener('keydown', onKey);
     return () => globalThis.removeEventListener('keydown', onKey);
-  }, [exploration, playing, preparing]);
+  }, [exploration, playing, preparing, tapStep]);
 
   useEffect(() => { heading.current?.focus({preventScroll: false}); }, []);
 
@@ -147,7 +160,7 @@ function Scene({setup, state, transport, onExit}) {
         <p>{t('explore.exploration.completedText')}</p>
         <ul className="ve-summary">
           {resolved.steps.map(s => <li key={s.id} data-state={state.statuses[s.id]}>
-            {t('explore.exploration.summary', {title: s.title, state: t(`explore.exploration.stepState.${state.statuses[s.id]}`)})}
+            {t('explore.exploration.summary', {title: s.title, state: stepStateText(s, state)})}
           </li>)}
         </ul>
         <div className="ve-nav">
@@ -164,7 +177,10 @@ function Scene({setup, state, transport, onExit}) {
 
     <div className="ve-stage" key={step.id}>
       <p className="ve-instruction" aria-live="polite"><strong>{step.title}.</strong> {step.instruction}</p>
-      <Lanes timeline={timeline} step={step} resolved={resolved} state={state} transport={transport} exploration={exploration}/>
+      {pulseTemplate
+        ? <RhythmPicture timeline={timeline} step={step} resolved={resolved} state={state} transport={transport} exploration={exploration}/>
+        : <Lanes timeline={timeline} step={step} resolved={resolved} state={state} transport={transport} exploration={exploration}/>}
+      {tapStep && <TapPad state={state} exploration={exploration}/>}
       <Voices resolved={resolved} state={state} free={free} exploration={exploration} sounding={sounding}/>
       <TransportBar step={step} state={state} free={free} transport={transport} exploration={exploration} roleMode={roles(config)}/>
 
@@ -174,6 +190,7 @@ function Scene({setup, state, transport, onExit}) {
 
       {state.phase === 'discovery' && <div className="ve-discovery" role="status">
         <h3>{t('explore.exploration.discoveryTitle')}</h3>
+        {step.action === 'pulse-tap' && <p className="ve-pulse-state">{t(state.taps.length ? 'explore.pulse.tappedDone' : 'explore.pulse.heard')}</p>}
         <p>{step.discovery}</p>
       </div>}
 
@@ -188,6 +205,15 @@ function Scene({setup, state, transport, onExit}) {
       </div>
     </div>
   </section>;
+}
+
+/** «почуто», or for a pulse step «прослухано» / «відстукано» (taps are optional, never scored). */
+function stepStateText(step, state) {
+  const status = state.statuses[step.id];
+  if (step.action === 'pulse-tap' && status === STEP_STATUS.completed) {
+    return t(state.tapped?.[step.id] ? 'explore.pulse.stateTapped' : 'explore.pulse.stateHeard');
+  }
+  return t(`explore.exploration.stepState.${status}`);
 }
 
 /** Template B speaks of musical roles, template A of voices. */
@@ -509,10 +535,14 @@ function TransportBar({step, state, free, transport, exploration, roleMode}) {
             disabled={state.voices.every(v => v.audible) && !state.soloKey}>{t(roleMode ? 'explore.exploration.allRoles' : 'explore.exploration.allVoices')}</button>
           <button className="ve-repeat" aria-pressed={Boolean(state.transport.loopRange?.repeat)}
             onClick={() => exploration.setRepeat(!state.transport.loopRange?.repeat)}>↻ {t('explore.exploration.repeat')}</button>
+          {state.metronome !== undefined && step.action === 'free-exploration' && state.transport.pulse && <MetronomeSwitch state={state} exploration={exploration}/>}
           <SpeedChoice speed={state.transport.speed} onPick={value => transport.setSpeed(value)}/>
         </div>
       </>
-      : <div className="ve-meter" ref={meter} aria-hidden="true"><span/></div>}
+      : <>
+        <div className="ve-meter" ref={meter} aria-hidden="true"><span/></div>
+        {step.action === 'pulse-tap' && <div className="ve-free-row"><MetronomeSwitch state={state} exploration={exploration}/></div>}
+      </>}
   </div>;
 }
 

@@ -1,0 +1,417 @@
+{
+ "schema": "eartraining.music.exploration.v1",
+ "id": "UA05-exploration",
+ "workId": "UA05",
+ "edition": "R13",
+ "specEdition": "R13",
+ "editionNote": "R13 — ручна редакційна звірка фрагмента (такти 1–22)",
+ "template": "C",
+ "templateVersion": 1,
+ "locale": "uk",
+ "title": "Погойдування у двох великих долях",
+ "question": "Чому шість восьмих можна відчути як два великі кроки?",
+ "entry": {
+  "label": "Спробувати почути",
+  "text": "Чотири короткі кроки музичного дослідження. Без оцінок і без поспіху."
+ },
+ "about": "Баркарола op.15 — Микола Лисенко. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+ "timelineKind": "full",
+ "graded": false,
+ "xp": false,
+ "voices": {
+  "melody": {
+   "layer": "1",
+   "label": "Мелодія"
+  },
+  "motion": {
+   "layer": "2",
+   "label": "Рух акомпанементу",
+   "display": "Рух супроводу"
+  },
+  "bass": {
+   "layer": "3",
+   "label": "Бас"
+  },
+  "inner": {
+   "layer": "4",
+   "label": "Внутрішній голос"
+  }
+ },
+ "voiceGroups": {
+  "melody": [
+   "melody"
+  ],
+  "motion": [
+   "motion"
+  ],
+  "bass": [
+   "bass"
+  ],
+  "inner": [
+   "inner"
+  ],
+  "opening": [
+   "motion",
+   "bass"
+  ],
+  "all": [
+   "melody",
+   "motion",
+   "bass",
+   "inner"
+  ]
+ },
+ "windows": {
+  "intro": {
+   "startBeat": 0,
+   "endBeat": 12
+  },
+  "entry": {
+   "startBeat": 15,
+   "endBeat": 24
+  },
+  "main": {
+   "startBeat": 15,
+   "endBeat": 27
+  }
+ },
+ "visualization": {
+  "defaultMode": "rhythm-pulse",
+  "source": "actual-timeline",
+  "showMeasureLines": true,
+  "showPlayhead": true,
+  "fadeMutedVoices": true,
+  "voiceOrder": [
+   "melody",
+   "motion",
+   "bass",
+   "inner"
+  ],
+  "voiceColors": {
+   "melody": "#8950DB",
+   "motion": "#B6802C",
+   "bass": "#297E80",
+   "inner": "#A64B6D"
+  }
+ },
+ "rhythm": {
+  "pulseBeat": 1.5,
+  "barBeat": 3,
+  "subdivisionBeat": 0.5,
+  "originBeat": 0,
+  "grouping": 2,
+  "pulsePositionsByWindow": {
+   "intro": [
+    0,
+    1.5,
+    3,
+    4.5,
+    6,
+    7.5,
+    9,
+    10.5
+   ],
+   "entry": [
+    15,
+    16.5,
+    18,
+    19.5,
+    21,
+    22.5
+   ],
+   "main": [
+    15,
+    16.5,
+    18,
+    19.5,
+    21,
+    22.5,
+    24,
+    25.5
+   ]
+  },
+  "countInPulses": 2,
+  "tapFeedback": "visual-only-ungraded",
+  "clock": "outputClock",
+  "optionalMetronome": true
+ },
+ "steps": [
+  {
+   "id": "listen",
+   "title": "Почуй погойдування",
+   "instruction": "Послухай вступ без мелодії.",
+   "window": "intro",
+   "audibleGroups": [
+    "opening"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Вступ має повторювану опору, але не всі атаки однакові."
+  },
+  {
+   "id": "pulse",
+   "title": "Відчуй дві великі долі",
+   "instruction": "Відстукуй дві пунктирні чверті в кожному такті 6/8.",
+   "window": "intro",
+   "audibleGroups": [
+    "opening"
+   ],
+   "playbackMode": "once",
+   "action": "pulse-tap",
+   "actionLabel": "Відчути пульс",
+   "completion": "pulse-listened",
+   "discovery": "Кожна велика доля об’єднує три восьмі.",
+   "pulseMode": "guided"
+  },
+  {
+   "id": "transfer",
+   "title": "Збережи пульс під мелодією",
+   "instruction": "Тепер мелодія вже вступила. Продовжуй відчувати два великі кроки.",
+   "window": "entry",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "pulse-tap",
+   "actionLabel": "Відчути пульс",
+   "completion": "pulse-listened",
+   "discovery": "Мелодичний ритм змінюється, а метрична опора зберігається.",
+   "pulseMode": "independent"
+  },
+  {
+   "id": "free",
+   "title": "Досліджуй самостійно",
+   "instruction": "Перемикай шари, пульс і швидкість; порівнюй рух супроводу.",
+   "window": "main",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "loop",
+   "action": "free-exploration",
+   "actionLabel": "Досліджувати",
+   "completion": "user-choice",
+   "discovery": "",
+   "optional": true
+  }
+ ],
+ "controls": {
+  "minimumAudibleVoices": 1,
+  "mute": true,
+  "solo": true,
+  "resetVoices": true,
+  "speed": true,
+  "seek": true,
+  "loop": true
+ },
+ "exit": {
+  "label": "Повернутися до твору",
+  "restoreExcerpt": true,
+  "restorePreviousPosition": true,
+  "autoplay": false
+ },
+ "sourceEvidence": {
+  "canonicalPath": "content/UA05/timeline.json",
+  "edition": "R13 — ручна редакційна звірка фрагмента (такти 1–22)",
+  "durationBeat": 66,
+  "meter": [
+   {
+    "beat": 0,
+    "numerator": 6,
+    "denominator": 8
+   }
+  ],
+  "sourceSHA256AtAuthoring": "547fd2ccbb8ea7606489857624625f508668b8b05bae7cd9e5014eeded92241c",
+  "releaseReady": false
+ },
+ "windowEvidence": {
+  "intro": {
+   "noteIds": {
+    "melody": [],
+    "motion": [
+     "UA05-p1-v2-n1",
+     "UA05-p1-v2-n2",
+     "UA05-p1-v2-n3",
+     "UA05-p1-v2-n4",
+     "UA05-p1-v2-n5",
+     "UA05-p2-v2-n6",
+     "UA05-p2-v2-n7",
+     "UA05-p2-v2-n8",
+     "UA05-p2-v2-n9",
+     "UA05-p2-v2-n10",
+     "UA05-p3-v2-n11",
+     "UA05-p3-v2-n12",
+     "UA05-p3-v2-n13",
+     "UA05-p3-v2-n14",
+     "UA05-p3-v2-n15",
+     "UA05-p3-v2-n16",
+     "UA05-p3-v2-n17",
+     "UA05-p4-v2-n18",
+     "UA05-p4-v2-n19",
+     "UA05-p4-v2-n21",
+     "UA05-p4-v2-n20",
+     "UA05-p4-v2-n23",
+     "UA05-p4-v2-n22",
+     "UA05-p4-v2-n24"
+    ],
+    "bass": [
+     "UA05-p1-v3-n91",
+     "UA05-p1-v3-n94",
+     "UA05-p2-v3-n92",
+     "UA05-p2-v3-n95",
+     "UA05-p3-v3-n93",
+     "UA05-p3-v3-n96",
+     "UA05-p4-v3-n97"
+    ],
+    "inner": []
+   },
+   "noteCounts": {
+    "melody": 0,
+    "motion": 24,
+    "bass": 7,
+    "inner": 0
+   }
+  },
+  "entry": {
+   "noteIds": {
+    "melody": [
+     "UA05-p6-v1-n59",
+     "UA05-p6-v1-n60",
+     "UA05-p6-v1-n61",
+     "UA05-p6-v1-n62",
+     "UA05-p6-v1-n63",
+     "UA05-p7-v1-n64",
+     "UA05-p7-v1-n65",
+     "UA05-p7-v1-n66",
+     "UA05-p7-v1-n67",
+     "UA05-p7-v1-n68",
+     "UA05-p7-v1-n69",
+     "UA05-p7-v1-n70",
+     "UA05-p7-v1-n71",
+     "UA05-p7-v1-n72",
+     "UA05-p8-v1-n73",
+     "UA05-p8-v1-n74",
+     "UA05-p8-v1-n75",
+     "UA05-p8-v1-n76",
+     "UA05-p8-v1-n77",
+     "UA05-p8-v1-n78",
+     "UA05-p8-v1-n79"
+    ],
+    "motion": [
+     "UA05-p6-v2-n29",
+     "UA05-p6-v2-n30",
+     "UA05-p6-v2-n31",
+     "UA05-p6-v2-n32",
+     "UA05-p6-v2-n33",
+     "UA05-p6-v2-n34",
+     "UA05-p7-v2-n35",
+     "UA05-p7-v2-n36",
+     "UA05-p7-v2-n38",
+     "UA05-p7-v2-n37",
+     "UA05-p7-v2-n39",
+     "UA05-p7-v2-n40",
+     "UA05-p8-v2-n41",
+     "UA05-p8-v2-n42",
+     "UA05-p8-v2-n43",
+     "UA05-p8-v2-n44",
+     "UA05-p8-v2-n45",
+     "UA05-p8-v2-n46"
+    ],
+    "bass": [
+     "UA05-p7-v3-n98"
+    ],
+    "inner": [
+     "UA05-p6-v4-n99",
+     "UA05-p7-v4-n100",
+     "UA05-p7-v4-n101",
+     "UA05-p7-v4-n102",
+     "UA05-p8-v4-n103",
+     "UA05-p8-v4-n104"
+    ]
+   },
+   "noteCounts": {
+    "melody": 21,
+    "motion": 18,
+    "bass": 1,
+    "inner": 6
+   }
+  },
+  "main": {
+   "noteIds": {
+    "melody": [
+     "UA05-p6-v1-n59",
+     "UA05-p6-v1-n60",
+     "UA05-p6-v1-n61",
+     "UA05-p6-v1-n62",
+     "UA05-p6-v1-n63",
+     "UA05-p7-v1-n64",
+     "UA05-p7-v1-n65",
+     "UA05-p7-v1-n66",
+     "UA05-p7-v1-n67",
+     "UA05-p7-v1-n68",
+     "UA05-p7-v1-n69",
+     "UA05-p7-v1-n70",
+     "UA05-p7-v1-n71",
+     "UA05-p7-v1-n72",
+     "UA05-p8-v1-n73",
+     "UA05-p8-v1-n74",
+     "UA05-p8-v1-n75",
+     "UA05-p8-v1-n76",
+     "UA05-p8-v1-n77",
+     "UA05-p8-v1-n78",
+     "UA05-p8-v1-n79",
+     "UA05-p9-v1-n80",
+     "UA05-p9-v1-n81",
+     "UA05-p9-v1-n82",
+     "UA05-p9-v1-n83",
+     "UA05-p9-v1-n84"
+    ],
+    "motion": [
+     "UA05-p6-v2-n29",
+     "UA05-p6-v2-n30",
+     "UA05-p6-v2-n31",
+     "UA05-p6-v2-n32",
+     "UA05-p6-v2-n33",
+     "UA05-p6-v2-n34",
+     "UA05-p7-v2-n35",
+     "UA05-p7-v2-n36",
+     "UA05-p7-v2-n38",
+     "UA05-p7-v2-n37",
+     "UA05-p7-v2-n39",
+     "UA05-p7-v2-n40",
+     "UA05-p8-v2-n41",
+     "UA05-p8-v2-n42",
+     "UA05-p8-v2-n43",
+     "UA05-p8-v2-n44",
+     "UA05-p8-v2-n45",
+     "UA05-p8-v2-n46",
+     "UA05-p9-v2-n47",
+     "UA05-p9-v2-n48",
+     "UA05-p9-v2-n49",
+     "UA05-p9-v2-n50",
+     "UA05-p9-v2-n51",
+     "UA05-p9-v2-n52"
+    ],
+    "bass": [
+     "UA05-p7-v3-n98"
+    ],
+    "inner": [
+     "UA05-p6-v4-n99",
+     "UA05-p7-v4-n100",
+     "UA05-p7-v4-n101",
+     "UA05-p7-v4-n102",
+     "UA05-p8-v4-n103",
+     "UA05-p8-v4-n104",
+     "UA05-p9-v4-n105"
+    ]
+   },
+   "noteCounts": {
+    "melody": 26,
+    "motion": 24,
+    "bass": 1,
+    "inner": 7
+   }
+  }
+ }
+}

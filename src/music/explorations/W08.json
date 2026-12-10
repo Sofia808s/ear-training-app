@@ -1,0 +1,415 @@
+{
+ "schema": "eartraining.music.exploration.v1",
+ "id": "W08-exploration",
+ "workId": "W08",
+ "edition": "MIDI",
+ "specEdition": "R6 baseline",
+ "editionNote": "MIDI source; piano rendering",
+ "template": "C",
+ "templateVersion": 1,
+ "locale": "uk",
+ "title": "Рівний бас і зміщені атаки",
+ "question": "Як мелодія грає між долями, поки супровід тримає рух?",
+ "entry": {
+  "label": "Спробувати почути",
+  "text": "Чотири короткі кроки музичного дослідження. Без оцінок і без поспіху."
+ },
+ "about": "The Entertainer — Скотт Джоплін. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+ "timelineKind": "full",
+ "graded": false,
+ "xp": false,
+ "voices": {
+  "upper": {
+   "layer": "1",
+   "label": "Права рука",
+   "display": "Верхня партія"
+  },
+  "lower": {
+   "layer": "2",
+   "label": "Ліва рука",
+   "display": "Нижня партія"
+  }
+ },
+ "voiceGroups": {
+  "upper": [
+   "upper"
+  ],
+  "lower": [
+   "lower"
+  ],
+  "all": [
+   "upper",
+   "lower"
+  ]
+ },
+ "windows": {
+  "first": {
+   "startBeat": 8,
+   "endBeat": 12
+  },
+  "repeat": {
+   "startBeat": 12,
+   "endBeat": 16
+  },
+  "main": {
+   "startBeat": 8,
+   "endBeat": 16
+  }
+ },
+ "visualization": {
+  "defaultMode": "rhythm-pulse",
+  "source": "actual-timeline",
+  "showMeasureLines": true,
+  "showPlayhead": true,
+  "fadeMutedVoices": true,
+  "voiceOrder": [
+   "upper",
+   "lower"
+  ],
+  "voiceColors": {
+   "upper": "#8950DB",
+   "lower": "#B6802C"
+  }
+ },
+ "rhythm": {
+  "pulseBeat": 1,
+  "barBeat": 2,
+  "subdivisionBeat": 0.25,
+  "originBeat": 0,
+  "grouping": 2,
+  "pulsePositionsByWindow": {
+   "first": [
+    8,
+    9,
+    10,
+    11
+   ],
+   "repeat": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "main": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  "countInPulses": 2,
+  "tapFeedback": "visual-only-ungraded",
+  "clock": "outputClock",
+  "optionalMetronome": true
+ },
+ "steps": [
+  {
+   "id": "listen",
+   "title": "Почуй рівну опору",
+   "instruction": "Послухай нижню партію: бас і акордові атаки чергуються.",
+   "window": "first",
+   "audibleGroups": [
+    "lower"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Нижня партія задає регулярну сітку восьмих."
+  },
+  {
+   "id": "pulse",
+   "title": "Тримай дві долі",
+   "instruction": "Відстукуй чверті 1–2, поки звучать обидві партії.",
+   "window": "first",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "pulse-tap",
+   "actionLabel": "Відчути пульс",
+   "completion": "pulse-listened",
+   "discovery": "Частина верхніх атак припадає між долями.",
+   "pulseMode": "guided"
+  },
+  {
+   "id": "transfer",
+   "title": "Не йди за кожною нотою",
+   "instruction": "На наступних тактах тримай пульс, навіть коли верхній рисунок зміщується.",
+   "window": "repeat",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "pulse-tap",
+   "actionLabel": "Відчути пульс",
+   "completion": "pulse-listened",
+   "discovery": "Ритм верхньої партії не завжди збігається з пульсом.",
+   "pulseMode": "independent"
+  },
+  {
+   "id": "free",
+   "title": "Досліджуй самостійно",
+   "instruction": "Порівняй верхній ритм, нижню опору й метроном.",
+   "window": "main",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "loop",
+   "action": "free-exploration",
+   "actionLabel": "Досліджувати",
+   "completion": "user-choice",
+   "discovery": "",
+   "optional": true
+  }
+ ],
+ "controls": {
+  "minimumAudibleVoices": 1,
+  "mute": true,
+  "solo": true,
+  "resetVoices": true,
+  "speed": true,
+  "seek": true,
+  "loop": true
+ },
+ "exit": {
+  "label": "Повернутися до твору",
+  "restoreExcerpt": true,
+  "restorePreviousPosition": true,
+  "autoplay": false
+ },
+ "sourceEvidence": {
+  "canonicalPath": "content/W08/timeline.json",
+  "edition": "MIDI source; piano rendering",
+  "durationBeat": 303.5,
+  "meter": [
+   {
+    "beat": 0,
+    "numerator": 2,
+    "denominator": 4
+   }
+  ],
+  "sourceSHA256AtAuthoring": "73389a1d867723c4a3e6b82d1e1acc2fbb931e1665edc322229d819fbaeba214",
+  "releaseReady": false
+ },
+ "focusEvidence": {
+  "offbeatUpperNoteIds": [
+   "n52",
+   "n56",
+   "n60",
+   "n64",
+   "n71",
+   "n72",
+   "n73",
+   "n74",
+   "n75",
+   "n76",
+   "n79",
+   "n80",
+   "n81",
+   "n86",
+   "n87",
+   "n88",
+   "n89",
+   "n90",
+   "n91",
+   "n95",
+   "n96",
+   "n97",
+   "n99",
+   "n100",
+   "n101",
+   "n102",
+   "n103",
+   "n104",
+   "n118",
+   "n121"
+  ]
+ },
+ "windowEvidence": {
+  "first": {
+   "noteIds": {
+    "upper": [
+     "n50",
+     "n52",
+     "n56",
+     "n57",
+     "n60",
+     "n64",
+     "n71",
+     "n72",
+     "n73",
+     "n74",
+     "n75",
+     "n76",
+     "n79",
+     "n80",
+     "n81"
+    ],
+    "lower": [
+     "n51",
+     "n53",
+     "n54",
+     "n55",
+     "n58",
+     "n59",
+     "n61",
+     "n62",
+     "n63",
+     "n65",
+     "n66",
+     "n67",
+     "n68",
+     "n69",
+     "n70",
+     "n77",
+     "n78"
+    ]
+   },
+   "noteCounts": {
+    "upper": 15,
+    "lower": 17
+   }
+  },
+  "repeat": {
+   "noteIds": {
+    "upper": [
+     "n82",
+     "n83",
+     "n84",
+     "n86",
+     "n87",
+     "n88",
+     "n89",
+     "n90",
+     "n91",
+     "n95",
+     "n96",
+     "n97",
+     "n99",
+     "n100",
+     "n101",
+     "n102",
+     "n103",
+     "n104",
+     "n108",
+     "n109",
+     "n110",
+     "n118",
+     "n121"
+    ],
+    "lower": [
+     "n85",
+     "n92",
+     "n93",
+     "n94",
+     "n98",
+     "n105",
+     "n106",
+     "n107",
+     "n111",
+     "n112",
+     "n113",
+     "n114",
+     "n115",
+     "n116",
+     "n117",
+     "n119",
+     "n120"
+    ]
+   },
+   "noteCounts": {
+    "upper": 23,
+    "lower": 17
+   }
+  },
+  "main": {
+   "noteIds": {
+    "upper": [
+     "n50",
+     "n52",
+     "n56",
+     "n57",
+     "n60",
+     "n64",
+     "n71",
+     "n72",
+     "n73",
+     "n74",
+     "n75",
+     "n76",
+     "n79",
+     "n80",
+     "n81",
+     "n82",
+     "n83",
+     "n84",
+     "n86",
+     "n87",
+     "n88",
+     "n89",
+     "n90",
+     "n91",
+     "n95",
+     "n96",
+     "n97",
+     "n99",
+     "n100",
+     "n101",
+     "n102",
+     "n103",
+     "n104",
+     "n108",
+     "n109",
+     "n110",
+     "n118",
+     "n121"
+    ],
+    "lower": [
+     "n51",
+     "n53",
+     "n54",
+     "n55",
+     "n58",
+     "n59",
+     "n61",
+     "n62",
+     "n63",
+     "n65",
+     "n66",
+     "n67",
+     "n68",
+     "n69",
+     "n70",
+     "n77",
+     "n78",
+     "n85",
+     "n92",
+     "n93",
+     "n94",
+     "n98",
+     "n105",
+     "n106",
+     "n107",
+     "n111",
+     "n112",
+     "n113",
+     "n114",
+     "n115",
+     "n116",
+     "n117",
+     "n119",
+     "n120"
+    ]
+   },
+   "noteCounts": {
+    "upper": 38,
+    "lower": 34
+   }
+  }
+ }
+}

@@ -1,0 +1,323 @@
+{
+ "schema": "eartraining.music.exploration.v1",
+ "id": "UA09-exploration",
+ "workId": "UA09",
+ "edition": "Ручне",
+ "specEdition": "R6 baseline",
+ "editionNote": "Ручне перенесення навчального фрагмента; не повна партитура",
+ "template": "C",
+ "templateVersion": 1,
+ "locale": "uk",
+ "title": "Пульс і короткі звуки",
+ "question": "Чим рівний пульс відрізняється від ритму мелодії?",
+ "entry": {
+  "label": "Спробувати почути",
+  "text": "Чотири короткі кроки музичного дослідження. Без оцінок і без поспіху."
+ },
+ "about": "Подоляночка — Традиційна. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+ "timelineKind": "full",
+ "graded": false,
+ "xp": false,
+ "voices": {
+  "melody": {
+   "layer": "1",
+   "label": "Мелодія"
+  },
+  "second": {
+   "layer": "2",
+   "label": "Другий голос"
+  }
+ },
+ "voiceGroups": {
+  "melody": [
+   "melody"
+  ],
+  "second": [
+   "second"
+  ],
+  "all": [
+   "melody",
+   "second"
+  ]
+ },
+ "windows": {
+  "first": {
+   "startBeat": 0,
+   "endBeat": 8
+  },
+  "repeat": {
+   "startBeat": 8,
+   "endBeat": 16
+  },
+  "main": {
+   "startBeat": 0,
+   "endBeat": 16
+  }
+ },
+ "visualization": {
+  "defaultMode": "rhythm-pulse",
+  "source": "actual-timeline",
+  "showMeasureLines": true,
+  "showPlayhead": true,
+  "fadeMutedVoices": true,
+  "voiceOrder": [
+   "melody",
+   "second"
+  ],
+  "voiceColors": {
+   "melody": "#8950DB",
+   "second": "#B6802C"
+  }
+ },
+ "rhythm": {
+  "pulseBeat": 1,
+  "barBeat": 4,
+  "subdivisionBeat": 0.5,
+  "originBeat": 0,
+  "grouping": 4,
+  "pulsePositionsByWindow": {
+   "first": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+   ],
+   "repeat": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ],
+   "main": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  "countInPulses": 4,
+  "tapFeedback": "visual-only-ungraded",
+  "clock": "outputClock",
+  "optionalMetronome": true
+ },
+ "steps": [
+  {
+   "id": "listen",
+   "title": "Почуй рисунок",
+   "instruction": "Послухай мелодію: два короткі звуки змінюються довшими.",
+   "window": "first",
+   "audibleGroups": [
+    "melody"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "За одну чверть можуть прозвучати дві восьмі."
+  },
+  {
+   "id": "pulse",
+   "title": "Відстукай рівні долі",
+   "instruction": "Тримай рівні чверті, не повторюючи кожну атаку мелодії.",
+   "window": "first",
+   "audibleGroups": [
+    "melody"
+   ],
+   "playbackMode": "once",
+   "action": "pulse-tap",
+   "actionLabel": "Відчути пульс",
+   "completion": "pulse-listened",
+   "discovery": "Пульс рівний, навіть коли нот більше.",
+   "pulseMode": "guided"
+  },
+  {
+   "id": "transfer",
+   "title": "Пульс у повторенні",
+   "instruction": "У наступному проведенні відстукуй пульс без підказки.",
+   "window": "repeat",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "pulse-tap",
+   "actionLabel": "Відчути пульс",
+   "completion": "pulse-listened",
+   "discovery": "Той самий ритмічний рисунок повторюється на стабільному пульсі.",
+   "pulseMode": "independent"
+  },
+  {
+   "id": "free",
+   "title": "Досліджуй самостійно",
+   "instruction": "Вмикай і вимикай метроном, змінюй голоси та відстукуй пульс.",
+   "window": "main",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "loop",
+   "action": "free-exploration",
+   "actionLabel": "Досліджувати",
+   "completion": "user-choice",
+   "discovery": "",
+   "optional": true
+  }
+ ],
+ "controls": {
+  "minimumAudibleVoices": 1,
+  "mute": true,
+  "solo": true,
+  "resetVoices": true,
+  "speed": true,
+  "seek": true,
+  "loop": true
+ },
+ "exit": {
+  "label": "Повернутися до твору",
+  "restoreExcerpt": true,
+  "restorePreviousPosition": true,
+  "autoplay": false
+ },
+ "sourceEvidence": {
+  "canonicalPath": "content/UA09/timeline.json",
+  "edition": "Ручне перенесення навчального фрагмента; не повна партитура",
+  "durationBeat": 32,
+  "meter": [
+   {
+    "beat": 0,
+    "numerator": 4,
+    "denominator": 4
+   }
+  ],
+  "sourceSHA256AtAuthoring": "812910399a6c905b64ec898b64a97c4d328b8b5f6876bf5c93bf9b45330e6355",
+  "releaseReady": false
+ },
+ "windowEvidence": {
+  "first": {
+   "noteIds": {
+    "melody": [
+     "UA09-p1-v1-n1",
+     "UA09-p1-v1-n2",
+     "UA09-p1-v1-n3",
+     "UA09-p1-v1-n5",
+     "UA09-p1-v1-n7",
+     "UA09-p2-v1-n9",
+     "UA09-p2-v1-n11",
+     "UA09-p2-v1-n13",
+     "UA09-p2-v1-n15",
+     "UA09-p2-v1-n17"
+    ],
+    "second": [
+     "UA09-p1-v2-n4",
+     "UA09-p1-v2-n6",
+     "UA09-p1-v2-n8",
+     "UA09-p2-v2-n10",
+     "UA09-p2-v2-n12",
+     "UA09-p2-v2-n14",
+     "UA09-p2-v2-n16",
+     "UA09-p2-v2-n18"
+    ]
+   },
+   "noteCounts": {
+    "melody": 10,
+    "second": 8
+   }
+  },
+  "repeat": {
+   "noteIds": {
+    "melody": [
+     "UA09-p3-v1-n19",
+     "UA09-p3-v1-n20",
+     "UA09-p3-v1-n21",
+     "UA09-p3-v1-n23",
+     "UA09-p3-v1-n25",
+     "UA09-p4-v1-n27",
+     "UA09-p4-v1-n29",
+     "UA09-p4-v1-n31",
+     "UA09-p4-v1-n33",
+     "UA09-p4-v1-n35"
+    ],
+    "second": [
+     "UA09-p3-v2-n22",
+     "UA09-p3-v2-n24",
+     "UA09-p3-v2-n26",
+     "UA09-p4-v2-n28",
+     "UA09-p4-v2-n30",
+     "UA09-p4-v2-n32",
+     "UA09-p4-v2-n34",
+     "UA09-p4-v2-n36"
+    ]
+   },
+   "noteCounts": {
+    "melody": 10,
+    "second": 8
+   }
+  },
+  "main": {
+   "noteIds": {
+    "melody": [
+     "UA09-p1-v1-n1",
+     "UA09-p1-v1-n2",
+     "UA09-p1-v1-n3",
+     "UA09-p1-v1-n5",
+     "UA09-p1-v1-n7",
+     "UA09-p2-v1-n9",
+     "UA09-p2-v1-n11",
+     "UA09-p2-v1-n13",
+     "UA09-p2-v1-n15",
+     "UA09-p2-v1-n17",
+     "UA09-p3-v1-n19",
+     "UA09-p3-v1-n20",
+     "UA09-p3-v1-n21",
+     "UA09-p3-v1-n23",
+     "UA09-p3-v1-n25",
+     "UA09-p4-v1-n27",
+     "UA09-p4-v1-n29",
+     "UA09-p4-v1-n31",
+     "UA09-p4-v1-n33",
+     "UA09-p4-v1-n35"
+    ],
+    "second": [
+     "UA09-p1-v2-n4",
+     "UA09-p1-v2-n6",
+     "UA09-p1-v2-n8",
+     "UA09-p2-v2-n10",
+     "UA09-p2-v2-n12",
+     "UA09-p2-v2-n14",
+     "UA09-p2-v2-n16",
+     "UA09-p2-v2-n18",
+     "UA09-p3-v2-n22",
+     "UA09-p3-v2-n24",
+     "UA09-p3-v2-n26",
+     "UA09-p4-v2-n28",
+     "UA09-p4-v2-n30",
+     "UA09-p4-v2-n32",
+     "UA09-p4-v2-n34",
+     "UA09-p4-v2-n36"
+    ]
+   },
+   "noteCounts": {
+    "melody": 20,
+    "second": 16
+   }
+  }
+ }
+}

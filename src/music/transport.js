@@ -16,6 +16,12 @@
  *  - context seconds: AudioContext time. contextTime = anchor.context + (score − anchor.score) / speed.
  *
  * Speed changes the schedule only; each sample keeps its playbackRate, so pitch never moves.
+ *
+ * Template C (rhythm and pulse) adds an optional pulse on the same schedule: short clicks of the
+ * shared instrument provider (click: true, as the V5 pulse lessons) at given score beats, on
+ * their own gain (switching them on or off is a gain move, like mute), and an optional count-in
+ * of N pulses before the music starts. Clicks are voices of the epoch: pause, seek, a loop
+ * change and exit cancel them with the music. No second clock, no second AudioContext.
  * Every scheduled voice belongs to an epoch. Pause, seek, loop changes, speed changes, a new
  * timeline and dispose start a new epoch and silence all voices of the old one.
  */
@@ -30,6 +36,7 @@ const LOOKAHEAD_SECONDS = 0.35;     // visible tab
 const HIDDEN_LOOKAHEAD_SECONDS = 1.6; // background tabs throttle timers to ~1 s
 const MIN_VOICE_SECONDS = 0.03;     // shorter remainders after a seek are not re-attacked
 const MIX_RAMP_SECONDS = 0.02;      // mute / solo
+const CLICK_SECONDS = 0.06;         // one pulse click
 const EPSILON = 1e-6;
 
 const defaultTimers = {
@@ -74,6 +81,9 @@ export function createMusicTransport(audio, {timers = defaultTimers, now = () =>
   let providerContext = null;
   let buses = null;              // {context, music, layers: Map}
   let scheduled = [];            // [{node, at}] voices of this epoch that may still start
+  let pulse = null;              // {beats: [score beat], accents: Set(beat), audible} (template C)
+  let pulseCursor = 0;           // index into pulse.seconds for the current segment
+  let countIn = null;            // {times: [context time], total} of the count-in now playing
   let disposed = false;
 
   // ------------------------------------------------------------------ state
@@ -94,6 +104,7 @@ export function createMusicTransport(audio, {timers = defaultTimers, now = () =>
       currentMeasure: frame.currentMeasure,
       loopRange: loop ? {...loop, startBeat: toBeat(loop.start), endBeat: toBeat(loop.end)} : null,
       voices: voiceState(),
+      pulse: pulse ? {audible: pulse.audible, count: pulse.beats.length} : null,
       error
     };
   }
@@ -210,6 +221,10 @@ export function createMusicTransport(audio, {timers = defaultTimers, now = () =>
     } else {
       music.connect(audio.output);
     }
+    // Pulse clicks: their own gain, so the metronome is switched by gain only.
+    const click = context.createGain();
+    click.gain.value = pulse?.audible ? 1 : 0;
+    click.connect(music);
     const layers = new Map();
     for (const layer of timeline.layers) {
       const gain = context.createGain();
@@ -217,7 +232,7 @@ export function createMusicTransport(audio, {timers = defaultTimers, now = () =>
       gain.connect(music);
       layers.set(layer.id, gain);
     }
-    buses = {context, music, limiter, layers};
+    buses = {context, music, limiter, layers, click};
     return buses;
   }
 
@@ -225,6 +240,7 @@ export function createMusicTransport(audio, {timers = defaultTimers, now = () =>
     if (!buses) return;
     try { buses.music.disconnect(); } catch { /* already gone */ }
     try { buses.limiter?.disconnect(); } catch { /* already gone */ }
+    try { buses.click?.disconnect(); } catch { /* already gone */ }
     for (const gain of buses.layers.values()) try { gain.disconnect(); } catch { /* already gone */ }
     buses = null;
   }
@@ -240,6 +256,29 @@ export function createMusicTransport(audio, {timers = defaultTimers, now = () =>
       else { param.cancelScheduledValues(t); param.setValueAtTime(param.value, t); }
       param.linearRampToValueAtTime(target, t + MIX_RAMP_SECONDS);
     }
+    if (buses.click) rampTo(buses.click.gain, pulse?.audible ? 1 : 0, t);
+  }
+
+  function rampTo(param, target, t) {
+    if (typeof param.cancelAndHoldAtTime === 'function') param.cancelAndHoldAtTime(t);
+    else { param.cancelScheduledValues(t); param.setValueAtTime(param.value, t); }
+    param.linearRampToValueAtTime(target, t + MIX_RAMP_SECONDS);
+  }
+
+  /** One short click of the shared provider at context time `at` (accent: a little louder). */
+  function startClick(at, accent, output) {
+    const node = provider({context: ticket.context, output, midi: accent ? 84 : 79, start: at, duration: CLICK_SECONDS,
+      peak: accent ? 0.42 : 0.26, velocity: 0.8, click: true});
+    node.noteId = null;
+    audio.adoptVoice(node);
+    scheduled.push({node, at});
+  }
+
+  /** Index of the first pulse at or after score second `seconds`. */
+  function firstPulseFrom(seconds) {
+    if (!pulse) return 0;
+    const index = pulse.seconds.findIndex(t => t >= seconds - EPSILON);
+    return index < 0 ? pulse.seconds.length : index;
   }
 
   // ------------------------------------------------------------------ scheduling
@@ -310,6 +349,7 @@ export function createMusicTransport(audio, {timers = defaultTimers, now = () =>
     }
     cursor = from;
     nextEvent = firstEventFrom(from);
+    pulseCursor = firstPulseFrom(from);
     endContextTime = segmentLoops ? null : at + (segmentEnd - from) / speed;
   }
 
@@ -334,6 +374,11 @@ export function createMusicTransport(audio, {timers = defaultTimers, now = () =>
         if (event.start < cursor - EPSILON) continue;
         const at = anchor.context + (event.start - anchor.score) / speed;
         startVoice(event, at, event.start, Math.min(event.end, segmentEnd));
+      }
+      while (pulse && pulseCursor < pulse.seconds.length && pulse.seconds[pulseCursor] < until - EPSILON) {
+        const at = anchor.context + (pulse.seconds[pulseCursor] - anchor.score) / speed;
+        if (at >= context.currentTime - EPSILON) startClick(at, pulse.accents.has(pulse.beats[pulseCursor]), buses.click);
+        pulseCursor++;
       }
       cursor = Math.max(cursor, until);
       if (horizonScore < segmentEnd) break;
@@ -370,6 +415,7 @@ export function createMusicTransport(audio, {timers = defaultTimers, now = () =>
     anchors = [];
     scheduled = [];
     endContextTime = null;
+    countIn = null;
   }
 
   function halt(at) {
@@ -419,13 +465,19 @@ export function createMusicTransport(audio, {timers = defaultTimers, now = () =>
     providerKey = null;
     position = 0;
     loop = null;
+    pulse = null;
     voices.clear();
     for (const layer of prepared.layers) voices.set(layer.id, {muted: false, solo: false});
     setStatus('ready');
     return snapshot();
   }
 
-  async function play() {
+  /**
+   * options.countIn {pulses, pulseBeat, accentFirst}: that many clicks (always audible, the
+   * count-in is support the learner asked for by pressing Play) before the music, one pulse
+   * apart at the current speed. The picture waits at the start meanwhile.
+   */
+  async function play(options = {}) {
     if (disposed || !timeline) return false;
     if (status === 'playing' || status === 'preparing') return true;
     if (position >= timeline.duration - EPSILON && !loop) position = 0;
@@ -448,9 +500,19 @@ export function createMusicTransport(audio, {timers = defaultTimers, now = () =>
       return false;
     }
     const context = ticket.context;
-    const startAt = Math.max(context.currentTime + LEAD_SECONDS, (audio.stopUntil || 0) + 0.003);
+    let startAt = Math.max(context.currentTime + LEAD_SECONDS, (audio.stopUntil || 0) + 0.003);
     let from = position;
     if (loop && (from < loop.start - EPSILON || from >= loop.end - EPSILON)) from = loop.start;
+    const count = options.countIn;
+    if (count?.pulses > 0 && count.pulseBeat > 0) {
+      // One pulse in seconds at this point of the score, through the tempo map and the speed.
+      const beat = timeline.map.secondsToBeat(from);
+      const pulseSeconds = (timeline.map.beatToSeconds(beat + count.pulseBeat) - from) / speed;
+      const times = Array.from({length: count.pulses}, (_, i) => startAt + i * pulseSeconds);
+      for (const [i, at] of times.entries()) startClick(at, i === 0 && count.accentFirst !== false, buses.music);
+      countIn = {times, total: count.pulses};
+      startAt += count.pulses * pulseSeconds;
+    }
     anchors = [];
     beginSegment(from, startAt);
     setStatus('playing');
@@ -581,6 +643,56 @@ export function createMusicTransport(audio, {timers = defaultTimers, now = () =>
   }
 
   /** Mute and solo never touch the position or the schedule: only the layer gains move. */
+  /**
+   * Template C pulse: clicks at these score beats while the music plays (scheduled with it).
+   * {beats, accents, audible} or null. Changing it while playing re-anchors like a loop change.
+   */
+  function setPulse(spec) {
+    if (!timeline) return false;
+    if (!spec) pulse = null;
+    else {
+      const beats = [...new Set(spec.beats)].filter(Number.isFinite).sort((a, b) => a - b);
+      pulse = {beats, seconds: beats.map(b => timeline.map.beatToSeconds(b)), accents: new Set(spec.accents || []), audible: Boolean(spec.audible)};
+    }
+    if (status === 'playing' && ticket) {
+      const at = currentPosition();
+      silence();
+      position = clamp(at);
+      status = 'paused';
+      play();
+    } else applyMix();
+    notify();
+    return true;
+  }
+
+  /** The metronome on or off: gain only, nothing is rescheduled. */
+  function setPulseAudible(on) {
+    if (!pulse) return false;
+    pulse = {...pulse, audible: Boolean(on)};
+    applyMix();
+    notify();
+    return true;
+  }
+
+  /** The count-in heard now: {index (0-based), total} or null once the music has begun. */
+  function countInState() {
+    if (!countIn || status !== 'playing') return null;
+    const t = audibleContextTime();
+    if (t === null) return null;
+    const {times, total} = countIn;
+    if (t < times[0] - EPSILON) return {index: -1, total};
+    const begins = anchors[0]?.context ?? Infinity;
+    if (t >= begins - EPSILON) return null;
+    let index = 0;
+    for (let i = 0; i < times.length; i++) if (t >= times[i] - EPSILON) index = i;
+    return {index, total};
+  }
+
+  /** Score beat heard now (for taps): the audio clock, not the event time of the click. */
+  function beatNow() {
+    return timeline ? timeline.map.secondsToBeat(currentPosition()) : 0;
+  }
+
   function setMuted(layer, muted) {
     const v = voices.get(String(layer));
     if (!v) throw Error('Такого голосу немає.');
@@ -635,6 +747,10 @@ export function createMusicTransport(audio, {timers = defaultTimers, now = () =>
     endLoopAtBoundary,
     setMuted,
     setSolo,
+    setPulse,
+    setPulseAudible,
+    countIn: countInState,
+    beatNow,
     clearVoices,
     subscribe,
     getState: snapshot,

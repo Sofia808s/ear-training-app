@@ -1,0 +1,277 @@
+{
+ "schema": "eartraining.music.exploration.v1",
+ "id": "W07-exploration",
+ "workId": "W07",
+ "edition": "MIDI",
+ "specEdition": "R6 baseline",
+ "editionNote": "MIDI source; piano rendering",
+ "template": "C",
+ "templateVersion": 1,
+ "locale": "uk",
+ "title": "Перша доля і м’який акорд",
+ "question": "Як три долі утворюють спокійний рух?",
+ "entry": {
+  "label": "Спробувати почути",
+  "text": "Чотири короткі кроки музичного дослідження. Без оцінок і без поспіху."
+ },
+ "about": "Гімнопедія №1 — Ерік Саті. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+ "timelineKind": "full",
+ "graded": false,
+ "xp": false,
+ "voices": {
+  "upper": {
+   "layer": "1",
+   "label": "Верхня партія",
+   "display": "Верхні співзвуччя"
+  },
+  "bass": {
+   "layer": "2",
+   "label": "Нижня партія",
+   "display": "Бас"
+  }
+ },
+ "voiceGroups": {
+  "upper": [
+   "upper"
+  ],
+  "bass": [
+   "bass"
+  ],
+  "all": [
+   "upper",
+   "bass"
+  ]
+ },
+ "windows": {
+  "first": {
+   "startBeat": 0,
+   "endBeat": 6
+  },
+  "repeat": {
+   "startBeat": 6,
+   "endBeat": 12
+  },
+  "main": {
+   "startBeat": 0,
+   "endBeat": 12
+  }
+ },
+ "visualization": {
+  "defaultMode": "rhythm-pulse",
+  "source": "actual-timeline",
+  "showMeasureLines": true,
+  "showPlayhead": true,
+  "fadeMutedVoices": true,
+  "voiceOrder": [
+   "upper",
+   "bass"
+  ],
+  "voiceColors": {
+   "upper": "#8950DB",
+   "bass": "#B6802C"
+  }
+ },
+ "rhythm": {
+  "pulseBeat": 1,
+  "barBeat": 3,
+  "subdivisionBeat": 1,
+  "originBeat": 0,
+  "grouping": 3,
+  "pulsePositionsByWindow": {
+   "first": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "repeat": [
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "main": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ]
+  },
+  "countInPulses": 3,
+  "tapFeedback": "visual-only-ungraded",
+  "clock": "outputClock",
+  "optionalMetronome": true
+ },
+ "steps": [
+  {
+   "id": "listen",
+   "title": "Почуй бас і акорд",
+   "instruction": "Послухай два такти: бас на першій долі, акорд на другій.",
+   "window": "first",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Бас починає такт, акорд продовжує його."
+  },
+  {
+   "id": "pulse",
+   "title": "Відчуй три долі",
+   "instruction": "Відстукуй 1–2–3. Перша доля позначена окремо.",
+   "window": "first",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "pulse-tap",
+   "actionLabel": "Відчути пульс",
+   "completion": "pulse-listened",
+   "discovery": "Третя доля може тривати без нової атаки.",
+   "pulseMode": "guided"
+  },
+  {
+   "id": "transfer",
+   "title": "Збережи третю долю",
+   "instruction": "Відстукуй рівно, навіть коли на третій долі немає нової ноти.",
+   "window": "repeat",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "pulse-tap",
+   "actionLabel": "Відчути пульс",
+   "completion": "pulse-listened",
+   "discovery": "Пульс не зникає під час витриманого звука.",
+   "pulseMode": "independent"
+  },
+  {
+   "id": "free",
+   "title": "Досліджуй самостійно",
+   "instruction": "Послухай бас і акорд окремо, увімкни або вимкни метроном.",
+   "window": "main",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "loop",
+   "action": "free-exploration",
+   "actionLabel": "Досліджувати",
+   "completion": "user-choice",
+   "discovery": "",
+   "optional": true
+  }
+ ],
+ "controls": {
+  "minimumAudibleVoices": 1,
+  "mute": true,
+  "solo": true,
+  "resetVoices": true,
+  "speed": true,
+  "seek": true,
+  "loop": true
+ },
+ "exit": {
+  "label": "Повернутися до твору",
+  "restoreExcerpt": true,
+  "restorePreviousPosition": true,
+  "autoplay": false
+ },
+ "sourceEvidence": {
+  "canonicalPath": "content/W07/timeline.json",
+  "edition": "MIDI source; piano rendering",
+  "durationBeat": 141,
+  "meter": [
+   {
+    "beat": 0,
+    "numerator": 3,
+    "denominator": 4
+   }
+  ],
+  "sourceSHA256AtAuthoring": "809023eee602b1f8eee0f6661321209d7d0825cedee3efd5248f1d4f58fd7a59",
+  "releaseReady": false
+ },
+ "windowEvidence": {
+  "first": {
+   "noteIds": {
+    "upper": [
+     "n1",
+     "n2",
+     "n3",
+     "n5",
+     "n6",
+     "n7"
+    ],
+    "bass": [
+     "n0",
+     "n4"
+    ]
+   },
+   "noteCounts": {
+    "upper": 6,
+    "bass": 2
+   }
+  },
+  "repeat": {
+   "noteIds": {
+    "upper": [
+     "n9",
+     "n10",
+     "n11",
+     "n13",
+     "n14",
+     "n15"
+    ],
+    "bass": [
+     "n8",
+     "n12"
+    ]
+   },
+   "noteCounts": {
+    "upper": 6,
+    "bass": 2
+   }
+  },
+  "main": {
+   "noteIds": {
+    "upper": [
+     "n1",
+     "n2",
+     "n3",
+     "n5",
+     "n6",
+     "n7",
+     "n9",
+     "n10",
+     "n11",
+     "n13",
+     "n14",
+     "n15"
+    ],
+    "bass": [
+     "n0",
+     "n4",
+     "n8",
+     "n12"
+    ]
+   },
+   "noteCounts": {
+    "upper": 12,
+    "bass": 4
+   }
+  }
+ }
+}

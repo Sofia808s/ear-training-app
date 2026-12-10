@@ -29,7 +29,7 @@ async function load(id) {
   return {config, full, study, resolved: resolveExploration(config, study)};
 }
 
-export const B_WORKS = ['UA04', 'UA06'];
+export const B_WORKS = ['UA04', 'UA06', 'UA07', 'UA12'];
 
 for (const id of B_WORKS) {
   test(`${id}: template B config resolves; window evidence, voices and colours as specified; no XP`, async () => {
@@ -68,7 +68,7 @@ test('UA04 Елегія R13: the middle voice enters on beat 15 with one held F4
   assert.equal((lanes.svg.match(/is-focus/g) || []).length, 1);
 });
 
-for (const id of ['UA06']) {
+for (const id of ['UA06', 'UA07', 'UA12']) {
   test(`${id}: track 3 is silent in every window and left out; no meter, so no measure numbers`, async () => {
     const {config, full, resolved} = await load(id);
     assert.deepEqual(resolved.scope.excludedSourceLayers, ['3']);
@@ -92,6 +92,23 @@ test('UA06 Ой ходить сон: repeated C#5, then a longer C#5 and a rest 
   const last = melody.at(-1);
   assert.ok(last.endBeat - last.startBeat > 1.5, 'the last sound is longer');
   assert.ok(last.endBeat < 6.25 - 0.5, 'a rest follows before the answer');
+});
+
+test('UA07 Нова радість стала: two melodic attacks over each sonority of the lower parts', async () => {
+  const {full} = await load('UA07');
+  const melody = notes(full, '1', 0.125, 4.125).map(e => e.startBeat);
+  const lower = [...new Set([...notes(full, '2', 0.125, 4.125), ...notes(full, '4', 0.125, 4.125)].map(e => e.startBeat))].sort((a, b) => a - b);
+  assert.deepEqual(lower, [0.125, 1.125, 2.125, 3.125]);
+  assert.equal(melody.length, 7);
+  assert.ok(melody.length > lower.length, 'the melody attacks more often than the harmony changes');
+});
+
+test('UA12 Їхав козак за Дунай: G4–F#4 pair repeats at the start; the bass moves on its own', async () => {
+  const {full} = await load('UA12');
+  const melody = notes(full, '1', 0.5, 4.5).map(e => nameOf(e.midi));
+  assert.deepEqual(melody, ['G4', 'F#4', 'G4', 'F#4']);
+  const bass = notes(full, '4', 0.5, 16.5).map(e => nameOf(e.midi));
+  assert.deepEqual(bass.slice(0, 5), ['G2', 'G3', 'G2', 'A2', 'C3']);
 });
 
 function setup(study, config) {

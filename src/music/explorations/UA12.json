@@ -1,0 +1,341 @@
+{
+ "schema": "eartraining.music.exploration.v1",
+ "id": "UA12-exploration",
+ "workId": "UA12",
+ "edition": "MIDI",
+ "specEdition": "R6 baseline",
+ "editionNote": "MIDI source; piano rendering",
+ "template": "B",
+ "templateVersion": 1,
+ "locale": "uk",
+ "title": "Бас під знайомою мелодією",
+ "question": "Як нижній звук змінює відчуття тієї самої фрази?",
+ "sceneNote": "Метр у цьому MIDI-джерелі не позначено, тому номерів тактів немає.",
+ "entry": {
+  "label": "Спробувати почути",
+  "text": "Чотири короткі кроки музичного дослідження. Без оцінок і без поспіху."
+ },
+ "about": "Їхав козак за Дунай — Традиційна, пов’язана із Семеном Климовським. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+ "timelineKind": "full",
+ "graded": false,
+ "xp": false,
+ "meterPolicy": "unknown-no-measure-labels",
+ "scope": {
+  "excludedSourceLayers": [
+   "3"
+  ],
+  "reason": "Доріжка 3 не має нот у вибраних вікнах; поза дослідженням canonical повністю збережено."
+ },
+ "voices": {
+  "melody": {
+   "layer": "1",
+   "label": "Доріжка 1",
+   "display": "Верхня мелодія"
+  },
+  "inner": {
+   "layer": "2",
+   "label": "Доріжка 2",
+   "display": "Внутрішні звуки"
+  },
+  "bass": {
+   "layer": "4",
+   "label": "Доріжка 4",
+   "display": "Бас"
+  }
+ },
+ "voiceGroups": {
+  "melody": [
+   "melody"
+  ],
+  "inner": [
+   "inner"
+  ],
+  "bass": [
+   "bass"
+  ],
+  "support": [
+   "inner",
+   "bass"
+  ],
+  "all": [
+   "melody",
+   "inner",
+   "bass"
+  ]
+ },
+ "windows": {
+  "first": {
+   "startBeat": 0.5,
+   "endBeat": 8.5
+  },
+  "answer": {
+   "startBeat": 8.5,
+   "endBeat": 16.5
+  },
+  "main": {
+   "startBeat": 0.5,
+   "endBeat": 16.5
+  }
+ },
+ "visualization": {
+  "defaultMode": "melody-accompaniment",
+  "source": "actual-timeline",
+  "showMeasureLines": false,
+  "showPlayhead": true,
+  "fadeMutedVoices": true,
+  "voiceOrder": [
+   "melody",
+   "inner",
+   "bass"
+  ],
+  "voiceColors": {
+   "melody": "#8950DB",
+   "inner": "#B6802C",
+   "bass": "#297E80"
+  }
+ },
+ "steps": [
+  {
+   "id": "melody",
+   "title": "Почуй повтор",
+   "instruction": "Послухай верхню партію: короткі повернення до попередньої висоти.",
+   "window": "first",
+   "audibleGroups": [
+    "melody"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "На початку повторюється пара соль — фа-дієз."
+  },
+  {
+   "id": "support",
+   "title": "Простеж бас",
+   "instruction": "Послухай лише бас першої та наступної фрази.",
+   "window": "main",
+   "audibleGroups": [
+    "bass"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Бас рухається інакше, ніж верхня партія."
+  },
+  {
+   "id": "combine",
+   "title": "Поверни гармонію",
+   "instruction": "Під час мелодії додай бас і внутрішні співзвуччя.",
+   "window": "main",
+   "audibleGroups": [
+    "melody"
+   ],
+   "playbackMode": "loop",
+   "action": "enable-voice-group",
+   "actionLabel": "Поєднати",
+   "completion": "hear-combined-voices",
+   "discovery": "Нижні звуки формують різне гармонічне оточення мелодії.",
+   "actionGroup": "support",
+   "preservePosition": true,
+   "minimumCombinedListeningSeconds": 2
+  },
+  {
+   "id": "free",
+   "title": "Досліджуй самостійно",
+   "instruction": "Вільно порівнюй мелодію, бас і внутрішні звуки.",
+   "window": "main",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "loop",
+   "action": "free-exploration",
+   "actionLabel": "Досліджувати",
+   "completion": "user-choice",
+   "discovery": "",
+   "optional": true
+  }
+ ],
+ "controls": {
+  "minimumAudibleVoices": 1,
+  "mute": true,
+  "solo": true,
+  "resetVoices": true,
+  "speed": true,
+  "seek": true,
+  "loop": true
+ },
+ "exit": {
+  "label": "Повернутися до твору",
+  "restoreExcerpt": true,
+  "restorePreviousPosition": true,
+  "autoplay": false
+ },
+ "sourceEvidence": {
+  "canonicalPath": "content/UA12/timeline.json",
+  "edition": "MIDI source; piano rendering",
+  "durationBeat": 192.80729166666666,
+  "meter": [],
+  "sourceSHA256AtAuthoring": "d88bc00be5ef69faa2fb8cdad81ae8ec90ee20073925e051906a0c37d54c5bc5",
+  "releaseReady": false
+ },
+ "windowEvidence": {
+  "first": {
+   "noteIds": {
+    "melody": [
+     "n0",
+     "n4",
+     "n7",
+     "n11",
+     "n14",
+     "n18",
+     "n21",
+     "n25"
+    ],
+    "inner": [
+     "n1",
+     "n2",
+     "n5",
+     "n6",
+     "n8",
+     "n9",
+     "n12",
+     "n13",
+     "n15",
+     "n16",
+     "n19",
+     "n20",
+     "n22",
+     "n23",
+     "n26"
+    ],
+    "bass": [
+     "n3",
+     "n10",
+     "n17",
+     "n24",
+     "n27"
+    ]
+   },
+   "noteCounts": {
+    "melody": 8,
+    "inner": 15,
+    "bass": 5
+   }
+  },
+  "answer": {
+   "noteIds": {
+    "melody": [
+     "n28",
+     "n32",
+     "n34",
+     "n38",
+     "n40",
+     "n44",
+     "n48",
+     "n52"
+    ],
+    "inner": [
+     "n29",
+     "n30",
+     "n33",
+     "n35",
+     "n36",
+     "n39",
+     "n41",
+     "n42",
+     "n45",
+     "n46",
+     "n49",
+     "n50",
+     "n53",
+     "n54"
+    ],
+    "bass": [
+     "n31",
+     "n37",
+     "n43",
+     "n47",
+     "n51",
+     "n55"
+    ]
+   },
+   "noteCounts": {
+    "melody": 8,
+    "inner": 14,
+    "bass": 6
+   }
+  },
+  "main": {
+   "noteIds": {
+    "melody": [
+     "n0",
+     "n4",
+     "n7",
+     "n11",
+     "n14",
+     "n18",
+     "n21",
+     "n25",
+     "n28",
+     "n32",
+     "n34",
+     "n38",
+     "n40",
+     "n44",
+     "n48",
+     "n52"
+    ],
+    "inner": [
+     "n1",
+     "n2",
+     "n5",
+     "n6",
+     "n8",
+     "n9",
+     "n12",
+     "n13",
+     "n15",
+     "n16",
+     "n19",
+     "n20",
+     "n22",
+     "n23",
+     "n26",
+     "n29",
+     "n30",
+     "n33",
+     "n35",
+     "n36",
+     "n39",
+     "n41",
+     "n42",
+     "n45",
+     "n46",
+     "n49",
+     "n50",
+     "n53",
+     "n54"
+    ],
+    "bass": [
+     "n3",
+     "n10",
+     "n17",
+     "n24",
+     "n27",
+     "n31",
+     "n37",
+     "n43",
+     "n47",
+     "n51",
+     "n55"
+    ]
+   },
+   "noteCounts": {
+    "melody": 16,
+    "inner": 29,
+    "bass": 11
+   }
+  }
+ }
+}

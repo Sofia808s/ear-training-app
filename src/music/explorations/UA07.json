@@ -1,0 +1,323 @@
+{
+ "schema": "eartraining.music.exploration.v1",
+ "id": "UA07-exploration",
+ "workId": "UA07",
+ "edition": "MIDI",
+ "specEdition": "R6 baseline",
+ "editionNote": "MIDI source; piano rendering",
+ "template": "B",
+ "templateVersion": 1,
+ "locale": "uk",
+ "title": "Рух мелодії над співзвуччями",
+ "question": "Чи мусять усі голоси змінюватися одночасно?",
+ "sceneNote": "Метр у цьому MIDI-джерелі не позначено, тому номерів тактів немає.",
+ "entry": {
+  "label": "Спробувати почути",
+  "text": "Чотири короткі кроки музичного дослідження. Без оцінок і без поспіху."
+ },
+ "about": "Нова радість стала — Традиційна. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+ "timelineKind": "full",
+ "graded": false,
+ "xp": false,
+ "meterPolicy": "unknown-no-measure-labels",
+ "scope": {
+  "excludedSourceLayers": [
+   "3"
+  ],
+  "reason": "Доріжка 3 не має нот у вибраних вікнах; поза дослідженням canonical повністю збережено."
+ },
+ "voices": {
+  "melody": {
+   "layer": "1",
+   "label": "Доріжка 1",
+   "display": "Верхня мелодія"
+  },
+  "inner": {
+   "layer": "2",
+   "label": "Доріжка 2",
+   "display": "Внутрішні звуки"
+  },
+  "bass": {
+   "layer": "4",
+   "label": "Доріжка 4",
+   "display": "Бас"
+  }
+ },
+ "voiceGroups": {
+  "melody": [
+   "melody"
+  ],
+  "inner": [
+   "inner"
+  ],
+  "bass": [
+   "bass"
+  ],
+  "support": [
+   "inner",
+   "bass"
+  ],
+  "all": [
+   "melody",
+   "inner",
+   "bass"
+  ]
+ },
+ "windows": {
+  "first": {
+   "startBeat": 0.125,
+   "endBeat": 6.125
+  },
+  "answer": {
+   "startBeat": 6.125,
+   "endBeat": 12.125
+  },
+  "main": {
+   "startBeat": 0.125,
+   "endBeat": 12.125
+  }
+ },
+ "visualization": {
+  "defaultMode": "melody-accompaniment",
+  "source": "actual-timeline",
+  "showMeasureLines": false,
+  "showPlayhead": true,
+  "fadeMutedVoices": true,
+  "voiceOrder": [
+   "melody",
+   "inner",
+   "bass"
+  ],
+  "voiceColors": {
+   "melody": "#8950DB",
+   "inner": "#B6802C",
+   "bass": "#297E80"
+  }
+ },
+ "steps": [
+  {
+   "id": "melody",
+   "title": "Почуй короткі звуки",
+   "instruction": "Послухай, як мелодія рухається короткими звуками.",
+   "window": "first",
+   "audibleGroups": [
+    "melody"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "На початку кілька мелодичних атак відбуваються за час одного співзвуччя."
+  },
+  {
+   "id": "support",
+   "title": "Почуй гармонічний ритм",
+   "instruction": "Послухай нижні партії: їхні співзвуччя змінюються рідше.",
+   "window": "first",
+   "audibleGroups": [
+    "support"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Гармонічний ритм не тотожний ритму мелодії."
+  },
+  {
+   "id": "combine",
+   "title": "З’єднай два ритми",
+   "instruction": "Поверни супровід, не перериваючи мелодію.",
+   "window": "main",
+   "audibleGroups": [
+    "melody"
+   ],
+   "playbackMode": "loop",
+   "action": "enable-voice-group",
+   "actionLabel": "Поєднати",
+   "completion": "hear-combined-voices",
+   "discovery": "Один шар може рухатися швидше, ніж інший.",
+   "actionGroup": "support",
+   "preservePosition": true,
+   "minimumCombinedListeningSeconds": 2
+  },
+  {
+   "id": "free",
+   "title": "Досліджуй самостійно",
+   "instruction": "Досліди співвідношення атак мелодії й супроводу.",
+   "window": "main",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "loop",
+   "action": "free-exploration",
+   "actionLabel": "Досліджувати",
+   "completion": "user-choice",
+   "discovery": "",
+   "optional": true
+  }
+ ],
+ "controls": {
+  "minimumAudibleVoices": 1,
+  "mute": true,
+  "solo": true,
+  "resetVoices": true,
+  "speed": true,
+  "seek": true,
+  "loop": true
+ },
+ "exit": {
+  "label": "Повернутися до твору",
+  "restoreExcerpt": true,
+  "restorePreviousPosition": true,
+  "autoplay": false
+ },
+ "sourceEvidence": {
+  "canonicalPath": "content/UA07/timeline.json",
+  "edition": "MIDI source; piano rendering",
+  "durationBeat": 74.2265625,
+  "meter": [],
+  "sourceSHA256AtAuthoring": "70076deed494c02cf394ea8cdbddfa6ba192e018ca108dfd08b7ec292ae0e04b",
+  "releaseReady": false
+ },
+ "windowEvidence": {
+  "first": {
+   "noteIds": {
+    "melody": [
+     "n0",
+     "n4",
+     "n5",
+     "n9",
+     "n10",
+     "n14",
+     "n15",
+     "n19"
+    ],
+    "inner": [
+     "n1",
+     "n2",
+     "n6",
+     "n7",
+     "n11",
+     "n12",
+     "n16",
+     "n17",
+     "n20",
+     "n21"
+    ],
+    "bass": [
+     "n3",
+     "n8",
+     "n13",
+     "n18",
+     "n22"
+    ]
+   },
+   "noteCounts": {
+    "melody": 8,
+    "inner": 10,
+    "bass": 5
+   }
+  },
+  "answer": {
+   "noteIds": {
+    "melody": [
+     "n23",
+     "n27",
+     "n28",
+     "n32",
+     "n33",
+     "n34",
+     "n38",
+     "n39",
+     "n43"
+    ],
+    "inner": [
+     "n24",
+     "n25",
+     "n29",
+     "n30",
+     "n35",
+     "n36",
+     "n40",
+     "n41",
+     "n44",
+     "n45"
+    ],
+    "bass": [
+     "n26",
+     "n31",
+     "n37",
+     "n42",
+     "n46"
+    ]
+   },
+   "noteCounts": {
+    "melody": 9,
+    "inner": 10,
+    "bass": 5
+   }
+  },
+  "main": {
+   "noteIds": {
+    "melody": [
+     "n0",
+     "n4",
+     "n5",
+     "n9",
+     "n10",
+     "n14",
+     "n15",
+     "n19",
+     "n23",
+     "n27",
+     "n28",
+     "n32",
+     "n33",
+     "n34",
+     "n38",
+     "n39",
+     "n43"
+    ],
+    "inner": [
+     "n1",
+     "n2",
+     "n6",
+     "n7",
+     "n11",
+     "n12",
+     "n16",
+     "n17",
+     "n20",
+     "n21",
+     "n24",
+     "n25",
+     "n29",
+     "n30",
+     "n35",
+     "n36",
+     "n40",
+     "n41",
+     "n44",
+     "n45"
+    ],
+    "bass": [
+     "n3",
+     "n8",
+     "n13",
+     "n18",
+     "n22",
+     "n26",
+     "n31",
+     "n37",
+     "n42",
+     "n46"
+    ]
+   },
+   "noteCounts": {
+    "melody": 17,
+    "inner": 20,
+    "bass": 10
+   }
+  }
+ }
+}

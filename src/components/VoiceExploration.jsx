@@ -17,6 +17,8 @@ import {resolveExploration, createVoiceExploration, STEP_STATUS} from '../music/
 import {voiceLanes} from '../music/voice-lanes.js';
 import {SPEEDS} from '../music/transport.js';
 import {RhythmPicture, TapPad, MetronomeSwitch} from './PulseScene.jsx';
+import {FormMap, RelationNote} from './FormScene.jsx';
+import {sharedPitchRanges} from '../music/form.js';
 
 const clock = seconds => {
   const s = Math.max(0, Math.floor(seconds + 1e-6));
@@ -177,6 +179,7 @@ function Scene({setup, state, transport, onExit}) {
 
     <div className="ve-stage" key={step.id}>
       <p className="ve-instruction" aria-live="polite"><strong>{step.title}.</strong> {step.instruction}</p>
+      {config.template === 'D' && <FormMap resolved={resolved} step={step} state={state} transport={transport} exploration={exploration}/>}
       {pulseTemplate
         ? <RhythmPicture timeline={timeline} step={step} resolved={resolved} state={state} transport={transport} exploration={exploration}/>
         : <Lanes timeline={timeline} step={step} resolved={resolved} state={state} transport={transport} exploration={exploration}/>}
@@ -190,6 +193,7 @@ function Scene({setup, state, transport, onExit}) {
 
       {state.phase === 'discovery' && <div className="ve-discovery" role="status">
         <h3>{t('explore.exploration.discoveryTitle')}</h3>
+        {step.relation && <RelationNote step={step} resolved={resolved}/>}
         {step.action === 'pulse-tap' && <p className="ve-pulse-state">{t(state.taps.length ? 'explore.pulse.tappedDone' : 'explore.pulse.heard')}</p>}
         <p>{step.discovery}</p>
       </div>}
@@ -287,7 +291,7 @@ function StepProgress({steps, state, onPick}) {
  * The rows of the picture. A usual step: one row, all voices, the step window. An A/B step:
  * one row per fragment with the compared voices only, on one time scale.
  */
-function laneRows(step, resolved, timeline, context) {
+function laneRows(step, resolved, timeline, context, freeWindow = null) {
   // «такти 3–4» only where the source has a reliable meter (never invented).
   const measuresOf = range => {
     if (!resolved.showMeasures) return '';
@@ -303,7 +307,8 @@ function laneRows(step, resolved, timeline, context) {
     return [{id: `context-${step.id}`, range, voices: resolved.voices, entries: [], spans: [], label: step.context.label, measures}];
   }
   if (step.action !== 'compare') {
-    return [{id: step.window, range: step.windowRange, voices: resolved.voices, entries: step.entries, spans: step.spans || [], label: ''}];
+    const range = freeWindow ? resolved.windows[freeWindow] : step.windowRange;
+    return [{id: freeWindow || step.window, range, voices: resolved.voices, entries: step.entries, spans: step.spans || [], label: ''}];
   }
   const voices = resolved.voices.filter(v => step.audibleKeys.includes(v.key));
   return step.fragments.map(f => ({id: f.id, range: f.range, voices, entries: [], spans: [], label: f.label, measures: measuresOf(f.range), card: cardOf(f.id)}));
@@ -319,7 +324,11 @@ function Lanes({timeline, step, resolved, state, transport, exploration}) {
   // Stable across renders: a fresh {} would rebuild the picture (and its rAF loop) every time.
   const weights = useMemo(() => resolved.config.visualization?.laneWeights || {}, [resolved]);
   const roleMode = roles(resolved.config);
-  const rows = useMemo(() => laneRows(step, resolved, timeline, state.context), [step, resolved, timeline, state.context]);
+  const rows = useMemo(() => laneRows(step, resolved, timeline, state.context, state.freeWindow), [step, resolved, timeline, state.context, state.freeWindow]);
+  // A/B rows: one pitch scale per voice across both fragments (equal pitches at equal height).
+  const pitchRanges = useMemo(() => (rows.length > 1
+    ? sharedPitchRanges(timeline, [...new Set(rows.flatMap(r => r.voices.map(v => v.layerId)))], rows.map(r => r.range))
+    : null), [rows, timeline]);
   const longest = Math.max(...rows.map(r => r.range.endBeat - r.range.startBeat));
 
   const pictures = useMemo(() => width ? rows.map(row => voiceLanes(timeline, {
@@ -338,8 +347,9 @@ function Lanes({timeline, step, resolved, state, transport, exploration}) {
     chordBeats: row.id === step.window ? step.chordBeats || [] : [],
     chordLayers: step.chordLayers || [],
     focusIds: resolved.focusIds,
-    showMeasures: resolved.showMeasures
-  })) : [], [timeline, rows, width, laneHeight, longest, weights, roleMode, step]);
+    showMeasures: resolved.showMeasures,
+    pitchRanges
+  })) : [], [timeline, rows, width, laneHeight, longest, weights, roleMode, step, pitchRanges, resolved]);
 
   // One rAF loop: the exploration counts heard time, the picture follows the audio clock.
   useEffect(() => {

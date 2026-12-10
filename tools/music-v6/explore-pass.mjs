@@ -82,6 +82,8 @@ const REPORT = `${HELPERS}
     tapPad: document.querySelector('.tap-pad-text')?.textContent || null,
     tapCount: document.querySelector('.tap-pad-count')?.textContent || null,
     pulseDots: document.querySelectorAll('.rp').length, taps: document.querySelectorAll('.r-tap').length,
+    relation: document.querySelector('.ve-relation')?.textContent || null,
+    formBlocks: [...document.querySelectorAll('.form-block')].map(b => b.textContent + (b.classList.contains('is-current') ? '*' : '')).join(' | '),
     pulseState: document.querySelector('.ve-pulse-state')?.textContent || null,
     voiceStates: [...document.querySelectorAll('.ve-voice .ve-voice-state')].map(s => s.textContent).join(','),
     badge: Boolean(document.querySelector('.build-badge')),
@@ -108,6 +110,8 @@ const KINDS = {
   UA07: ['once', 'once', 'combine', 'free'], UA12: ['once', 'once', 'combine', 'free'],
   W08: ['once', 'pulse', 'pulse', 'free'], UA05: ['once', 'pulse', 'pulse', 'free'],
   UA09: ['once', 'pulse', 'pulse', 'free'], W07: ['once', 'pulse', 'pulse', 'free'],
+  W01: ['once', 'compare', 'compare', 'free'], UA08: ['once', 'compare', 'compare', 'free'], UA11: ['once', 'compare', 'compare', 'free'],
+  W02: ['once', 'compare', 'compare', 'free'], W05: ['once', 'compare', 'compare', 'free'], W10: ['once', 'compare', 'compare', 'free'],
   W04: ['once', 'once', 'compare', 'free'], W09: ['once', 'once', 'combine', 'free-once'], W11: ['once', 'once', 'combine', 'free-once']
 };
 const waitEnded = `${HELPERS} for (let i = 0; i < 80 && tr.getState().status !== 'ended'; i++) await sleep(500); await sleep(700); return tr.getState().status;`;
@@ -186,6 +190,12 @@ try {
         await evaluate(`${HELPERS} document.querySelector('.ve-context').click(); await sleep(3000); return true;`);
         await shot(`0${n}a3-step${n}-context`);
         await evaluate(`${HELPERS} main().click(); await sleep(400); return true;`);
+      }
+      if (await evaluate(`return Boolean(document.querySelector('button.form-block'));`)) {
+        // Template D: picking a block of the local form must not start sound.
+        await evaluate(`${HELPERS} const blocks = document.querySelectorAll('button.form-block'); blocks[blocks.length - 1].click(); await sleep(700); return true;`);
+        results.push({name: `step${n}-block-picked`, status: await evaluate(`${HELPERS} return tr.getState().status;`), loop: await evaluate(`${HELPERS} const l = tr.getState().loopRange; return [l.startBeat, l.endBeat];`)});
+        await shot(`0${n}a4-step${n}-block-picked`);
       }
       await evaluate(`${HELPERS} main().click(); await sleep(2200); const solos = [...document.querySelectorAll('.ve-voice-solo')]; solos[solos.length - 1].click(); await sleep(1600); return true;`);
       await shot(`0${n}b-step${n}-free-solo-bass`);

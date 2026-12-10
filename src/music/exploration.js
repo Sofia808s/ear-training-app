@@ -43,6 +43,9 @@
  *    has no reliable meter, so no measure lines or numbers are drawn.
  *  - harmonyCards [{window, pitchClasses, noteIds}]: the pitch classes of the notes that start
  *    in a window (W04). A set of pitch classes, not a claim of simultaneous sounding.
+ *  - template "D" (motifs, phrases, local form): form.blocks, evidenceChecks, freeWindows and
+ *    the relation of every A/B pair are checked by src/music/form.js. A/B rows share one beat
+ *    and one pitch scale. In the free step a window is picked by chooseWindow(), without sound.
  *  - template "C" (pulse): config.rhythm is checked by src/music/pulse.js; action "pulse-tap"
  *    (pulseMode guided | independent) completes as "pulse-listened" after 85 % of the window was
  *    really heard. Taps are optional, recorded on the audio clock, never scored, never XP; a
@@ -51,6 +54,7 @@
  */
 
 import {resolveRhythm} from './pulse.js';
+import {resolveForm} from './form.js';
 
 export const EXPLORATION_SCHEMA = 'eartraining.music.exploration.v1';
 
@@ -225,7 +229,7 @@ export function resolveExploration(config, timeline) {
   const problems = [];
   const fail = message => problems.push(message);
   if (config?.schema !== EXPLORATION_SCHEMA) fail(`schema: очікується ${EXPLORATION_SCHEMA}`);
-  if (!['A', 'B', 'C'].includes(config?.template)) fail('template: очікується A, B або C');
+  if (!['A', 'B', 'C', 'D'].includes(config?.template)) fail('template: очікується A, B, C або D');
   if (config?.graded !== false || config?.xp !== false) fail('дослідження не оцінюється й не дає XP');
   if (!timeline?.events?.length) fail('немає партитури');
   if (problems.length) throw Error(problems.join('; '));
@@ -385,10 +389,13 @@ export function resolveExploration(config, timeline) {
   const evidence = resolveEvidence(config, timeline, windows, layerOf, fail);
   const rhythm = resolveRhythm(config, timeline, windows, fail);
   if (config.template === 'C' && !rhythm) fail('шаблон C без rhythm');
+  const form = resolveForm(config, timeline, windows, steps, layerOf, evidence.focus, comparisons, fail);
+  for (const step of steps) if (form.relations[step.id]) step.relation = form.relations[step.id];
 
   if (problems.length) throw Error(problems.join('; '));
   return Object.freeze({
     config, timeline, voices, groups, windows, steps, layerOf, ...evidence, rhythm,
+    form: form.form, evidenceChecks: form.evidenceChecks, freeChoices: form.freeChoices,
     // `comparison` keeps its 02.A.2 shape (one voice); `comparisons` carries every claim.
     comparison: comparisons[0] ? {windows: comparisons[0].windows, voice: comparisons[0].voice, layerId: comparisons[0].layerId, notes: comparisons[0].notes} : null,
     comparisons});
@@ -429,7 +436,7 @@ export function createVoiceExploration({transport, resolved, store = null}) {
   let run = freshRun();
   function freshRun() {
     return {heard: 0, combined: 0, combinedOn: false, discovered: false, lastPosition: null, soloKey: null, notice: '', started: false, fragment: null, fragmentHeard: {}, context: false,
-      taps: [], lastTapMs: -Infinity, metronome: false};
+      taps: [], lastTapMs: -Infinity, metronome: false, freeWindow: null};
   }
 
   const current = () => steps[stepIndex];
@@ -474,6 +481,8 @@ export function createVoiceExploration({transport, resolved, store = null}) {
       metronome: run.metronome,
       countIn: rhythm ? transport.countIn?.() ?? null : null,
       tapped: {...tapped},
+      // Template D free step: the picked window (null: the step's own window).
+      freeWindow: run.freeWindow,
       // Independent pulse: the grid is shown only after the step was really heard.
       pulseShown: Boolean(rhythm) && !(isPulse(step) && step.pulseMode === 'independent' && statuses[step.id] !== STEP_STATUS.completed),
       fragments: step.fragments.map(f => ({id: f.id, label: f.label, heard: fragmentDone(f), share: Math.min(1, (run.fragmentHeard[f.id] || 0) / (f.soundingSeconds || 1))})),
@@ -559,6 +568,26 @@ export function createVoiceExploration({transport, resolved, store = null}) {
     // A new pass of a repeated window starts a fresh row of taps.
     if (run.taps.length && beat < run.taps.at(-1) - rhythm.pulseBeat) run.taps = [];
     run.taps.push(Math.round(beat * 1000) / 1000);
+    notify();
+    return true;
+  }
+
+  /**
+   * Free step of template D: listen to one block or window. Never starts sound: playback stops
+   * and the position goes to the start of the picked window.
+   */
+  async function chooseWindow(id) {
+    const step = current();
+    const choice = resolved.freeChoices?.find(c => c.id === id);
+    if (!isFree(step) || !choice) return false;
+    const myGeneration = ++generation;
+    transport.pause();
+    const range = resolved.windows[id];
+    run.freeWindow = id === step.window ? null : id;
+    run.lastPosition = null;
+    await transport.setLoop({start: range.start, end: range.end, repeat: true});
+    if (myGeneration !== generation) return false;
+    await transport.seek(range.start);
     notify();
     return true;
   }
@@ -806,7 +835,8 @@ export function createVoiceExploration({transport, resolved, store = null}) {
     const step = current();
     if (!isFree(step)) return false;
     if (run.context) await leaveContext();
-    return transport.setLoop({start: step.windowRange.start, end: step.windowRange.end, repeat: Boolean(repeat)});
+    const range = run.freeWindow ? resolved.windows[run.freeWindow] : step.windowRange;
+    return transport.setLoop({start: range.start, end: range.end, repeat: Boolean(repeat)});
   }
 
   function subscribe(listener) {
@@ -829,6 +859,7 @@ export function createVoiceExploration({transport, resolved, store = null}) {
     listen,
     tap,
     setMetronome,
+    chooseWindow,
     playFragment,
     playContext,
     leaveContext,

@@ -48,7 +48,7 @@ export function measureLines(timeline, startBeat, endBeat) {
  * Notes overlapping [startBeat, endBeat) are drawn, clipped to the window.
  */
 export function voiceLanes(timeline, {startBeat, endBeat, voices, width, laneHeight = 60, heights = null, title = '', entries = [], entryLabel = '',
-  spans = [], spanLabel = null, chordBeats = [], chordLayers = [], focusIds = [], showMeasures = true}) {
+  spans = [], spanLabel = null, chordBeats = [], chordLayers = [], focusIds = [], showMeasures = true, pitchRanges = null}) {
   const span = endBeat - startBeat;
   const innerWidth = Math.max(120, width);
   const pxPerBeat = innerWidth / span;
@@ -66,8 +66,10 @@ export function voiceLanes(timeline, {startBeat, endBeat, voices, width, laneHei
     const laneHeight = laneHeights[index];
     const notes = inWindow.filter(e => e.layer === voice.layerId);
     const pitches = notes.map(e => e.midi);
-    const low = pitches.length ? Math.min(...pitches) : 60;
-    const high = pitches.length ? Math.max(...pitches) : 60;
+    // A/B rows may share one pitch scale per voice (pitchRanges), so equal pitches sit level.
+    const shared = pitchRanges?.[voice.layerId];
+    const low = shared ? shared[0] : pitches.length ? Math.min(...pitches) : 60;
+    const high = shared ? shared[1] : pitches.length ? Math.max(...pitches) : 60;
     const range = Math.max(4, high - low);
     const usable = laneHeight - 2 * LANE_PAD - BAR_HEIGHT - (labelled.has(voice.layerId) ? SPAN_TEXT : 0);
     const yOf = pitch => round(top + LANE_PAD + (high - pitch + (range - (high - low)) / 2) / range * usable);

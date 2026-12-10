@@ -47,17 +47,29 @@ test('V6 import: 35/35 full timelines with MIDI, 24/24 excerpts, 24/24 approved 
   for (const card of catalog) {
     assert.ok(existsSync(file(card.listeningTimeline)), card.id);
     const cover = covers.find(c => c.id === card.id);
-    assert.ok(['approved', 'awaitingArtAcceptance'].includes(cover.artStatus));
     assert.equal(sha256(readFileSync(file(`design/${cover.path}`))), cover.sha256, card.id);
   }
-  // The manifest still says 6 approved / 18 awaiting; ART_CONTRACT.md and the owner's
-  // Package 01 order say all 24 were approved on 09.12.2026. The registry records both.
-  assert.deepEqual([covers.filter(c => c.artStatus === 'approved').length, covers.filter(c => c.artStatus === 'awaitingArtAcceptance').length], [6, 18]);
+  // Owner decision 10.12.2026: all 24 covers approved; manifest statuses fixed, images unchanged.
+  assert.ok(covers.every(c => c.artStatus === 'approved'));
   assert.match(readFileSync(file('design/ART_CONTRACT.md'), 'utf8'), /усі 24 затверджено/);
   assert.ok(REGISTRY.works.filter(w => w.cover).every(w => w.cover.ownerApproved === true));
   assert.equal(REGISTRY.works.length, 35);
   assert.equal(REGISTRY.works.filter(w => w.kind === 'library').length, 24);
   assert.equal(REGISTRY.works.filter(w => w.kind === 'training').length, 11);
+});
+
+test('V6 import: local amendments change no music and match SHA256SUMS', () => {
+  const amendments = json('LOCAL_AMENDMENTS.json');
+  assert.equal(amendments.musicDataChanged, false);
+  assert.equal(amendments.changes.length, 19);
+  for (const change of amendments.changes) {
+    assert.equal(sha256(readFileSync(file(change.path))), change.after, change.path);
+  }
+  for (const id of readdirSync(file('excerpts'))) {
+    const excerpt = json(`excerpts/${id}/timeline.json`);
+    if (!excerpt.sourceTimelineSHA256) continue;
+    assert.equal(excerpt.sourceTimelineSHA256, sha256(readFileSync(file(`content/${id}/timeline.json`))), id);
+  }
 });
 
 test('V6 import: ids are unique, windows are valid, every timeline prepares', () => {

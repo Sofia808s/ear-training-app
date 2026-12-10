@@ -1,0 +1,124 @@
+{
+ "schema": "eartraining.music.amendments.v1",
+ "date": "2026-12-10",
+ "decidedBy": "owner (Package 01 acceptance, 10.12.2026)",
+ "sourcePackageSha256": "b3f29d2f5c7541e83476fd3e294294b1fbb61c956b01731422315e42d892028e",
+ "musicDataChanged": false,
+ "verification": "Every excerpt note id/pitch/startBeat/layer matches the current full score, durations ≤ full, no note of the window missing, tempo prefix equal (W11: duplicate identical entry at beat 0 only). Details: verification/v6_1-amend/excerpt-coordinate-check.json",
+ "changes": [
+  {
+   "path": "excerpts/UA06/timeline.json",
+   "before": "2842195b7d990bc1520fe2efcaf1b6240ccf0fe4367671c6302ceb9e8e38412a",
+   "after": "0ce04b38d9389ba3884e72e7bb3837d5ea50bf7e9460cdd72435064698c3edd4",
+   "change": "sourceTimelineSHA256 12a83e8faad1c155991a68a5fac677fa3e72054c58ce24cfeed19a5f41f7e124 → 80bc32469b364a975dd3d1e064b5dbfe1f782917c8720811bced474d80600404"
+  },
+  {
+   "path": "excerpts/UA07/timeline.json",
+   "before": "b625527cd5d4c3f68089b2d89f110e8cc685ffcf99c1bf3acbcb00e339cacb6e",
+   "after": "f82662473583b3a0caa93a09e9c2274cc822584e0f6d0966263a300685f9c2d4",
+   "change": "sourceTimelineSHA256 f04d29b173aae1cab3a8897d2850ae5d4c1182e5231aa755911076a894b7bc79 → 70076deed494c02cf394ea8cdbddfa6ba192e018ca108dfd08b7ec292ae0e04b"
+  },
+  {
+   "path": "excerpts/UA08/timeline.json",
+   "before": "78fc67ab18f53299ffd6ece37ac019df1e20f8c6715ee72152a377dc5e399550",
+   "after": "d6e68dd7cda93584a4313b45fbc77c4785ee7df21293f03e318b2f28d57b1f0f",
+   "change": "sourceTimelineSHA256 aaa0e3dec3e629ddfb7bb59d5532f1f6ee5b0d3a5fb6aa988d883b0599958580 → 6c69b79f13141d0ee7f9e7e331d29ce7c4efb6f15493943b5ba98aeb8a04fc3c"
+  },
+  {
+   "path": "excerpts/UA09/timeline.json",
+   "before": "0922baf0d7a900c2d4476b002513a57326d6ef2324a5e4689ae8948e290b4cf9",
+   "after": "57339b10f5cab4ea16f38f722b810744da67b5c75cf7148969a6aad1b9931470",
+   "change": "sourceTimelineSHA256 b4fe1969b951b902bc632da45e5e601d9e2c6e1145de104119fec57219a2d534 → 812910399a6c905b64ec898b64a97c4d328b8b5f6876bf5c93bf9b45330e6355"
+  },
+  {
+   "path": "excerpts/UA11/timeline.json",
+   "before": "8d3349c4e46451ef7e6f15217b1aa2428101f905f50430cd5f27fbba5d069159",
+   "after": "ab34d454e100c76061b8a528058621cc51614d0c070a8a5afbe6ff1568e56406",
+   "change": "sourceTimelineSHA256 d324b303885324f39ee804ee2066b98088a947b4a08177847b31cd5c64034bbe → 9064e5369a5df887339e8741030077f9444bacf2a7d552d6a4eb5c4f434fe442"
+  },
+  {
+   "path": "excerpts/UA12/timeline.json",
+   "before": "4151f5a828ac0cbae1f14a1db9a9f782d704aff4247ff0d25344ddcd194779fe",
+   "after": "b6fbb1bb4301b4020604ddf186d86117c1f9a13445de593e7b29bb3444ea680a",
+   "change": "sourceTimelineSHA256 5c4eb7e5c0144619003597d8fb0cc81d53c341e95c9f409af3ffab1a0a684473 → d88bc00be5ef69faa2fb8cdad81ae8ec90ee20073925e051906a0c37d54c5bc5"
+  },
+  {
+   "path": "excerpts/W01/timeline.json",
+   "before": "4c5797add2c2a57ff0f02a4c2d02d2ec4454184314bd0a011d9cbc80dc755a3f",
+   "after": "f6785d79d461ba641785c703a005eba3eb0fe566c019be7697252b798772dc44",
+   "change": "sourceTimelineSHA256 2faf6c0e767b15ddb0385ef5bbd823a0f7e28e149daf65a114434fae0c809f42 → b4252db5adc9a5d21f7b203460572b72ec11a72c587661e3e9bca2f4a5f9076d"
+  },
+  {
+   "path": "excerpts/W02/timeline.json",
+   "before": "dc1e19c921928075f0bc53b9b7bc5507bb13dcbae91631f1882a98cce472dd36",
+   "after": "14b0e9f66a6f441538138030999dd6cfb790d9f4001e09c0b81f0c2dea48ec75",
+   "change": "sourceTimelineSHA256 44a91d31356f57d205e23c07980a414f0433dd6f4b34f302da156c1fe1bdeb50 → 6033fb7a249c8f2ff379fa3c9cc93c33482093201ae764425e2ba6bae563672d"
+  },
+  {
+   "path": "excerpts/W03/timeline.json",
+   "before": "5bf4604487f88d7ca1e9fecd46838b0b21443db828795d91da3568e2a67f8d3f",
+   "after": "9d23adaf7b7f5bb260057064557a6d19fd0e8e3197ebcc8fb287a14dd4047ead",
+   "change": "sourceTimelineSHA256 88fc790a771db6f20efa3fd92f9d27c8057235eb0e21d5f1978b74d491aa46db → 87257034e6e476295b4968bb1c8358b0910c2bad36bed192eba9522a46ce5a34"
+  },
+  {
+   "path": "excerpts/W04/timeline.json",
+   "before": "b907d5a8a7bd7774472966648810e892657284bd8266d3f839d011f779ed3735",
+   "after": "ec88e550856950de5e4b84a34686aebe33f4dfeb611b22df1dd6d2f98ac77ab3",
+   "change": "sourceTimelineSHA256 56aa92d79268231bf25f7d9eed07103c081911c5c3613702fb8f136642d0d519 → 7c66ac8ca9c1baacf546fbd0f0b10c38c6b69afb3463f3794bc9d6ec850e9db0"
+  },
+  {
+   "path": "excerpts/W05/timeline.json",
+   "before": "9a6261585a024d812f46245fdee971102f2b59c368af4f5c2ebebe1d42e9e348",
+   "after": "76bd90a3c4e5afbd178f2693d0a17b57cec89eb237027875137092003c844629",
+   "change": "sourceTimelineSHA256 f73a1e2eabad093c91bd0d95724edaf9a1e2c0407c54814ba6a93ba911f697c0 → 26194ede0fb1df6f0c82b3755c9ec8f8a04f59a5829547d5fd854d31f3b86955"
+  },
+  {
+   "path": "excerpts/W06/timeline.json",
+   "before": "88c1d4fd93d42638f9d18f3b29139cd24706d5e7edcf87e094a4aacbdd3b4edd",
+   "after": "c5ce2c097a40c17852d0af062fd6491b1f37142ca1603fe073494298fc58207b",
+   "change": "sourceTimelineSHA256 a35d8968db2002c29c659fbc102ad33fa1a49e7312d500f04b9442c55f47a600 → 9620f5ec3961dd82fd2527ab8ec462902b23e515cdccfd2b1d3deb8e6db1be20"
+  },
+  {
+   "path": "excerpts/W07/timeline.json",
+   "before": "6ef36c69f154e587f300166636cd6ffeb7a8b24c8a84cded913dc4675326adb8",
+   "after": "2bbc75206131b69e6af5d4c9dbe668b7f29f990ade5fe9f6a39f86d6461bd715",
+   "change": "sourceTimelineSHA256 a509513a1ef7b61ed8886540311c642b009d30b565d471508064a22ac590e2a2 → 809023eee602b1f8eee0f6661321209d7d0825cedee3efd5248f1d4f58fd7a59"
+  },
+  {
+   "path": "excerpts/W08/timeline.json",
+   "before": "e9fc976835741a7ec3343fd8d41ee2dc4e97b29befe3dbc50ee7aee1a86950f9",
+   "after": "b443fe3bffd52ceb5a37f68fc3b8298fd194a1b4ee582244ce5b73fab80a0a75",
+   "change": "sourceTimelineSHA256 d51d3ce82be6e79624d3f219c0d1ba427bfbbb84c4a37a93048ba542f326d0c0 → 73389a1d867723c4a3e6b82d1e1acc2fbb931e1665edc322229d819fbaeba214"
+  },
+  {
+   "path": "excerpts/W09/timeline.json",
+   "before": "a4afb937f84247e05833b8abd4fe8bdbee3ad3580630f2331da9c0073023014e",
+   "after": "4eb9567998cd2ed96d44885bc1392f3c3cac91b181f334a516c16f5be5898132",
+   "change": "sourceTimelineSHA256 66512a7229fc271c3aecbaf473a331c25e29895a89d61282c7b3eb648e4fbe0a → b788c3555cbc28ca107023005cd1e21eb287944e0ec4516b0715266c3134a982"
+  },
+  {
+   "path": "excerpts/W10/timeline.json",
+   "before": "bcb0c688d2c401a5e93811d6bf199c8a290cf76a2e8ba910a394df768283c556",
+   "after": "00b72ea7a89c8225eb4089237e1a6d20a80bc7d0f39850f16f237376926ed266",
+   "change": "sourceTimelineSHA256 096d6afb43ee538772f6d40ba735387ae634dfe922b1be248776c7894a82f2ed → a138547c21bca58aa50a3fb2d1785331ca347d8bed55ab695d75a05af383832e"
+  },
+  {
+   "path": "excerpts/W11/timeline.json",
+   "before": "ac587ea518f6eaf107ea865d909e81ecffc92092bd5dee30281494e3ab0a9319",
+   "after": "ca8c91b018819cef53f1e8ee05f6044ce244657e70e9e19a230004792f323835",
+   "change": "sourceTimelineSHA256 bd7342be39a6c53b1ef7989909387fac4d3537c0c11879a03dc5bd379d0c2d29 → 64e4c39035598d9c44993ea7a40a1becf3de7787bd2849a2b30376d0bb5e99ee"
+  },
+  {
+   "path": "excerpts/W12/timeline.json",
+   "before": "d2603daa2790fb3b8223292efd707f88bc4999b005e8dd7a151038717c2f12c6",
+   "after": "df282f020b1f6d228fa926a26defbbf7a849ea6f696e6f8536dfc1ebc37403b8",
+   "change": "sourceTimelineSHA256 8bcd00f3f200d306f1fc5f61c6b8f8c0f699f4ed6a4740ed4b17a3c3c266b887 → 84d05edc0e6ac9c9f5fe43191b6eae6bbf67c47ad54b7b270a82659d47b68dbe"
+  },
+  {
+   "path": "design/art-manifest.json",
+   "before": "2e26cbae43198ca57bd6624bd5e52ccc04455fc166c793404065cead09d95063",
+   "after": "fffad3ad74f695c421c505fae69b9d4a6e165629142d372e419fcc971a9c14af",
+   "change": "artStatus awaitingArtAcceptance → approved for 18 covers (owner decision 10.12.2026); images unchanged"
+  }
+ ]
+}

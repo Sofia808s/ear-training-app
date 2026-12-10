@@ -236,8 +236,7 @@ function build() {
       scoreVerified: Boolean(full.scoreVerified),
       technicalReady: Boolean(full.technicalReady ?? card?.technicalReady),
       sourceUrl: full.sourceUrl || card?.sourceUrl || '',
-      // art-manifest.json keeps 18 covers as awaitingArtAcceptance, while ART_CONTRACT.md and the
-      // owner's Package 01 order record all 24 as approved on 09.12.2026: both are kept.
+      // All 24 covers approved by the owner (09.12.2026; manifest statuses fixed 10.12.2026).
       cover: cover && {path: `design/${cover.path}`, width: cover.width, height: cover.height, sha256: cover.sha256, artStatus: cover.artStatus, ownerApproved: true, sceneQuality: cover.sceneQuality},
       full: {
         path: fullFile, midi: `content/${id}/performance.mid`, sha256: sha256(fullBytes), notes: p.events.length,

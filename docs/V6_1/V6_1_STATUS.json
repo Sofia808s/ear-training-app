@@ -22,7 +22,8 @@
   },
   "ua10": "R8 only: 50 melody + 57 new lower-voice events, no Yashchenko lower parts",
   "olderArchive": "V6_MUSIC_A_digital (1).zip = earlier MUSIC-A draft (W01–W12 subset, events.json); inspected, not imported",
-  "coverStatusConflict": "art-manifest.json: 6 approved / 18 awaitingArtAcceptance; ART_CONTRACT.md and the owner's order: all 24 approved 09.12.2026"
+  "coverStatusConflict": "resolved 10.12.2026: all 24 approved in art-manifest.json (images unchanged)",
+  "localAmendments": "music/v6/package/LOCAL_AMENDMENTS.json: 18 excerpt sourceTimelineSHA256 refreshed after coordinate check + art-manifest statuses; no music data changed"
  },
  "rights": {
   "r5Merged": true,
@@ -153,11 +154,11 @@
   "stableIdsChanged": false
  },
  "tests": {
-  "total": 506,
-  "pass": 506,
+  "total": 507,
+  "pass": 507,
   "fail": 0,
   "v5Baseline": 475,
-  "v61New": 31
+  "v61New": 32
  },
  "build": {
   "public": "ok",
@@ -268,5 +269,18 @@
   "art acceptance of the work page",
   "pedagogical acceptance of any V6 binding",
   "public release"
+ ],
+ "ownerAcceptance": {
+  "date": "2026-12-10",
+  "technical": "accepted",
+  "baseCommit": "7fc2f03",
+  "decisions": "docs/V6_1/V6_1_OPEN_CHECKS.md"
+ },
+ "openChecks": [
+  "OC-01 story interruption on real device",
+  "OC-02 tempo change quality",
+  "OC-03 rights of V5 public library",
+  "OC-04 mix balance",
+  "OC-05 work page art acceptance"
  ]
 }

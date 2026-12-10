@@ -1935,7 +1935,7 @@
    "excerpt": {
     "path": "excerpts/UA06/timeline.json",
     "midi": "excerpts/UA06/performance.mid",
-    "sha256": "2842195b7d990bc1520fe2efcaf1b6240ccf0fe4367671c6302ceb9e8e38412a",
+    "sha256": "0ce04b38d9389ba3884e72e7bb3837d5ea50bf7e9460cdd72435064698c3edd4",
     "notes": 264,
     "durationBeat": 99.1015625,
     "durationSeconds": 59.461,
@@ -2010,7 +2010,7 @@
     "width": 512,
     "height": 512,
     "sha256": "838d73a1db1504406dc998e539a26aedd0a085d5f2f5e994a7d912c3c9f39fa0",
-    "artStatus": "awaitingArtAcceptance",
+    "artStatus": "approved",
     "ownerApproved": true,
     "sceneQuality": "native_512"
    },
@@ -2056,7 +2056,7 @@
    "excerpt": {
     "path": "excerpts/UA07/timeline.json",
     "midi": "excerpts/UA07/performance.mid",
-    "sha256": "b625527cd5d4c3f68089b2d89f110e8cc685ffcf99c1bf3acbcb00e339cacb6e",
+    "sha256": "f82662473583b3a0caa93a09e9c2274cc822584e0f6d0966263a300685f9c2d4",
     "notes": 350,
     "durationBeat": 74.2265625,
     "durationSeconds": 68.517,
@@ -2130,7 +2130,7 @@
     "width": 512,
     "height": 512,
     "sha256": "4810d0986ccbb280c41f9eb26dbc4b4a483c772da8f5a8c6d887ff3442e2fb42",
-    "artStatus": "awaitingArtAcceptance",
+    "artStatus": "approved",
     "ownerApproved": true,
     "sceneQuality": "native_512"
    },
@@ -2178,7 +2178,7 @@
    "excerpt": {
     "path": "excerpts/UA08/timeline.json",
     "midi": "excerpts/UA08/performance.mid",
-    "sha256": "78fc67ab18f53299ffd6ece37ac019df1e20f8c6715ee72152a377dc5e399550",
+    "sha256": "d6e68dd7cda93584a4313b45fbc77c4785ee7df21293f03e318b2f28d57b1f0f",
     "notes": 60,
     "durationBeat": 24,
     "durationSeconds": 15,
@@ -2251,7 +2251,7 @@
     "width": 512,
     "height": 512,
     "sha256": "e3b18bf36aa7784d3b19aa84059fc5ed7333246d981782235c924c2a2ff17e3e",
-    "artStatus": "awaitingArtAcceptance",
+    "artStatus": "approved",
     "ownerApproved": true,
     "sceneQuality": "native_512"
    },
@@ -2299,7 +2299,7 @@
    "excerpt": {
     "path": "excerpts/UA09/timeline.json",
     "midi": "excerpts/UA09/performance.mid",
-    "sha256": "0922baf0d7a900c2d4476b002513a57326d6ef2324a5e4689ae8948e290b4cf9",
+    "sha256": "57339b10f5cab4ea16f38f722b810744da67b5c75cf7148969a6aad1b9931470",
     "notes": 77,
     "durationBeat": 32,
     "durationSeconds": 24,
@@ -2374,7 +2374,7 @@
     "width": 512,
     "height": 512,
     "sha256": "d24949a402c0a30b927c4848adafe84b994893aaec661c1d3fbafc6ade02ecea",
-    "artStatus": "awaitingArtAcceptance",
+    "artStatus": "approved",
     "ownerApproved": true,
     "sceneQuality": "native_512"
    },
@@ -2515,7 +2515,7 @@
     "width": 512,
     "height": 512,
     "sha256": "bfc83991ebe4bf0748e8c21dc1708746b53bf4df89d8cf6a711056758736388e",
-    "artStatus": "awaitingArtAcceptance",
+    "artStatus": "approved",
     "ownerApproved": true,
     "sceneQuality": "native_512"
    },
@@ -2569,7 +2569,7 @@
    "excerpt": {
     "path": "excerpts/UA11/timeline.json",
     "midi": "excerpts/UA11/performance.mid",
-    "sha256": "8d3349c4e46451ef7e6f15217b1aa2428101f905f50430cd5f27fbba5d069159",
+    "sha256": "ab34d454e100c76061b8a528058621cc51614d0c070a8a5afbe6ff1568e56406",
     "notes": 38,
     "durationBeat": 28,
     "durationSeconds": 19.091,
@@ -2640,7 +2640,7 @@
     "width": 512,
     "height": 512,
     "sha256": "b2a796a1775d412dd86f699ceeb001004032cc4075dae4627ada8aca69cd85cf",
-    "artStatus": "awaitingArtAcceptance",
+    "artStatus": "approved",
     "ownerApproved": true,
     "sceneQuality": "native_512"
    },
@@ -2686,7 +2686,7 @@
    "excerpt": {
     "path": "excerpts/UA12/timeline.json",
     "midi": "excerpts/UA12/performance.mid",
-    "sha256": "4151f5a828ac0cbae1f14a1db9a9f782d704aff4247ff0d25344ddcd194779fe",
+    "sha256": "b6fbb1bb4301b4020604ddf186d86117c1f9a13445de593e7b29bb3444ea680a",
     "notes": 418,
     "durationBeat": 127.45052083333333,
     "durationSeconds": 58.823,
@@ -2760,7 +2760,7 @@
     "width": 232,
     "height": 232,
     "sha256": "2fefd1ab0ac7c40db9cfe0dde107b3870e248558e6a06a03c3275ce8b85d7e49",
-    "artStatus": "awaitingArtAcceptance",
+    "artStatus": "approved",
     "ownerApproved": true,
     "sceneQuality": "native_card_resolution"
    },
@@ -2808,7 +2808,7 @@
    "excerpt": {
     "path": "excerpts/W01/timeline.json",
     "midi": "excerpts/W01/performance.mid",
-    "sha256": "4c5797add2c2a57ff0f02a4c2d02d2ec4454184314bd0a011d9cbc80dc755a3f",
+    "sha256": "f6785d79d461ba641785c703a005eba3eb0fe566c019be7697252b798772dc44",
     "notes": 408,
     "durationBeat": 69.5,
     "durationSeconds": 57.917,
@@ -2887,7 +2887,7 @@
     "width": 232,
     "height": 232,
     "sha256": "56d2873190832e0e569117eb39553c8e38bc6f65b2b9e08176653443c3daccf3",
-    "artStatus": "awaitingArtAcceptance",
+    "artStatus": "approved",
     "ownerApproved": true,
     "sceneQuality": "native_card_resolution"
    },
@@ -2935,7 +2935,7 @@
    "excerpt": {
     "path": "excerpts/W02/timeline.json",
     "midi": "excerpts/W02/performance.mid",
-    "sha256": "dc1e19c921928075f0bc53b9b7bc5507bb13dcbae91631f1882a98cce472dd36",
+    "sha256": "14b0e9f66a6f441538138030999dd6cfb790d9f4001e09c0b81f0c2dea48ec75",
     "notes": 238,
     "durationBeat": 64,
     "durationSeconds": 38.4,
@@ -3012,7 +3012,7 @@
     "width": 232,
     "height": 232,
     "sha256": "461a0f1d5b6b60c564a3436229c58de827ac6aec42c4bb8c3f5124801f1efb70",
-    "artStatus": "awaitingArtAcceptance",
+    "artStatus": "approved",
     "ownerApproved": true,
     "sceneQuality": "native_card_resolution"
    },
@@ -3060,7 +3060,7 @@
    "excerpt": {
     "path": "excerpts/W03/timeline.json",
     "midi": "excerpts/W03/performance.mid",
-    "sha256": "5bf4604487f88d7ca1e9fecd46838b0b21443db828795d91da3568e2a67f8d3f",
+    "sha256": "9d23adaf7b7f5bb260057064557a6d19fd0e8e3197ebcc8fb287a14dd4047ead",
     "notes": 235,
     "durationBeat": 56,
     "durationSeconds": 56,
@@ -3132,7 +3132,7 @@
     "width": 232,
     "height": 232,
     "sha256": "13a31c2d0c102bf16441fc63fe367cf29da81e86a0cc7b14b3a6b7db5ee2bd40",
-    "artStatus": "awaitingArtAcceptance",
+    "artStatus": "approved",
     "ownerApproved": true,
     "sceneQuality": "native_card_resolution"
    },
@@ -3190,7 +3190,7 @@
    "excerpt": {
     "path": "excerpts/W04/timeline.json",
     "midi": "excerpts/W04/performance.mid",
-    "sha256": "b907d5a8a7bd7774472966648810e892657284bd8266d3f839d011f779ed3735",
+    "sha256": "ec88e550856950de5e4b84a34686aebe33f4dfeb611b22df1dd6d2f98ac77ab3",
     "notes": 304,
     "durationBeat": 76,
     "durationSeconds": 76,
@@ -3267,7 +3267,7 @@
     "width": 232,
     "height": 232,
     "sha256": "6d249a8a17cde4bbedf440ab29b5ca9f1ab0481f9a7c3e8d50c0d0f75bee75e6",
-    "artStatus": "awaitingArtAcceptance",
+    "artStatus": "approved",
     "ownerApproved": true,
     "sceneQuality": "native_card_resolution"
    },
@@ -3325,7 +3325,7 @@
    "excerpt": {
     "path": "excerpts/W05/timeline.json",
     "midi": "excerpts/W05/performance.mid",
-    "sha256": "9a6261585a024d812f46245fdee971102f2b59c368af4f5c2ebebe1d42e9e348",
+    "sha256": "76bd90a3c4e5afbd178f2693d0a17b57cec89eb237027875137092003c844629",
     "notes": 194,
     "durationBeat": 96,
     "durationSeconds": 57.6,
@@ -3404,7 +3404,7 @@
     "width": 232,
     "height": 232,
     "sha256": "5784a5b3370054f8e6c98d306807c7ab79e0819ce3560fd25873da22b013cb8b",
-    "artStatus": "awaitingArtAcceptance",
+    "artStatus": "approved",
     "ownerApproved": true,
     "sceneQuality": "native_card_resolution"
    },
@@ -3460,7 +3460,7 @@
    "excerpt": {
     "path": "excerpts/W06/timeline.json",
     "midi": "excerpts/W06/performance.mid",
-    "sha256": "88c1d4fd93d42638f9d18f3b29139cd24706d5e7edcf87e094a4aacbdd3b4edd",
+    "sha256": "c5ce2c097a40c17852d0af062fd6491b1f37142ca1603fe073494298fc58207b",
     "notes": 307,
     "durationBeat": 57,
     "durationSeconds": 62.182,
@@ -3537,7 +3537,7 @@
     "width": 232,
     "height": 232,
     "sha256": "fa351df4187b3d839740cd9d2a4f5c3b79ffc5d0ea2335634b8db46bd8fd2832",
-    "artStatus": "awaitingArtAcceptance",
+    "artStatus": "approved",
     "ownerApproved": true,
     "sceneQuality": "native_card_resolution"
    },
@@ -3585,7 +3585,7 @@
    "excerpt": {
     "path": "excerpts/W07/timeline.json",
     "midi": "excerpts/W07/performance.mid",
-    "sha256": "6ef36c69f154e587f300166636cd6ffeb7a8b24c8a84cded913dc4675326adb8",
+    "sha256": "2bbc75206131b69e6af5d4c9dbe668b7f29f990ade5fe9f6a39f86d6461bd715",
     "notes": 93,
     "durationBeat": 54,
     "durationSeconds": 54,
@@ -3661,7 +3661,7 @@
     "width": 232,
     "height": 232,
     "sha256": "4ac3c534688a90ceea7e8e164d22e06c36d83be78185e874ce8399fc1d874c86",
-    "artStatus": "awaitingArtAcceptance",
+    "artStatus": "approved",
     "ownerApproved": true,
     "sceneQuality": "native_card_resolution"
    },
@@ -3709,7 +3709,7 @@
    "excerpt": {
     "path": "excerpts/W08/timeline.json",
     "midi": "excerpts/W08/performance.mid",
-    "sha256": "e9fc976835741a7ec3343fd8d41ee2dc4e97b29befe3dbc50ee7aee1a86950f9",
+    "sha256": "b443fe3bffd52ceb5a37f68fc3b8298fd194a1b4ee582244ce5b73fab80a0a75",
     "notes": 700,
     "durationBeat": 76,
     "durationSeconds": 63.333,
@@ -3786,7 +3786,7 @@
     "width": 232,
     "height": 232,
     "sha256": "ff76d9f659f3c1e93e59f288bf6ea770c88e6e6815e8655b84826b392c57a680",
-    "artStatus": "awaitingArtAcceptance",
+    "artStatus": "approved",
     "ownerApproved": true,
     "sceneQuality": "native_card_resolution"
    },
@@ -3834,7 +3834,7 @@
    "excerpt": {
     "path": "excerpts/W09/timeline.json",
     "midi": "excerpts/W09/performance.mid",
-    "sha256": "a4afb937f84247e05833b8abd4fe8bdbee3ad3580630f2331da9c0073023014e",
+    "sha256": "4eb9567998cd2ed96d44885bc1392f3c3cac91b181f334a516c16f5be5898132",
     "notes": 325,
     "durationBeat": 52,
     "durationSeconds": 65.478,
@@ -3906,7 +3906,7 @@
     "width": 232,
     "height": 232,
     "sha256": "556eac4be0667297a385298ae6322c447f3d729d4f52e8aa3b7c4675cf91055c",
-    "artStatus": "awaitingArtAcceptance",
+    "artStatus": "approved",
     "ownerApproved": true,
     "sceneQuality": "native_card_resolution"
    },
@@ -3974,7 +3974,7 @@
    "excerpt": {
     "path": "excerpts/W10/timeline.json",
     "midi": "excerpts/W10/performance.mid",
-    "sha256": "bcb0c688d2c401a5e93811d6bf199c8a290cf76a2e8ba910a394df768283c556",
+    "sha256": "00b72ea7a89c8225eb4089237e1a6d20a80bc7d0f39850f16f237376926ed266",
     "notes": 279,
     "durationBeat": 66,
     "durationSeconds": 44,
@@ -4051,7 +4051,7 @@
     "width": 232,
     "height": 232,
     "sha256": "2e654648f39b429a36fd0d9116cb5f7ce572c4140b7b8d6c276f047d0f305e86",
-    "artStatus": "awaitingArtAcceptance",
+    "artStatus": "approved",
     "ownerApproved": true,
     "sceneQuality": "native_card_resolution"
    },
@@ -4089,7 +4089,7 @@
    "excerpt": {
     "path": "excerpts/W11/timeline.json",
     "midi": "excerpts/W11/performance.mid",
-    "sha256": "ac587ea518f6eaf107ea865d909e81ecffc92092bd5dee30281494e3ab0a9319",
+    "sha256": "ca8c91b018819cef53f1e8ee05f6044ce244657e70e9e19a230004792f323835",
     "notes": 108,
     "durationBeat": 32,
     "durationSeconds": 34.689,
@@ -4161,7 +4161,7 @@
     "width": 232,
     "height": 232,
     "sha256": "c80ecea1c59b504b98e570a60d9123dd7fffa4f64b4ec7cf43e92403342d0746",
-    "artStatus": "awaitingArtAcceptance",
+    "artStatus": "approved",
     "ownerApproved": true,
     "sceneQuality": "native_card_resolution"
    },
@@ -4215,7 +4215,7 @@
    "excerpt": {
     "path": "excerpts/W12/timeline.json",
     "midi": "excerpts/W12/performance.mid",
-    "sha256": "d2603daa2790fb3b8223292efd707f88bc4999b005e8dd7a151038717c2f12c6",
+    "sha256": "df282f020b1f6d228fa926a26defbbf7a849ea6f696e6f8536dfc1ebc37403b8",
     "notes": 32,
     "durationBeat": 32,
     "durationSeconds": 20,

@@ -18,7 +18,7 @@
   "W02": {"melody": "composed", "arrangement": null, "evidence": "catalog.json composer"},
   "W03": {"melody": "composed", "arrangement": null, "evidence": "catalog.json composer"},
   "W04": {"melody": "composed", "arrangement": null, "evidence": "catalog.json composer"},
-  "W05": {"melody": "composed", "melodyNote": "авторські варіації; тема — французька пісня XVIII ст. «Ah, vous dirai-je, maman», її походження паспорт не документує (відкрите питання для авторки)", "arrangement": null, "evidence": "catalog/W05/SOURCE_PASSPORT.md: «Автор / походження: В. А. Моцарт»"},
+  "W05": {"melody": "folk", "melodyNote": "авторські варіації Моцарта на тему французької народної пісні «Ah, vous dirai-je, maman»; композитор — Моцарт, походження теми — французька народна мелодія", "arrangement": null, "evidence": "рішення авторки 10.12.2026; The Morgan Library & Museum", "source": "https://www.themorgan.org/exhibitions/online/mozart/418"},
   "W06": {"melody": "composed", "arrangement": null, "evidence": "catalog.json composer"},
   "W07": {"melody": "composed", "arrangement": null, "evidence": "catalog.json composer"},
   "W08": {"melody": "composed", "arrangement": null, "evidence": "catalog.json composer"},

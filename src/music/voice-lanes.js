@@ -11,6 +11,11 @@
  *
  * Returns an SVG string in real pixels (the caller passes the measured width) plus the
  * geometry the rAF loop needs: xOf(beat).
+ *
+ * Optional marks, all computed and verified by src/music/exploration.js:
+ *  - spans: brackets under one lane (W06 bass cycles «коло 1/2», W03 triplet groups);
+ *  - chordBeats + chordLayers: a thin line through those lanes at each common attack (UA10);
+ *  - heights: a lane height per voice (template B gives the melody more room).
  */
 const LANE_PAD = 10;
 const BAR_HEIGHT = 10;
@@ -38,16 +43,20 @@ export function measureLines(timeline, startBeat, endBeat) {
  * voices: [{key, layerId, label, color}] top to bottom.
  * Notes overlapping [startBeat, endBeat) are drawn, clipped to the window.
  */
-export function voiceLanes(timeline, {startBeat, endBeat, voices, width, laneHeight = 60, title = '', entries = [], entryLabel = ''}) {
+export function voiceLanes(timeline, {startBeat, endBeat, voices, width, laneHeight = 60, heights = null, title = '', entries = [], entryLabel = '',
+  spans = [], spanLabel = null, chordBeats = [], chordLayers = []}) {
   const span = endBeat - startBeat;
   const innerWidth = Math.max(120, width);
   const pxPerBeat = innerWidth / span;
   const xOf = beat => (beat - startBeat) * pxPerBeat;
-  const height = AXIS + voices.length * laneHeight;
+  const laneHeights = voices.map((_, index) => heights?.[index] ?? laneHeight);
+  const tops = laneHeights.map((_, index) => AXIS + laneHeights.slice(0, index).reduce((sum, h) => sum + h, 0));
+  const height = AXIS + laneHeights.reduce((sum, h) => sum + h, 0);
 
   const inWindow = timeline.events.filter(e => e.startBeat < endBeat - EPSILON && e.endBeat > startBeat + EPSILON);
   const lanes = voices.map((voice, index) => {
-    const top = AXIS + index * laneHeight;
+    const top = tops[index];
+    const laneHeight = laneHeights[index];
     const notes = inWindow.filter(e => e.layer === voice.layerId);
     const pitches = notes.map(e => e.midi);
     const low = pitches.length ? Math.min(...pitches) : 60;
@@ -92,7 +101,8 @@ export function voiceLanes(timeline, {startBeat, endBeat, voices, width, laneHei
     const index = voices.findIndex(v => v.layerId === entry.layerId);
     if (index < 0 || entry.beat < startBeat || entry.beat >= endBeat) return '';
     const x = round(xOf(entry.beat));
-    const top = AXIS + index * laneHeight;
+    const top = tops[index];
+    const laneHeight = laneHeights[index];
     // The word sits left of the mark when there is room past the lane's name, else right of it.
     const roomLeft = x - 4 - entryLabel.length * 6.5 > 84;
     const text = !entryLabel ? '' : roomLeft
@@ -102,7 +112,30 @@ export function voiceLanes(timeline, {startBeat, endBeat, voices, width, laneHei
       + `<line x1="${x}" x2="${x}" y1="${top + 2}" y2="${top + laneHeight - 2}" stroke="${voices[index].color}"/>${text}</g>`;
   }).join('');
 
+  // Brackets under a lane: a repeated cycle or a group of attacks, at their real beats.
+  const brackets = spans.map(item => {
+    const index = voices.findIndex(v => v.layerId === item.layerId);
+    if (index < 0 || item.endBeat <= startBeat || item.startBeat >= endBeat) return '';
+    const x1 = round(xOf(Math.max(item.startBeat, startBeat)) + 2);
+    const x2 = round(xOf(Math.min(item.endBeat, endBeat)) - 2);
+    const y = tops[index] + laneHeights[index] - 4;
+    const label = spanLabel?.(item);
+    const text = label ? `<text class="span-text" x="${round((x1 + x2) / 2)}" y="${y - 4}" text-anchor="middle">${escape(label)}</text>` : '';
+    return `<g class="lane-span is-${escape(item.kind || 'span')}" data-start="${item.startBeat}" data-end="${item.endBeat}">`
+      + `<path d="M${x1} ${y - 4} V${y} H${x2} V${y - 4}" fill="none" stroke="${voices[index].color}"/>${text}</g>`;
+  }).join('');
+
+  // Common attacks of the harmony voices: where the sonority changes.
+  const chordIndexes = chordLayers.map(id => voices.findIndex(v => v.layerId === id)).filter(i => i >= 0);
+  const chordTop = chordIndexes.length ? Math.min(...chordIndexes.map(i => tops[i])) : 0;
+  const chordBottom = chordIndexes.length ? Math.max(...chordIndexes.map(i => tops[i] + laneHeights[i])) : 0;
+  const chords = chordIndexes.length ? chordBeats.filter(b => b >= startBeat - EPSILON && b < endBeat - EPSILON).map(beat => {
+    const x = round(xOf(beat) + 1);
+    return `<line class="lane-chord" data-beat="${beat}" x1="${x}" x2="${x}" y1="${chordTop + 3}" y2="${chordBottom - 3}"/>`;
+  }).join('') : '';
+
   const svg = `<svg class="lanes-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${round(innerWidth)} ${height}" width="${round(innerWidth)}" height="${height}" role="img" aria-label="${escape(title)}">`
-    + `${lanes}<g class="lane-grid">${grid}</g><g class="lane-entries">${marks}</g><g class="lane-axis">${labels}</g></svg>`;
-  return {svg, width: innerWidth, height, xOf, pxPerBeat, measures};
+    + `${lanes}<g class="lane-grid">${grid}</g><g class="lane-chords">${chords}</g><g class="lane-spans">${brackets}</g>`
+    + `<g class="lane-entries">${marks}</g><g class="lane-axis">${labels}</g></svg>`;
+  return {svg, width: innerWidth, height, xOf, pxPerBeat, measures, tops, heights: laneHeights};
 }

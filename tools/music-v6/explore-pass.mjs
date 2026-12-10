@@ -96,7 +96,11 @@ async function shot(name, scrollSelector = '.voice-exploration') {
   results.push({name, file, ...report});
   console.log(name, JSON.stringify(report));
 }
-const KINDS = {UA01: ['once', 'once', 'combine', 'free'], UA02: ['once', 'once', 'combine', 'free'], UA03: ['once', 'compare', 'combine', 'free']};
+const KINDS = {
+  UA01: ['once', 'once', 'combine', 'free'], UA02: ['once', 'once', 'combine', 'free'], UA03: ['once', 'compare', 'combine', 'free'],
+  UA10: ['once', 'once', 'combine', 'free-once'], W06: ['once', 'once', 'combine', 'free'], W12: ['once', 'once', 'combine', 'free'],
+  W03: ['once', 'once-context', 'combine', 'free-context']
+};
 const waitEnded = `${HELPERS} for (let i = 0; i < 80 && tr.getState().status !== 'ended'; i++) await sleep(500); await sleep(700); return tr.getState().status;`;
 
 try {
@@ -117,12 +121,18 @@ try {
   for (const [index, kind] of KINDS[work].entries()) {
     const n = index + 1;
     await shot(`0${n}a-step${n}-ready`);
-    if (kind === 'once') {
+    if (kind === 'once' || kind === 'once-context') {
       const length = await evaluate(`${HELPERS} const s = tr.getState(); return s.loopRange.end - s.loopRange.start;`);
       await evaluate(`${HELPERS} main().click(); await sleep(${Math.round(Math.min(length * 0.55, 15) * 1000)}); return true;`);
       await shot(`0${n}b-step${n}-playing`);
       results.push({name: `step${n}-ended`, status: await evaluate(waitEnded)});
       await shot(`0${n}c-step${n}-discovery`);
+      if (kind === 'once-context') {
+        // The optional context: only by its own button; it must not change the step's status.
+        await evaluate(`${HELPERS} document.querySelector('.ve-context').click(); await sleep(3500); return true;`);
+        await shot(`0${n}d-step${n}-context`);
+        results.push({name: `step${n}-context`, status: await evaluate(waitEnded)});
+      }
     } else if (kind === 'compare') {
       await evaluate(`${HELPERS} document.querySelectorAll('.ve-ab-button')[0].click(); await sleep(2500); return true;`);
       await shot(`0${n}b-step${n}-fragment-a`);
@@ -145,12 +155,23 @@ try {
       await shot(`0${n}c-step${n}-discovery`);
       await evaluate(`${HELPERS} for (let i = 0; i < 60 && tr.getState().status === 'playing'; i++) await sleep(500); return true;`);
       results.push({name: `step${n}-loop-ended`, status: await evaluate(`${HELPERS} return tr.getState().status;`)});
-    } else if (kind === 'free') {
-      await evaluate(`${HELPERS} main().click(); await sleep(2200); [...document.querySelectorAll('.ve-voice-solo')][3].click(); await sleep(1600); return true;`);
+    } else if (kind.startsWith('free')) {
+      if (kind === 'free-once') {
+        // UA10: the ending plays once; its observation appears after a real pass, no forced loop.
+        await evaluate(`${HELPERS} main().click(); return true;`);
+        results.push({name: `step${n}-ended`, status: await evaluate(waitEnded), repeat: await evaluate(`${HELPERS} return tr.getState().loopRange?.repeat;`)});
+        await shot(`0${n}a2-step${n}-discovery`);
+      }
+      if (kind === 'free-context') {
+        await evaluate(`${HELPERS} document.querySelector('.ve-context').click(); await sleep(3000); return true;`);
+        await shot(`0${n}a3-step${n}-context`);
+        await evaluate(`${HELPERS} main().click(); await sleep(400); return true;`);
+      }
+      await evaluate(`${HELPERS} main().click(); await sleep(2200); const solos = [...document.querySelectorAll('.ve-voice-solo')]; solos[solos.length - 1].click(); await sleep(1600); return true;`);
       await shot(`0${n}b-step${n}-free-solo-bass`);
-      await evaluate(`${HELPERS} [...document.querySelectorAll('.ve-voice-toggle')][3].click(); await sleep(400); return true;`);
+      await evaluate(`${HELPERS} const toggles = [...document.querySelectorAll('.ve-voice-toggle')]; toggles[toggles.length - 1].click(); await sleep(400); return true;`);
       results.push({name: 'last-voice-notice', notice: await evaluate(`return document.querySelector('.ve-notice')?.textContent || null;`)});
-      await evaluate(`${HELPERS} btn('Усі голоси').click(); [...document.querySelectorAll('.ve-voice-toggle')][1].click(); document.querySelector('.ve-transport .speed-more summary').click(); await sleep(300); return true;`);
+      await evaluate(`${HELPERS} document.querySelector('.ve-all').click(); [...document.querySelectorAll('.ve-voice-toggle')][1].click(); document.querySelector('.ve-transport .speed-more summary').click(); await sleep(300); return true;`);
       await shot(`0${n}c-step${n}-free-menu`);
       await evaluate(`${HELPERS} document.querySelector('.ve-info summary').click(); await sleep(300); return true;`);
       await shot(`0${n}d-step${n}-info`, '.ve-lanes');

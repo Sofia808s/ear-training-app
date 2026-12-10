@@ -3460,9 +3460,10 @@
     ]
    },
    "origin": {
-    "melody": "composed",
-    "melodyNote": "авторські варіації; тема — французька пісня XVIII ст. «Ah, vous dirai-je, maman», її походження паспорт не документує (відкрите питання для авторки)",
-    "arrangement": null
+    "melody": "folk",
+    "melodyNote": "авторські варіації Моцарта на тему французької народної пісні «Ah, vous dirai-je, maman»; композитор — Моцарт, походження теми — французька народна мелодія",
+    "arrangement": null,
+    "source": "https://www.themorgan.org/exhibitions/online/mozart/418"
    },
    "aliases": [
     "mozart-k265"

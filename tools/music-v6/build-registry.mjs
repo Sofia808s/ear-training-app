@@ -262,7 +262,7 @@ function build() {
           'слухове приймання авторкою не проведено'
         ]
       },
-      origin: origins[id] ? {melody: origins[id].melody, melodyNote: origins[id].melodyNote || '', arrangement: origins[id].arrangement || null} : null,
+      origin: origins[id] ? {melody: origins[id].melody, melodyNote: origins[id].melodyNote || '', arrangement: origins[id].arrangement || null, ...(origins[id].source ? {source: origins[id].source} : {})} : null,
       aliases: V5_ALIASES[id] || [],
       lessons: lessonsByWork[id] || []
     };

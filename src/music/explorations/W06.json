@@ -1,0 +1,219 @@
+{
+ "schema": "eartraining.music.exploration.v1",
+ "id": "W06-exploration",
+ "workId": "W06",
+ "edition": "MIDI",
+ "editionNote": "MIDI source; piano rendering",
+ "template": "A",
+ "templateVersion": 1,
+ "locale": "uk",
+ "title": "Басове коло й канон",
+ "question": "Що тримає музику, коли над нею одна за одною вступають нові партії?",
+ "entry": {
+  "label": "Спробувати почути",
+  "text": "Чотири короткі кроки: басове коло, вступи трьох скрипкових партій, бас під ними і вільне дослідження. Без оцінок і без поспіху."
+ },
+ "about": "Канон ре мажор Йоганна Пахельбеля для трьох скрипок і баса. У застосунку весь ансамбль звучить фортепіанними семплами: це фортепіанна адаптація, а не запис скрипок.",
+ "timelineKind": "full",
+ "graded": false,
+ "xp": false,
+ "voices": {
+  "first": {
+   "layer": "1",
+   "label": "Скрипка I"
+  },
+  "second": {
+   "layer": "2",
+   "label": "Скрипка II"
+  },
+  "third": {
+   "layer": "3",
+   "label": "Скрипка III"
+  },
+  "bass": {
+   "layer": "4",
+   "label": "Бас (віолончель)",
+   "display": "Бас"
+  }
+ },
+ "voiceGroups": {
+  "bass": [
+   "bass"
+  ],
+  "first": [
+   "first"
+  ],
+  "second": [
+   "second"
+  ],
+  "third": [
+   "third"
+  ],
+  "violins": [
+   "first",
+   "second",
+   "third"
+  ],
+  "all": [
+   "first",
+   "second",
+   "third",
+   "bass"
+  ]
+ },
+ "windows": {
+  "bass": {
+   "startBeat": 0,
+   "endBeat": 16
+  },
+  "entries": {
+   "startBeat": 8,
+   "endBeat": 32
+  },
+  "together": {
+   "startBeat": 24,
+   "endBeat": 40
+  },
+  "extended": {
+   "startBeat": 8,
+   "endBeat": 40
+  },
+  "entry1": {
+   "startBeat": 8,
+   "endBeat": 16
+  },
+  "entry2": {
+   "startBeat": 16,
+   "endBeat": 24
+  },
+  "entry3": {
+   "startBeat": 24,
+   "endBeat": 32
+  }
+ },
+ "visualization": {
+  "defaultMode": "voice-lanes",
+  "source": "actual-timeline",
+  "showMeasureLines": true,
+  "showPlayhead": true,
+  "fadeMutedVoices": true,
+  "voiceOrder": [
+   "first",
+   "second",
+   "third",
+   "bass"
+  ],
+  "voiceColors": {
+   "first": "#8950DB",
+   "second": "#B6802C",
+   "third": "#297E80",
+   "bass": "#A64B6D"
+  }
+ },
+ "steps": [
+  {
+   "id": "bass",
+   "title": "Знайди басове коло",
+   "instruction": "Послухай басову партію: вісім звуків — і ті самі вісім ще раз.",
+   "window": "bass",
+   "audibleGroups": [
+    "bass"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Вісім звуків баса повторюються в тому самому порядку й ритмі — це басове коло.",
+   "cycles": {
+    "voice": "bass",
+    "lengthBeats": 8
+   }
+  },
+  {
+   "id": "entries",
+   "title": "Почуй послідовні вступи",
+   "instruction": "Стеж, як скрипкові партії вступають одна за одною.",
+   "window": "entries",
+   "audibleGroups": [
+    "violins"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Партії вступають по черзі — у 3-му, 5-му і 7-му тактах, і кожна починає тією самою фразою з восьми звуків.",
+   "entryBeats": [
+    8,
+    16,
+    24
+   ]
+  },
+  {
+   "id": "combine",
+   "title": "Поверни басову основу",
+   "instruction": "Під час звучання трьох скрипкових партій додай бас.",
+   "window": "together",
+   "audibleGroups": [
+    "violins"
+   ],
+   "playbackMode": "loop",
+   "action": "enable-voice-group",
+   "actionLabel": "Додати бас",
+   "completion": "hear-combined-voices",
+   "discovery": "Під скрипками знову звучить те саме басове коло: воно тримає основу, поки верхні партії розгортаються.",
+   "actionGroup": "bass",
+   "cycles": {
+    "voice": "bass",
+    "lengthBeats": 8
+   },
+   "preservePosition": true,
+   "minimumCombinedListeningSeconds": 2
+  },
+  {
+   "id": "free",
+   "title": "Досліджуй самостійно",
+   "instruction": "Змінюй поєднання партій, повторюй і порівнюй.",
+   "window": "extended",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "loop",
+   "action": "free-exploration",
+   "actionLabel": "Досліджувати",
+   "completion": "user-choice",
+   "discovery": "",
+   "optional": true
+  }
+ ],
+ "controls": {
+  "minimumAudibleVoices": 1,
+  "mute": true,
+  "solo": true,
+  "resetVoices": true,
+  "speed": true,
+  "seek": true,
+  "loop": true
+ },
+ "exit": {
+  "label": "Повернутися до твору",
+  "restoreExcerpt": true,
+  "restorePreviousPosition": true,
+  "autoplay": false
+ },
+ "comparisons": [
+  {
+   "windows": [
+    "entry1",
+    "entry2",
+    "entry3"
+   ],
+   "voices": [
+    "first",
+    "second",
+    "third"
+   ],
+   "match": "relative-start-pitch-duration"
+  }
+ ],
+ "creditsNote": "Фортепіанна адаптація інструментальних партій; не справжній запис скрипок."
+}

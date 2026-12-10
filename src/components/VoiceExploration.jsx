@@ -1,13 +1,18 @@
-// Template A — guided voice exploration (UA02 «Дударик», UA01 «Щедрик», UA03 «Гра в зайчика»).
+// Guided exploration scene. Template A — voices (UA02 «Дударик», UA01 «Щедрик», UA03 «Гра в
+// зайчика», UA10 «Ой у вишневому саду», W06 Канон Пахельбеля, W12 Frère Jacques); template B —
+// musical roles (W03 «Місячна соната»: melody, arpeggio, bass support from a role projection).
 // One learning surface: a compact top row (way back, step), title, one instruction, voice
 // lanes, compact voices, transport right under the scene, a short discovery and the way on.
 // The work page's main player is hidden meanwhile: one transport, one playback interface.
 // Individual mechanics come from the config only: later entries (entryBeats) and A/B
-// fragments (action "compare") use the same scene, lanes and transport.
+// fragments (action "compare") use the same scene, lanes and transport. A study timeline other
+// than the full score (W12 educational canon, W03 role projection) comes from
+// src/music/study-timeline.js and is loaded into the same transport; leaving restores the excerpt.
 
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {t} from '../i18n/index.js';
-import {loadExploration} from '../music/explorations/index.js';
+import {loadExploration, loadDerivedTimeline} from '../music/explorations/index.js';
+import {studyTimelineFor} from '../music/study-timeline.js';
 import {resolveExploration, createVoiceExploration, STEP_STATUS} from '../music/exploration.js';
 import {voiceLanes} from '../music/voice-lanes.js';
 import {SPEEDS} from '../music/transport.js';
@@ -44,9 +49,14 @@ export function VoiceExploration({work, transport, registry, explore, onExit}) {
     (async () => {
       try {
         const [config, full] = await Promise.all([loadExploration(work.id), registry.timeline(work.id, 'full')]);
+        // The studied timeline: the full score, an educational derived score or a role projection.
+        const study = await studyTimelineFor(config, full, {
+          loadDerived: loadDerivedTimeline,
+          isAllowed: async id => Boolean(await registry.get(id))
+        });
         if (!alive) return;
-        const resolved = resolveExploration(config, full);
-        transport.load({workId: work.id, kind: 'full', timeline: full});
+        const resolved = resolveExploration(config, study);
+        transport.load({workId: work.id, kind: study.kind, timeline: study});
         const store = {
           read: () => explore.readExploration?.(config.id) || null,
           write: value => {
@@ -57,7 +67,7 @@ export function VoiceExploration({work, transport, registry, explore, onExit}) {
         created = createVoiceExploration({transport, resolved, store});
         await created.enter();
         if (!alive) { created.dispose(); return; }
-        setSetup({status: 'ready', resolved, exploration: created, timeline: full});
+        setSetup({status: 'ready', resolved, exploration: created, timeline: study});
       } catch (failure) {
         if (alive) setSetup({status: 'error', error: failure?.message || ''});
       }
@@ -125,7 +135,7 @@ function Scene({setup, state, transport, onExit}) {
     </section>;
   }
 
-  return <section className="voice-exploration" aria-labelledby="ve-title">
+  return <section className={`voice-exploration${roles(config) ? ' is-roles' : ''}`} aria-labelledby="ve-title">
     <SceneHead config={config} state={state} steps={resolved.steps} heading={heading} onExit={onExit}/>
     <StepProgress steps={resolved.steps} state={state} onPick={index => exploration.goTo(index)}/>
 
@@ -133,10 +143,10 @@ function Scene({setup, state, transport, onExit}) {
       <p className="ve-instruction" aria-live="polite"><strong>{step.title}.</strong> {step.instruction}</p>
       <Lanes timeline={timeline} step={step} resolved={resolved} state={state} transport={transport} exploration={exploration}/>
       <Voices resolved={resolved} state={state} free={free} exploration={exploration}/>
-      <TransportBar step={step} state={state} free={free} transport={transport} exploration={exploration}/>
+      <TransportBar step={step} state={state} free={free} transport={transport} exploration={exploration} roleMode={roles(config)}/>
 
       {state.notice && <p className="ve-notice" role="status">{state.notice === 'last-voice'
-        ? t('explore.exploration.lastVoice')
+        ? t(roles(config) ? 'explore.exploration.lastRole' : 'explore.exploration.lastVoice')
         : t('explore.exploration.startFirst', {start: startLabel(step, state), action: step.actionLabel})}</p>}
 
       {state.phase === 'discovery' && <div className="ve-discovery" role="status">
@@ -156,6 +166,9 @@ function Scene({setup, state, transport, onExit}) {
     </div>
   </section>;
 }
+
+/** Template B speaks of musical roles, template A of voices. */
+const roles = config => config.template === 'B';
 
 /** «Почути: сопрано і альт» — the label of the button that starts a combine step. */
 function startLabel(step, state) {
@@ -184,6 +197,7 @@ function SceneHead({config, state, steps, heading, onExit}) {
       </p>
     </div>
     <h2 id="ve-title" ref={heading} tabIndex={-1}>{config.title}</h2>
+    {config.sceneNote && <p className="ve-scene-note">{config.sceneNote}</p>}
   </div>;
 }
 
@@ -209,15 +223,21 @@ function StepProgress({steps, state, onPick}) {
  * The rows of the picture. A usual step: one row, all voices, the step window. An A/B step:
  * one row per fragment with the compared voices only, on one time scale.
  */
-function laneRows(step, resolved, timeline) {
+function laneRows(step, resolved, timeline, context) {
+  if (context && step.context) {
+    // The optional context (W03): its own window with every voice, nothing counted.
+    const range = step.context.range;
+    const measures = t('explore.exploration.measures', {from: timeline.map.measureAt(range.startBeat), to: timeline.map.measureAt(range.endBeat - 1e-3)});
+    return [{id: `context-${step.id}`, range, voices: resolved.voices, entries: [], spans: [], label: step.context.label, measures}];
+  }
   if (step.action !== 'compare') {
-    return [{id: step.window, range: step.windowRange, voices: resolved.voices, entries: step.entries, label: ''}];
+    return [{id: step.window, range: step.windowRange, voices: resolved.voices, entries: step.entries, spans: step.spans || [], label: ''}];
   }
   const voices = resolved.voices.filter(v => step.audibleKeys.includes(v.key));
   return step.fragments.map(f => {
     const first = timeline.map.measureAt(f.range.startBeat);
     const last = timeline.map.measureAt(f.range.endBeat - 1e-3);
-    return {id: f.id, range: f.range, voices, entries: [], label: f.label, measures: t('explore.exploration.measures', {from: first, to: last})};
+    return {id: f.id, range: f.range, voices, entries: [], spans: [], label: f.label, measures: t('explore.exploration.measures', {from: first, to: last})};
   });
 }
 
@@ -228,7 +248,9 @@ function Lanes({timeline, step, resolved, state, transport, exploration}) {
   const width = useWidth(host);
   const narrow = width > 0 && width < 560;
   const laneHeight = narrow ? 40 : 56;
-  const rows = useMemo(() => laneRows(step, resolved, timeline), [step, resolved, timeline]);
+  const weights = resolved.config.visualization?.laneWeights || {};
+  const roleMode = roles(resolved.config);
+  const rows = useMemo(() => laneRows(step, resolved, timeline, state.context), [step, resolved, timeline, state.context]);
   const longest = Math.max(...rows.map(r => r.range.endBeat - r.range.startBeat));
 
   const pictures = useMemo(() => width ? rows.map(row => voiceLanes(timeline, {
@@ -238,10 +260,15 @@ function Lanes({timeline, step, resolved, state, transport, exploration}) {
     // Equal beats take equal width in every row, so A/B fragments compare on one scale.
     width: width * (row.range.endBeat - row.range.startBeat) / longest,
     laneHeight,
-    title: row.label ? `${t('explore.exploration.lanes')}: ${row.label}` : t('explore.exploration.lanes'),
+    heights: row.voices.map(v => Math.round(laneHeight * (weights[v.key] || 1))),
+    title: row.label ? `${t(roleMode ? 'explore.exploration.roles' : 'explore.exploration.lanes')}: ${row.label}` : t(roleMode ? 'explore.exploration.roles' : 'explore.exploration.lanes'),
     entries: row.entries,
-    entryLabel: t('explore.exploration.entry')
-  })) : [], [timeline, rows, width, laneHeight, longest]);
+    entryLabel: t('explore.exploration.entry'),
+    spans: row.spans,
+    spanLabel: item => (item.kind === 'cycle' ? t('explore.exploration.cycle', {n: item.index}) : ''),
+    chordBeats: row.id === step.window ? step.chordBeats || [] : [],
+    chordLayers: step.chordLayers || []
+  })) : [], [timeline, rows, width, laneHeight, longest, weights, roleMode, step]);
 
   // One rAF loop: the exploration counts heard time, the picture follows the audio clock.
   useEffect(() => {
@@ -269,6 +296,13 @@ function Lanes({timeline, step, resolved, state, transport, exploration}) {
         rowHosts.current[index]?.querySelectorAll('.lane-entry').forEach(mark => {
           mark.classList.toggle('is-reached', f.positionBeat >= Number(mark.dataset.beat) - 1e-6);
         });
+        // Cycles and attack groups follow the audio clock too: the current one is marked.
+        const sounding = f.activeNoteIds.length > 0;
+        rowHosts.current[index]?.querySelectorAll('.lane-span').forEach(mark => {
+          const from = Number(mark.dataset.start);
+          const to = Number(mark.dataset.end);
+          mark.classList.toggle('is-current', sounding && f.positionBeat >= from - 1e-6 && f.positionBeat < to - 1e-6);
+        });
       });
       frame = requestAnimationFrame(draw);
     };
@@ -294,43 +328,44 @@ function Lanes({timeline, step, resolved, state, transport, exploration}) {
           <div ref={el => { rowHosts.current[index] = el; }} dangerouslySetInnerHTML={{__html: pictures[index]?.svg || ''}}/>
           {pictures[index] && row.voices.map((v, lane) => {
             const audible = state.voices.find(x => x.key === v.key)?.audible;
-            return <span key={v.key} className={`ve-lane-label${audible ? '' : ' is-silent'}`} style={{top: `${20 + lane * laneHeight + 2}px`, '--voice': v.color}}>{v.label}</span>;
+            return <span key={v.key} className={`ve-lane-label${audible ? '' : ' is-silent'}`} style={{top: `${pictures[index].tops[lane] + 2}px`, '--voice': v.color}}>{v.label}</span>;
           })}
           <span className="ve-playhead" ref={el => { playheads.current[index] = el; }} aria-hidden="true"/>
         </div>
       </div>)}
     </div>
     <figcaption>
-      <span><strong>{t('explore.exploration.lanes')}</strong><span className="ve-caption-more">{t('explore.exploration.lanesShort')}</span></span>
+      <span><strong>{t(roleMode ? 'explore.exploration.roles' : 'explore.exploration.lanes')}</strong><span className="ve-caption-more">{t(roleMode ? 'explore.exploration.rolesShort' : 'explore.exploration.lanesShort')}</span></span>
       <details className="ve-info">
-        <summary aria-label={t('explore.exploration.lanesInfo')}><span aria-hidden="true">i</span></summary>
-        <p>{t('explore.exploration.lanesNote')}</p>
+        <summary aria-label={t(roleMode ? 'explore.exploration.rolesInfo' : 'explore.exploration.lanesInfo')}><span aria-hidden="true">i</span></summary>
+        <p>{t(roleMode ? 'explore.exploration.rolesNote' : 'explore.exploration.lanesNote')}</p>
       </details>
     </figcaption>
   </figure>;
 }
 
 function Voices({resolved, state, free, exploration}) {
-  return <div className={`ve-voices${free ? ' is-free' : ''}`} role="group" aria-label={t('explore.exploration.voicesTitle')}>
-    <ul>
+  const roleMode = roles(resolved.config);
+  return <div className={`ve-voices${free ? ' is-free' : ''}`} role="group" aria-label={t(roleMode ? 'explore.exploration.rolesTitle' : 'explore.exploration.voicesTitle')}>
+    <ul style={{'--voices': state.voices.length}}>
       {state.voices.map(v => {
         const status = v.audible ? t('explore.exploration.voiceSounds') : t('explore.exploration.voiceQuiet');
         if (!free) {
           // Guided steps: a plain status line, not a control (nothing here can be pressed).
           return <li key={v.key} className={`ve-voice is-static${v.audible ? '' : ' is-silent'}`} style={{'--voice': v.color}}>
-            <i aria-hidden="true"/><span className="ve-voice-name">{v.label}</span>
+            <i aria-hidden="true"/><span className="ve-voice-name" title={v.fullLabel}>{v.label}</span>
             <span className="ve-voice-state">{status}</span>
           </li>;
         }
         const action = v.audible ? t('explore.exploration.actionMute') : t('explore.exploration.actionUnmute');
         return <li key={v.key} className={`ve-voice${v.audible ? '' : ' is-silent'}`} style={{'--voice': v.color}}>
           <button className="ve-voice-toggle" aria-pressed={v.audible}
-            aria-label={t('explore.exploration.voiceToggle', {voice: v.label, state: status, action})}
+            aria-label={t('explore.exploration.voiceToggle', {voice: v.fullLabel || v.label, state: status, action})}
             onClick={() => exploration.toggleVoice(v.key)}>
             <i aria-hidden="true"/><span className="ve-voice-name">{v.label}</span><span className="ve-voice-state">{status}</span>
           </button>
           <button className="ve-voice-solo" aria-pressed={state.soloKey === v.key}
-            aria-label={t('explore.exploration.soloLabel', {voice: v.label})}
+            aria-label={t(roleMode ? 'explore.exploration.soloRole' : 'explore.exploration.soloLabel', {voice: v.fullLabel || v.label})}
             onClick={() => exploration.soloVoice(v.key)}>{t('explore.exploration.solo')}</button>
         </li>;
       })}
@@ -338,9 +373,10 @@ function Voices({resolved, state, free, exploration}) {
   </div>;
 }
 
-function TransportBar({step, state, free, transport, exploration}) {
+function TransportBar({step, state, free, transport, exploration, roleMode}) {
   const compareStep = step.action === 'compare';
-  const range = compareStep ? (step.fragments.find(f => f.id === state.fragment) || step.fragments[0]).range : step.windowRange;
+  const range = state.context && step.context ? step.context.range
+    : compareStep ? (step.fragments.find(f => f.id === state.fragment) || step.fragments[0]).range : step.windowRange;
   const timeText = useRef(null);
   const meter = useRef(null);
   const slider = useRef(null);
@@ -382,6 +418,8 @@ function TransportBar({step, state, free, transport, exploration}) {
     </div>;
   } else if (combineStep && playing && !state.combined) {
     main = <button className="primary ve-main" onClick={() => exploration.combine()}>{step.actionLabel}</button>;
+  } else if (active && state.context) {
+    main = <button className="secondary ve-main" onClick={() => exploration.pause()}><span aria-hidden="true">❚❚</span> {t('explore.exploration.pause')}</button>;
   } else if (active) {
     main = <button className={combineStep && !discovered ? 'secondary ve-main' : 'primary ve-main'} onClick={() => exploration.pause()}>
       <span aria-hidden="true">❚❚</span> {preparing ? t('explore.exploration.preparing') : discovered && combineStep ? t('explore.exploration.finishLoop') : t('explore.exploration.pause')}
@@ -399,7 +437,13 @@ function TransportBar({step, state, free, transport, exploration}) {
       {main}
       {combineStep && playing && !state.combined && <button className="secondary" onClick={() => exploration.pause()}><span aria-hidden="true">❚❚</span> {t('explore.exploration.pause')}</button>}
       {combineStep && state.combined && !discovered && playing && <span className="ve-hint" role="status">{t('explore.exploration.combinedHint')}</span>}
-      {!active && !discovered && state.phase === 'paused' && !free && !compareStep && <button className="quiet" onClick={() => exploration.again()}><span aria-hidden="true">↺</span> {t('explore.exploration.again')}</button>}
+      {!active && !discovered && state.phase === 'paused' && !free && !compareStep && !state.context && <button className="quiet" onClick={() => exploration.again()}><span aria-hidden="true">↺</span> {t('explore.exploration.again')}</button>}
+      {step.context && !(active && state.context) && <button className="quiet ve-context" onClick={() => exploration.playContext()}>
+        <span aria-hidden="true">▷</span> {step.context.label}
+      </button>}
+      {state.context && !active && <button className="primary ve-main" onClick={() => exploration.listen()}>
+        <span aria-hidden="true">▶</span> {free ? t('explore.work.play') : step.actionLabel}
+      </button>}
       <span className="ve-time" ref={timeText}/>
     </div>
     {free
@@ -411,7 +455,7 @@ function TransportBar({step, state, free, transport, exploration}) {
           onChange={event => transport.seek(Number(event.target.value))}/>
         <div className="ve-free-row">
           <button className="ve-repeat ve-all" onClick={() => exploration.allVoices()}
-            disabled={state.voices.every(v => v.audible) && !state.soloKey}>{t('explore.exploration.allVoices')}</button>
+            disabled={state.voices.every(v => v.audible) && !state.soloKey}>{t(roleMode ? 'explore.exploration.allRoles' : 'explore.exploration.allVoices')}</button>
           <button className="ve-repeat" aria-pressed={Boolean(state.transport.loopRange?.repeat)}
             onClick={() => exploration.setRepeat(!state.transport.loopRange?.repeat)}>↻ {t('explore.exploration.repeat')}</button>
           <SpeedChoice speed={state.transport.speed} onPick={value => transport.setSpeed(value)}/>

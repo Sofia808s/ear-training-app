@@ -116,14 +116,15 @@ export function resolveForm(config, timeline, windows, steps, layerOf, focus, co
     if (step.action !== 'compare' || config.template !== 'D') continue;
     const ids = step.fragments.map(f => f.id);
     const same = list => list?.length === 2 && list[0] === ids[0] && list[1] === ids[1];
-    const exact = comparisons.find(c => same(c.windows));
+    const exactAll = comparisons.filter(c => same(c.windows));
+    const exact = exactAll.length ? {notes: exactAll.reduce((sum, c) => sum + c.notes, 0), voices: exactAll.map(c => c.voice)} : null;
     // A step that plays one voice is about that voice; otherwise the first claim for the pair.
     const forPair = checks.filter(c => same(c.windows));
     const evidence = forPair.find(c => step.audibleKeys.length === 1 && c.voice === step.audibleKeys[0]) || forPair[0];
     const transposed = checks.find(c => c.type === 'transposed-note-ids'
       && step.fragments.every((f, i) => c.startBeats[i] >= f.range.startBeat - EPSILON && c.startBeats[i] < f.range.endBeat - EPSILON));
     let relation = {kind: 'different'};
-    if (exact) relation = {kind: 'exact', notes: exact.notes};
+    if (exact) relation = {kind: 'exact', notes: exact.notes, voices: exact.voices};
     else if (transposed) relation = {kind: 'transposed', semitones: transposed.semitones, notes: transposed.notes};
     else if (evidence?.type === 'same-rhythm-contour') relation = {kind: 'same-rhythm-contour', notes: evidence.notes};
     else if (evidence?.type === 'first-attacks-match') relation = {kind: 'partial', count: evidence.count};

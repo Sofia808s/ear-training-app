@@ -29,11 +29,16 @@ function gapText(segment, timeline, showMeasures) {
   if (showMeasures) {
     const from = timeline.map.measureAt(segment.startBeat);
     const to = timeline.map.measureAt(segment.endBeat - 1e-3);
-    if (from !== null && to !== null) {
+    // A repeat unrolled in the timeline restarts the written bars: then «bars x–y» would mislead.
+    const before = timeline.map.measureAt(segment.startBeat - 1e-3);
+    if (from !== null && to !== null && from > before && to >= from) {
       return from === to ? t('explore.form.gapMeasure', {n: from}) : t('explore.form.gapMeasures', {from, to});
     }
   }
-  return t('explore.form.gapBeats', {n: Math.round(beats * 100) / 100});
+  const seconds = Math.round(timeline.map.beatToSeconds(segment.endBeat) - timeline.map.beatToSeconds(segment.startBeat));
+  return seconds >= 10
+    ? t('explore.form.gapSeconds', {time: `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`})
+    : t('explore.form.gapBeats', {n: Math.round(beats * 100) / 100});
 }
 
 export function FormMap({resolved, step, state, transport, exploration}) {
@@ -103,7 +108,9 @@ export function FormMap({resolved, step, state, transport, exploration}) {
 export function RelationNote({step, resolved}) {
   const relation = step.relation;
   if (!relation) return null;
-  const voice = resolved.voices.find(v => v.key === relation.voice)?.label || '';
+  const nameOf = key => resolved.voices.find(v => v.key === key)?.label || '';
+  const voice = nameOf(relation.voice);
+  const voices = (relation.voices || []).map(nameOf).join(', ');
   const text = t(`explore.form.relation.${relation.kind}`, {
     notes: relation.notes,
     count: relation.count,
@@ -111,7 +118,8 @@ export function RelationNote({step, resolved}) {
     b: relation.counts?.[1],
     octaves: Math.abs(relation.semitones || 0) / 12,
     direction: t((relation.semitones || 0) < 0 ? 'explore.form.lower' : 'explore.form.higher'),
-    voice
+    voice,
+    voices
   });
   return <p className={`ve-relation is-${relation.kind}`}>{text}</p>;
 }

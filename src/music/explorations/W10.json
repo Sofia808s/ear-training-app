@@ -1,0 +1,380 @@
+{
+ "schema": "eartraining.music.exploration.v1",
+ "id": "W10-exploration",
+ "workId": "W10",
+ "edition": "Noctave:",
+ "specEdition": "R6 baseline",
+ "editionNote": "Noctave: авторська фортепіанна версія",
+ "template": "D",
+ "templateVersion": 1,
+ "locale": "uk",
+ "title": "Мотив у різних регістрах",
+ "question": "Як знайомий контур змінює характер, коли звучить нижче?",
+ "entry": {
+  "label": "Спробувати почути",
+  "text": "Чотири короткі кроки музичного дослідження. Без оцінок і без поспіху."
+ },
+ "about": "Ранковий настрій — Едвард Ґріґ. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+ "timelineKind": "full",
+ "graded": false,
+ "xp": false,
+ "voices": {
+  "upper": {
+   "layer": "1",
+   "label": "Права рука"
+  },
+  "lower": {
+   "layer": "2",
+   "label": "Ліва рука"
+  }
+ },
+ "voiceGroups": {
+  "upper": [
+   "upper"
+  ],
+  "lower": [
+   "lower"
+  ],
+  "all": [
+   "upper",
+   "lower"
+  ]
+ },
+ "windows": {
+  "a": {
+   "startBeat": 0,
+   "endBeat": 3
+  },
+  "ornament": {
+   "startBeat": 3,
+   "endBeat": 6
+  },
+  "lowerReturn": {
+   "startBeat": 12,
+   "endBeat": 15
+  },
+  "main": {
+   "startBeat": 0,
+   "endBeat": 18
+  }
+ },
+ "visualization": {
+  "defaultMode": "motif-form",
+  "source": "actual-timeline",
+  "showMeasureLines": true,
+  "showPlayhead": true,
+  "fadeMutedVoices": true,
+  "voiceOrder": [
+   "upper",
+   "lower"
+  ],
+  "voiceColors": {
+   "upper": "#8950DB",
+   "lower": "#B6802C"
+  }
+ },
+ "form": {
+  "blocks": [
+   {
+    "window": "a",
+    "label": "A",
+    "kind": "theme"
+   },
+   {
+    "window": "ornament",
+    "label": "A′",
+    "kind": "variant"
+   },
+   {
+    "window": "lowerReturn",
+    "label": "A нижче",
+    "kind": "return"
+   }
+  ],
+  "comparisonScale": "shared-beat-and-pitch",
+  "showOnlyLocalForm": true
+ },
+ "steps": [
+  {
+   "id": "theme",
+   "title": "Почуй контур",
+   "instruction": "Послухай шість звуків початкового мотиву.",
+   "window": "a",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Мотив спускається, а потім піднімається."
+  },
+  {
+   "id": "ornament",
+   "title": "Почуй варіант",
+   "instruction": "Порівняй перші два такти.",
+   "window": "ornament",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "compare",
+   "actionLabel": "Порівняти",
+   "completion": "compare-heard",
+   "discovery": "У другому такті з’являються додаткові короткі звуки.",
+   "compare": {
+    "windows": [
+     "a",
+     "ornament"
+    ],
+    "labels": [
+     "Мотив",
+     "Варіант"
+    ]
+   }
+  },
+  {
+   "id": "register",
+   "title": "Знайди мотив нижче",
+   "instruction": "Порівняй початок із проведенням на октаву нижче.",
+   "window": "lowerReturn",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "compare",
+   "actionLabel": "Порівняти",
+   "completion": "compare-heard",
+   "discovery": "Шість виділених звуків повторюють той самий контур на октаву нижче; супровід відрізняється.",
+   "compare": {
+    "windows": [
+     "a",
+     "lowerReturn"
+    ],
+    "labels": [
+     "Високий регістр",
+     "Нижчий регістр"
+    ]
+   }
+  },
+  {
+   "id": "free",
+   "title": "Досліджуй самостійно",
+   "instruction": "Вибирай початковий мотив, варіант або нижче проведення.",
+   "window": "main",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "free-exploration",
+   "actionLabel": "Досліджувати",
+   "completion": "user-choice",
+   "discovery": "",
+   "optional": true
+  }
+ ],
+ "controls": {
+  "minimumAudibleVoices": 1,
+  "mute": true,
+  "solo": true,
+  "resetVoices": true,
+  "speed": true,
+  "seek": true,
+  "loop": true
+ },
+ "exit": {
+  "label": "Повернутися до твору",
+  "restoreExcerpt": true,
+  "restorePreviousPosition": true,
+  "autoplay": false
+ },
+ "evidenceChecks": [
+  {
+   "type": "transposed-note-ids",
+   "first": "themeNoteIds",
+   "second": "returnNoteIds",
+   "semitones": -12
+  }
+ ],
+ "sourceEvidence": {
+  "canonicalPath": "content/W10/timeline.json",
+  "edition": "Noctave: авторська фортепіанна версія",
+  "durationBeat": 261,
+  "meter": [
+   {
+    "beat": 0,
+    "numerator": 6,
+    "denominator": 8
+   }
+  ],
+  "sourceSHA256AtAuthoring": "a138547c21bca58aa50a3fb2d1785331ca347d8bed55ab695d75a05af383832e",
+  "releaseReady": false
+ },
+ "focusEvidence": {
+  "themeNoteIds": [
+   "W10-m1-n1",
+   "W10-m1-n2",
+   "W10-m1-n3",
+   "W10-m1-n4",
+   "W10-m1-n5",
+   "W10-m1-n6"
+  ],
+  "returnNoteIds": [
+   "W10-m5-n1",
+   "W10-m5-n2",
+   "W10-m5-n3",
+   "W10-m5-n4",
+   "W10-m5-n5",
+   "W10-m5-n6"
+  ]
+ },
+ "windowEvidence": {
+  "a": {
+   "noteIds": {
+    "upper": [
+     "W10-m1-n1",
+     "W10-m1-n2",
+     "W10-m1-n3",
+     "W10-m1-n4",
+     "W10-m1-n5",
+     "W10-m1-n6"
+    ],
+    "lower": [
+     "W10-m1-n7",
+     "W10-m1-n8",
+     "W10-m1-n9"
+    ]
+   },
+   "noteCounts": {
+    "upper": 6,
+    "lower": 3
+   }
+  },
+  "ornament": {
+   "noteIds": {
+    "upper": [
+     "W10-m2-n1",
+     "W10-m2-n4",
+     "W10-m2-n5",
+     "W10-m2-n6",
+     "W10-m2-n7",
+     "W10-m2-n8",
+     "W10-m2-n9",
+     "W10-m2-n10"
+    ],
+    "lower": [
+     "W10-m2-n11",
+     "W10-m2-n12",
+     "W10-m2-n13"
+    ]
+   },
+   "noteCounts": {
+    "upper": 8,
+    "lower": 3
+   }
+  },
+  "lowerReturn": {
+   "noteIds": {
+    "upper": [
+     "W10-m5-n7",
+     "W10-m5-n8",
+     "W10-m5-n1",
+     "W10-m5-n2",
+     "W10-m5-n3",
+     "W10-m5-n4",
+     "W10-m5-n5",
+     "W10-m5-n6"
+    ],
+    "lower": [
+     "W10-m5-n9",
+     "W10-m5-n10",
+     "W10-m5-n11"
+    ]
+   },
+   "noteCounts": {
+    "upper": 8,
+    "lower": 3
+   }
+  },
+  "main": {
+   "noteIds": {
+    "upper": [
+     "W10-m1-n1",
+     "W10-m1-n2",
+     "W10-m1-n3",
+     "W10-m1-n4",
+     "W10-m1-n5",
+     "W10-m1-n6",
+     "W10-m2-n1",
+     "W10-m2-n4",
+     "W10-m2-n5",
+     "W10-m2-n6",
+     "W10-m2-n7",
+     "W10-m2-n8",
+     "W10-m2-n9",
+     "W10-m2-n10",
+     "W10-m3-n3",
+     "W10-m3-n4",
+     "W10-m3-n5",
+     "W10-m3-n9",
+     "W10-m3-n6",
+     "W10-m3-n7",
+     "W10-m3-n8",
+     "W10-m4-n6",
+     "W10-m4-n1",
+     "W10-m4-n2",
+     "W10-m4-n3",
+     "W10-m4-n4",
+     "W10-m5-n7",
+     "W10-m5-n8",
+     "W10-m5-n1",
+     "W10-m5-n2",
+     "W10-m5-n3",
+     "W10-m5-n4",
+     "W10-m5-n5",
+     "W10-m5-n6",
+     "W10-m6-n11",
+     "W10-m6-n12",
+     "W10-m6-n1",
+     "W10-m6-n4",
+     "W10-m6-n5",
+     "W10-m6-n6",
+     "W10-m6-n7",
+     "W10-m6-n8",
+     "W10-m6-n9",
+     "W10-m6-n10"
+    ],
+    "lower": [
+     "W10-m1-n7",
+     "W10-m1-n8",
+     "W10-m1-n9",
+     "W10-m2-n11",
+     "W10-m2-n12",
+     "W10-m2-n13",
+     "W10-m3-n10",
+     "W10-m3-n11",
+     "W10-m3-n12",
+     "W10-m3-n13",
+     "W10-m3-n14",
+     "W10-m3-n15",
+     "W10-m4-n11",
+     "W10-m4-n12",
+     "W10-m4-n8",
+     "W10-m4-n13",
+     "W10-m4-n14",
+     "W10-m4-n15",
+     "W10-m5-n9",
+     "W10-m5-n10",
+     "W10-m5-n11",
+     "W10-m6-n13",
+     "W10-m6-n14",
+     "W10-m6-n15"
+    ]
+   },
+   "noteCounts": {
+    "upper": 44,
+    "lower": 24
+   }
+  }
+ }
+}

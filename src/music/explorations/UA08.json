@@ -1,0 +1,405 @@
+{
+ "schema": "eartraining.music.exploration.v1",
+ "id": "UA08-exploration",
+ "workId": "UA08",
+ "edition": "Ручне",
+ "specEdition": "R6 baseline",
+ "editionNote": "Ручне перенесення навчального фрагмента; не повна партитура",
+ "template": "D",
+ "templateVersion": 1,
+ "locale": "uk",
+ "title": "Повернення музичної фрази",
+ "question": "Як помітити, що музична думка вже звучала?",
+ "entry": {
+  "label": "Спробувати почути",
+  "text": "Чотири короткі кроки музичного дослідження. Без оцінок і без поспіху."
+ },
+ "about": "Добрий вечір тобі — Традиційна. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+ "timelineKind": "full",
+ "graded": false,
+ "xp": false,
+ "voices": {
+  "upper": {
+   "layer": "1",
+   "label": "Верхній голос"
+  },
+  "lower": {
+   "layer": "2",
+   "label": "Нижній голос"
+  }
+ },
+ "voiceGroups": {
+  "upper": [
+   "upper"
+  ],
+  "lower": [
+   "lower"
+  ],
+  "all": [
+   "upper",
+   "lower"
+  ]
+ },
+ "windows": {
+  "intro": {
+   "startBeat": 0,
+   "endBeat": 4
+  },
+  "a": {
+   "startBeat": 4,
+   "endBeat": 12
+  },
+  "return": {
+   "startBeat": 12,
+   "endBeat": 20
+  },
+  "ending": {
+   "startBeat": 20,
+   "endBeat": 24
+  },
+  "main": {
+   "startBeat": 4,
+   "endBeat": 24
+  }
+ },
+ "visualization": {
+  "defaultMode": "motif-form",
+  "source": "actual-timeline",
+  "showMeasureLines": true,
+  "showPlayhead": true,
+  "fadeMutedVoices": true,
+  "voiceOrder": [
+   "upper",
+   "lower"
+  ],
+  "voiceColors": {
+   "upper": "#8950DB",
+   "lower": "#B6802C"
+  }
+ },
+ "form": {
+  "blocks": [
+   {
+    "window": "intro",
+    "label": "Вступ",
+    "kind": "intro"
+   },
+   {
+    "window": "a",
+    "label": "A",
+    "kind": "theme"
+   },
+   {
+    "window": "return",
+    "label": "A",
+    "kind": "return"
+   },
+   {
+    "window": "ending",
+    "label": "Завершення",
+    "kind": "ending"
+   }
+  ],
+  "comparisonScale": "shared-beat-and-pitch",
+  "showOnlyLocalForm": true
+ },
+ "steps": [
+  {
+   "id": "intro",
+   "title": "Почуй початок",
+   "instruction": "Послухай перші чотири долі.",
+   "window": "intro",
+   "audibleGroups": [
+    "upper"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Початкова фраза звучить без нижнього голосу."
+  },
+  {
+   "id": "return",
+   "title": "Упізнай повернення",
+   "instruction": "Порівняй два фрагменти. Чи чуєш ту саму мелодичну думку?",
+   "window": "return",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "compare",
+   "actionLabel": "Порівняти",
+   "completion": "compare-heard",
+   "discovery": "Обидва голоси повторюють той самий рисунок.",
+   "compare": {
+    "windows": [
+     "a",
+     "return"
+    ],
+    "labels": [
+     "Перше проведення",
+     "Повернення"
+    ]
+   }
+  },
+  {
+   "id": "ending",
+   "title": "Почуй завершення",
+   "instruction": "Порівняй повторювану фразу з останніми чотирма долями.",
+   "window": "ending",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "compare",
+   "actionLabel": "Порівняти",
+   "completion": "compare-heard",
+   "discovery": "Після повтору з’являється коротке завершення.",
+   "compare": {
+    "windows": [
+     "return",
+     "ending"
+    ],
+    "labels": [
+     "Повернення",
+     "Завершення"
+    ]
+   }
+  },
+  {
+   "id": "free",
+   "title": "Досліджуй самостійно",
+   "instruction": "Слухай повтор і завершення; вибирай блоки форми.",
+   "window": "main",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "free-exploration",
+   "actionLabel": "Досліджувати",
+   "completion": "user-choice",
+   "discovery": "",
+   "optional": true
+  }
+ ],
+ "controls": {
+  "minimumAudibleVoices": 1,
+  "mute": true,
+  "solo": true,
+  "resetVoices": true,
+  "speed": true,
+  "seek": true,
+  "loop": true
+ },
+ "exit": {
+  "label": "Повернутися до твору",
+  "restoreExcerpt": true,
+  "restorePreviousPosition": true,
+  "autoplay": false
+ },
+ "comparison": {
+  "windows": [
+   "a",
+   "return"
+  ],
+  "voice": "upper",
+  "match": "relative-start-pitch-duration"
+ },
+ "comparisons": [
+  {
+   "windows": [
+    "a",
+    "return"
+   ],
+   "voice": "lower",
+   "match": "relative-start-pitch-duration"
+  }
+ ],
+ "sourceEvidence": {
+  "canonicalPath": "content/UA08/timeline.json",
+  "edition": "Ручне перенесення навчального фрагмента; не повна партитура",
+  "durationBeat": 24,
+  "meter": [
+   {
+    "beat": 0,
+    "numerator": 2,
+    "denominator": 4
+   }
+  ],
+  "sourceSHA256AtAuthoring": "6c69b79f13141d0ee7f9e7e331d29ce7c4efb6f15493943b5ba98aeb8a04fc3c",
+  "releaseReady": false
+ },
+ "windowEvidence": {
+  "intro": {
+   "noteIds": {
+    "upper": [
+     "UA08-m1-v1-n1",
+     "UA08-m1-v1-n2",
+     "UA08-m1-v1-n3",
+     "UA08-m1-v1-n4",
+     "UA08-m2-v1-n5",
+     "UA08-m2-v1-n6",
+     "UA08-m2-v1-n7",
+     "UA08-m2-v1-n8"
+    ],
+    "lower": []
+   },
+   "noteCounts": {
+    "upper": 8,
+    "lower": 0
+   }
+  },
+  "a": {
+   "noteIds": {
+    "upper": [
+     "UA08-m3-v1-n9",
+     "UA08-m3-v1-n10",
+     "UA08-m3-v1-n11",
+     "UA08-m3-v1-n12",
+     "UA08-m4-v1-n17",
+     "UA08-m4-v1-n18",
+     "UA08-m4-v1-n19",
+     "UA08-m4-v1-n20",
+     "UA08-m5-v1-n25",
+     "UA08-m5-v1-n26",
+     "UA08-m6-v1-n29"
+    ],
+    "lower": [
+     "UA08-m3-v2-n13",
+     "UA08-m3-v2-n14",
+     "UA08-m3-v2-n15",
+     "UA08-m3-v2-n16",
+     "UA08-m4-v2-n21",
+     "UA08-m4-v2-n22",
+     "UA08-m4-v2-n23",
+     "UA08-m4-v2-n24",
+     "UA08-m5-v2-n27",
+     "UA08-m5-v2-n28",
+     "UA08-m6-v2-n30"
+    ]
+   },
+   "noteCounts": {
+    "upper": 11,
+    "lower": 11
+   }
+  },
+  "return": {
+   "noteIds": {
+    "upper": [
+     "UA08-m7-v1-n31",
+     "UA08-m7-v1-n32",
+     "UA08-m7-v1-n33",
+     "UA08-m7-v1-n34",
+     "UA08-m8-v1-n39",
+     "UA08-m8-v1-n40",
+     "UA08-m8-v1-n41",
+     "UA08-m8-v1-n42",
+     "UA08-m9-v1-n47",
+     "UA08-m9-v1-n48",
+     "UA08-m10-v1-n51"
+    ],
+    "lower": [
+     "UA08-m7-v2-n35",
+     "UA08-m7-v2-n36",
+     "UA08-m7-v2-n37",
+     "UA08-m7-v2-n38",
+     "UA08-m8-v2-n43",
+     "UA08-m8-v2-n44",
+     "UA08-m8-v2-n45",
+     "UA08-m8-v2-n46",
+     "UA08-m9-v2-n49",
+     "UA08-m9-v2-n50",
+     "UA08-m10-v2-n52"
+    ]
+   },
+   "noteCounts": {
+    "upper": 11,
+    "lower": 11
+   }
+  },
+  "ending": {
+   "noteIds": {
+    "upper": [
+     "UA08-m11-v1-n53",
+     "UA08-m11-v1-n54",
+     "UA08-m11-v1-n55",
+     "UA08-m12-v1-n59"
+    ],
+    "lower": [
+     "UA08-m11-v2-n56",
+     "UA08-m11-v2-n57",
+     "UA08-m11-v2-n58",
+     "UA08-m12-v2-n60"
+    ]
+   },
+   "noteCounts": {
+    "upper": 4,
+    "lower": 4
+   }
+  },
+  "main": {
+   "noteIds": {
+    "upper": [
+     "UA08-m3-v1-n9",
+     "UA08-m3-v1-n10",
+     "UA08-m3-v1-n11",
+     "UA08-m3-v1-n12",
+     "UA08-m4-v1-n17",
+     "UA08-m4-v1-n18",
+     "UA08-m4-v1-n19",
+     "UA08-m4-v1-n20",
+     "UA08-m5-v1-n25",
+     "UA08-m5-v1-n26",
+     "UA08-m6-v1-n29",
+     "UA08-m7-v1-n31",
+     "UA08-m7-v1-n32",
+     "UA08-m7-v1-n33",
+     "UA08-m7-v1-n34",
+     "UA08-m8-v1-n39",
+     "UA08-m8-v1-n40",
+     "UA08-m8-v1-n41",
+     "UA08-m8-v1-n42",
+     "UA08-m9-v1-n47",
+     "UA08-m9-v1-n48",
+     "UA08-m10-v1-n51",
+     "UA08-m11-v1-n53",
+     "UA08-m11-v1-n54",
+     "UA08-m11-v1-n55",
+     "UA08-m12-v1-n59"
+    ],
+    "lower": [
+     "UA08-m3-v2-n13",
+     "UA08-m3-v2-n14",
+     "UA08-m3-v2-n15",
+     "UA08-m3-v2-n16",
+     "UA08-m4-v2-n21",
+     "UA08-m4-v2-n22",
+     "UA08-m4-v2-n23",
+     "UA08-m4-v2-n24",
+     "UA08-m5-v2-n27",
+     "UA08-m5-v2-n28",
+     "UA08-m6-v2-n30",
+     "UA08-m7-v2-n35",
+     "UA08-m7-v2-n36",
+     "UA08-m7-v2-n37",
+     "UA08-m7-v2-n38",
+     "UA08-m8-v2-n43",
+     "UA08-m8-v2-n44",
+     "UA08-m8-v2-n45",
+     "UA08-m8-v2-n46",
+     "UA08-m9-v2-n49",
+     "UA08-m9-v2-n50",
+     "UA08-m10-v2-n52",
+     "UA08-m11-v2-n56",
+     "UA08-m11-v2-n57",
+     "UA08-m11-v2-n58",
+     "UA08-m12-v2-n60"
+    ]
+   },
+   "noteCounts": {
+    "upper": 26,
+    "lower": 26
+   }
+  }
+ }
+}

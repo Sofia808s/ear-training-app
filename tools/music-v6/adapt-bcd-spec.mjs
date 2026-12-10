@@ -27,6 +27,8 @@ const OVERRIDES = {
   UA04: {
     steps: {inner: {entryBeats: [15]}}
   },
+  // The specification says both voices repeat; the second claim is checked note by note.
+  UA08: {comparisons: [{windows: ['a', 'return'], voice: 'lower', match: 'relative-start-pitch-duration'}]},
   UA06: {sceneNote: NO_METER_NOTE},
   UA07: {sceneNote: NO_METER_NOTE},
   UA12: {sceneNote: NO_METER_NOTE},

@@ -197,11 +197,11 @@ try {
         results.push({name: `step${n}-block-picked`, status: await evaluate(`${HELPERS} return tr.getState().status;`), loop: await evaluate(`${HELPERS} const l = tr.getState().loopRange; return [l.startBeat, l.endBeat];`)});
         await shot(`0${n}a4-step${n}-block-picked`);
       }
-      await evaluate(`${HELPERS} main().click(); await sleep(2200); const solos = [...document.querySelectorAll('.ve-voice-solo')]; solos[solos.length - 1].click(); await sleep(1600); return true;`);
+      await evaluate(`${HELPERS} main().click(); await sleep(2200); const solos = [...document.querySelectorAll('.ve-voice-solo')]; solos[solos.length - 1]?.click(); await sleep(1600); return true;`);
       await shot(`0${n}b-step${n}-free-solo-bass`);
-      await evaluate(`${HELPERS} const toggles = [...document.querySelectorAll('.ve-voice-toggle')]; toggles[toggles.length - 1].click(); await sleep(400); return true;`);
+      await evaluate(`${HELPERS} const toggles = [...document.querySelectorAll('.ve-voice-toggle')]; toggles[toggles.length - 1]?.click(); await sleep(400); return true;`);
       results.push({name: 'last-voice-notice', notice: await evaluate(`return document.querySelector('.ve-notice')?.textContent || null;`)});
-      await evaluate(`${HELPERS} document.querySelector('.ve-all').click(); [...document.querySelectorAll('.ve-voice-toggle')][1].click(); document.querySelector('.ve-transport .speed-more summary').click(); await sleep(300); return true;`);
+      await evaluate(`${HELPERS} document.querySelector('.ve-all')?.click(); [...document.querySelectorAll('.ve-voice-toggle')][1]?.click(); document.querySelector('.ve-transport .speed-more summary').click(); await sleep(300); return true;`);
       await shot(`0${n}c-step${n}-free-menu`);
       await evaluate(`${HELPERS} document.querySelector('.ve-info summary').click(); await sleep(300); return true;`);
       await shot(`0${n}d-step${n}-info`, '.ve-lanes, .pulse-picture');

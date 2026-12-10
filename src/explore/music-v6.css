@@ -458,7 +458,7 @@
 .form-block.is-ending, .form-block.is-intro, .form-block.is-contrast { background: #fbf6ea; border-color: #ead9b4; }
 .form-block.is-current { border-color: #8950db; box-shadow: inset 0 0 0 1px #8950db; }
 .form-block.is-playing { background: #e9d9ff; }
-button.form-block { cursor: pointer; }
+button.form-block { cursor: pointer; min-width: 44px; }
 button.form-block:focus-visible { outline: 3px solid #8950db; outline-offset: 2px; }
 .form-gap { flex: 0 0 auto; min-width: 6px; }
 .form-gap.is-long { flex: 0 0 auto; width: 84px; display: grid; place-content: center; border-radius: 12px;

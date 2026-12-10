@@ -1,0 +1,429 @@
+{
+ "schema": "eartraining.music.exploration.v1",
+ "id": "W05-exploration",
+ "workId": "W05",
+ "edition": "Noctave:",
+ "specEdition": "R6 baseline",
+ "editionNote": "Noctave: фортепіанна редакція",
+ "template": "D",
+ "templateVersion": 1,
+ "locale": "uk",
+ "title": "Тема і перша варіація",
+ "question": "Як знайома тема може перетворитися на рухливу музику?",
+ "entry": {
+  "label": "Спробувати почути",
+  "text": "Чотири короткі кроки музичного дослідження. Без оцінок і без поспіху."
+ },
+ "about": "Варіації K.265 — Вольфганг Амадей Моцарт. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+ "timelineKind": "full",
+ "graded": false,
+ "xp": false,
+ "voices": {
+  "upper": {
+   "layer": "1",
+   "label": "Права рука"
+  },
+  "lower": {
+   "layer": "2",
+   "label": "Ліва рука"
+  }
+ },
+ "voiceGroups": {
+  "upper": [
+   "upper"
+  ],
+  "lower": [
+   "lower"
+  ],
+  "all": [
+   "upper",
+   "lower"
+  ]
+ },
+ "windows": {
+  "theme": {
+   "startBeat": 0,
+   "endBeat": 16
+  },
+  "themeShort": {
+   "startBeat": 0,
+   "endBeat": 8
+  },
+  "variation": {
+   "startBeat": 96,
+   "endBeat": 112
+  },
+  "variationShort": {
+   "startBeat": 96,
+   "endBeat": 104
+  }
+ },
+ "visualization": {
+  "defaultMode": "motif-form",
+  "source": "actual-timeline",
+  "showMeasureLines": true,
+  "showPlayhead": true,
+  "fadeMutedVoices": true,
+  "voiceOrder": [
+   "upper",
+   "lower"
+  ],
+  "voiceColors": {
+   "upper": "#8950DB",
+   "lower": "#B6802C"
+  }
+ },
+ "form": {
+  "blocks": [
+   {
+    "window": "theme",
+    "label": "Тема",
+    "kind": "theme"
+   },
+   {
+    "window": "variation",
+    "label": "Варіація I",
+    "kind": "variant"
+   }
+  ],
+  "comparisonScale": "shared-beat-and-pitch",
+  "showOnlyLocalForm": true
+ },
+ "freeWindows": [
+  "theme",
+  "variation"
+ ],
+ "steps": [
+  {
+   "id": "theme",
+   "title": "Запам’ятай тему",
+   "instruction": "Послухай першу фразу французької народної мелодії в обробці Моцарта.",
+   "window": "theme",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "У темі переважають рівні чверті."
+  },
+  {
+   "id": "variation",
+   "title": "Почуй перетворення",
+   "instruction": "Порівняй початкові вісім долей теми та першої варіації.",
+   "window": "variationShort",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "compare",
+   "actionLabel": "Порівняти",
+   "completion": "compare-heard",
+   "discovery": "У варіації значно більше коротких нот; це не буквальне повторення мелодичної лінії.",
+   "compare": {
+    "windows": [
+     "themeShort",
+     "variationShort"
+    ],
+    "labels": [
+     "Тема",
+     "Варіація I"
+    ]
+   }
+  },
+  {
+   "id": "phrase",
+   "title": "Знайди опору теми",
+   "instruction": "Послухай лише нижню партію теми та варіації. Зверни увагу на перші сім атак.",
+   "window": "variationShort",
+   "audibleGroups": [
+    "lower"
+   ],
+   "playbackMode": "once",
+   "action": "compare",
+   "actionLabel": "Порівняти",
+   "completion": "compare-heard",
+   "discovery": "Перші сім басових висот збігаються, а далі рисунок змінюється.",
+   "compare": {
+    "windows": [
+     "themeShort",
+     "variationShort"
+    ],
+    "labels": [
+     "Опора теми",
+     "Опора варіації"
+    ]
+   }
+  },
+  {
+   "id": "free",
+   "title": "Досліджуй самостійно",
+   "instruction": "Повертайся між темою і варіацією; слухай партії окремо.",
+   "window": "variation",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "free-exploration",
+   "actionLabel": "Досліджувати",
+   "completion": "user-choice",
+   "discovery": "",
+   "optional": true
+  }
+ ],
+ "controls": {
+  "minimumAudibleVoices": 1,
+  "mute": true,
+  "solo": true,
+  "resetVoices": true,
+  "speed": true,
+  "seek": true,
+  "loop": true
+ },
+ "exit": {
+  "label": "Повернутися до твору",
+  "restoreExcerpt": true,
+  "restorePreviousPosition": true,
+  "autoplay": false
+ },
+ "evidenceChecks": [
+  {
+   "type": "attack-count-contrast",
+   "windows": [
+    "themeShort",
+    "variationShort"
+   ],
+   "voice": "upper"
+  },
+  {
+   "type": "first-attacks-match",
+   "windows": [
+    "themeShort",
+    "variationShort"
+   ],
+   "voice": "lower",
+   "count": 7
+  }
+ ],
+ "sourceEvidence": {
+  "canonicalPath": "content/W05/timeline.json",
+  "edition": "Noctave: фортепіанна редакція",
+  "durationBeat": 192,
+  "meter": [
+   {
+    "beat": 0,
+    "numerator": 2,
+    "denominator": 4
+   }
+  ],
+  "sourceSHA256AtAuthoring": "26194ede0fb1df6f0c82b3755c9ec8f8a04f59a5829547d5fd854d31f3b86955",
+  "releaseReady": false
+ },
+ "windowEvidence": {
+  "theme": {
+   "noteIds": {
+    "upper": [
+     "W05-p1-W05-m1-n1",
+     "W05-p1-W05-m1-n2",
+     "W05-p2-W05-m2-n1",
+     "W05-p2-W05-m2-n2",
+     "W05-p3-W05-m3-n1",
+     "W05-p3-W05-m3-n2",
+     "W05-p4-W05-m4-n1",
+     "W05-p4-W05-m4-n2",
+     "W05-p5-W05-m5-n1",
+     "W05-p5-W05-m5-n2",
+     "W05-p6-W05-m6-n1",
+     "W05-p6-W05-m6-n2",
+     "W05-p7-W05-m7-n1",
+     "W05-p7-W05-m7-n2",
+     "W05-p7-W05-m7-n3",
+     "W05-p8-W05-m8-n1"
+    ],
+    "lower": [
+     "W05-p1-W05-m1-n3",
+     "W05-p1-W05-m1-n4",
+     "W05-p2-W05-m2-n3",
+     "W05-p2-W05-m2-n4",
+     "W05-p3-W05-m3-n3",
+     "W05-p3-W05-m3-n4",
+     "W05-p4-W05-m4-n3",
+     "W05-p4-W05-m4-n4",
+     "W05-p5-W05-m5-n3",
+     "W05-p5-W05-m5-n4",
+     "W05-p6-W05-m6-n3",
+     "W05-p6-W05-m6-n4",
+     "W05-p7-W05-m7-n4",
+     "W05-p7-W05-m7-n5",
+     "W05-p8-W05-m8-n2"
+    ]
+   },
+   "noteCounts": {
+    "upper": 16,
+    "lower": 15
+   }
+  },
+  "themeShort": {
+   "noteIds": {
+    "upper": [
+     "W05-p1-W05-m1-n1",
+     "W05-p1-W05-m1-n2",
+     "W05-p2-W05-m2-n1",
+     "W05-p2-W05-m2-n2",
+     "W05-p3-W05-m3-n1",
+     "W05-p3-W05-m3-n2",
+     "W05-p4-W05-m4-n1",
+     "W05-p4-W05-m4-n2"
+    ],
+    "lower": [
+     "W05-p1-W05-m1-n3",
+     "W05-p1-W05-m1-n4",
+     "W05-p2-W05-m2-n3",
+     "W05-p2-W05-m2-n4",
+     "W05-p3-W05-m3-n3",
+     "W05-p3-W05-m3-n4",
+     "W05-p4-W05-m4-n3",
+     "W05-p4-W05-m4-n4"
+    ]
+   },
+   "noteCounts": {
+    "upper": 8,
+    "lower": 8
+   }
+  },
+  "variation": {
+   "noteIds": {
+    "upper": [
+     "W05-p49-W05-m25-n1",
+     "W05-p49-W05-m25-n2",
+     "W05-p49-W05-m25-n3",
+     "W05-p49-W05-m25-n4",
+     "W05-p49-W05-m25-n5",
+     "W05-p49-W05-m25-n6",
+     "W05-p49-W05-m25-n7",
+     "W05-p49-W05-m25-n8",
+     "W05-p50-W05-m26-n1",
+     "W05-p50-W05-m26-n2",
+     "W05-p50-W05-m26-n3",
+     "W05-p50-W05-m26-n4",
+     "W05-p50-W05-m26-n5",
+     "W05-p50-W05-m26-n6",
+     "W05-p50-W05-m26-n7",
+     "W05-p50-W05-m26-n8",
+     "W05-p51-W05-m27-n1",
+     "W05-p51-W05-m27-n2",
+     "W05-p51-W05-m27-n3",
+     "W05-p51-W05-m27-n4",
+     "W05-p51-W05-m27-n5",
+     "W05-p51-W05-m27-n6",
+     "W05-p51-W05-m27-n7",
+     "W05-p51-W05-m27-n8",
+     "W05-p52-W05-m28-n1",
+     "W05-p52-W05-m28-n2",
+     "W05-p52-W05-m28-n3",
+     "W05-p52-W05-m28-n4",
+     "W05-p52-W05-m28-n5",
+     "W05-p52-W05-m28-n6",
+     "W05-p52-W05-m28-n7",
+     "W05-p52-W05-m28-n8",
+     "W05-p53-W05-m29-n2",
+     "W05-p53-W05-m29-n3",
+     "W05-p53-W05-m29-n4",
+     "W05-p53-W05-m29-n5",
+     "W05-p53-W05-m29-n6",
+     "W05-p53-W05-m29-n7",
+     "W05-p53-W05-m29-n8",
+     "W05-p54-W05-m30-n2",
+     "W05-p54-W05-m30-n3",
+     "W05-p54-W05-m30-n4",
+     "W05-p54-W05-m30-n5",
+     "W05-p54-W05-m30-n6",
+     "W05-p54-W05-m30-n7",
+     "W05-p54-W05-m30-n8",
+     "W05-p55-W05-m31-n1",
+     "W05-p55-W05-m31-n2",
+     "W05-p55-W05-m31-n3",
+     "W05-p55-W05-m31-n4",
+     "W05-p56-W05-m32-n1"
+    ],
+    "lower": [
+     "W05-p49-W05-m25-n9",
+     "W05-p49-W05-m25-n10",
+     "W05-p50-W05-m26-n9",
+     "W05-p50-W05-m26-n10",
+     "W05-p51-W05-m27-n9",
+     "W05-p51-W05-m27-n10",
+     "W05-p52-W05-m28-n9",
+     "W05-p52-W05-m28-n11",
+     "W05-p53-W05-m29-n9",
+     "W05-p53-W05-m29-n11",
+     "W05-p54-W05-m30-n9",
+     "W05-p54-W05-m30-n11",
+     "W05-p55-W05-m31-n5",
+     "W05-p55-W05-m31-n6",
+     "W05-p56-W05-m32-n3",
+     "W05-p56-W05-m32-n4",
+     "W05-p56-W05-m32-n5",
+     "W05-p56-W05-m32-n6"
+    ]
+   },
+   "noteCounts": {
+    "upper": 51,
+    "lower": 18
+   }
+  },
+  "variationShort": {
+   "noteIds": {
+    "upper": [
+     "W05-p49-W05-m25-n1",
+     "W05-p49-W05-m25-n2",
+     "W05-p49-W05-m25-n3",
+     "W05-p49-W05-m25-n4",
+     "W05-p49-W05-m25-n5",
+     "W05-p49-W05-m25-n6",
+     "W05-p49-W05-m25-n7",
+     "W05-p49-W05-m25-n8",
+     "W05-p50-W05-m26-n1",
+     "W05-p50-W05-m26-n2",
+     "W05-p50-W05-m26-n3",
+     "W05-p50-W05-m26-n4",
+     "W05-p50-W05-m26-n5",
+     "W05-p50-W05-m26-n6",
+     "W05-p50-W05-m26-n7",
+     "W05-p50-W05-m26-n8",
+     "W05-p51-W05-m27-n1",
+     "W05-p51-W05-m27-n2",
+     "W05-p51-W05-m27-n3",
+     "W05-p51-W05-m27-n4",
+     "W05-p51-W05-m27-n5",
+     "W05-p51-W05-m27-n6",
+     "W05-p51-W05-m27-n7",
+     "W05-p51-W05-m27-n8",
+     "W05-p52-W05-m28-n1",
+     "W05-p52-W05-m28-n2",
+     "W05-p52-W05-m28-n3",
+     "W05-p52-W05-m28-n4",
+     "W05-p52-W05-m28-n5",
+     "W05-p52-W05-m28-n6",
+     "W05-p52-W05-m28-n7",
+     "W05-p52-W05-m28-n8"
+    ],
+    "lower": [
+     "W05-p49-W05-m25-n9",
+     "W05-p49-W05-m25-n10",
+     "W05-p50-W05-m26-n9",
+     "W05-p50-W05-m26-n10",
+     "W05-p51-W05-m27-n9",
+     "W05-p51-W05-m27-n10",
+     "W05-p52-W05-m28-n9",
+     "W05-p52-W05-m28-n11"
+    ]
+   },
+   "noteCounts": {
+    "upper": 32,
+    "lower": 8
+   }
+  }
+ }
+}

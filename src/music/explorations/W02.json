@@ -1,0 +1,516 @@
+{
+ "schema": "eartraining.music.exploration.v1",
+ "id": "W02-exploration",
+ "workId": "W02",
+ "edition": "MIDI",
+ "specEdition": "R6 baseline",
+ "editionNote": "MIDI source; piano rendering",
+ "template": "D",
+ "templateVersion": 1,
+ "locale": "uk",
+ "title": "Повтор і різні завершення",
+ "question": "Як однаковий початок може привести до іншого завершення?",
+ "entry": {
+  "label": "Спробувати почути",
+  "text": "Чотири короткі кроки музичного дослідження. Без оцінок і без поспіху."
+ },
+ "about": "Ода до радості — Людвіг ван Бетховен. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+ "timelineKind": "full",
+ "graded": false,
+ "xp": false,
+ "voices": {
+  "upper": {
+   "layer": "1",
+   "label": "Верхня партія"
+  },
+  "lower": {
+   "layer": "2",
+   "label": "Нижня партія"
+  }
+ },
+ "voiceGroups": {
+  "upper": [
+   "upper"
+  ],
+  "lower": [
+   "lower"
+  ],
+  "all": [
+   "upper",
+   "lower"
+  ]
+ },
+ "windows": {
+  "a": {
+   "startBeat": 0,
+   "endBeat": 8
+  },
+  "return": {
+   "startBeat": 16,
+   "endBeat": 24
+  },
+  "end1": {
+   "startBeat": 8,
+   "endBeat": 16
+  },
+  "end2": {
+   "startBeat": 24,
+   "endBeat": 32
+  },
+  "main": {
+   "startBeat": 0,
+   "endBeat": 32
+  }
+ },
+ "visualization": {
+  "defaultMode": "motif-form",
+  "source": "actual-timeline",
+  "showMeasureLines": true,
+  "showPlayhead": true,
+  "fadeMutedVoices": true,
+  "voiceOrder": [
+   "upper",
+   "lower"
+  ],
+  "voiceColors": {
+   "upper": "#8950DB",
+   "lower": "#B6802C"
+  }
+ },
+ "form": {
+  "blocks": [
+   {
+    "window": "a",
+    "label": "A: початок",
+    "kind": "theme"
+   },
+   {
+    "window": "end1",
+    "label": "A: кінець",
+    "kind": "ending"
+   },
+   {
+    "window": "return",
+    "label": "A′: початок",
+    "kind": "return"
+   },
+   {
+    "window": "end2",
+    "label": "A′: кінець",
+    "kind": "ending"
+   }
+  ],
+  "comparisonScale": "shared-beat-and-pitch",
+  "showOnlyLocalForm": true
+ },
+ "steps": [
+  {
+   "id": "theme",
+   "title": "Почуй початок теми",
+   "instruction": "Послухай перші вісім долей верхньої партії.",
+   "window": "a",
+   "audibleGroups": [
+    "upper"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Початкова музична думка має впізнаваний рисунок."
+  },
+  {
+   "id": "repeat",
+   "title": "Упізнай той самий початок",
+   "instruction": "Порівняй початки двох фраз.",
+   "window": "return",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "compare",
+   "actionLabel": "Порівняти",
+   "completion": "compare-heard",
+   "discovery": "Початки повторюються.",
+   "compare": {
+    "windows": [
+     "a",
+     "return"
+    ],
+    "labels": [
+     "Початок 1",
+     "Початок 2"
+    ]
+   }
+  },
+  {
+   "id": "ending",
+   "title": "Почуй різні кінці",
+   "instruction": "Порівняй продовження двох фраз.",
+   "window": "end2",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "compare",
+   "actionLabel": "Порівняти",
+   "completion": "compare-heard",
+   "discovery": "У кінці другої фрази верхня партія приходить до іншого звука.",
+   "compare": {
+    "windows": [
+     "end1",
+     "end2"
+    ],
+    "labels": [
+     "Завершення 1",
+     "Завершення 2"
+    ]
+   }
+  },
+  {
+   "id": "free",
+   "title": "Досліджуй самостійно",
+   "instruction": "Вибирай початок або завершення кожної фрази.",
+   "window": "main",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "free-exploration",
+   "actionLabel": "Досліджувати",
+   "completion": "user-choice",
+   "discovery": "",
+   "optional": true
+  }
+ ],
+ "controls": {
+  "minimumAudibleVoices": 1,
+  "mute": true,
+  "solo": true,
+  "resetVoices": true,
+  "speed": true,
+  "seek": true,
+  "loop": true
+ },
+ "exit": {
+  "label": "Повернутися до твору",
+  "restoreExcerpt": true,
+  "restorePreviousPosition": true,
+  "autoplay": false
+ },
+ "comparison": {
+  "windows": [
+   "a",
+   "return"
+  ],
+  "voice": "upper",
+  "match": "relative-start-pitch-duration"
+ },
+ "sourceEvidence": {
+  "canonicalPath": "content/W02/timeline.json",
+  "edition": "MIDI source; piano rendering",
+  "durationBeat": 64,
+  "meter": [
+   {
+    "beat": 0,
+    "numerator": 4,
+    "denominator": 4
+   }
+  ],
+  "sourceSHA256AtAuthoring": "6033fb7a249c8f2ff379fa3c9cc93c33482093201ae764425e2ba6bae563672d",
+  "releaseReady": false
+ },
+ "windowEvidence": {
+  "a": {
+   "noteIds": {
+    "upper": [
+     "n0",
+     "n1",
+     "n4",
+     "n5",
+     "n8",
+     "n9",
+     "n12",
+     "n13",
+     "n16",
+     "n17",
+     "n20",
+     "n21",
+     "n24",
+     "n25",
+     "n28",
+     "n29"
+    ],
+    "lower": [
+     "n2",
+     "n3",
+     "n6",
+     "n7",
+     "n10",
+     "n11",
+     "n14",
+     "n15",
+     "n18",
+     "n19",
+     "n22",
+     "n23",
+     "n26",
+     "n27",
+     "n30",
+     "n31"
+    ]
+   },
+   "noteCounts": {
+    "upper": 16,
+    "lower": 16
+   }
+  },
+  "return": {
+   "noteIds": {
+    "upper": [
+     "n58",
+     "n59",
+     "n62",
+     "n63",
+     "n66",
+     "n67",
+     "n70",
+     "n71",
+     "n74",
+     "n75",
+     "n78",
+     "n79",
+     "n82",
+     "n83",
+     "n86",
+     "n87"
+    ],
+    "lower": [
+     "n60",
+     "n61",
+     "n64",
+     "n65",
+     "n68",
+     "n69",
+     "n72",
+     "n73",
+     "n76",
+     "n77",
+     "n80",
+     "n81",
+     "n84",
+     "n85",
+     "n88",
+     "n89"
+    ]
+   },
+   "noteCounts": {
+    "upper": 16,
+    "lower": 16
+   }
+  },
+  "end1": {
+   "noteIds": {
+    "upper": [
+     "n32",
+     "n33",
+     "n35",
+     "n36",
+     "n38",
+     "n39",
+     "n42",
+     "n43",
+     "n46",
+     "n47",
+     "n50",
+     "n51",
+     "n54",
+     "n55"
+    ],
+    "lower": [
+     "n34",
+     "n37",
+     "n40",
+     "n41",
+     "n44",
+     "n45",
+     "n48",
+     "n49",
+     "n52",
+     "n53",
+     "n56",
+     "n57"
+    ]
+   },
+   "noteCounts": {
+    "upper": 14,
+    "lower": 12
+   }
+  },
+  "end2": {
+   "noteIds": {
+    "upper": [
+     "n90",
+     "n91",
+     "n93",
+     "n94",
+     "n96",
+     "n97",
+     "n100",
+     "n101",
+     "n104",
+     "n105",
+     "n108",
+     "n111",
+     "n112",
+     "n113"
+    ],
+    "lower": [
+     "n92",
+     "n95",
+     "n98",
+     "n99",
+     "n102",
+     "n103",
+     "n106",
+     "n107",
+     "n109",
+     "n110",
+     "n114",
+     "n115"
+    ]
+   },
+   "noteCounts": {
+    "upper": 14,
+    "lower": 12
+   }
+  },
+  "main": {
+   "noteIds": {
+    "upper": [
+     "n0",
+     "n1",
+     "n4",
+     "n5",
+     "n8",
+     "n9",
+     "n12",
+     "n13",
+     "n16",
+     "n17",
+     "n20",
+     "n21",
+     "n24",
+     "n25",
+     "n28",
+     "n29",
+     "n32",
+     "n33",
+     "n35",
+     "n36",
+     "n38",
+     "n39",
+     "n42",
+     "n43",
+     "n46",
+     "n47",
+     "n50",
+     "n51",
+     "n54",
+     "n55",
+     "n58",
+     "n59",
+     "n62",
+     "n63",
+     "n66",
+     "n67",
+     "n70",
+     "n71",
+     "n74",
+     "n75",
+     "n78",
+     "n79",
+     "n82",
+     "n83",
+     "n86",
+     "n87",
+     "n90",
+     "n91",
+     "n93",
+     "n94",
+     "n96",
+     "n97",
+     "n100",
+     "n101",
+     "n104",
+     "n105",
+     "n108",
+     "n111",
+     "n112",
+     "n113"
+    ],
+    "lower": [
+     "n2",
+     "n3",
+     "n6",
+     "n7",
+     "n10",
+     "n11",
+     "n14",
+     "n15",
+     "n18",
+     "n19",
+     "n22",
+     "n23",
+     "n26",
+     "n27",
+     "n30",
+     "n31",
+     "n34",
+     "n37",
+     "n40",
+     "n41",
+     "n44",
+     "n45",
+     "n48",
+     "n49",
+     "n52",
+     "n53",
+     "n56",
+     "n57",
+     "n60",
+     "n61",
+     "n64",
+     "n65",
+     "n68",
+     "n69",
+     "n72",
+     "n73",
+     "n76",
+     "n77",
+     "n80",
+     "n81",
+     "n84",
+     "n85",
+     "n88",
+     "n89",
+     "n92",
+     "n95",
+     "n98",
+     "n99",
+     "n102",
+     "n103",
+     "n106",
+     "n107",
+     "n109",
+     "n110",
+     "n114",
+     "n115"
+    ]
+   },
+   "noteCounts": {
+    "upper": 60,
+    "lower": 56
+   }
+  }
+ }
+}

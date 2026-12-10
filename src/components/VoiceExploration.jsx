@@ -184,7 +184,8 @@ function Scene({setup, state, transport, onExit}) {
         ? <RhythmPicture timeline={timeline} step={step} resolved={resolved} state={state} transport={transport} exploration={exploration}/>
         : <Lanes timeline={timeline} step={step} resolved={resolved} state={state} transport={transport} exploration={exploration}/>}
       {tapStep && <TapPad state={state} exploration={exploration}/>}
-      <Voices resolved={resolved} state={state} free={free} exploration={exploration} sounding={sounding}/>
+      {/* One melodic part (UA11): no mixer, nothing to switch. */}
+      {resolved.voices.length > 1 && <Voices resolved={resolved} state={state} free={free} exploration={exploration} sounding={sounding}/>}
       <TransportBar step={step} state={state} free={free} transport={transport} exploration={exploration} roleMode={roles(config)}/>
 
       {state.notice && <p className="ve-notice" role="status">{state.notice === 'last-voice'
@@ -541,8 +542,8 @@ function TransportBar({step, state, free, transport, exploration, roleMode}) {
           onPointerUp={() => { dragging.current = false; }}
           onChange={event => transport.seek(Number(event.target.value))}/>
         <div className="ve-free-row">
-          <button className="ve-repeat ve-all" onClick={() => exploration.allVoices()}
-            disabled={state.voices.every(v => v.audible) && !state.soloKey}>{t(roleMode ? 'explore.exploration.allRoles' : 'explore.exploration.allVoices')}</button>
+          {state.voices.length > 1 && <button className="ve-repeat ve-all" onClick={() => exploration.allVoices()}
+            disabled={state.voices.every(v => v.audible) && !state.soloKey}>{t(roleMode ? 'explore.exploration.allRoles' : 'explore.exploration.allVoices')}</button>}
           <button className="ve-repeat" aria-pressed={Boolean(state.transport.loopRange?.repeat)}
             onClick={() => exploration.setRepeat(!state.transport.loopRange?.repeat)}>↻ {t('explore.exploration.repeat')}</button>
           {state.metronome !== undefined && step.action === 'free-exploration' && state.transport.pulse && <MetronomeSwitch state={state} exploration={exploration}/>}

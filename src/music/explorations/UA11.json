@@ -1,0 +1,363 @@
+{
+ "schema": "eartraining.music.exploration.v1",
+ "id": "UA11-exploration",
+ "workId": "UA11",
+ "edition": "Ручне",
+ "specEdition": "R6 baseline",
+ "editionNote": "Ручне перенесення з наданого нотного джерела",
+ "template": "D",
+ "templateVersion": 1,
+ "locale": "uk",
+ "title": "Схожий рисунок — інша висота",
+ "question": "Як фрази можуть бути схожими без точного повторення нот?",
+ "entry": {
+  "label": "Спробувати почути",
+  "text": "Чотири короткі кроки музичного дослідження. Без оцінок і без поспіху."
+ },
+ "about": "Несе Галя воду — Традиційна. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+ "timelineKind": "full",
+ "graded": false,
+ "xp": false,
+ "voices": {
+  "melody": {
+   "layer": "1",
+   "label": "Мелодія"
+  }
+ },
+ "voiceGroups": {
+  "melody": [
+   "melody"
+  ],
+  "all": [
+   "melody"
+  ]
+ },
+ "windows": {
+  "a": {
+   "startBeat": 0,
+   "endBeat": 5
+  },
+  "b": {
+   "startBeat": 5,
+   "endBeat": 10
+  },
+  "variant": {
+   "startBeat": 10,
+   "endBeat": 14
+  },
+  "return1": {
+   "startBeat": 14,
+   "endBeat": 19
+  },
+  "return2": {
+   "startBeat": 23,
+   "endBeat": 28
+  },
+  "main": {
+   "startBeat": 0,
+   "endBeat": 19
+  }
+ },
+ "visualization": {
+  "defaultMode": "motif-form",
+  "source": "actual-timeline",
+  "showMeasureLines": true,
+  "showPlayhead": true,
+  "fadeMutedVoices": true,
+  "voiceOrder": [
+   "melody"
+  ],
+  "voiceColors": {
+   "melody": "#8950DB"
+  }
+ },
+ "form": {
+  "blocks": [
+   {
+    "window": "a",
+    "label": "A",
+    "kind": "theme"
+   },
+   {
+    "window": "b",
+    "label": "B",
+    "kind": "related"
+   },
+   {
+    "window": "variant",
+    "label": "B′",
+    "kind": "variant"
+   },
+   {
+    "window": "return1",
+    "label": "A′",
+    "kind": "return"
+   },
+   {
+    "window": "return2",
+    "label": "A′",
+    "kind": "return"
+   }
+  ],
+  "comparisonScale": "shared-beat-and-pitch",
+  "showOnlyLocalForm": true
+ },
+ "steps": [
+  {
+   "id": "a",
+   "title": "Почуй рисунок",
+   "instruction": "Послухай першу фразу: короткі повторені звуки та довший кінець.",
+   "window": "a",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "У фразі є повторення висоти й довший останній звук."
+  },
+  {
+   "id": "shape",
+   "title": "Порівняй форму руху",
+   "instruction": "Послухай дві фрази: висоти різні, але напрямок і ритм схожі.",
+   "window": "b",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "compare",
+   "actionLabel": "Порівняти",
+   "completion": "compare-heard",
+   "discovery": "Обидві фрази мають однаковий ритм і контур, але різні інтервали.",
+   "compare": {
+    "windows": [
+     "a",
+     "b"
+    ],
+    "labels": [
+     "Фраза 1",
+     "Фраза 2"
+    ]
+   }
+  },
+  {
+   "id": "return",
+   "title": "Знайди точний повтор",
+   "instruction": "Порівняй два пізніші проведення.",
+   "window": "return2",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "compare",
+   "actionLabel": "Порівняти",
+   "completion": "compare-heard",
+   "discovery": "Ці дві фрази збігаються за висотою та ритмом.",
+   "compare": {
+    "windows": [
+     "return1",
+     "return2"
+    ],
+    "labels": [
+     "Перше",
+     "Повтор"
+    ]
+   }
+  },
+  {
+   "id": "free",
+   "title": "Досліджуй самостійно",
+   "instruction": "Вибирай фрази та порівнюй їхні контури; тут одна мелодична партія.",
+   "window": "main",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "free-exploration",
+   "actionLabel": "Досліджувати",
+   "completion": "user-choice",
+   "discovery": "",
+   "optional": true
+  }
+ ],
+ "controls": {
+  "minimumAudibleVoices": 1,
+  "mute": false,
+  "solo": false,
+  "resetVoices": true,
+  "speed": true,
+  "seek": true,
+  "loop": true
+ },
+ "exit": {
+  "label": "Повернутися до твору",
+  "restoreExcerpt": true,
+  "restorePreviousPosition": true,
+  "autoplay": false
+ },
+ "comparison": {
+  "windows": [
+   "return1",
+   "return2"
+  ],
+  "voice": "melody",
+  "match": "relative-start-pitch-duration"
+ },
+ "evidenceChecks": [
+  {
+   "type": "same-rhythm-contour",
+   "windows": [
+    "a",
+    "b"
+   ],
+   "voice": "melody"
+  }
+ ],
+ "sourceEvidence": {
+  "canonicalPath": "content/UA11/timeline.json",
+  "edition": "Ручне перенесення з наданого нотного джерела",
+  "durationBeat": 28,
+  "meter": [
+   {
+    "beat": 0,
+    "numerator": 5,
+    "denominator": 4
+   },
+   {
+    "beat": 10,
+    "numerator": 4,
+    "denominator": 4
+   },
+   {
+    "beat": 14,
+    "numerator": 5,
+    "denominator": 4
+   },
+   {
+    "beat": 19,
+    "numerator": 4,
+    "denominator": 4
+   },
+   {
+    "beat": 23,
+    "numerator": 5,
+    "denominator": 4
+   }
+  ],
+  "sourceSHA256AtAuthoring": "9064e5369a5df887339e8741030077f9444bacf2a7d552d6a4eb5c4f434fe442",
+  "releaseReady": false
+ },
+ "windowEvidence": {
+  "a": {
+   "noteIds": {
+    "melody": [
+     "UA11-p1-v1-n1",
+     "UA11-p1-v1-n2",
+     "UA11-p1-v1-n3",
+     "UA11-p1-v1-n4",
+     "UA11-p1-v1-n5",
+     "UA11-p1-v1-n6"
+    ]
+   },
+   "noteCounts": {
+    "melody": 6
+   }
+  },
+  "b": {
+   "noteIds": {
+    "melody": [
+     "UA11-p2-v1-n1",
+     "UA11-p2-v1-n2",
+     "UA11-p2-v1-n3",
+     "UA11-p2-v1-n4",
+     "UA11-p2-v1-n5",
+     "UA11-p2-v1-n6"
+    ]
+   },
+   "noteCounts": {
+    "melody": 6
+   }
+  },
+  "variant": {
+   "noteIds": {
+    "melody": [
+     "UA11-p3-v1-n1",
+     "UA11-p3-v1-n2",
+     "UA11-p3-v1-n3",
+     "UA11-p3-v1-n4",
+     "UA11-p3-v1-n5",
+     "UA11-p3-v1-n6",
+     "UA11-p3-v1-n7"
+    ]
+   },
+   "noteCounts": {
+    "melody": 7
+   }
+  },
+  "return1": {
+   "noteIds": {
+    "melody": [
+     "UA11-p4-v1-n1",
+     "UA11-p4-v1-n2",
+     "UA11-p4-v1-n3",
+     "UA11-p4-v1-n4",
+     "UA11-p4-v1-n5",
+     "UA11-p4-v1-n6"
+    ]
+   },
+   "noteCounts": {
+    "melody": 6
+   }
+  },
+  "return2": {
+   "noteIds": {
+    "melody": [
+     "UA11-p6-v1-n1",
+     "UA11-p6-v1-n2",
+     "UA11-p6-v1-n3",
+     "UA11-p6-v1-n4",
+     "UA11-p6-v1-n5",
+     "UA11-p6-v1-n6"
+    ]
+   },
+   "noteCounts": {
+    "melody": 6
+   }
+  },
+  "main": {
+   "noteIds": {
+    "melody": [
+     "UA11-p1-v1-n1",
+     "UA11-p1-v1-n2",
+     "UA11-p1-v1-n3",
+     "UA11-p1-v1-n4",
+     "UA11-p1-v1-n5",
+     "UA11-p1-v1-n6",
+     "UA11-p2-v1-n1",
+     "UA11-p2-v1-n2",
+     "UA11-p2-v1-n3",
+     "UA11-p2-v1-n4",
+     "UA11-p2-v1-n5",
+     "UA11-p2-v1-n6",
+     "UA11-p3-v1-n1",
+     "UA11-p3-v1-n2",
+     "UA11-p3-v1-n3",
+     "UA11-p3-v1-n4",
+     "UA11-p3-v1-n5",
+     "UA11-p3-v1-n6",
+     "UA11-p3-v1-n7",
+     "UA11-p4-v1-n1",
+     "UA11-p4-v1-n2",
+     "UA11-p4-v1-n3",
+     "UA11-p4-v1-n4",
+     "UA11-p4-v1-n5",
+     "UA11-p4-v1-n6"
+    ]
+   },
+   "noteCounts": {
+    "melody": 25
+   }
+  }
+ }
+}

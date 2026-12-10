@@ -336,6 +336,12 @@
   .ve-voice.is-static .ve-voice-name { white-space: nowrap; }
   .ve-voice.is-static .ve-voice-state { white-space: nowrap; }
   .ve-voice.is-static:not(.is-silent) .ve-voice-state { display: none; }
+  /* Template B: three short role names fit one row; in the free step each role stacks its two buttons. */
+  .is-roles .ve-voices ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .is-roles .ve-voice.is-static { gap: 5px; }
+  .is-roles .ve-voice.is-static .ve-voice-name { font-size: 13.5px; }
+  .is-roles .ve-voices.is-free .ve-voice { flex-direction: column; }
+  .is-roles .ve-voices.is-free .ve-voice-solo { width: auto; }
   .ve-voice.is-static .ve-voice-state::before { content: '— '; }
   .ve-main { padding: 8px 16px; gap: 6px; }
   .ve-time { font-size: 13px; }

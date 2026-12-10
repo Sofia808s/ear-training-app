@@ -1,0 +1,185 @@
+{
+ "schema": "eartraining.music.exploration.v1",
+ "id": "UA10-exploration",
+ "workId": "UA10",
+ "edition": "R8",
+ "editionNote": "R8 — нова навчальна гармонізація традиційної мелодії",
+ "template": "A",
+ "templateVersion": 1,
+ "locale": "uk",
+ "title": "Одна мелодія — різне звучання",
+ "question": "Чи змінюється мелодія, коли під нею з'являється гармонія?",
+ "entry": {
+  "label": "Спробувати почути",
+  "text": "Чотири короткі кроки: народна мелодія сама, нижні голоси окремо, мелодія з опорою і завершення пісні. Без оцінок і без поспіху."
+ },
+ "about": "Українська народна пісня. Нижні голоси тут — нова навчальна гармонізація, підготовлена для застосунку, а не історична авторська обробка. Звучить фортепіанна адаптація.",
+ "timelineKind": "full",
+ "graded": false,
+ "xp": false,
+ "voices": {
+  "melody": {
+   "layer": "1",
+   "label": "Мелодія"
+  },
+  "upper": {
+   "layer": "2",
+   "label": "Верхній голос гармонії",
+   "display": "Гармонія 1"
+  },
+  "middle": {
+   "layer": "3",
+   "label": "Середній голос гармонії",
+   "display": "Гармонія 2"
+  },
+  "bass": {
+   "layer": "4",
+   "label": "Бас"
+  }
+ },
+ "voiceGroups": {
+  "melody": [
+   "melody"
+  ],
+  "harmony": [
+   "upper",
+   "middle"
+  ],
+  "bass": [
+   "bass"
+  ],
+  "support": [
+   "upper",
+   "middle",
+   "bass"
+  ],
+  "all": [
+   "melody",
+   "upper",
+   "middle",
+   "bass"
+  ]
+ },
+ "windows": {
+  "opening": {
+   "startBeat": 0,
+   "endBeat": 12.5
+  },
+  "main": {
+   "startBeat": 0.5,
+   "endBeat": 12.5
+  },
+  "ending": {
+   "startBeat": 30.5,
+   "endBeat": 36
+  },
+  "extended": {
+   "startBeat": 0,
+   "endBeat": 36
+  }
+ },
+ "visualization": {
+  "defaultMode": "voice-lanes",
+  "source": "actual-timeline",
+  "showMeasureLines": true,
+  "showPlayhead": true,
+  "fadeMutedVoices": true,
+  "voiceOrder": [
+   "melody",
+   "upper",
+   "middle",
+   "bass"
+  ],
+  "voiceColors": {
+   "melody": "#8950DB",
+   "upper": "#B6802C",
+   "middle": "#297E80",
+   "bass": "#A64B6D"
+  }
+ },
+ "steps": [
+  {
+   "id": "melody",
+   "title": "Знайома мелодія",
+   "instruction": "Послухай народну мелодію без супроводу.",
+   "window": "opening",
+   "audibleGroups": [
+    "melody"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Мелодія впізнавана й сама, без гармонізації."
+  },
+  {
+   "id": "support",
+   "title": "Почуй гармонічну опору",
+   "instruction": "Послухай бас і два внутрішні голоси нової гармонізації. Риски показують, де змінюється співзвуччя.",
+   "window": "main",
+   "audibleGroups": [
+    "support"
+   ],
+   "playbackMode": "once",
+   "action": "listen",
+   "actionLabel": "Послухати",
+   "completion": "window-ended",
+   "discovery": "Навіть без мелодії нижні голоси переходять від співзвуччя до співзвуччя — це гармонічний рух.",
+   "chordLines": {
+    "voices": [
+     "upper",
+     "middle",
+     "bass"
+    ]
+   }
+  },
+  {
+   "id": "combine",
+   "title": "Поверни мелодії опору",
+   "instruction": "Під час звучання мелодії додай нижні голоси, не зупиняючи її.",
+   "window": "main",
+   "audibleGroups": [
+    "melody"
+   ],
+   "playbackMode": "loop",
+   "action": "enable-voice-group",
+   "actionLabel": "Додати голоси",
+   "completion": "hear-combined-voices",
+   "discovery": "Мелодія та сама, а під нею з'явилися співзвуччя: змінилася фактура, а не народна мелодія.",
+   "actionGroup": "support",
+   "preservePosition": true,
+   "minimumCombinedListeningSeconds": 2
+  },
+  {
+   "id": "ending",
+   "title": "Почуй завершення",
+   "instruction": "Послухай останню фразу з усіма голосами, а потім — лише мелодію (кнопка «Лише»). Повтор вмикається за бажанням.",
+   "window": "ending",
+   "audibleGroups": [
+    "all"
+   ],
+   "playbackMode": "once",
+   "action": "free-exploration",
+   "actionLabel": "Досліджувати",
+   "completion": "user-choice",
+   "discovery": "Останнє співзвуччя спирається на фа: воно звучить і в басі, і в мелодії.",
+   "optional": true
+  }
+ ],
+ "controls": {
+  "minimumAudibleVoices": 1,
+  "mute": true,
+  "solo": true,
+  "resetVoices": true,
+  "speed": true,
+  "seek": true,
+  "loop": true
+ },
+ "exit": {
+  "label": "Повернутися до твору",
+  "restoreExcerpt": true,
+  "restorePreviousPosition": true,
+  "autoplay": false
+ },
+ "creditsNote": "Власна навчальна гармонізація R8; правовий статус мелодичного варіанта не змінювати."
+}

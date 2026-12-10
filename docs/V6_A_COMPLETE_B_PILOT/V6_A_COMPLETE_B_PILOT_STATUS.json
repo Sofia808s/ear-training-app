@@ -1,0 +1,107 @@
+{
+ "package": "PACKAGE 02.A.3–03.B.1",
+ "date": "2026-12-10",
+ "base": "550f3f7",
+ "commits": {
+  "A.3": "5cf395e",
+  "A.4": "3432c0d",
+  "B.1": "final commit of this package"
+ },
+ "templateA": {
+  "implemented": [
+   "UA02",
+   "UA01",
+   "UA03",
+   "UA10",
+   "W06",
+   "W12"
+  ],
+  "count": "6/6"
+ },
+ "templateB": {
+  "implemented": [
+   "W03"
+  ],
+  "count": "1/8"
+ },
+ "musicExplorations": "7/24",
+ "tests": {
+  "afterA3": "548/548",
+  "afterA4": "554/554",
+  "final": "561/561"
+ },
+ "builds": {
+  "public": "ok, 0 works, no exploration data",
+  "preview": "ok, chunks UA01 UA02 UA03 UA10 W06 W12 W03 + W12 canon lab"
+ },
+ "samples": "219/219",
+ "musicPackage": "unchanged",
+ "releaseGates": "unchanged",
+ "xp": "unchanged",
+ "browser": {
+  "widths": [
+   375,
+   1440
+  ],
+  "passes": 14,
+  "overflow": false,
+  "smallTargets": 0,
+  "consoleErrors": 0,
+  "exitRestoresExcerpt": true
+ },
+ "works": {
+  "UA10": {
+   "edition": "R8",
+   "melodyNotes": 50,
+   "lowerNotes": 57,
+   "finalChord": "F2 C3 Ab3 F4 (F minor)",
+   "endingLoop": "once, repeat on request",
+   "status": "technically implemented"
+  },
+  "W06": {
+   "bassCycle": "8 notes x2 verified",
+   "entries": [
+    8,
+    16,
+    24
+   ],
+   "sameOpeningPhrase": "8 notes verified",
+   "status": "technically implemented"
+  },
+  "W12": {
+   "derived": "W12-canon-lab 96 notes, 32x3, offsets 0/8/16 verified",
+   "canonicalUnchanged": true,
+   "publicChannel": false,
+   "status": "technically implemented"
+  },
+  "W03": {
+   "template": "B",
+   "roles": {
+    "melody": 10,
+    "arpeggio": 96,
+    "bass": 26
+   },
+   "firstMelody": "n73 @19",
+   "tempo": 60,
+   "clipped": 0,
+   "status": "technically implemented (pilot)"
+  }
+ },
+ "folkFilter": {
+  "count": 12,
+  "W05": "folk theme, source The Morgan Library & Museum"
+ },
+ "openChecks": [
+  "OC-06",
+  "OC-07",
+  "OC-08",
+  "OC-09",
+  "OC-11",
+  "OC-12",
+  "OC-13"
+ ],
+ "notClaimed": [
+  "owner listening acceptance",
+  "art acceptance"
+ ]
+}

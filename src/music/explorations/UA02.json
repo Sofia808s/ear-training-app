@@ -1,0 +1,117 @@
+{
+  "schema": "eartraining.music.exploration.v1",
+  "id": "UA02-voice-exploration",
+  "workId": "UA02",
+  "edition": "R7",
+  "template": "A",
+  "templateVersion": 1,
+  "locale": "uk",
+  "title": "Рух і звукова опора",
+  "question": "Як музика може одночасно рухатися й залишатися нерухомою?",
+  "entry": {
+    "label": "Спробувати почути",
+    "text": "Чотири короткі кроки: опора, рух і те, як вони звучать разом. Без оцінок і без поспіху."
+  },
+  "about": "Обробка української народної пісні для мішаного хору. Тут чотири хорові голоси — сопрано, альт, тенор і бас — звучать як фортепіанна адаптація.",
+  "timelineKind": "full",
+  "graded": false,
+  "xp": false,
+  "voices": {
+    "soprano": {"layer": "1", "label": "Сопрано"},
+    "alto": {"layer": "2", "label": "Альт"},
+    "tenor": {"layer": "3", "label": "Тенор"},
+    "bass": {"layer": "4", "label": "Бас"}
+  },
+  "voiceGroups": {
+    "upper": ["soprano", "alto"],
+    "lower": ["tenor", "bass"],
+    "all": ["soprano", "alto", "tenor", "bass"]
+  },
+  "windows": {
+    "introduction": {"startBeat": 0, "endBeat": 4},
+    "main": {"startBeat": 0, "endBeat": 16},
+    "motif": {"startBeat": 4, "endBeat": 16},
+    "extended": {"startBeat": 4, "endBeat": 32}
+  },
+  "visualization": {
+    "defaultMode": "voice-lanes",
+    "source": "actual-timeline",
+    "showMeasureLines": true,
+    "showPlayhead": true,
+    "fadeMutedVoices": true,
+    "voiceOrder": ["soprano", "alto", "tenor", "bass"],
+    "voiceColors": {
+      "soprano": "#8950DB",
+      "alto": "#B6802C",
+      "tenor": "#297E80",
+      "bass": "#A64B6D"
+    }
+  },
+  "steps": [
+    {
+      "id": "foundation",
+      "title": "Послухай опору",
+      "instruction": "Послухай нижні голоси. Зверни увагу, як довго вони залишаються на одній висоті.",
+      "window": "main",
+      "audibleGroups": ["lower"],
+      "playbackMode": "once",
+      "action": "listen",
+      "actionLabel": "Почути опору",
+      "completion": "window-ended",
+      "discovery": "Нижні голоси створюють тривалу звукову опору."
+    },
+    {
+      "id": "movement",
+      "title": "Послухай рух",
+      "instruction": "Тепер простеж, як змінюється висота звуків верхніх голосів.",
+      "window": "motif",
+      "audibleGroups": ["upper"],
+      "playbackMode": "once",
+      "action": "listen",
+      "actionLabel": "Почути рух",
+      "completion": "window-ended",
+      "discovery": "Верхні голоси повторюють рухливий мелодичний рисунок."
+    },
+    {
+      "id": "combine",
+      "title": "Поєднай голоси",
+      "instruction": "Поверни тенор і бас під час звучання верхніх голосів.",
+      "window": "motif",
+      "audibleGroups": ["upper"],
+      "playbackMode": "loop",
+      "action": "enable-voice-group",
+      "actionGroup": "lower",
+      "actionLabel": "Поєднати голоси",
+      "preservePosition": true,
+      "completion": "hear-combined-voices",
+      "minimumCombinedListeningSeconds": 2,
+      "discovery": "Рухливі верхні голоси та нижня опора утворюють цілісну музичну фактуру."
+    },
+    {
+      "id": "free-exploration",
+      "title": "Досліджуй самостійно",
+      "instruction": "Залишай окремі голоси, поєднуй їх і слухай, як змінюється музика.",
+      "window": "extended",
+      "audibleGroups": ["all"],
+      "playbackMode": "loop",
+      "optional": true,
+      "action": "free-exploration",
+      "completion": "user-choice"
+    }
+  ],
+  "controls": {
+    "minimumAudibleVoices": 1,
+    "mute": true,
+    "solo": true,
+    "resetVoices": true,
+    "speed": true,
+    "seek": true,
+    "loop": true
+  },
+  "exit": {
+    "label": "Повернутися до твору",
+    "restoreExcerpt": true,
+    "restorePreviousPosition": true,
+    "autoplay": false
+  }
+}

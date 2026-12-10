@@ -73,6 +73,7 @@ export function createMusicTransport(audio, {timers = defaultTimers, now = () =>
   let providerKey = null;
   let providerContext = null;
   let buses = null;              // {context, music, layers: Map}
+  let scheduled = [];            // [{node, at}] voices of this epoch that may still start
   let disposed = false;
 
   // ------------------------------------------------------------------ state
@@ -265,6 +266,18 @@ export function createMusicTransport(audio, {timers = defaultTimers, now = () =>
     });
     node.noteId = event.id;
     audio.adoptVoice(node);
+    const past = ticket.context.currentTime - 1;
+    if (scheduled.length > 256) scheduled = scheduled.filter(v => v.at >= past);
+    scheduled.push({node, at: contextTime});
+  }
+
+  /** Voices that were scheduled to start at or after `contextTime` never sound. */
+  function cancelVoicesFrom(contextTime) {
+    for (const voice of scheduled) {
+      if (voice.at < contextTime - EPSILON) continue;
+      try { voice.node.osc.stop(0); } catch { /* already stopped */ }
+    }
+    scheduled = scheduled.filter(v => v.at < contextTime - EPSILON);
   }
 
   /** Index of the first event that starts at or after `seconds`. */
@@ -355,6 +368,7 @@ export function createMusicTransport(audio, {timers = defaultTimers, now = () =>
     if (ticket && audio.ownsChannel(ticket.version)) audio.stop();
     ticket = null;
     anchors = [];
+    scheduled = [];
     endContextTime = null;
   }
 
@@ -530,6 +544,35 @@ export function createMusicTransport(audio, {timers = defaultTimers, now = () =>
     return play();
   }
 
+  /**
+   * A repeating range finishes at its next end instead of wrapping again. Nothing is
+   * re-anchored, so the music heard now continues untouched. A wrap that the scheduler has
+   * already prepared inside its lookahead (not yet heard) is cancelled, so the range ends at
+   * the boundary that is coming, not one pass later.
+   */
+  function endLoopAtBoundary() {
+    if (!loop || !loop.repeat) return false;
+    loop = {...loop, repeat: false};
+    if (status === 'playing' && ticket && anchors.length) {
+      const context = ticket.context;
+      const last = anchors.at(-1);
+      const wrapPending = anchors.length > 1 && last.context > context.currentTime + EPSILON && Math.abs(last.score - loop.start) < EPSILON;
+      if (wrapPending) {
+        cancelVoicesFrom(last.context);
+        anchors.pop();
+        endContextTime = last.context;
+        nextEvent = timeline.events.length;
+        cursor = loop.end;
+      } else {
+        endContextTime = last.context + (loop.end - last.score) / speed;
+      }
+      segmentLoops = false;
+      segmentEnd = loop.end;
+    }
+    notify();
+    return true;
+  }
+
   /** Loop over a study window of the loaded timeline (beats → seconds through the tempo map). */
   function setLoopWindow(windowId, {repeat = true} = {}) {
     const window = timeline?.windows.find(w => w.id === windowId);
@@ -589,6 +632,7 @@ export function createMusicTransport(audio, {timers = defaultTimers, now = () =>
     setSpeed,
     setLoop,
     setLoopWindow,
+    endLoopAtBoundary,
     setMuted,
     setSolo,
     clearVoices,

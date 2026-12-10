@@ -1,0 +1,111 @@
+{
+ "package": "Package 02.A / UA02 Дударик R7 / template A v1",
+ "date": "2026-12-10",
+ "baseCommit": "3a94cc0",
+ "boundary": "only UA02; template A not applied to other works",
+ "config": "src/music/explorations/UA02.json",
+ "templateFiles": [
+  "src/music/exploration.js",
+  "src/music/voice-lanes.js",
+  "src/components/VoiceExploration.jsx",
+  "src/music/explorations/index.js"
+ ],
+ "voiceMap": {
+  "soprano": "1",
+  "alto": "2",
+  "tenor": "3",
+  "bass": "4"
+ },
+ "windowsBeats": {
+  "introduction": [
+   0,
+   4
+  ],
+  "main": [
+   0,
+   16
+  ],
+  "motif": [
+   4,
+   16
+  ],
+  "extended": [
+   4,
+   32
+  ]
+ },
+ "steps": {
+  "foundation": "implemented",
+  "movement": "implemented",
+  "combine": "implemented (gain-only, 2 s real combined sound, loop ends at boundary)",
+  "free-exploration": "implemented"
+ },
+ "transportExtension": "endLoopAtBoundary()",
+ "notationMicroscope": {
+  "status": "not implemented — data missing",
+  "missing": [
+   "key signature",
+   "clefs/staff layout",
+   "accidental spelling",
+   "ties across barlines",
+   "rests",
+   "fermata",
+   "stems/lyrics/dynamics"
+  ],
+  "button": "absent"
+ },
+ "library": {
+  "folkFilter": "UA06–UA12, W12 by composer metadata",
+  "apostropheSearch": true,
+  "speedMenu": "1×, 0.75× visible; 0.5×, 1.25× in menu",
+  "e03Layout": "UA02 only"
+ },
+ "storage": {
+  "key": "ear-training-explore-v1",
+  "field": "explorations (additive)",
+  "xp": false,
+  "courseProgress": false
+ },
+ "tests": {
+  "total": 523,
+  "pass": 523,
+  "fail": 0,
+  "new": 16
+ },
+ "build": {
+  "public": "ok, no UA02 config/text",
+  "preview": "ok",
+  "diffCheck": "ok"
+ },
+ "samples": "219/219 unchanged",
+ "musicDataChanged": false,
+ "coversChanged": false,
+ "releaseGatesChanged": false,
+ "browser": {
+  "widths": [
+   320,
+   375,
+   768,
+   1440,
+   1920
+  ],
+  "fourStepsPassed": true,
+  "consoleErrors": 0,
+  "overflowX": false,
+  "smallTargets": 0,
+  "mobileSceneHeight": "754–815 px",
+  "screens": "verification/v6_2a/screens"
+ },
+ "screencastWithAudio": "not recorded",
+ "ownerAcceptance": "pending (listening, art, pedagogy)",
+ "openChecks": [
+  "OC-01",
+  "OC-02",
+  "OC-03",
+  "OC-04",
+  "OC-05",
+  "OC-06",
+  "OC-07",
+  "OC-08"
+ ]
+}

@@ -116,18 +116,32 @@ export function musicRegistry() {
   return shared;
 }
 
-/** Library search and segments (IMPLEMENTATION.md): Усі / Українські / Світові / Обране. */
-export const SEGMENTS = Object.freeze(['all', 'ua', 'world', 'favorites']);
+/** Library search and segments: Усі / Українські / Світові / Народні / Обране. */
+export const SEGMENTS = Object.freeze(['all', 'ua', 'world', 'folk', 'favorites']);
+
+/**
+ * Folk material by the work's own metadata (composer «Традиційна…», «…народна пісня…»),
+ * not by country. Composers' arrangements (Леонтович) stay under their composer.
+ */
+export function isFolk(work) {
+  return /традиційн|народн/i.test(work?.composer || '');
+}
+
+/** Case and apostrophe variants (' ’ ʼ ` ′) compare equal. */
+export function normalizeSearch(text) {
+  return String(text || '').toLocaleLowerCase('uk').replace(/[\u2019\u02BC\u2018`\u2032\u00B4]/g, "'").replace(/\s+/g, ' ').trim();
+}
 
 export function filterLibrary(works, {query = '', segment = 'all', favorites = []} = {}) {
-  const q = query.trim().toLocaleLowerCase('uk');
+  const q = normalizeSearch(query);
   const favorite = work => favorites.includes(work.id) || (work.aliases || []).some(a => favorites.includes(a));
   return works.filter(work => {
     if (segment === 'ua' && work.region !== 'UA') return false;
     if (segment === 'world' && work.region === 'UA') return false;
+    if (segment === 'folk' && !isFolk(work)) return false;
     if (segment === 'favorites' && !favorite(work)) return false;
     if (!q) return true;
-    return `${work.title} ${work.composer} ${(work.skills || []).join(' ')}`.toLocaleLowerCase('uk').includes(q);
+    return normalizeSearch(`${work.title} ${work.composer} ${(work.skills || []).join(' ')}`).includes(q);
   });
 }
 

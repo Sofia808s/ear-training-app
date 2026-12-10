@@ -11,8 +11,9 @@ import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {t} from '../i18n/index.js';
 import {musicRegistry, filterLibrary, isFavorite, SEGMENTS, MUSIC_CHANNEL} from '../music/registry.js';
 import {useMusicTransport} from '../music/use-music-transport.js';
-import {SPEEDS} from '../music/transport.js';
 import {contourSvg, BEAT_PX, LAYER_COLORS} from '../music/contour.js';
+import {hasExploration, loadExploration} from '../music/explorations/index.js';
+import {VoiceExploration, SpeedChoice} from './VoiceExploration.jsx';
 import {PUBLISHED as V5_PUBLISHED} from '../explore/catalog.js';
 import '../explore/music-v6.css';
 
@@ -155,7 +156,17 @@ export function WorkPage({id, explore, changed, services, go}) {
   }, [id]);
   const [transport, state] = useMusicTransport(services.audio);
   const [mode, setMode] = useState('whole'); // 'whole' | 'detail'
+  const [exploring, setExploring] = useState(false);
   const wholePosition = useRef(0);
+  const entryButton = useRef(null);
+  const explorationEntry = useRef(null);
+  const [guide, setGuide] = useState(null);
+  useEffect(() => {
+    if (!hasExploration(id)) return undefined;
+    let alive = true;
+    loadExploration(id).then(config => { if (alive) setGuide(config); }, () => {});
+    return () => { alive = false; };
+  }, [id]);
 
   const work = loaded.value?.work;
   const excerpt = loaded.value?.excerpt;
@@ -177,21 +188,65 @@ export function WorkPage({id, explore, changed, services, go}) {
 
   const liked = isFavorite(work, explore.read().favorites);
   const v5Piece = V5_PUBLISHED.find(p => work.aliases?.includes(p.id));
+  const guided = hasExploration(work.id);
+
+  // Entering the exploration: remember the excerpt position, stop it, hand the transport over.
+  const enterExploration = () => {
+    wholePosition.current = state?.kind === 'excerpt' ? transport.frame().positionSeconds : 0;
+    transport.pause();
+    setExploring(true);
+    requestAnimationFrame(() => explorationEntry.current?.scrollIntoView({block: 'start', behavior: 'smooth'}));
+  };
+  // Leaving it: the excerpt comes back at the remembered position, without sound.
+  const exitExploration = async () => {
+    setExploring(false);
+    transport.load({workId: work.id, kind: 'excerpt', timeline: excerpt});
+    await transport.seek(wholePosition.current);
+    requestAnimationFrame(() => entryButton.current?.focus());
+  };
+
+  const heading = <div className="work-heading">
+    <h1>{work.title}</h1>
+    <p className="work-composer">{work.composer}</p>
+    <p className="work-skills">{(work.skills || []).slice(0, 2).map(skill => <small key={skill}>{skill}</small>)}</p>
+    {guide?.about && <p className="work-about">{guide.about}</p>}
+    {work.pianoAdaptation && <p className="work-adaptation"><strong>{t('explore.work.adaptation')}.</strong> {t('explore.work.adaptationText')}</p>}
+    <button className="work-favorite" aria-pressed={liked} onClick={() => { toggleFavoriteWork(explore, work); changed(); }}>
+      <span aria-hidden="true">{liked ? '♥' : '♡'}</span> {liked ? t('explore.work.unfavorite') : t('explore.work.favorite')}
+    </button>
+  </div>;
+  const cover = work.cover && <div className={`work-cover ${work.cover?.width < 300 ? 'is-small' : ''}`}>
+    <img src={registry.coverURL(work)} alt="" width={work.cover.width} height={work.cover.height}/>
+  </div>;
+  const player = !exploring && transport && state && state.workId === work.id;
+
+  // E03 composition for works with a guided exploration: information on the left, the
+  // atmosphere (approved cover) with the player on the right, the exploration below.
+  if (guided) {
+    return <article className={`work-page work-e03 region-${work.region === 'UA' ? 'ua' : 'world'}`}>
+      <div className="work-e03-grid">
+        <section className="work-info" aria-label={work.title}>{heading}</section>
+        <section className="work-stage" aria-label={t('explore.work.contour')}>
+          {work.cover && <div className="work-banner"><img src={registry.coverURL(work)} alt="" width={work.cover.width} height={work.cover.height}/></div>}
+          {player && <Player transport={transport} state={state} work={work} mode="whole" registry={registry} compact/>}
+        </section>
+      </div>
+      <div ref={explorationEntry} className="work-exploration-slot">
+        {exploring
+          ? <VoiceExploration work={work} transport={transport} registry={registry} explore={explore} onExit={exitExploration}/>
+          : guide && <GuidedEntry entry={guide} buttonRef={entryButton} onEnter={enterExploration} explore={explore}/>}
+      </div>
+      <nav className="work-links" aria-label={t('explore.work.sources')}>
+        {v5Piece && <button className="quiet" onClick={() => go(`piece:${v5Piece.id}`)}>{t('explore.work.olderAnalysis')}</button>}
+        <button className="quiet" onClick={() => go('sources')}>{t('explore.work.sources')}</button>
+      </nav>
+    </article>;
+  }
 
   return <article className={`work-page region-${work.region === 'UA' ? 'ua' : 'world'}`}>
     <section className="work-hero" aria-label={work.title}>
-      <div className={`work-cover ${work.cover?.width < 300 ? 'is-small' : ''}`}>
-        {work.cover && <img src={registry.coverURL(work)} alt="" width={work.cover.width} height={work.cover.height}/>}
-      </div>
-      <div className="work-heading">
-        <h1>{work.title}</h1>
-        <p className="work-composer">{work.composer}</p>
-        <p className="work-skills">{(work.skills || []).slice(0, 2).map(skill => <small key={skill}>{skill}</small>)}</p>
-        {work.pianoAdaptation && <p className="work-adaptation"><strong>{t('explore.work.adaptation')}.</strong> {t('explore.work.adaptationText')}</p>}
-        <button className="work-favorite" aria-pressed={liked} onClick={() => { toggleFavoriteWork(explore, work); changed(); }}>
-          <span aria-hidden="true">{liked ? '♥' : '♡'}</span> {liked ? t('explore.work.unfavorite') : t('explore.work.favorite')}
-        </button>
-      </div>
+      {cover}
+      {heading}
     </section>
 
     {transport && state && state.workId === work.id && <Player transport={transport} state={state} work={work}
@@ -218,7 +273,21 @@ export function WorkPage({id, explore, changed, services, go}) {
   </article>;
 }
 
-function Player({transport, state, work, registry, mode, onDetail, onWhole}) {
+function GuidedEntry({entry, buttonRef, onEnter, explore}) {
+  const saved = explore.readExploration?.(entry.id);
+  const done = saved ? Object.values(saved.steps || {}).filter(s => s === 'completed').length : 0;
+  return <section className="work-entry" aria-labelledby="work-entry-title">
+    <div>
+      <p className="ve-tag">{t('explore.exploration.tag')}</p>
+      <h2 id="work-entry-title">{entry.title}</h2>
+      <p>{entry.question}</p>
+      <p className="section-note">{entry.entry?.text}</p>
+    </div>
+    <button ref={buttonRef} className="primary" onClick={onEnter}>{entry.entry?.label}{done ? ` · ${done}/${entry.steps.length}` : ''}</button>
+  </section>;
+}
+
+function Player({transport, state, work, registry, mode, onDetail, onWhole, compact = false}) {
   const view = useRef(null);
   const strip = useRef(null);
   const range = useRef(null);
@@ -341,17 +410,13 @@ function Player({transport, state, work, registry, mode, onDetail, onWhole}) {
         onPointerDown={() => { dragging.current = true; }}
         onPointerUp={() => { dragging.current = false; }}
         onChange={event => transport.seek(Number(event.target.value))}/>
-      <div className="speed-row" role="group" aria-label={t('explore.work.tempo')}>
-        <span>{t('explore.work.tempo')}</span>
-        {SPEEDS.map(value => <button key={value} aria-pressed={state.speed === value} aria-label={t('explore.work.speedLabel', {value: speedText(value)})}
-          onClick={() => transport.setSpeed(value)}>{t('explore.work.speed', {value: speedText(value)})}</button>)}
-      </div>
+      <SpeedChoice speed={state.speed} onPick={value => transport.setSpeed(value)}/>
       {state.status === 'ended' && mode === 'whole' && <p className="music-status" role="status">{t('explore.work.ended')}</p>}
       {state.error && <p className="music-status is-error" role="alert">{state.error}</p>}
       <p className="keyboard-hint">{t('explore.work.keyboard')}</p>
     </section>
 
-    {work.voiceControl && mode === 'whole' && layers.length > 1 && <details className="work-voices">
+    {!compact && work.voiceControl && mode === 'whole' && layers.length > 1 && <details className="work-voices">
       <summary>{t('explore.work.voices')}</summary>
       <p className="section-note">{t('explore.work.voicesText')}</p>
       <ul>
@@ -369,7 +434,7 @@ function Player({transport, state, work, registry, mode, onDetail, onWhole}) {
       <button className="quiet" onClick={() => transport.clearVoices()}>{t('explore.work.allVoices')}</button>
     </details>}
 
-    {work.focus && focusWindow && <section className="work-detail">
+    {!compact && work.focus && focusWindow && <section className="work-detail">
       <h2>{work.focus.headline}</h2>
       <p>{work.focus.prompt}</p>
       {mode === 'whole'

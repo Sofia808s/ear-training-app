@@ -110,6 +110,7 @@ export function prepareTimeline(timeline, kind) {
   return Object.freeze({
     id: timeline.id,
     kind,
+    edition: timeline.edition || '',
     map,
     events,
     byId: new Map(events.map(e => [e.id, e])),

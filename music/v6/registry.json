@@ -1,0 +1,5856 @@
+{
+ "schema": "eartraining.music.registry.v1",
+ "generatedFrom": {
+  "package": "EarTrainingApp_V6_Music_Final.zip",
+  "packageSha256": "b3f29d2f5c7541e83476fd3e294294b1fbb61c956b01731422315e42d892028e",
+  "catalogSha256": "35b22ee90c897da81fdd32670ac1d46d19645789e0e23a6410ca12bf60705978",
+  "r5RightsSha256": "b99876e83ba3502eae8fcb7f3f71ebf0e5e44524555f361e25be92c1f85d8bcd"
+ },
+ "editorialRevisions": {
+  "UA01": "R7",
+  "UA02": "R7",
+  "UA03": "R11",
+  "UA04": "R13",
+  "UA05": "R13",
+  "UA10": "R8"
+ },
+ "releasePolicy": {
+  "rightsClearedForPublicRelease": false,
+  "releaseNotBefore": {
+   "UA04": "2027-01-01",
+   "UA05": "2027-01-01"
+  },
+  "rule": "A work reaches the public build only with releaseReady=true set by a person after rights, score and listening acceptance, and after its notBefore date."
+ },
+ "libraryOrder": [
+  "UA01",
+  "UA02",
+  "UA03",
+  "UA04",
+  "UA05",
+  "UA06",
+  "UA07",
+  "UA08",
+  "UA09",
+  "UA10",
+  "UA11",
+  "UA12",
+  "W01",
+  "W02",
+  "W03",
+  "W04",
+  "W05",
+  "W06",
+  "W07",
+  "W08",
+  "W09",
+  "W10",
+  "W11",
+  "W12"
+ ],
+ "works": [
+  {
+   "id": "EXT-BEETHOVEN5",
+   "kind": "training",
+   "title": "EXT-BEETHOVEN5",
+   "composer": "",
+   "region": "WORLD",
+   "skills": [],
+   "engine": null,
+   "description": "",
+   "editorialRevision": "MIDI",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "",
+   "cover": null,
+   "full": {
+    "path": "content/EXT-BEETHOVEN5/timeline.json",
+    "midi": "content/EXT-BEETHOVEN5/performance.mid",
+    "sha256": "c4138274bb641def15fef2a28aa0187fb8e5f5a6e025c6a6383cfa0b8dfab4ea",
+    "notes": 4223,
+    "durationBeat": 1010,
+    "durationSeconds": 280.555,
+    "polyphony": 8,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Доріжка 1"
+     },
+     {
+      "id": "2",
+      "label": "Доріжка 2"
+     }
+    ],
+    "windows": [
+     {
+      "id": "full",
+      "label": "Доступний запис",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 1010,
+      "start": 0,
+      "end": 280.555,
+      "notes": 4223
+     }
+    ]
+   },
+   "excerpt": null,
+   "focus": null,
+   "voiceControl": false,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "Publisher PD declaration; local archived hash matches",
+    "hold": false,
+    "latest": "midi (Mutopia)",
+    "evidenceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=497",
+    "editorialAction": "Magnus Lewis-Smith; Public Domain; no live byte comparison",
+    "sourceFile": "beethoven_fifth_op67.mid",
+    "sourceSha256": "c7d7c0b8c9facf54cedd77a98dc90fd59899f4c61f8cd9ad92c9e2ad8b56ead9",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "Public Domain",
+     "digitalEditor": "Magnus Lewis-Smith",
+     "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=497",
+     "conditions": "Внести атрибуцію на окремій сторінці, не публікувати скани."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": [
+    "5.1"
+   ]
+  },
+  {
+   "id": "EXT-BRAHMS5",
+   "kind": "training",
+   "title": "Угорський танець №5",
+   "composer": "",
+   "region": "WORLD",
+   "skills": [],
+   "engine": null,
+   "description": "Верхня мелодія першої чотиритактової фрази, без акомпанементу. 2/4, пунктирна чверть з восьмою у тактах 1–2, пунктирна чверть із двома шістнадцятими в такті 3. Темпи 80 і 112 BPM — навчальні, а не авторські вказівки.",
+   "editorialRevision": "Brahms–Moszkowski,",
+   "edition": "Brahms–Moszkowski, Augener Limited, 1911, фортепіанне перекладення",
+   "contentStatus": "manual_candidate",
+   "quality": "manual_candidate",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://archive.org/details/imslp-hungarian-dances-piano-woo-1-brahms-johannes",
+   "cover": null,
+   "full": {
+    "path": "content/EXT-BRAHMS5/timeline.json",
+    "midi": "content/EXT-BRAHMS5/performance.mid",
+    "sha256": "f01a18cf3a017fd4babf4d4ed54e6ba11f3961b3dd7db80563651d8a570f6be7",
+    "notes": 8,
+    "durationBeat": 8,
+    "durationSeconds": 4.286,
+    "polyphony": 1,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Верхня мелодія"
+     }
+    ],
+    "windows": [
+     {
+      "id": "phrase",
+      "label": "Чотиритактова фраза",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 8,
+      "start": 0,
+      "end": 4.286,
+      "notes": 8
+     },
+     {
+      "id": "dotted",
+      "label": "Пунктирний ритм",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 4,
+      "start": 0,
+      "end": 2.143,
+      "notes": 4
+     },
+     {
+      "id": "sixteenths",
+      "label": "Дві шістнадцяті",
+      "status": "candidate",
+      "startBeat": 4,
+      "endBeat": 6,
+      "start": 2.143,
+      "end": 3.214,
+      "notes": 3
+     }
+    ]
+   },
+   "excerpt": null,
+   "focus": null,
+   "voiceControl": false,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "HOLD: edition/arrangement not cleared",
+    "hold": true,
+    "latest": "У скані зазначено Copyright 1911 by Augener Limited; історичне перекладення Мошковського (паспорт: PD за Commons). Дата 1869 у метаданих стосується не цієї редакції. Умови релізу перевірити окремо.",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "reference_only/new_scores/EXT-BRAHMS5/Brahms-Moszkowski_Hungarian_Dances.pdf",
+    "sourceSha256": "243f39509c169c2ffd4ca9ce0b994d03200cc696287a6a0ccc648196ebf610ab",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "Public domain (точний файл, Commons SHA-1 збігається)",
+     "digitalEditor": "Йоганнес Брамс; Моріц Мошковський (1854–1925), перекладення, видання 1911",
+     "source": "https://commons.wikimedia.org/wiki/File:21_Hungarian_Dances_(Piano),_WoO_1_(IA_imslp-hungarian-dances-piano-woo-1-brahms-johannes).pdf",
+     "conditions": "Власний нотний витяг з історичного перекладення; зазначити автора й аранжувальника. Перевірити територію поширення."
+    },
+    "notes": [
+     "V6 повернув статус HOLD; R5 мав documented_conditions. Діє V6."
+    ]
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "правовий статус HOLD",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": [
+    "6.4"
+   ]
+  },
+  {
+   "id": "EXT-BWV775",
+   "kind": "training",
+   "title": "EXT-BWV775",
+   "composer": "",
+   "region": "WORLD",
+   "skills": [],
+   "engine": null,
+   "description": "",
+   "editorialRevision": "MIDI",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "",
+   "cover": null,
+   "full": {
+    "path": "content/EXT-BWV775/timeline.json",
+    "midi": "content/EXT-BWV775/performance.mid",
+    "sha256": "743bcc55a54100d1907f185372d145415bd5f386f5d7fd78306176f857533537",
+    "notes": 443,
+    "durationBeat": 78,
+    "durationSeconds": 52,
+    "polyphony": 2,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Доріжка 1"
+     },
+     {
+      "id": "2",
+      "label": "Доріжка 2"
+     }
+    ],
+    "windows": [
+     {
+      "id": "full",
+      "label": "Доступний запис",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 78,
+      "start": 0,
+      "end": 52,
+      "notes": 443
+     },
+     {
+      "id": "minor-seventh",
+      "label": "Мала септима у нижньому голосі",
+      "status": "semantic_candidate",
+      "startBeat": 6.5,
+      "endBeat": 8,
+      "start": 4.333,
+      "end": 5.333,
+      "notes": 3
+     },
+     {
+      "id": "major-seventh",
+      "label": "Велика септима у нижньому голосі",
+      "status": "semantic_candidate",
+      "startBeat": 8,
+      "endBeat": 9.5,
+      "start": 5.333,
+      "end": 6.333,
+      "notes": 3
+     }
+    ]
+   },
+   "excerpt": null,
+   "focus": null,
+   "voiceControl": false,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "Publisher PD declaration; local archived hash matches",
+    "hold": false,
+    "latest": "midi (Mutopia)",
+    "evidenceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=67",
+    "editorialAction": "Allen Garvin; Public Domain; no live byte comparison",
+    "sourceFile": "bach-invention-04.mid",
+    "sourceSha256": "5ecc06eb04d56ea40bd4db64bfd49ac9bff523e46d134912fa5bd07aea1db1c7",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "Public Domain",
+     "digitalEditor": "Allen Garvin",
+     "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=67",
+     "conditions": "Внести атрибуцію на окремій сторінці, не публікувати скани."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": [
+    "2.6",
+    "5.8"
+   ]
+  },
+  {
+   "id": "EXT-CHOPIN10-1",
+   "kind": "training",
+   "title": "EXT-CHOPIN10-1",
+   "composer": "",
+   "region": "WORLD",
+   "skills": [],
+   "engine": null,
+   "description": "",
+   "editorialRevision": "MIDI",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "",
+   "cover": null,
+   "full": {
+    "path": "content/EXT-CHOPIN10-1/timeline.json",
+    "midi": "content/EXT-CHOPIN10-1/performance.mid",
+    "sha256": "ccc29ae0bd9b9b38ec3e1e97d13cdbbd665dd8a69e3d14cc4b86473fda9c4ac8",
+    "notes": 1337,
+    "durationBeat": 316,
+    "durationSeconds": 110.468,
+    "polyphony": 3,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Доріжка 1"
+     },
+     {
+      "id": "2",
+      "label": "Доріжка 2"
+     }
+    ],
+    "windows": [
+     {
+      "id": "full",
+      "label": "Доступний запис",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 316,
+      "start": 0,
+      "end": 110.468,
+      "notes": 1337
+     }
+    ]
+   },
+   "excerpt": null,
+   "focus": null,
+   "voiceControl": false,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "Conditional: attribution and ShareAlike",
+    "hold": false,
+    "latest": "Wikimedia Commons: CC BY-SA 3.0 de",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "Chopin_-_Etude_Op._10,_No._1.mid",
+    "sourceSha256": "6ebe4878b153e8f5b3761dcca36ff33a0bab286e213b74bc24a69862010af4b3",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "CC BY-SA 3.0 DE",
+     "digitalEditor": "Bernd Krueger (piano-midi.de)",
+     "source": "https://commons.wikimedia.org/wiki/File:Chopin_-_Etude_Op._10,_No._1.mid",
+     "conditions": "Внести атрибуцію на окремій сторінці, не публікувати скани. Публікувати похідні музичні дані окремо під тією самою сумісною ліцензією, із позначенням змін, без додаткових обмежень."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": [
+    "4.9"
+   ]
+  },
+  {
+   "id": "EXT-CHOPIN28-7",
+   "kind": "training",
+   "title": "EXT-CHOPIN28-7",
+   "composer": "",
+   "region": "WORLD",
+   "skills": [],
+   "engine": null,
+   "description": "",
+   "editorialRevision": "MIDI",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "",
+   "cover": null,
+   "full": {
+    "path": "content/EXT-CHOPIN28-7/timeline.json",
+    "midi": "content/EXT-CHOPIN28-7/performance.mid",
+    "sha256": "41095fc58de710785c19ca9d1cc6062be407ea7ab0abb595104b81914c64a39b",
+    "notes": 168,
+    "durationBeat": 48,
+    "durationSeconds": 24,
+    "polyphony": 9,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Доріжка 1"
+     },
+     {
+      "id": "2",
+      "label": "Доріжка 2"
+     }
+    ],
+    "windows": [
+     {
+      "id": "full",
+      "label": "Доступний запис",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 48,
+      "start": 0,
+      "end": 24,
+      "notes": 168
+     }
+    ]
+   },
+   "excerpt": null,
+   "focus": null,
+   "voiceControl": false,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "Publisher PD declaration; local archived hash matches",
+    "hold": false,
+    "latest": "midi (Mutopia)",
+    "evidenceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=470",
+    "editorialAction": "Magnus Lewis-Smith; Public Domain; no live byte comparison",
+    "sourceFile": "Chop-28-7.mid",
+    "sourceSha256": "6eed7f2185afd852f01d695e50db84cdb4c8742de1a26294dc3202569346ef36",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "Public Domain",
+     "digitalEditor": "Magnus Lewis-Smith",
+     "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=470",
+     "conditions": "Внести атрибуцію на окремій сторінці, не публікувати скани."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": [
+    "6.3"
+   ]
+  },
+  {
+   "id": "EXT-K331",
+   "kind": "training",
+   "title": "EXT-K331",
+   "composer": "",
+   "region": "WORLD",
+   "skills": [],
+   "engine": null,
+   "description": "",
+   "editorialRevision": "MIDI",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "",
+   "cover": null,
+   "full": {
+    "path": "content/EXT-K331/timeline.json",
+    "midi": "content/EXT-K331/performance.mid",
+    "sha256": "a2df2cea6a488b9a0ff8fc8935032860f07aa93f4573cad67ce8a63dae2c292d",
+    "notes": 478,
+    "durationBeat": 107.5,
+    "durationSeconds": 115.179,
+    "polyphony": 5,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Доріжка 1"
+     },
+     {
+      "id": "2",
+      "label": "Доріжка 2"
+     }
+    ],
+    "windows": [
+     {
+      "id": "full",
+      "label": "Доступний запис",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 107.5,
+      "start": 0,
+      "end": 115.179,
+      "notes": 478
+     }
+    ]
+   },
+   "excerpt": null,
+   "focus": null,
+   "voiceControl": false,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "Publisher PD declaration; local file identity not independently re-downloaded",
+    "hold": false,
+    "latest": "midi (Mutopia)",
+    "evidenceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=614",
+    "editorialAction": "Stelios Samelis; theme PD; variation 1 also PD, Mutopia #615; preserve credits",
+    "sourceFile": "KV331_1_1_tema.mid",
+    "sourceSha256": "028e017fe5030fa982d906b649c578e4e853473b8cb6b987410ed4edfc00c884",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "Public Domain",
+     "digitalEditor": "Stelios Samelis",
+     "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=614",
+     "conditions": "Внести атрибуцію на окремій сторінці, не публікувати скани."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": [
+    "3.7",
+    "5.9"
+   ]
+  },
+  {
+   "id": "EXT-MESSIAH",
+   "kind": "training",
+   "title": "EXT-MESSIAH",
+   "composer": "",
+   "region": "WORLD",
+   "skills": [],
+   "engine": null,
+   "description": "",
+   "editorialRevision": "MIDI",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "",
+   "cover": null,
+   "full": {
+    "path": "content/EXT-MESSIAH/timeline.json",
+    "midi": "content/EXT-MESSIAH/performance.mid",
+    "sha256": "aa54429c3226a3f24c5f3f09f3600e6edf5be89c9990920626595fc914eff91b",
+    "notes": 851,
+    "durationBeat": 147,
+    "durationSeconds": 110.25,
+    "polyphony": 5,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Доріжка 1"
+     },
+     {
+      "id": "2",
+      "label": "Доріжка 2"
+     },
+     {
+      "id": "3",
+      "label": "Доріжка 3"
+     },
+     {
+      "id": "4",
+      "label": "Доріжка 4"
+     },
+     {
+      "id": "6",
+      "label": "Доріжка 6"
+     }
+    ],
+    "windows": [
+     {
+      "id": "full",
+      "label": "Доступний запис",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 147,
+      "start": 0,
+      "end": 110.25,
+      "notes": 851
+     }
+    ]
+   },
+   "excerpt": null,
+   "focus": null,
+   "voiceControl": false,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "Conditional: CC BY 3.0 publisher declaration; local file identity not independently re-downloaded",
+    "hold": false,
+    "latest": "midi (Mutopia)",
+    "evidenceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1732",
+    "editorialAction": "Nicolas Sceaux; Chrysander 1902; credit edition, link CC BY 3.0 and indicate excerpt changes",
+    "sourceFile": "Messiah-1.mid",
+    "sourceSha256": "7e018c0f6184715cdf873fe4bd5740e149666195a54cfa3a3cb757ea37d41720",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "Creative Commons Attribution 3.0",
+     "digitalEditor": "Nicolas Sceaux",
+     "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1732",
+     "conditions": "Внести атрибуцію на окремій сторінці, не публікувати скани."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": [
+    "5.4"
+   ]
+  },
+  {
+   "id": "EXT-MYBONNIE",
+   "kind": "training",
+   "title": "EXT-MYBONNIE",
+   "composer": "",
+   "region": "WORLD",
+   "skills": [],
+   "engine": null,
+   "description": "",
+   "editorialRevision": "MIDI",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "",
+   "cover": null,
+   "full": {
+    "path": "content/EXT-MYBONNIE/timeline.json",
+    "midi": "content/EXT-MYBONNIE/performance.mid",
+    "sha256": "c6e2ac8e250090ab2e36ddea9e652cf9768033ad40f55827e14e33db7ead97e2",
+    "notes": 849,
+    "durationBeat": 291.0390625,
+    "durationSeconds": 100.938,
+    "polyphony": 4,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Доріжка 1"
+     },
+     {
+      "id": "2",
+      "label": "Доріжка 2"
+     },
+     {
+      "id": "3",
+      "label": "Доріжка 3"
+     },
+     {
+      "id": "4",
+      "label": "Доріжка 4"
+     }
+    ],
+    "windows": [
+     {
+      "id": "full",
+      "label": "Доступний запис",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 291.0390625,
+      "start": 0,
+      "end": 100.938,
+      "notes": 849
+     }
+    ]
+   },
+   "excerpt": null,
+   "focus": null,
+   "voiceControl": false,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "PD/CC0 declared; verify source and jurisdiction",
+    "hold": false,
+    "latest": "Wikimedia Commons: CC0",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "My_Bonnie_is_over_the_Ocean.mid",
+    "sourceSha256": "f5782587583186fcadd313ec4a1fb02444b4b6fb6757fe50786e180f16131680",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "Public domain (точний файл, Commons SHA-1 збігається)",
+     "digitalEditor": "Традиційна шотландська мелодія; Songs of Service, New York 1918, с.218–219; власна транскрипція",
+     "source": "https://commons.wikimedia.org/wiki/File:My_Bonnie_Is_Over_The_Ocean_(1918).jpg",
+     "conditions": "Використовувати лише нову одноголосну транскрипцію; попередній MIDI з непідтвердженою атрибуцією вилучено з активного контенту. Перевірити територію поширення."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": [
+    "2.6"
+   ]
+  },
+  {
+   "id": "EXT-SAINTSAENS",
+   "kind": "training",
+   "title": "Танець смерті",
+   "composer": "",
+   "region": "WORLD",
+   "skills": [],
+   "engine": null,
+   "description": "Витяг інтервального діалогу: верхня пара ля–мі-бемоль (тритон), відповідь у нижньому нотному стані ре–ля (чиста квінта). Басове підґрунтя та інші голоси не включені. Не оркестровий оригінал.",
+   "editorialRevision": "Транскрипція",
+   "edition": "Транскрипція Théodore Ritter, Durand & Schoenewerk, Paris, plate 2676",
+   "contentStatus": "manual_candidate",
+   "quality": "manual_candidate",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://archive.org/details/31761048735393",
+   "cover": null,
+   "full": {
+    "path": "content/EXT-SAINTSAENS/timeline.json",
+    "midi": "content/EXT-SAINTSAENS/performance.mid",
+    "sha256": "5dde9dcd879fcaed37791153b010dbedb886ce3d63961f666c0a58aaac9cda2a",
+    "notes": 12,
+    "durationBeat": 12,
+    "durationSeconds": 6.667,
+    "polyphony": 2,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Інтервальний діалог"
+     }
+    ],
+    "windows": [
+     {
+      "id": "phrase",
+      "label": "Діалог двох інтервалів",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 12,
+      "start": 0,
+      "end": 6.667,
+      "notes": 12
+     },
+     {
+      "id": "tritone",
+      "label": "Тритон",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 3,
+      "start": 0,
+      "end": 1.667,
+      "notes": 2
+     },
+     {
+      "id": "fifth",
+      "label": "Відповідь — чиста квінта",
+      "status": "candidate",
+      "startBeat": 3,
+      "endBeat": 6,
+      "start": 1.667,
+      "end": 3.333,
+      "notes": 2
+     }
+    ]
+   },
+   "excerpt": null,
+   "focus": null,
+   "voiceControl": false,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "HOLD: edition/arrangement not cleared",
+    "hold": true,
+    "latest": "Паспорт джерела: PD за Commons/IA; історична транскрипція Ritter. Умови публікації цифрового витягу перевірити перед релізом.",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "reference_only/new_scores/EXT-SAINTSAENS/SaintSaens_DanseMacabre_Op40_Durand.pdf",
+    "sourceSha256": "fcece7e67264bad8ac3cf236d049ac0cad8901a2de30bc8c649f0e70cade5bbd",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "Public domain (точний файл, Commons SHA-1 збігається)",
+     "digitalEditor": "Каміль Сен-Санс; Теодор Ріттер (1840–1886), перекладення",
+     "source": "https://commons.wikimedia.org/wiki/File:Danse_macabre_-_po%C3%A8me_symphonique,_op._40_(IA_31761048735393).pdf",
+     "conditions": "Власний нотний витяг з історичного перекладення; зазначити автора й аранжувальника. Перевірити територію поширення."
+    },
+    "notes": [
+     "V6 повернув статус HOLD; R5 мав documented_conditions. Діє V6."
+    ]
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "правовий статус HOLD",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": [
+    "2.7"
+   ]
+  },
+  {
+   "id": "EXT-SCARBOROUGH",
+   "kind": "training",
+   "title": "EXT-SCARBOROUGH",
+   "composer": "",
+   "region": "WORLD",
+   "skills": [],
+   "engine": null,
+   "description": "",
+   "editorialRevision": "MIDI",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "",
+   "cover": null,
+   "full": {
+    "path": "content/EXT-SCARBOROUGH/timeline.json",
+    "midi": "content/EXT-SCARBOROUGH/performance.mid",
+    "sha256": "fd9d00defc39d6056ca9f95015e62dadbd8ad9b5d53e15758bc0dfc7cb7d9180",
+    "notes": 419,
+    "durationBeat": 54.2265625,
+    "durationSeconds": 48.355,
+    "polyphony": 8,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Доріжка 1"
+     },
+     {
+      "id": "2",
+      "label": "Доріжка 2"
+     },
+     {
+      "id": "3",
+      "label": "Доріжка 3"
+     },
+     {
+      "id": "4",
+      "label": "Доріжка 4"
+     }
+    ],
+    "windows": [
+     {
+      "id": "full",
+      "label": "Доступний запис",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 54.2265625,
+      "start": 0,
+      "end": 48.355,
+      "notes": 419
+     }
+    ]
+   },
+   "excerpt": null,
+   "focus": null,
+   "voiceControl": false,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "PD/CC0 declared; verify source and jurisdiction",
+    "hold": false,
+    "latest": "Wikimedia Commons: CC0",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "Scarborough_Fair_(ballad).mid",
+    "sourceSha256": "1fdaf5630b6cbe568e53b6c219c055bb85c671812ff8567d445a9fe876860341",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "CC0 1.0",
+     "digitalEditor": "Rabanus Flavus (Peter Gerloff)",
+     "source": "https://commons.wikimedia.org/wiki/File:Scarborough_Fair_(ballad).mid",
+     "conditions": "Вказати традиційне походження та автора цифрової гармонізації; публікувати тільки конкретну CC0 версію."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [
+    "scarborough"
+   ],
+   "lessons": [
+    "6.2"
+   ]
+  },
+  {
+   "id": "EXT-WAGNER",
+   "kind": "training",
+   "title": "Весільний хор",
+   "composer": "",
+   "region": "WORLD",
+   "skills": [],
+   "engine": null,
+   "description": "Верхня мелодична лінія двох початкових мотивів весільної теми, без вступу та супроводу. Чиста кварта F4–Bb4 (5 півтонів) і чиста квінта F4–C5 (7 півтонів).",
+   "editorialRevision": "Carl",
+   "edition": "Carl Fischer, New York, 1891, фортепіанне перекладення",
+   "contentStatus": "manual_candidate",
+   "quality": "manual_candidate",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://archive.org/details/bridalchoruswedd00wagn",
+   "cover": null,
+   "full": {
+    "path": "content/EXT-WAGNER/timeline.json",
+    "midi": "content/EXT-WAGNER/performance.mid",
+    "sha256": "29201f08470faf1cae27a4e676d27d4d6fc0093a8dd418e37dabff55be790d07",
+    "notes": 8,
+    "durationBeat": 8,
+    "durationSeconds": 5.455,
+    "polyphony": 1,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Верхня мелодія"
+     }
+    ],
+    "windows": [
+     {
+      "id": "phrase",
+      "label": "Два мотиви",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 8,
+      "start": 0,
+      "end": 5.455,
+      "notes": 8
+     },
+     {
+      "id": "fourth",
+      "label": "Чиста кварта в темі",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 2,
+      "start": 0,
+      "end": 1.364,
+      "notes": 3
+     },
+     {
+      "id": "fifth",
+      "label": "Чиста квінта в темі",
+      "status": "candidate",
+      "startBeat": 4,
+      "endBeat": 6,
+      "start": 2.727,
+      "end": 4.091,
+      "notes": 3
+     }
+    ]
+   },
+   "excerpt": null,
+   "focus": null,
+   "voiceControl": false,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "HOLD: edition/arrangement not cleared",
+    "hold": true,
+    "latest": "Історичне видання 1891; паспорт джерела: public domain у США, аранжувальник не встановлений. Окрему перевірку редакції для релізу збережено.",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "reference_only/new_scores/EXT-WAGNER/Wagner_BridalChorus_piano_CarlFischer1891.pdf",
+    "sourceSha256": "a2b4fedaadb263ebb1bb8fc0d81523dbf7549c21eec0f2e54c3b471414a1fef0",
+    "r5": {
+     "status": "hold",
+     "license": "Не підтверджено для конкретної редакції",
+     "digitalEditor": "потребує уточнення",
+     "source": "https://archive.org/details/bridalchoruswedd00wagn",
+     "conditions": "Історична редакція 1891; аранжувальник не ідентифікований, не підтверджено право для всіх територій."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "правовий статус HOLD",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": [
+    "2.5"
+   ]
+  },
+  {
+   "id": "UA01",
+   "kind": "library",
+   "title": "Щедрик",
+   "composer": "Микола Леонтович",
+   "region": "UA",
+   "skills": [
+    "мотив",
+    "голоси"
+   ],
+   "engine": "layers",
+   "description": "37 записаних тактів, 68 у виконанні; повтор 2–33, потім 2–32 і друга вольта 34–37. Темп і динаміка демонстраційні. Незалежна нотна та слухова звірка відкрита.",
+   "editorialRevision": "R7",
+   "edition": "R7 — редакційна звірка SATB, 37 записаних тактів",
+   "contentStatus": "practical_editorial_review",
+   "quality": "practical_editorial_review",
+   "scoreVerified": true,
+   "technicalReady": true,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A9%D0%B5%D0%B4%D1%80%D0%B8%D0%BA.pdf",
+   "cover": {
+    "path": "design/art/UA01.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "dc1208ff706d377c510362050faaac94aa19a5294f869a2ae5776c38fff88f8d",
+    "artStatus": "approved",
+    "ownerApproved": true,
+    "sceneQuality": "native_512"
+   },
+   "full": {
+    "path": "content/UA01/timeline.json",
+    "midi": "content/UA01/performance.mid",
+    "sha256": "87e8ade037dd709cd11bbd6b702f71a2c2c71c4e50d1a127aaf434c227571f38",
+    "notes": 681,
+    "durationBeat": 204,
+    "durationSeconds": 113.703,
+    "polyphony": 4,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Сопрано"
+     },
+     {
+      "id": "2",
+      "label": "Альт"
+     },
+     {
+      "id": "3",
+      "label": "Тенор"
+     },
+     {
+      "id": "4",
+      "label": "Бас"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Початковий мотив",
+      "status": "source_review_candidate",
+      "startBeat": 0,
+      "endBeat": 12,
+      "start": 0,
+      "end": 6.667,
+      "notes": 16
+     },
+     {
+      "id": "s2",
+      "label": "Нарощення голосів",
+      "status": "source_review_candidate",
+      "startBeat": 12,
+      "endBeat": 36,
+      "start": 6.667,
+      "end": 20,
+      "notes": 44
+     },
+     {
+      "id": "s3",
+      "label": "Вступ усіх голосів",
+      "status": "source_review_candidate",
+      "startBeat": 36,
+      "endBeat": 48,
+      "start": 20,
+      "end": 26.667,
+      "notes": 64
+     },
+     {
+      "id": "s4",
+      "label": "Контрастний епізод",
+      "status": "source_review_candidate",
+      "startBeat": 72,
+      "endBeat": 84,
+      "start": 40,
+      "end": 46.667,
+      "notes": 53
+     },
+     {
+      "id": "s5",
+      "label": "Завершення",
+      "status": "source_review_candidate",
+      "startBeat": 192,
+      "endBeat": 204,
+      "start": 106.667,
+      "end": 113.703,
+      "notes": 23
+     },
+     {
+      "id": "full",
+      "label": "Повний твір",
+      "status": "source_review_candidate",
+      "startBeat": 0,
+      "endBeat": 204,
+      "start": 0,
+      "end": 113.703,
+      "notes": 681
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/UA01/timeline.json",
+    "midi": "excerpts/UA01/performance.mid",
+    "sha256": "59256a0a6195be3ca46728e012db19c76b4adbe4444d60cc642e67a2a91522b6",
+    "notes": 334,
+    "durationBeat": 99,
+    "durationSeconds": 55,
+    "declaredSeconds": 55
+   },
+   "focus": {
+    "headline": "Одна мелодія — багато голосів",
+    "prompt": "Прислухайся до короткої фрази, яка повертається знову.",
+    "button": "Почути мотив",
+    "reflection": "Порівняй його з цілим хором: чи впізнається він серед інших звуків?",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": true,
+   "rights": {
+    "status": "HOLD: edition/arrangement not cleared",
+    "hold": true,
+    "latest": "Commons PD declaration; editorial status of 1970 edition not resolved.",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "reference_only/Щедрик.pdf",
+    "sourceSha256": "cf4dc2dc93feb045fa54b69417e1a9709ca8920f833f80c4c7dbf2bfaecb1633",
+    "r5": {
+     "status": "hold",
+     "license": "Не підтверджено для конкретної редакції",
+     "digitalEditor": "потребує уточнення",
+     "source": "https://commons.wikimedia.org/wiki/File:%D0%A9%D0%B5%D0%B4%D1%80%D0%B8%D0%BA.pdf",
+     "conditions": "PD позначка Commons; джерело 1970, редакторські внески не встановлені."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "правовий статус HOLD",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [
+    "shchedryk"
+   ],
+   "lessons": [
+    "1.2",
+    "2.8",
+    "6.9"
+   ]
+  },
+  {
+   "id": "UA02",
+   "kind": "library",
+   "title": "Дударик",
+   "composer": "Микола Леонтович",
+   "region": "UA",
+   "skills": [
+    "остинато",
+    "фактура"
+   ],
+   "engine": "layers",
+   "description": "Повна авторська форма, 38 тактів. Повторний візуальний прохід усіх чотирьох сторінок; суттєвих нотних розбіжностей не виявлено. Темп, velocity, реалізація фермат — редакційна інтерпретація. Правове та слухове приймання окремо.",
+   "editorialRevision": "R7",
+   "edition": "R7 — практичне нотне приймання R6",
+   "contentStatus": "practical_score_review",
+   "quality": "practical_score_review",
+   "scoreVerified": true,
+   "technicalReady": true,
+   "sourceUrl": "https://odma.edu.ua/wp-content/uploads/m.leontovych-dudaryk-1.pdf",
+   "cover": {
+    "path": "design/art/UA02.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "8cf46e2e6fbb929d085000a5eed20a75dfb0838d1a00e696a7a1a1cf60bce350",
+    "artStatus": "approved",
+    "ownerApproved": true,
+    "sceneQuality": "native_512"
+   },
+   "full": {
+    "path": "content/UA02/timeline.json",
+    "midi": "content/UA02/performance.mid",
+    "sha256": "db3fb5fa542d145b2058dfeb443e7016eb7a47189f95f4e629e7f6eb6d4879a2",
+    "notes": 657,
+    "durationBeat": 152,
+    "durationSeconds": 111.007,
+    "polyphony": 5,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Сопрано"
+     },
+     {
+      "id": "2",
+      "label": "Альт"
+     },
+     {
+      "id": "3",
+      "label": "Тенор"
+     },
+     {
+      "id": "4",
+      "label": "Бас"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Початковий мотив",
+      "status": "source_review_candidate",
+      "startBeat": 0,
+      "endBeat": 8,
+      "start": 0,
+      "end": 6.091,
+      "notes": 20
+     },
+     {
+      "id": "s2",
+      "label": "Мелодія над витриманим звуком",
+      "status": "source_review_candidate",
+      "startBeat": 4,
+      "endBeat": 32,
+      "start": 3.364,
+      "end": 22.455,
+      "notes": 104
+     },
+     {
+      "id": "echo",
+      "label": "Перегук голосів",
+      "status": "source_review_candidate",
+      "startBeat": 32,
+      "endBeat": 60,
+      "start": 22.455,
+      "end": 41.545,
+      "notes": 139
+     },
+     {
+      "id": "full",
+      "label": "Повний твір",
+      "status": "source_review_candidate",
+      "startBeat": 0,
+      "endBeat": 152,
+      "start": 0,
+      "end": 111.007,
+      "notes": 657
+     },
+     {
+      "id": "listening-r7",
+      "label": "Перші 22 такти — завершена фраза «нема!»",
+      "status": "editorial_listening_candidate",
+      "startBeat": 0,
+      "endBeat": 88,
+      "start": 0,
+      "end": 63.651,
+      "notes": 369
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/UA02/timeline.json",
+    "midi": "excerpts/UA02/performance.mid",
+    "sha256": "24682f2bd58a75250650436c2270d7a921a598f46aafca3fae1737916d7bf777",
+    "notes": 369,
+    "durationBeat": 88,
+    "durationSeconds": 63.651,
+    "declaredSeconds": 63.6507
+   },
+   "focus": {
+    "headline": "Мелодія над довгим звуком",
+    "prompt": "Почуй, як мелодія рухається, поки нижні голоси тримають звук.",
+    "button": "Почути початок",
+    "reflection": "Під час повторного слухання зверни увагу на нерухомий звуковий фон.",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": true,
+   "rights": {
+    "status": "HOLD: edition/arrangement not cleared",
+    "hold": true,
+    "latest": "Обробка М. Леонтовича; авторське право на конкретну нотну редакцію/скан ОНМА не встановлено. Лише внутрішнє використання до перевірки.",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "reference_only/new_scores/UA02/m.leontovych-dudaryk-1.pdf",
+    "sourceSha256": "1d6d5abdebab567abd28a62e61d61e2d977094543895570da233175e65820b0f",
+    "r5": {
+     "status": "hold",
+     "license": "Не підтверджено для конкретної редакції",
+     "digitalEditor": "потребує уточнення",
+     "source": "https://odma.edu.ua/wp-content/uploads/m.leontovych-dudaryk-1.pdf",
+     "conditions": "ОНМА: немає ліцензії конкретної нотної редакції."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "правовий статус HOLD",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [
+    "dudaryk"
+   ],
+   "lessons": []
+  },
+  {
+   "id": "UA03",
+   "kind": "library",
+   "title": "Гра в зайчика",
+   "composer": "Микола Леонтович",
+   "region": "UA",
+   "skills": [
+    "ритм",
+    "рух"
+   ],
+   "engine": "rhythm",
+   "description": "Targeted correction of measures 46–64 from source page 3. Full independent score verification not established; editorial candidate for user acceptance. Rights and listening acceptance separate.",
+   "editorialRevision": "R11",
+   "edition": "R11 — targeted manual score corrections",
+   "contentStatus": "editorial_working_acceptance",
+   "quality": "editorial_working_acceptance",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://odma.edu.ua/wp-content/uploads/m.leontovych.-gra-v-zajchyka.pdf",
+   "cover": {
+    "path": "design/art/UA03.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "510204a2a82c404d12e084e2c9611ef6a2ef08da01271d215dce440c9ae56662",
+    "artStatus": "approved",
+    "ownerApproved": true,
+    "sceneQuality": "native_512"
+   },
+   "full": {
+    "path": "content/UA03/timeline.json",
+    "midi": "content/UA03/performance.mid",
+    "sha256": "48d0c51c920bcc259975cf0d09a78c9df43a22f5d3de4fbf59732f36d3f31530",
+    "notes": 624,
+    "durationBeat": 102,
+    "durationSeconds": 59.444,
+    "polyphony": 5,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Сопрано"
+     },
+     {
+      "id": "2",
+      "label": "Альт"
+     },
+     {
+      "id": "3",
+      "label": "Тенор"
+     },
+     {
+      "id": "4",
+      "label": "Бас"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Куплет 1",
+      "status": "manual_candidate",
+      "startBeat": 0,
+      "endBeat": 24,
+      "start": 0,
+      "end": 13.846,
+      "notes": 90
+     },
+     {
+      "id": "s2",
+      "label": "Куплет 2",
+      "status": "manual_candidate",
+      "startBeat": 24,
+      "endBeat": 48,
+      "start": 13.846,
+      "end": 27.692,
+      "notes": 180
+     },
+     {
+      "id": "s3",
+      "label": "Куплет 3",
+      "status": "manual_candidate",
+      "startBeat": 48,
+      "endBeat": 72,
+      "start": 27.692,
+      "end": 41.538,
+      "notes": 156
+     },
+     {
+      "id": "s4",
+      "label": "Куплет 4",
+      "status": "manual_candidate",
+      "startBeat": 72,
+      "endBeat": 102,
+      "start": 41.538,
+      "end": 59.444,
+      "notes": 198
+     },
+     {
+      "id": "full",
+      "label": "Повна форма — робоча транскрипція",
+      "status": "manual_candidate",
+      "startBeat": 0,
+      "endBeat": 102,
+      "start": 0,
+      "end": 59.444,
+      "notes": 624
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/UA03/timeline.json",
+    "midi": "excerpts/UA03/performance.mid",
+    "sha256": "48d0c51c920bcc259975cf0d09a78c9df43a22f5d3de4fbf59732f36d3f31530",
+    "notes": 624,
+    "durationBeat": 102,
+    "durationSeconds": 59.444,
+    "declaredSeconds": 59.4444
+   },
+   "focus": {
+    "headline": "Музика, що рухається",
+    "prompt": "Прислухайся до коротких і довших звуків. Вони ніби задають рух.",
+    "button": "Почути ритм",
+    "reflection": "Відчуй рисунок разом із мелодією, без оцінювання.",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": true,
+   "rights": {
+    "status": "HOLD: edition/arrangement not cleared",
+    "hold": true,
+    "latest": "Source scan from ONMA, rights unresolved.",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "music_work/source/V6_MUSIC_SOURCE_COLLECTION/catalog/UA03/m.leontovych.-gra-v-zajchyka.pdf",
+    "sourceSha256": "f65889a864f538fd1fa24d33c8dc9443283c05b49eb2884e70cc6aa462076ff4",
+    "r5": {
+     "status": "hold",
+     "license": "Не підтверджено для конкретної редакції",
+     "digitalEditor": "потребує уточнення",
+     "source": "https://odma.edu.ua/wp-content/uploads/m.leontovych.-gra-v-zajchyka.pdf",
+     "conditions": "ОНМА: немає ліцензії конкретної нотної редакції."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "правовий статус HOLD",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": []
+  },
+  {
+   "id": "UA04",
+   "kind": "library",
+   "title": "Елегія op.41 №3",
+   "composer": "Микола Лисенко",
+   "region": "UA",
+   "skills": [
+    "фраза",
+    "супровід"
+   ],
+   "engine": "contour",
+   "description": "R13: звірка з друкованими сторінками 101–102; виправлення тактів 4–7, 10–11 та ритму 17. Такт 17: редакційна пауза через невідповідність надрукованих тривалостей розміру. Форшлаг т.9 і арпеджіо т.11 збережено як позначення без реалізації у MIDI.",
+   "editorialRevision": "R13",
+   "edition": "R13 — visual score review of R12, mm. 1–11 and 17",
+   "contentStatus": "r13_visual_review_with_unresolved_notation",
+   "quality": "r13_visual_review_with_unresolved_notation",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://imslp.org/wiki/Elegy_No.3%2C_Op.41_(Lysenko,_Mykola)",
+   "cover": {
+    "path": "design/art/UA04.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "3e773a73f1d161ec747e8e4427892d3e6623e43fadfe9d9336497be3681fc9cd",
+    "artStatus": "approved",
+    "ownerApproved": true,
+    "sceneQuality": "native_512"
+   },
+   "full": {
+    "path": "content/UA04/timeline.json",
+    "midi": "content/UA04/performance.mid",
+    "sha256": "380bbbcd419ff3219b282d38c9f9e70627542e4a638b368b2803274f5708d51b",
+    "notes": 229,
+    "durationBeat": 81,
+    "durationSeconds": 58.393,
+    "polyphony": 5,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Мелодія"
+     },
+     {
+      "id": "2",
+      "label": "Супровід"
+     },
+     {
+      "id": "3",
+      "label": "Витриманий середній голос"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Початкова фраза",
+      "status": "source_review_candidate",
+      "startBeat": 0,
+      "endBeat": 18,
+      "start": 0,
+      "end": 12.857,
+      "notes": 45
+     },
+     {
+      "id": "s2",
+      "label": "Продовження",
+      "status": "source_review_candidate",
+      "startBeat": 18,
+      "endBeat": 36,
+      "start": 12.857,
+      "end": 25.714,
+      "notes": 51
+     },
+     {
+      "id": "full",
+      "label": "Такти 1–18, слухацький кандидат",
+      "status": "source_review_candidate",
+      "startBeat": 0,
+      "endBeat": 81,
+      "start": 0,
+      "end": 58.393,
+      "notes": 229
+     },
+     {
+      "id": "continuation-r11",
+      "label": "Авторське продовження",
+      "status": "source_review_candidate",
+      "startBeat": 49.5,
+      "endBeat": 81,
+      "start": 35.357,
+      "end": 58.393,
+      "notes": 81
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/UA04/timeline.json",
+    "midi": "excerpts/UA04/performance.mid",
+    "sha256": "380bbbcd419ff3219b282d38c9f9e70627542e4a638b368b2803274f5708d51b",
+    "notes": 229,
+    "durationBeat": 81,
+    "durationSeconds": 58.393,
+    "declaredSeconds": 58.3929
+   },
+   "focus": {
+    "headline": "Дихання мелодії",
+    "prompt": "Послухай, куди прямує мелодія і де ніби зупиняється.",
+    "button": "Почути фразу",
+    "reflection": "Чи відчуваєш момент найбільшої напруги, а потім спокій?",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "HOLD: edition/arrangement not cleared",
+    "hold": true,
+    "latest": "IMSLP PD / Non-PD EU edition; hold for rights review.",
+    "evidenceUrl": "",
+    "editorialAction": "Keep R13; release no earlier than 2027-01-01; verify territorial status and edition rights",
+    "sourceFile": "IMSLP458181-PMLP743724-Lysenko1902.pdf",
+    "sourceSha256": "27aba98a085d1e0c2619c204b2e68722554fa566f092c327cd247d7c6be3f718",
+    "r5": {
+     "status": "hold",
+     "license": "Не підтверджено для конкретної редакції",
+     "digitalEditor": "потребує уточнення",
+     "source": "https://imslp.org/wiki/Elegy_No.3%2C_Op.41_(Lysenko,_Mykola)",
+     "conditions": "Ред. М. Вілінський (1956), IMSLP Non-PD EU; перевірити територію та строк, не публікувати зараз."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": "2027-01-01",
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "правовий статус HOLD",
+     "не раніше 2027-01-01",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [
+    "lysenko-elegy"
+   ],
+   "lessons": [
+    "1.4"
+   ]
+  },
+  {
+   "id": "UA05",
+   "kind": "library",
+   "title": "Баркарола op.15",
+   "composer": "Микола Лисенко",
+   "region": "UA",
+   "skills": [
+    "пульс",
+    "супровід"
+   ],
+   "engine": "rhythm",
+   "description": "Авторський фрагмент до завершення початкового розділу. R13: повторне читання т.1–17, т.18–22 збережено з R12. Без штучних повторів.",
+   "editorialRevision": "R13",
+   "edition": "R13 — ручна редакційна звірка фрагмента (такти 1–22)",
+   "contentStatus": "editorial_accepted_candidate",
+   "quality": "editorial_accepted_candidate",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://imslp.org/wiki/Barcarolle%2C_Op.15_(Lysenko,_Mykola)",
+   "cover": {
+    "path": "design/art/UA05.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "221c72b3500fee937a69cb8567d5b4747328bdb6eb22993d59f8f48a4f8d4da3",
+    "artStatus": "approved",
+    "ownerApproved": true,
+    "sceneQuality": "native_512"
+   },
+   "full": {
+    "path": "content/UA05/timeline.json",
+    "midi": "content/UA05/performance.mid",
+    "sha256": "547fd2ccbb8ea7606489857624625f508668b8b05bae7cd9e5014eeded92241c",
+    "notes": 289,
+    "durationBeat": 66,
+    "durationSeconds": 55.208,
+    "polyphony": 5,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Мелодія"
+     },
+     {
+      "id": "2",
+      "label": "Рух акомпанементу"
+     },
+     {
+      "id": "3",
+      "label": "Бас"
+     },
+     {
+      "id": "4",
+      "label": "Внутрішній голос"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Вступ",
+      "status": "editorial_reviewed",
+      "startBeat": 0,
+      "endBeat": 15,
+      "start": 0,
+      "end": 12.5,
+      "notes": 35
+     },
+     {
+      "id": "s2",
+      "label": "Поява мелодії",
+      "status": "editorial_reviewed",
+      "startBeat": 15,
+      "endBeat": 30,
+      "start": 12.5,
+      "end": 25,
+      "notes": 72
+     },
+     {
+      "id": "full",
+      "label": "Такти 1–22, слухацький кандидат",
+      "status": "editorial_reviewed",
+      "startBeat": 0,
+      "endBeat": 66,
+      "start": 0,
+      "end": 55.208,
+      "notes": 289
+     },
+     {
+      "id": "continuation-r11",
+      "label": "Авторське продовження",
+      "status": "editorial_reviewed",
+      "startBeat": 51,
+      "endBeat": 66,
+      "start": 42.708,
+      "end": 55.208,
+      "notes": 75
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/UA05/timeline.json",
+    "midi": "excerpts/UA05/performance.mid",
+    "sha256": "547fd2ccbb8ea7606489857624625f508668b8b05bae7cd9e5014eeded92241c",
+    "notes": 289,
+    "durationBeat": 66,
+    "durationSeconds": 55.208,
+    "declaredSeconds": 55.2083
+   },
+   "focus": {
+    "headline": "Музичне погойдування",
+    "prompt": "Знайди відчуття плавного руху, не рахуючи нот.",
+    "button": "Почути рух",
+    "reflection": "Послухай, як плавність зберігається, коли з’являється мелодія.",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "HOLD: edition/arrangement not cleared",
+    "hold": true,
+    "latest": "IMSLP 1952 edition; hold for rights review.",
+    "evidenceUrl": "",
+    "editorialAction": "Keep R13; release no earlier than 2027-01-01; verify territorial status and edition rights",
+    "sourceFile": "IMSLP456278-PMLP741643-LysenkoBarcarolle.pdf",
+    "sourceSha256": "542f5baff5008c5d29fb6ac9623c214fc08c44db1b6190593b9e84796f9db2c7",
+    "r5": {
+     "status": "hold",
+     "license": "Не підтверджено для конкретної редакції",
+     "digitalEditor": "потребує уточнення",
+     "source": "https://imslp.org/wiki/Barcarolle%2C_Op.15_(Lysenko,_Mykola)",
+     "conditions": "Ред. М. Вілінський (1956), IMSLP EU 2027; перевірити територію та строк."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": "2027-01-01",
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "правовий статус HOLD",
+     "не раніше 2027-01-01",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": []
+  },
+  {
+   "id": "UA06",
+   "kind": "library",
+   "title": "Ой ходить сон коло вікон",
+   "composer": "Традиційна",
+   "region": "UA",
+   "skills": [
+    "пам'ять",
+    "контур"
+   ],
+   "engine": "form",
+   "description": "Повний куплет документованої редакції",
+   "editorialRevision": "R6 baseline",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://oumk.od.ua/wp-content/uploads/2025/11/%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0-%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0-%D1%87%D0%BE%D0%BB%D0%BE%D0%B2%D1%96%D1%87%D0%B0-%D1%85%D0%BE%D1%80%D0%BE%D0%B2%D0%B0-%D0%BA%D0%B0%D0%BF%D0%B5%D0%BB%D0%B0-%D0%94%D1%83%D0%B4%D0%B0%D1%80%D0%B8%D0%BA-%D0%A5%D0%BE%D1%80%D0%BE%D0%B2%D1%96-%D1%82%D0%B2%D0%BE%D1%80%D0%B8.pdf#page=46",
+   "cover": {
+    "path": "design/art/UA06.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "6ed7504a31a513e5f2a12e1a86161e97b43d454c694af3ed9e6bd51887bd37b2",
+    "artStatus": "approved",
+    "ownerApproved": true,
+    "sceneQuality": "native_512"
+   },
+   "full": {
+    "path": "content/UA06/timeline.json",
+    "midi": "content/UA06/performance.mid",
+    "sha256": "80bc32469b364a975dd3d1e064b5dbfe1f782917c8720811bced474d80600404",
+    "notes": 422,
+    "durationBeat": 149.1015625,
+    "durationSeconds": 89.461,
+    "polyphony": 5,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Доріжка 1"
+     },
+     {
+      "id": "2",
+      "label": "Доріжка 2"
+     },
+     {
+      "id": "3",
+      "label": "Доріжка 3"
+     },
+     {
+      "id": "4",
+      "label": "Доріжка 4"
+     }
+    ],
+    "windows": [
+     {
+      "id": "full",
+      "label": "Доступний запис",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 149.1015625,
+      "start": 0,
+      "end": 89.461,
+      "notes": 422
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/UA06/timeline.json",
+    "midi": "excerpts/UA06/performance.mid",
+    "sha256": "2842195b7d990bc1520fe2efcaf1b6240ccf0fe4367671c6302ceb9e8e38412a",
+    "notes": 264,
+    "durationBeat": 99.1015625,
+    "durationSeconds": 59.461,
+    "declaredSeconds": 59.4609
+   },
+   "focus": {
+    "headline": "Колискова інтонація",
+    "prompt": "Зверни увагу на м’який рух і повернення знайомих звуків.",
+    "button": "Почути фразу",
+    "reflection": "У наступному проведенні спробуй подумки передбачити мелодію.",
+    "previewWindow": "full",
+    "requiresReview": true
+   },
+   "voiceControl": false,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "PD/CC0 declared; verify source and jurisdiction",
+    "hold": false,
+    "latest": "Wikimedia Commons: CC0",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "Oi_khodyt'_son_kolo_vikon.mid",
+    "sourceSha256": "b6ca682723aa03b4a5594bf19a9992ffc977ee362df78c964b045b0db230e081",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "CC0 1.0",
+     "digitalEditor": "Rabanus Flavus (Peter Gerloff)",
+     "source": "https://commons.wikimedia.org/wiki/File:Oi_khodyt%27_son_kolo_vikon.mid",
+     "conditions": "Вказати традиційне походження та автора цифрової гармонізації; публікувати тільки конкретну CC0 версію."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [
+    "oi-khodyt-son"
+   ],
+   "lessons": [
+    "5.6",
+    "6.5"
+   ]
+  },
+  {
+   "id": "UA07",
+   "kind": "library",
+   "title": "Нова радість стала",
+   "composer": "Традиційна",
+   "region": "UA",
+   "skills": [
+    "тоніка",
+    "фраза"
+   ],
+   "engine": "compare",
+   "description": "Повний куплет",
+   "editorialRevision": "R6 baseline",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://irbis-nbuv.gov.ua/dlib/item/0000022",
+   "cover": {
+    "path": "design/art/UA07.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "838d73a1db1504406dc998e539a26aedd0a085d5f2f5e994a7d912c3c9f39fa0",
+    "artStatus": "awaitingArtAcceptance",
+    "ownerApproved": true,
+    "sceneQuality": "native_512"
+   },
+   "full": {
+    "path": "content/UA07/timeline.json",
+    "midi": "content/UA07/performance.mid",
+    "sha256": "70076deed494c02cf394ea8cdbddfa6ba192e018ca108dfd08b7ec292ae0e04b",
+    "notes": 350,
+    "durationBeat": 74.2265625,
+    "durationSeconds": 68.517,
+    "polyphony": 5,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Доріжка 1"
+     },
+     {
+      "id": "2",
+      "label": "Доріжка 2"
+     },
+     {
+      "id": "3",
+      "label": "Доріжка 3"
+     },
+     {
+      "id": "4",
+      "label": "Доріжка 4"
+     }
+    ],
+    "windows": [
+     {
+      "id": "full",
+      "label": "Доступний запис",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 74.2265625,
+      "start": 0,
+      "end": 68.517,
+      "notes": 350
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/UA07/timeline.json",
+    "midi": "excerpts/UA07/performance.mid",
+    "sha256": "b625527cd5d4c3f68089b2d89f110e8cc685ffcf99c1bf3acbcb00e339cacb6e",
+    "notes": 350,
+    "durationBeat": 74.2265625,
+    "durationSeconds": 68.517,
+    "declaredSeconds": 68.5168
+   },
+   "focus": {
+    "headline": "Звукова домівка",
+    "prompt": "Прислухайся, як мелодія завершується.",
+    "button": "Почути завершення",
+    "reflection": "Останній звук може створювати відчуття повернення додому.",
+    "previewWindow": "full",
+    "requiresReview": true
+   },
+   "voiceControl": false,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "PD/CC0 declared; verify source and jurisdiction",
+    "hold": false,
+    "latest": "Wikimedia Commons: CC0",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "Nova_radist_stala.mid",
+    "sourceSha256": "b7a4addb47d39df82202652aa0592ba7cb317aec3965479cc59a1a94df2ea359",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "CC0 1.0",
+     "digitalEditor": "Rabanus Flavus (Peter Gerloff)",
+     "source": "https://commons.wikimedia.org/wiki/File:Nova_radist_stala.mid",
+     "conditions": "Вказати традиційне походження та автора цифрової гармонізації; публікувати тільки конкретну CC0 версію."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [
+    "nova-radist"
+   ],
+   "lessons": [
+    "3.10"
+   ]
+  },
+  {
+   "id": "UA08",
+   "kind": "library",
+   "title": "Добрий вечір тобі",
+   "composer": "Традиційна",
+   "region": "UA",
+   "skills": [
+    "форма",
+    "повтор"
+   ],
+   "engine": "form",
+   "description": "Повна строфа за нотним зображенням, такти 1–12.",
+   "editorialRevision": "R6 baseline",
+   "edition": "Ручне перенесення навчального фрагмента; не повна партитура",
+   "contentStatus": "manual_candidate",
+   "quality": "manual_candidate",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://irbis-nbuv.gov.ua/dlib/item/0000022",
+   "cover": {
+    "path": "design/art/UA08.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "4810d0986ccbb280c41f9eb26dbc4b4a483c772da8f5a8c6d887ff3442e2fb42",
+    "artStatus": "awaitingArtAcceptance",
+    "ownerApproved": true,
+    "sceneQuality": "native_512"
+   },
+   "full": {
+    "path": "content/UA08/timeline.json",
+    "midi": "content/UA08/performance.mid",
+    "sha256": "6c69b79f13141d0ee7f9e7e331d29ce7c4efb6f15493943b5ba98aeb8a04fc3c",
+    "notes": 60,
+    "durationBeat": 24,
+    "durationSeconds": 15,
+    "polyphony": 2,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Верхній голос"
+     },
+     {
+      "id": "2",
+      "label": "Нижній голос"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Заспів",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 8,
+      "start": 0,
+      "end": 5,
+      "notes": 24
+     },
+     {
+      "id": "s2",
+      "label": "Приспів",
+      "status": "candidate",
+      "startBeat": 8,
+      "endBeat": 24,
+      "start": 5,
+      "end": 15,
+      "notes": 36
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/UA08/timeline.json",
+    "midi": "excerpts/UA08/performance.mid",
+    "sha256": "78fc67ab18f53299ffd6ece37ac019df1e20f8c6715ee72152a377dc5e399550",
+    "notes": 60,
+    "durationBeat": 24,
+    "durationSeconds": 15,
+    "declaredSeconds": 15
+   },
+   "focus": {
+    "headline": "Знайома фраза повертається",
+    "prompt": "Почуй, де музика повторюється або відповідає сама собі.",
+    "button": "Почути заспів",
+    "reflection": "Слухаючи далі, упізнай знайомий рисунок.",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "HOLD: edition/arrangement not cleared",
+    "hold": true,
+    "latest": "Commons source license must be confirmed against metadata; do not publish before acceptance.",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "music_work/source/V6_MUSIC_SOURCE_COLLECTION/catalog/UA08/Добрий_вечір_тобі.png",
+    "sourceSha256": "97d29cd59c95b14bb4a639b9ee46ef845c2cd27bc7943e3b32b15f4bba728594",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "CC0 1.0 (сторінка Commons, перевірено 09.12.2026)",
+     "digitalEditor": "User:A1, традиційна коляда",
+     "source": "https://commons.wikimedia.org/wiki/File:Добрий_вечір_тобі.png",
+     "conditions": "Внести атрибуцію на окремій сторінці, не публікувати скани."
+    },
+    "notes": [
+     "V6 повернув статус HOLD; R5 мав documented_conditions. Діє V6."
+    ]
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "правовий статус HOLD",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": []
+  },
+  {
+   "id": "UA09",
+   "kind": "library",
+   "title": "Подоляночка",
+   "composer": "Традиційна",
+   "region": "UA",
+   "skills": [
+    "ритм",
+    "повтор"
+   ],
+   "engine": "rhythm",
+   "description": "Повна строфа з повтором тактів 1–2. Виправлено початковий рух ре–фа, двоголосні співзвуччя і дієз до в кінцівках. Авторський нотний темп чверть=80.",
+   "editorialRevision": "R6 baseline",
+   "edition": "Ручне перенесення навчального фрагмента; не повна партитура",
+   "contentStatus": "source_revised_candidate",
+   "quality": "source_revised_candidate",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://torba.infoua.net/audio/homin/Podoljanochka_v7_NOTY.pdf",
+   "cover": {
+    "path": "design/art/UA09.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "e3b18bf36aa7784d3b19aa84059fc5ed7333246d981782235c924c2a2ff17e3e",
+    "artStatus": "awaitingArtAcceptance",
+    "ownerApproved": true,
+    "sceneQuality": "native_512"
+   },
+   "full": {
+    "path": "content/UA09/timeline.json",
+    "midi": "content/UA09/performance.mid",
+    "sha256": "812910399a6c905b64ec898b64a97c4d328b8b5f6876bf5c93bf9b45330e6355",
+    "notes": 77,
+    "durationBeat": 32,
+    "durationSeconds": 24,
+    "polyphony": 2,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Мелодія"
+     },
+     {
+      "id": "2",
+      "label": "Другий голос"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Заспів із повтором",
+      "status": "source_review_candidate",
+      "startBeat": 0,
+      "endBeat": 16,
+      "start": 0,
+      "end": 12,
+      "notes": 36
+     },
+     {
+      "id": "s2",
+      "label": "Продовження строфи",
+      "status": "source_review_candidate",
+      "startBeat": 16,
+      "endBeat": 32,
+      "start": 12,
+      "end": 24,
+      "notes": 41
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/UA09/timeline.json",
+    "midi": "excerpts/UA09/performance.mid",
+    "sha256": "0922baf0d7a900c2d4476b002513a57326d6ef2324a5e4689ae8948e290b4cf9",
+    "notes": 77,
+    "durationBeat": 32,
+    "durationSeconds": 24,
+    "declaredSeconds": 24
+   },
+   "focus": {
+    "headline": "Ритм у колі",
+    "prompt": "Прислухайся до повторюваного руху в народній мелодії.",
+    "button": "Почути ритм",
+    "reflection": "Можеш легко відбивати пульс пальцем, не проходячи вправу.",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "HOLD: edition/arrangement not cleared",
+    "hold": true,
+    "latest": "Modern engraving from printed sources; rights unclear.",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "music_work/source/V6_MUSIC_SOURCE_COLLECTION/catalog/UA09/Podoljanochka_v7_NOTY.pdf",
+    "sourceSha256": "d17a50a8191142bf1a39237f47e00c3c17e8290e4da83f2ee0c293124fe80577",
+    "r5": {
+     "status": "hold",
+     "license": "Не підтверджено для конкретної редакції",
+     "digitalEditor": "потребує уточнення",
+     "source": "https://torba.infoua.net/audio/homin/Podoljanochka_v7_NOTY.pdf",
+     "conditions": "Сучасна двоголосна редакція torba.infoua.net без установленої ліцензії."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "правовий статус HOLD",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": [
+    "1.5",
+    "1.11",
+    "5.7"
+   ]
+  },
+  {
+   "id": "UA10",
+   "kind": "library",
+   "title": "Ой у вишневому саду",
+   "composer": "Українська народна пісня; нова навчальна гармонізація R8",
+   "region": "UA",
+   "skills": [
+    "кроки",
+    "стрибки"
+   ],
+   "engine": "contour",
+   "description": "Перша строфа, незмінена мелодія R7; нові три нижні голоси, проста акордова фактура фа мінору.",
+   "editorialRevision": "R8",
+   "edition": "R8 — нова навчальна гармонізація традиційної мелодії",
+   "contentStatus": "new_harmonization_technical_pass",
+   "quality": "new_harmonization_technical_pass",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "music_work/source/V6_MUSIC_SOURCE_COLLECTION/catalog/UA10/Oj-u-vyshnevomu-sadu_v7_NOTY.pdf",
+   "cover": {
+    "path": "design/art/UA10.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "d24949a402c0a30b927c4848adafe84b994893aaec661c1d3fbafc6ade02ecea",
+    "artStatus": "awaitingArtAcceptance",
+    "ownerApproved": true,
+    "sceneQuality": "native_512"
+   },
+   "full": {
+    "path": "content/UA10/timeline.json",
+    "midi": "content/UA10/performance.mid",
+    "sha256": "dfbf82ff56c3b36baf2a32230e6fcefe79ad56b8d65da9dc9bdc719c8d803c58",
+    "notes": 107,
+    "durationBeat": 36,
+    "durationSeconds": 28.8,
+    "polyphony": 4,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Мелодія"
+     },
+     {
+      "id": "2",
+      "label": "Верхній голос гармонії"
+     },
+     {
+      "id": "3",
+      "label": "Середній голос гармонії"
+     },
+     {
+      "id": "4",
+      "label": "Бас"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Початкова мелодія",
+      "status": "R8_technical_candidate",
+      "startBeat": 0,
+      "endBeat": 12.5,
+      "start": 0,
+      "end": 10,
+      "notes": 29
+     },
+     {
+      "id": "s2",
+      "label": "Закінчення строфи",
+      "status": "R8_technical_candidate",
+      "startBeat": 14.5,
+      "endBeat": 36,
+      "start": 11.6,
+      "end": 28.8,
+      "notes": 68
+     },
+     {
+      "id": "full",
+      "label": "Повна строфа",
+      "status": "R8_technical_candidate",
+      "startBeat": 0,
+      "endBeat": 36,
+      "start": 0,
+      "end": 28.8,
+      "notes": 107
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/UA10/timeline.json",
+    "midi": "excerpts/UA10/performance.mid",
+    "sha256": "dfbf82ff56c3b36baf2a32230e6fcefe79ad56b8d65da9dc9bdc719c8d803c58",
+    "notes": 107,
+    "durationBeat": 36,
+    "durationSeconds": 28.8,
+    "declaredSeconds": 28.8
+   },
+   "focus": {
+    "headline": "Мелодія ніби розмовляє",
+    "prompt": "Простеж, як мелодія піднімається й опускається.",
+    "button": "Почути фразу",
+    "reflection": "Під час повтору спробуй передбачити напрям наступних звуків.",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "New accompaniment created; traditional melody variant provenance pending",
+    "hold": true,
+    "latest": "R8: no Yashchenko lower parts; exact upper voice provenance pending",
+    "evidenceUrl": "https://zakon.rada.gov.ua/laws/show/2811-20#Text",
+    "editorialAction": "Use R8 only; keep R7 internal; verify independent melody source and listening",
+    "sourceFile": "music_work/source/V6_MUSIC_SOURCE_COLLECTION/catalog/UA10/Oj-u-vyshnevomu-sadu_v7_NOTY.pdf",
+    "sourceSha256": "d0a841c82c72e5d4a13b9f9ec608996b8cb513f824df010beff05ba3283eb8e2",
+    "r5": {
+     "status": "hold",
+     "license": "Не підтверджено для конкретної редакції",
+     "digitalEditor": "потребує уточнення",
+     "source": "https://torba.infoua.net/audio/homin/Oj-u-vyshnevomu-sadu_v7_NOTY.pdf",
+     "conditions": "Верхня мелодія зі збірки Л. Ященка; сучасне видання без установленої ліцензії."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "правовий статус HOLD",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [
+    "vyshnevyi-sad"
+   ],
+   "lessons": [
+    "2.10"
+   ]
+  },
+  {
+   "id": "UA11",
+   "kind": "library",
+   "title": "Несе Галя воду",
+   "composer": "Традиційна",
+   "region": "UA",
+   "skills": [
+    "фрази",
+    "розвиток"
+   ],
+   "engine": "transform",
+   "description": "Повний наданий нотний куплет: 4 записані такти, 6 у виконанні через повтор другої пари; 5/4, 5/4, 4/4, 5/4. Помірно — 88 BPM для preview, не авторська метрономічна вказівка. Без доданого акомпанементу.",
+   "editorialRevision": "R6 baseline",
+   "edition": "Ручне перенесення з наданого нотного джерела",
+   "contentStatus": "manual_candidate",
+   "quality": "manual_candidate",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://nashe.com.ua/song/3805/notes",
+   "cover": {
+    "path": "design/art/UA11.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "bfc83991ebe4bf0748e8c21dc1708746b53bf4df89d8cf6a711056758736388e",
+    "artStatus": "awaitingArtAcceptance",
+    "ownerApproved": true,
+    "sceneQuality": "native_512"
+   },
+   "full": {
+    "path": "content/UA11/timeline.json",
+    "midi": "content/UA11/performance.mid",
+    "sha256": "9064e5369a5df887339e8741030077f9444bacf2a7d552d6a4eb5c4f434fe442",
+    "notes": 38,
+    "durationBeat": 28,
+    "durationSeconds": 19.091,
+    "polyphony": 1,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Мелодія"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Початкова фраза",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 10,
+      "start": 0,
+      "end": 6.818,
+      "notes": 12
+     },
+     {
+      "id": "s2",
+      "label": "Друга фраза",
+      "status": "candidate",
+      "startBeat": 10,
+      "endBeat": 19,
+      "start": 6.818,
+      "end": 12.955,
+      "notes": 13
+     },
+     {
+      "id": "s3",
+      "label": "Повтор другої фрази",
+      "status": "candidate",
+      "startBeat": 19,
+      "endBeat": 28,
+      "start": 12.955,
+      "end": 19.091,
+      "notes": 13
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/UA11/timeline.json",
+    "midi": "excerpts/UA11/performance.mid",
+    "sha256": "8d3349c4e46451ef7e6f15217b1aa2428101f905f50430cd5f27fbba5d069159",
+    "notes": 38,
+    "durationBeat": 28,
+    "durationSeconds": 19.091,
+    "declaredSeconds": 19.0909
+   },
+   "focus": {
+    "headline": "Музичне запитання й відповідь",
+    "prompt": "Послухай, як одна фраза переходить у наступну.",
+    "button": "Почути першу фразу",
+    "reflection": "Під час повтору впізнай знайоме завершення.",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": false,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "HOLD: edition/arrangement not cleared",
+    "hold": true,
+    "latest": "Традиційна мелодія; конкретний нотний запис nashe.com.ua, умови використання не встановлено. Лише внутрішнє використання до перевірки.",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "reference_only/new_scores/UA11/timthumb.gif",
+    "sourceSha256": "847f38c4a34a3c183bae631e3827741761c411eab52a5a5df1e14d2024a60ab4",
+    "r5": {
+     "status": "hold",
+     "license": "Не підтверджено для конкретної редакції",
+     "digitalEditor": "потребує уточнення",
+     "source": "https://nashe.com.ua/song/3805/notes",
+     "conditions": "Сучасне нотне джерело nashe.com.ua без ліцензії."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "правовий статус HOLD",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": []
+  },
+  {
+   "id": "UA12",
+   "kind": "library",
+   "title": "Їхав козак за Дунай",
+   "composer": "Традиційна, пов’язана із Семеном Климовським",
+   "region": "UA",
+   "skills": [
+    "ритм",
+    "лад"
+   ],
+   "engine": "transform",
+   "description": "Повна мелодія історичної редакції",
+   "editorialRevision": "R6 baseline",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://svitdovkola.org/files/books/2021/svitych-stetsenko-mystectvo-4klas.pdf#page=97",
+   "cover": {
+    "path": "design/art/UA12.webp",
+    "width": 512,
+    "height": 512,
+    "sha256": "b2a796a1775d412dd86f699ceeb001004032cc4075dae4627ada8aca69cd85cf",
+    "artStatus": "awaitingArtAcceptance",
+    "ownerApproved": true,
+    "sceneQuality": "native_512"
+   },
+   "full": {
+    "path": "content/UA12/timeline.json",
+    "midi": "content/UA12/performance.mid",
+    "sha256": "d88bc00be5ef69faa2fb8cdad81ae8ec90ee20073925e051906a0c37d54c5bc5",
+    "notes": 646,
+    "durationBeat": 192.80729166666666,
+    "durationSeconds": 88.988,
+    "polyphony": 5,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Доріжка 1"
+     },
+     {
+      "id": "2",
+      "label": "Доріжка 2"
+     },
+     {
+      "id": "3",
+      "label": "Доріжка 3"
+     },
+     {
+      "id": "4",
+      "label": "Доріжка 4"
+     }
+    ],
+    "windows": [
+     {
+      "id": "full",
+      "label": "Доступний запис",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 192.80729166666666,
+      "start": 0,
+      "end": 88.988,
+      "notes": 646
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/UA12/timeline.json",
+    "midi": "excerpts/UA12/performance.mid",
+    "sha256": "4151f5a828ac0cbae1f14a1db9a9f782d704aff4247ff0d25344ddcd194779fe",
+    "notes": 418,
+    "durationBeat": 127.45052083333333,
+    "durationSeconds": 58.823,
+    "declaredSeconds": 58.8233
+   },
+   "focus": {
+    "headline": "Мелодія на тлі супроводу",
+    "prompt": "Прислухайся до знайомої мелодії, навіть коли навколо багато звуків.",
+    "button": "Почути початок",
+    "reflection": "Повернися до цілого та спробуй стежити тільки за мелодією.",
+    "previewWindow": "full",
+    "requiresReview": true
+   },
+   "voiceControl": false,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "PD/CC0 declared; verify source and jurisdiction",
+    "hold": false,
+    "latest": "Wikimedia Commons: CC0",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "Schöne_Minka,_ich_muss_scheiden.mid",
+    "sourceSha256": "63bc97b15aa11ab4b49eae8e3e685824bdb83d874f43f6cfe6d7a95cd9ab86ec",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "CC0 1.0",
+     "digitalEditor": "Rabanus Flavus (Peter Gerloff)",
+     "source": "https://commons.wikimedia.org/wiki/File:Sch%C3%B6ne_Minka,_ich_muss_scheiden.mid",
+     "conditions": "Вказати традиційне походження та автора цифрової гармонізації; публікувати тільки конкретну CC0 версію."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": [
+    "1.12",
+    "6.6"
+   ]
+  },
+  {
+   "id": "W01",
+   "kind": "library",
+   "title": "До Елізи WoO 59",
+   "composer": "Людвіг ван Бетховен",
+   "region": "WORLD",
+   "skills": [
+    "півтон",
+    "мотив",
+    "інтервали"
+   ],
+   "engine": "compare",
+   "description": "Початковий завершений розділ",
+   "editorialRevision": "R6 baseline",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=931",
+   "cover": {
+    "path": "design/art/W01.webp",
+    "width": 232,
+    "height": 232,
+    "sha256": "2fefd1ab0ac7c40db9cfe0dde107b3870e248558e6a06a03c3275ce8b85d7e49",
+    "artStatus": "awaitingArtAcceptance",
+    "ownerApproved": true,
+    "sceneQuality": "native_card_resolution"
+   },
+   "full": {
+    "path": "content/W01/timeline.json",
+    "midi": "content/W01/performance.mid",
+    "sha256": "b4252db5adc9a5d21f7b203460572b72ec11a72c587661e3e9bca2f4a5f9076d",
+    "notes": 905,
+    "durationBeat": 156.5,
+    "durationSeconds": 130.417,
+    "polyphony": 6,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Права рука"
+     },
+     {
+      "id": "2",
+      "label": "Ліва рука"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Півтоновий мотив",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 2,
+      "start": 0,
+      "end": 1.667,
+      "notes": 8
+     },
+     {
+      "id": "s2",
+      "label": "Початковий епізод",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 13.5,
+      "start": 0,
+      "end": 11.25,
+      "notes": 60
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/W01/timeline.json",
+    "midi": "excerpts/W01/performance.mid",
+    "sha256": "4c5797add2c2a57ff0f02a4c2d02d2ec4454184314bd0a011d9cbc80dc755a3f",
+    "notes": 408,
+    "durationBeat": 69.5,
+    "durationSeconds": 57.917,
+    "declaredSeconds": 57.9166
+   },
+   "focus": {
+    "headline": "Два близькі звуки",
+    "prompt": "Прислухайся до знайомого коливання на початку.",
+    "button": "Почути мотив",
+    "reflection": "Тепер знайди його повернення у музиці.",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "PD/CC0 declared; verify source and jurisdiction",
+    "hold": false,
+    "latest": "Public Domain",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "fur_Elise_WoO59.mid",
+    "sourceSha256": "1c12c21c7bbf4cf163896732672648a69d497636059837abd153c71abe50215a",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "Public Domain",
+     "digitalEditor": "Stelios Samelis",
+     "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=931",
+     "conditions": "Внести атрибуцію на окремій сторінці, не публікувати скани."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [
+    "fur-elise"
+   ],
+   "lessons": [
+    "1.7",
+    "2.3",
+    "2.4",
+    "3.4",
+    "3.5",
+    "6.1"
+   ]
+  },
+  {
+   "id": "W02",
+   "kind": "library",
+   "title": "Ода до радості",
+   "composer": "Людвіг ван Бетховен",
+   "region": "WORLD",
+   "skills": [
+    "фраза",
+    "ступені"
+   ],
+   "engine": "form",
+   "description": "Повна основна тема",
+   "editorialRevision": "R6 baseline",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://imslp.org/wiki/Symphony_No.9,_Op.125_(Beethoven,_Ludwig_van)",
+   "cover": {
+    "path": "design/art/W02.webp",
+    "width": 232,
+    "height": 232,
+    "sha256": "56d2873190832e0e569117eb39553c8e38bc6f65b2b9e08176653443c3daccf3",
+    "artStatus": "awaitingArtAcceptance",
+    "ownerApproved": true,
+    "sceneQuality": "native_card_resolution"
+   },
+   "full": {
+    "path": "content/W02/timeline.json",
+    "midi": "content/W02/performance.mid",
+    "sha256": "6033fb7a249c8f2ff379fa3c9cc93c33482093201ae764425e2ba6bae563672d",
+    "notes": 238,
+    "durationBeat": 64,
+    "durationSeconds": 38.4,
+    "polyphony": 4,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Верхня партія"
+     },
+     {
+      "id": "2",
+      "label": "Нижня партія"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Перше речення",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 16,
+      "start": 0,
+      "end": 9.6,
+      "notes": 58
+     },
+     {
+      "id": "s2",
+      "label": "Наступне речення",
+      "status": "candidate",
+      "startBeat": 16,
+      "endBeat": 32,
+      "start": 9.6,
+      "end": 19.2,
+      "notes": 58
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/W02/timeline.json",
+    "midi": "excerpts/W02/performance.mid",
+    "sha256": "dc1e19c921928075f0bc53b9b7bc5507bb13dcbae91631f1882a98cce472dd36",
+    "notes": 238,
+    "durationBeat": 64,
+    "durationSeconds": 38.4,
+    "declaredSeconds": 38.4
+   },
+   "focus": {
+    "headline": "Мелодія, яку легко впізнати",
+    "prompt": "Послухай, як фраза починається і чим завершується.",
+    "button": "Почути першу фразу",
+    "reflection": "Впізнай знайомий початок, коли він повернеться.",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "PD/CC0 declared; verify source and jurisdiction",
+    "hold": false,
+    "latest": "Public Domain",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "ode.mid",
+    "sourceSha256": "fb1604c08c865b275b464d74e5a7c526ff1a8acccdf9853cb92f0778daaed14b",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "Public Domain",
+     "digitalEditor": "Peter Chubb",
+     "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=528",
+     "conditions": "Внести атрибуцію на окремій сторінці, не публікувати скани."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [
+    "ode-to-joy"
+   ],
+   "lessons": [
+    "1.3",
+    "3.2",
+    "3.6",
+    "3.9"
+   ]
+  },
+  {
+   "id": "W03",
+   "kind": "library",
+   "title": "Місячна соната op.27 №2 I",
+   "composer": "Людвіг ван Бетховен",
+   "region": "WORLD",
+   "skills": [
+    "тріолі",
+    "шари"
+   ],
+   "engine": "layers",
+   "description": "Завершений початковий епізод",
+   "editorialRevision": "R6 baseline",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=276",
+   "cover": {
+    "path": "design/art/W03.webp",
+    "width": 232,
+    "height": 232,
+    "sha256": "461a0f1d5b6b60c564a3436229c58de827ac6aec42c4bb8c3f5124801f1efb70",
+    "artStatus": "awaitingArtAcceptance",
+    "ownerApproved": true,
+    "sceneQuality": "native_card_resolution"
+   },
+   "full": {
+    "path": "content/W03/timeline.json",
+    "midi": "content/W03/performance.mid",
+    "sha256": "87257034e6e476295b4968bb1c8358b0910c2bad36bed192eba9522a46ce5a34",
+    "notes": 1142,
+    "durationBeat": 276,
+    "durationSeconds": 276,
+    "polyphony": 6,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Права рука"
+     },
+     {
+      "id": "2",
+      "label": "Ліва рука"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Вступ",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 16,
+      "start": 0,
+      "end": 16,
+      "notes": 60
+     },
+     {
+      "id": "s2",
+      "label": "Поява мелодії",
+      "status": "candidate",
+      "startBeat": 16,
+      "endBeat": 36,
+      "start": 16,
+      "end": 36,
+      "notes": 86
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/W03/timeline.json",
+    "midi": "excerpts/W03/performance.mid",
+    "sha256": "5bf4604487f88d7ca1e9fecd46838b0b21443db828795d91da3568e2a67f8d3f",
+    "notes": 235,
+    "durationBeat": 56,
+    "durationSeconds": 56,
+    "declaredSeconds": 56
+   },
+   "focus": {
+    "headline": "Мелодія над тихим рухом",
+    "prompt": "Прислухайся до рівного руху під мелодією.",
+    "button": "Почути вступ",
+    "reflection": "Спробуй стежити за мелодією, поки решта музики звучить разом.",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "Conditional: attribution and ShareAlike",
+    "hold": false,
+    "latest": "Creative Commons Attribution-ShareAlike 2.5",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "moonlight-mids.zip::moonlight1.mid",
+    "sourceSha256": "a34e969c4957f0e9e98fc9ff0278cc1284931bdae6d463469797faa2b73a9c5c",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "Creative Commons Attribution-ShareAlike 2.5",
+     "digitalEditor": "Stewart Holmes",
+     "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=276",
+     "conditions": "Внести атрибуцію на окремій сторінці, не публікувати скани. Публікувати похідні музичні дані окремо під тією самою сумісною ліцензією, із позначенням змін, без додаткових обмежень."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": [
+    "5.5"
+   ]
+  },
+  {
+   "id": "W04",
+   "kind": "library",
+   "title": "Прелюдія BWV 846",
+   "composer": "Йоганн Себастьян Бах",
+   "region": "WORLD",
+   "skills": [
+    "арпеджіо",
+    "гармонія"
+   ],
+   "engine": "transform",
+   "description": "Початковий епізод і фінальна каденція окремо",
+   "editorialRevision": "R6 baseline",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=5",
+   "cover": {
+    "path": "design/art/W04.webp",
+    "width": 232,
+    "height": 232,
+    "sha256": "13a31c2d0c102bf16441fc63fe367cf29da81e86a0cc7b14b3a6b7db5ee2bd40",
+    "artStatus": "awaitingArtAcceptance",
+    "ownerApproved": true,
+    "sceneQuality": "native_card_resolution"
+   },
+   "full": {
+    "path": "content/W04/timeline.json",
+    "midi": "content/W04/performance.mid",
+    "sha256": "7c66ac8ca9c1baacf546fbd0f0b10c38c6b69afb3463f3794bc9d6ec850e9db0",
+    "notes": 549,
+    "durationBeat": 140,
+    "durationSeconds": 140,
+    "polyphony": 5,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Нижні звуки"
+     },
+     {
+      "id": "2",
+      "label": "Верхні звуки"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Перші чотири такти",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 16,
+      "start": 0,
+      "end": 16,
+      "notes": 64
+     },
+     {
+      "id": "s2",
+      "label": "Початкова гармонія",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 32,
+      "start": 0,
+      "end": 32,
+      "notes": 128
+     },
+     {
+      "id": "diminished-components",
+      "label": "Ноти зменшеного тризвуку у фактурі",
+      "status": "source_review_candidate",
+      "startBeat": 8,
+      "endBeat": 12,
+      "start": 8,
+      "end": 12,
+      "notes": 16
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/W04/timeline.json",
+    "midi": "excerpts/W04/performance.mid",
+    "sha256": "b907d5a8a7bd7774472966648810e892657284bd8266d3f839d011f779ed3735",
+    "notes": 304,
+    "durationBeat": 76,
+    "durationSeconds": 76,
+    "declaredSeconds": 76
+   },
+   "focus": {
+    "headline": "Приховані співзвуччя",
+    "prompt": "Послухай, як послідовні звуки разом створюють враження гармонії.",
+    "button": "Почути початок",
+    "reflection": "Після порівняння акордової навчальної копії з оригіналом повернися до прелюдії.",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "PD/CC0 declared; verify source and jurisdiction",
+    "hold": false,
+    "latest": "Public Domain",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "wtk1-prelude1.mid",
+    "sourceSha256": "874e07d0479542971bfceaf420d6117da8d602d89d26eea4610e7dd1ef58bf26",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "Public Domain",
+     "digitalEditor": "Tobias Erbsland",
+     "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=5",
+     "conditions": "Внести атрибуцію на окремій сторінці, не публікувати скани."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [
+    "bach-prelude"
+   ],
+   "lessons": [
+    "4.1",
+    "4.4",
+    "4.7",
+    "4.9"
+   ]
+  },
+  {
+   "id": "W05",
+   "kind": "library",
+   "title": "Варіації K.265",
+   "composer": "Вольфганг Амадей Моцарт",
+   "region": "WORLD",
+   "skills": [
+    "тема",
+    "варіація"
+   ],
+   "engine": "compare",
+   "description": "Тема й перша варіація у редакції Noctave. Повтори теми та варіації розгорнуто за barline, вольти 1/2 враховано; решта варіацій збережена у вихідному XML. Виконавська реалізація прикрас і ліг ще потребує перевірки. З’єднано 12 продовжень ліг; прикраси залишені в оригінальному MusicXML.",
+   "editorialRevision": "R6 baseline",
+   "edition": "Noctave: фортепіанна редакція",
+   "contentStatus": "source_revised_candidate",
+   "quality": "source_revised_candidate",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://imslp.org/wiki/12_Variations_on_%27Ah%2C_vous_dirai-je_maman%27%2C_K.265%2F300e_(Mozart,_Wolfgang_Amadeus)",
+   "cover": {
+    "path": "design/art/W05.webp",
+    "width": 232,
+    "height": 232,
+    "sha256": "6d249a8a17cde4bbedf440ab29b5ca9f1ab0481f9a7c3e8d50c0d0f75bee75e6",
+    "artStatus": "awaitingArtAcceptance",
+    "ownerApproved": true,
+    "sceneQuality": "native_card_resolution"
+   },
+   "full": {
+    "path": "content/W05/timeline.json",
+    "midi": "content/W05/performance.mid",
+    "sha256": "26194ede0fb1df6f0c82b3755c9ec8f8a04f59a5829547d5fd854d31f3b86955",
+    "notes": 620,
+    "durationBeat": 192,
+    "durationSeconds": 115.2,
+    "polyphony": 3,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Права рука"
+     },
+     {
+      "id": "2",
+      "label": "Ліва рука"
+     }
+    ],
+    "windows": [
+     {
+      "id": "theme",
+      "label": "Тема з повторами",
+      "status": "source_review_candidate",
+      "startBeat": 0,
+      "endBeat": 96,
+      "start": 0,
+      "end": 57.6,
+      "notes": 194
+     },
+     {
+      "id": "theme-A",
+      "label": "Початкова фраза",
+      "status": "source_review_candidate",
+      "startBeat": 0,
+      "endBeat": 16,
+      "start": 0,
+      "end": 9.6,
+      "notes": 31
+     },
+     {
+      "id": "variation-I",
+      "label": "Перша варіація з повторами",
+      "status": "source_review_candidate",
+      "startBeat": 96,
+      "endBeat": 192,
+      "start": 57.6,
+      "end": 115.2,
+      "notes": 426
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/W05/timeline.json",
+    "midi": "excerpts/W05/performance.mid",
+    "sha256": "9a6261585a024d812f46245fdee971102f2b59c368af4f5c2ebebe1d42e9e348",
+    "notes": 194,
+    "durationBeat": 96,
+    "durationSeconds": 57.6,
+    "declaredSeconds": 57.6
+   },
+   "focus": {
+    "headline": "Знайома тема в іншому вбранні",
+    "prompt": "Послухай знайому мелодію та зверни увагу на те, що в ній незмінне.",
+    "button": "Почути тему",
+    "reflection": "Порівняй її з першою варіацією: впізнаєш мелодію за новим рисунком?",
+    "previewWindow": "variation-I",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "Conditional: attribution and changes notice",
+    "hold": false,
+    "latest": "[\"Noctave edition, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Attribution: Noctave, d’après la saisie MuseScore de 시읽어주는 남자 (CC0) / jeu de données PDMX, CC BY 4.0. Composition: Wolfgang Amadeus Mozart (1756–1791), public domain. Source: Saisie MuseScore de 시읽어주는 남자 (n° 5848442, jeu PDMX), relue sur l'édition Breitkopf & Härtel (Mozarts Werke, Leipzig, 1878) https://musescore.com/user/31002713/scores/5848442. Made into this edition by Noctave, with some notes adapted (details: https://noctavepiano.com/partitions/mozart-variations-k265/).\", \"Public domain composition (1781–1782). MuseScore score 5848442 (https://musescore.com/user/31002713/scores/5848442) by 시읽어주는 남자, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/), corrected after the Breitkopf & Härtel edition of Mozart's works (Mozarts Werke, Serie XXI, No. 6, Leipzig, 1878, public domain). Adapted for Noctave (changes: catalog/LICENSES.md of the Noctave project). This file: CC BY 4.0, after the PDMX dataset (CC BY 4.0).\"]",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "mozart-variations-k265.mxl",
+    "sourceSha256": "caa7a05e7c6127d329e596b1a0bca51b2d56a9729a719897c2466f64c832c608",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "CC BY 4.0",
+     "digitalEditor": "Noctave, на основі MuseScore 시읽어주는 남자 (CC0), PDMX (CC BY 4.0)",
+     "source": "https://noctavepiano.com/partitions/mozart-variations-k265/",
+     "conditions": "Зазначити адаптацію Noctave, розгортання повторів та ліг R4."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [
+    "mozart-k265"
+   ],
+   "lessons": [
+    "1.10",
+    "2.5",
+    "3.1",
+    "3.3",
+    "3.5",
+    "5.2"
+   ]
+  },
+  {
+   "id": "W06",
+   "kind": "library",
+   "title": "Канон ре мажор",
+   "composer": "Йоганн Пахельбель",
+   "region": "WORLD",
+   "skills": [
+    "бас",
+    "канон"
+   ],
+   "engine": "layers",
+   "description": "Кілька повних циклів із музичним завершенням",
+   "editorialRevision": "R6 baseline",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2047",
+   "cover": {
+    "path": "design/art/W06.webp",
+    "width": 232,
+    "height": 232,
+    "sha256": "5784a5b3370054f8e6c98d306807c7ab79e0819ce3560fd25873da22b013cb8b",
+    "artStatus": "awaitingArtAcceptance",
+    "ownerApproved": true,
+    "sceneQuality": "native_card_resolution"
+   },
+   "full": {
+    "path": "content/W06/timeline.json",
+    "midi": "content/W06/performance.mid",
+    "sha256": "9620f5ec3961dd82fd2527ab8ec462902b23e515cdccfd2b1d3deb8e6db1be20",
+    "notes": 1956,
+    "durationBeat": 225,
+    "durationSeconds": 245.455,
+    "polyphony": 4,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Скрипка I"
+     },
+     {
+      "id": "2",
+      "label": "Скрипка II"
+     },
+     {
+      "id": "3",
+      "label": "Скрипка III"
+     },
+     {
+      "id": "4",
+      "label": "Бас (віолончель)"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Басовий цикл",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 8,
+      "start": 0,
+      "end": 8.727,
+      "notes": 8
+     },
+     {
+      "id": "s2",
+      "label": "Вступ голосів",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 32,
+      "start": 0,
+      "end": 34.909,
+      "notes": 88
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/W06/timeline.json",
+    "midi": "excerpts/W06/performance.mid",
+    "sha256": "88c1d4fd93d42638f9d18f3b29139cd24706d5e7edcf87e094a4aacbdd3b4edd",
+    "notes": 307,
+    "durationBeat": 57,
+    "durationSeconds": 62.182,
+    "declaredSeconds": 62.1818
+   },
+   "focus": {
+    "headline": "Мелодії наздоганяють одна одну",
+    "prompt": "Прислухайся, як знайомий рух продовжується, а інші мелодії приєднуються.",
+    "button": "Почути вступ",
+    "reflection": "Під час цілого звучання спробуй упізнати повтор у нижніх звуках.",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": true,
+   "rights": {
+    "status": "Conditional: attribution and changes notice",
+    "hold": false,
+    "latest": "Creative Commons Attribution 4.0",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "Canon_per_3_Violini_e_Basso-mids.zip::canon_per_3_violini_e_basso.mid",
+    "sourceSha256": "953b73e270117d388e9ef1a76f8b9e97ff640d1400768849f41a3cf71c59cbc1",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "Creative Commons Attribution 4.0",
+     "digitalEditor": "Michael Fischer v. Mollard",
+     "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2047",
+     "conditions": "Внести атрибуцію на окремій сторінці, не публікувати скани."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [
+    "pachelbel-canon"
+   ],
+   "lessons": [
+    "4.2",
+    "4.5",
+    "4.8",
+    "6.7"
+   ]
+  },
+  {
+   "id": "W07",
+   "kind": "library",
+   "title": "Гімнопедія №1",
+   "composer": "Ерік Саті",
+   "region": "WORLD",
+   "skills": [
+    "3/4",
+    "септакорди"
+   ],
+   "engine": "layers",
+   "description": "Вступ і завершений мелодичний епізод",
+   "editorialRevision": "R6 baseline",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=37",
+   "cover": {
+    "path": "design/art/W07.webp",
+    "width": 232,
+    "height": 232,
+    "sha256": "fa351df4187b3d839740cd9d2a4f5c3b79ffc5d0ea2335634b8db46bd8fd2832",
+    "artStatus": "awaitingArtAcceptance",
+    "ownerApproved": true,
+    "sceneQuality": "native_card_resolution"
+   },
+   "full": {
+    "path": "content/W07/timeline.json",
+    "midi": "content/W07/performance.mid",
+    "sha256": "809023eee602b1f8eee0f6661321209d7d0825cedee3efd5248f1d4f58fd7a59",
+    "notes": 282,
+    "durationBeat": 141,
+    "durationSeconds": 141,
+    "polyphony": 7,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Верхня партія"
+     },
+     {
+      "id": "2",
+      "label": "Нижня партія"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Вступ",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 12,
+      "start": 0,
+      "end": 12,
+      "notes": 16
+     },
+     {
+      "id": "s2",
+      "label": "Мелодія з акомпанементом",
+      "status": "candidate",
+      "startBeat": 12,
+      "endBeat": 36,
+      "start": 12,
+      "end": 36,
+      "notes": 42
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/W07/timeline.json",
+    "midi": "excerpts/W07/performance.mid",
+    "sha256": "6ef36c69f154e587f300166636cd6ffeb7a8b24c8a84cded913dc4675326adb8",
+    "notes": 93,
+    "durationBeat": 54,
+    "durationSeconds": 54,
+    "declaredSeconds": 54
+   },
+   "focus": {
+    "headline": "Три долі, один рух",
+    "prompt": "Послухай, як музика м’яко погойдується.",
+    "button": "Почути початок",
+    "reflection": "Відчуй повернення першої долі. Не потрібно рахувати вголос.",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "PD/CC0 declared; verify source and jurisdiction",
+    "hold": false,
+    "latest": "Public Domain",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "gymnopedie_1.mid",
+    "sourceSha256": "09ce7337b4bf42ba12e1aa64b4c7dc7fcfa6455f1070cb12f8880a755df97384",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "Public Domain",
+     "digitalEditor": "Evin Robertson",
+     "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=37",
+     "conditions": "Внести атрибуцію на окремій сторінці, не публікувати скани."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [
+    "satie-gymnopedie-1"
+   ],
+   "lessons": [
+    "1.8",
+    "3.8",
+    "4.6"
+   ]
+  },
+  {
+   "id": "W08",
+   "kind": "library",
+   "title": "The Entertainer",
+   "composer": "Скотт Джоплін",
+   "region": "WORLD",
+   "skills": [
+    "синкопа",
+    "пульс"
+   ],
+   "engine": "rhythm",
+   "description": "Вступ і завершена фраза першої теми",
+   "editorialRevision": "R6 baseline",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=263",
+   "cover": {
+    "path": "design/art/W08.webp",
+    "width": 232,
+    "height": 232,
+    "sha256": "4ac3c534688a90ceea7e8e164d22e06c36d83be78185e874ce8399fc1d874c86",
+    "artStatus": "awaitingArtAcceptance",
+    "ownerApproved": true,
+    "sceneQuality": "native_card_resolution"
+   },
+   "full": {
+    "path": "content/W08/timeline.json",
+    "midi": "content/W08/performance.mid",
+    "sha256": "73389a1d867723c4a3e6b82d1e1acc2fbb931e1665edc322229d819fbaeba214",
+    "notes": 2621,
+    "durationBeat": 303.5,
+    "durationSeconds": 252.917,
+    "polyphony": 7,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Права рука"
+     },
+     {
+      "id": "2",
+      "label": "Ліва рука"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Початкові такти",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 8,
+      "start": 0,
+      "end": 6.667,
+      "notes": 50
+     },
+     {
+      "id": "s2",
+      "label": "Ритмічна взаємодія",
+      "status": "candidate",
+      "startBeat": 8,
+      "endBeat": 24,
+      "start": 6.667,
+      "end": 20,
+      "notes": 139
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/W08/timeline.json",
+    "midi": "excerpts/W08/performance.mid",
+    "sha256": "e9fc976835741a7ec3343fd8d41ee2dc4e97b29befe3dbc50ee7aee1a86950f9",
+    "notes": 700,
+    "durationBeat": 76,
+    "durationSeconds": 63.333,
+    "declaredSeconds": 63.3333
+   },
+   "focus": {
+    "headline": "Ритм, який дивує",
+    "prompt": "Прислухайся, як мелодія іноді ніби випереджає рівний рух супроводу.",
+    "button": "Почути ритм",
+    "reflection": "Зверни увагу на синкопу у підтвердженій темі, а не довільному вступі.",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "PD/CC0 declared; verify source and jurisdiction",
+    "hold": false,
+    "latest": "Public Domain",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "entertainer.mid",
+    "sourceSha256": "33e4e81ee64ffb2edf90d1c6a1ddee7276507296bfb915c2bb775231a467f066",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "Public Domain",
+     "digitalEditor": "Chris Sawer",
+     "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=263",
+     "conditions": "Внести атрибуцію на окремій сторінці, не публікувати скани."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [
+    "joplin-entertainer"
+   ],
+   "lessons": [
+    "2.2",
+    "2.9",
+    "3.8",
+    "5.3"
+   ]
+  },
+  {
+   "id": "W09",
+   "kind": "library",
+   "title": "Прелюдія op.28 №4",
+   "composer": "Фридерик Шопен",
+   "region": "WORLD",
+   "skills": [
+    "хроматизм",
+    "гармонія"
+   ],
+   "engine": "microscope",
+   "description": "Цілий твір",
+   "editorialRevision": "R6 baseline",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=921",
+   "cover": {
+    "path": "design/art/W09.webp",
+    "width": 232,
+    "height": 232,
+    "sha256": "ff76d9f659f3c1e93e59f288bf6ea770c88e6e6815e8655b84826b392c57a680",
+    "artStatus": "awaitingArtAcceptance",
+    "ownerApproved": true,
+    "sceneQuality": "native_card_resolution"
+   },
+   "full": {
+    "path": "content/W09/timeline.json",
+    "midi": "content/W09/performance.mid",
+    "sha256": "b788c3555cbc28ca107023005cd1e21eb287944e0ec4516b0715266c3134a982",
+    "notes": 604,
+    "durationBeat": 103,
+    "durationSeconds": 132.765,
+    "polyphony": 7,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Мелодія"
+     },
+     {
+      "id": "2",
+      "label": "Акомпанемент"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Початковий епізод",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 16,
+      "start": 0,
+      "end": 20,
+      "notes": 99
+     },
+     {
+      "id": "ending",
+      "label": "Останні 4 чвертні долі (контрольний відрізок)",
+      "status": "candidate",
+      "startBeat": 99,
+      "endBeat": 103,
+      "start": 127.051,
+      "end": 132.765,
+      "notes": 0
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/W09/timeline.json",
+    "midi": "excerpts/W09/performance.mid",
+    "sha256": "a4afb937f84247e05833b8abd4fe8bdbee3ad3580630f2331da9c0073023014e",
+    "notes": 325,
+    "durationBeat": 52,
+    "durationSeconds": 65.478,
+    "declaredSeconds": 65.4776
+   },
+   "focus": {
+    "headline": "Напруження і спокій",
+    "prompt": "Послухай, як змінюється настрій навіть за повільного руху мелодії.",
+    "button": "Почути початок",
+    "reflection": "Прислухайся, коли гармонія створює очікування й коли воно минає.",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "PD/CC0 declared; verify source and jurisdiction",
+    "hold": false,
+    "latest": "Public Domain",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "Chop-28-4a.mid",
+    "sourceSha256": "b19f8e0d783915e80e33cc4f622ef9623994ab89f114a53983c3f628265b798b",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "Public Domain",
+     "digitalEditor": "Roland Goretzki",
+     "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=921",
+     "conditions": "Внести атрибуцію на окремій сторінці, не публікувати скани."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": [
+    "4.10"
+   ]
+  },
+  {
+   "id": "W10",
+   "kind": "library",
+   "title": "Ранковий настрій",
+   "composer": "Едвард Ґріґ",
+   "region": "WORLD",
+   "skills": [
+    "контур",
+    "розвиток"
+   ],
+   "engine": "contour",
+   "description": "Авторська фортепіанна редакція;  З’єднано 51 продовжень ліг; прикраси залишені в оригінальному MusicXML.",
+   "editorialRevision": "R6 baseline",
+   "edition": "Noctave: авторська фортепіанна версія",
+   "contentStatus": "xml_ties_revised_candidate",
+   "quality": "xml_ties_revised_candidate",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://imslp.org/wiki/Peer_Gynt_Suite_No.1,_Op.46_(Grieg,_Edvard)",
+   "cover": {
+    "path": "design/art/W10.webp",
+    "width": 232,
+    "height": 232,
+    "sha256": "556eac4be0667297a385298ae6322c447f3d729d4f52e8aa3b7c4675cf91055c",
+    "artStatus": "awaitingArtAcceptance",
+    "ownerApproved": true,
+    "sceneQuality": "native_card_resolution"
+   },
+   "full": {
+    "path": "content/W10/timeline.json",
+    "midi": "content/W10/performance.mid",
+    "sha256": "a138547c21bca58aa50a3fb2d1785331ca347d8bed55ab695d75a05af383832e",
+    "notes": 1220,
+    "durationBeat": 261,
+    "durationSeconds": 174,
+    "polyphony": 11,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Права рука"
+     },
+     {
+      "id": "2",
+      "label": "Ліва рука"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Початкова тема",
+      "status": "source_review_candidate",
+      "startBeat": 0,
+      "endBeat": 12,
+      "start": 0,
+      "end": 8,
+      "notes": 44
+     },
+     {
+      "id": "s2",
+      "label": "Наступне проведення",
+      "status": "source_review_candidate",
+      "startBeat": 12,
+      "endBeat": 24,
+      "start": 8,
+      "end": 16,
+      "notes": 49
+     },
+     {
+      "id": "augmented-triad",
+      "label": "Збільшений тризвук (навчальне вікно)",
+      "status": "semantic_candidate",
+      "startBeat": 30,
+      "endBeat": 36,
+      "start": 20,
+      "end": 24,
+      "notes": 24
+     },
+     {
+      "id": "diminished-triad",
+      "label": "Зменшений тризвук (навчальне вікно)",
+      "status": "semantic_candidate",
+      "startBeat": 78,
+      "endBeat": 84,
+      "start": 52,
+      "end": 56,
+      "notes": 32
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/W10/timeline.json",
+    "midi": "excerpts/W10/performance.mid",
+    "sha256": "bcb0c688d2c401a5e93811d6bf199c8a290cf76a2e8ba910a394df768283c556",
+    "notes": 279,
+    "durationBeat": 66,
+    "durationSeconds": 44,
+    "declaredSeconds": 44
+   },
+   "focus": {
+    "headline": "Мелодія розгортається",
+    "prompt": "Простеж, як знайома тема поступово підіймається й змінюється.",
+    "button": "Почути тему",
+    "reflection": "Під час цілого звучання відчуй розширення музичного образу.",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "PD/CC0 declared; verify source and jurisdiction",
+    "hold": false,
+    "latest": "[\"Noctave edition, CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/). Composition: Edvard Grieg (1843–1907), public domain. Source: Saisie Noctave d'après la version pour piano de Grieg (Suite Peer Gynt n° 1, New York, G. Schirmer, 1900, cotage 14300) https://archive.org/details/31761045200615. Made into this edition by Noctave (details: https://noctavepiano.com/partitions/grieg-au-matin/).\", \"Public domain (Grieg, Peer Gynt Suite No. 1, Op. 46, No. 1, « Morgenstimmung », the composer's own version for piano; New York, G. Schirmer, 1900, plate 14300, edited by Louis Oesterle). Entered for Noctave from a scan of that edition. This file: CC0 1.0.\"]",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "grieg-au-matin.mxl",
+    "sourceSha256": "d427e5864b67d0b5b7bf8a673734e6facd7dd2d81b35b233572912e411f6562f",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "CC0 1.0",
+     "digitalEditor": "Noctave; фортепіанна версія Е. Ґріґа, Schirmer 1900, редактор Louis Oesterle",
+     "source": "https://noctavepiano.com/partitions/grieg-au-matin/",
+     "conditions": "Внести атрибуцію на окремій сторінці, не публікувати скани."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [
+    "grieg-morning"
+   ],
+   "lessons": [
+    "1.1",
+    "2.1",
+    "4.3",
+    "6.1"
+   ]
+  },
+  {
+   "id": "W11",
+   "kind": "library",
+   "title": "Мрії op.15 №7",
+   "composer": "Роберт Шуман",
+   "region": "WORLD",
+   "skills": [
+    "фраза",
+    "мелодія"
+   ],
+   "engine": "contour",
+   "description": "Завершений початковий період",
+   "editorialRevision": "R6 baseline",
+   "edition": "MIDI source; piano rendering",
+   "contentStatus": "source_extracted",
+   "quality": "source_extracted",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://www.mutopiaproject.org/ftp/SchumannR/O15/SchumannOp15No07/SchumannOp15No07-a4.pdf",
+   "cover": {
+    "path": "design/art/W11.webp",
+    "width": 232,
+    "height": 232,
+    "sha256": "2e654648f39b429a36fd0d9116cb5f7ce572c4140b7b8d6c276f047d0f305e86",
+    "artStatus": "awaitingArtAcceptance",
+    "ownerApproved": true,
+    "sceneQuality": "native_card_resolution"
+   },
+   "full": {
+    "path": "content/W11/timeline.json",
+    "midi": "content/W11/performance.mid",
+    "sha256": "64e4c39035598d9c44993ea7a40a1becf3de7787bd2849a2b30376d0bb5e99ee",
+    "notes": 339,
+    "durationBeat": 97,
+    "durationSeconds": 110.683,
+    "polyphony": 7,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Права рука"
+     },
+     {
+      "id": "2",
+      "label": "Ліва рука"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Початок мелодії",
+      "status": "candidate",
+      "startBeat": 0,
+      "endBeat": 16,
+      "start": 0,
+      "end": 17.007,
+      "notes": 55
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/W11/timeline.json",
+    "midi": "excerpts/W11/performance.mid",
+    "sha256": "ac587ea518f6eaf107ea865d909e81ecffc92092bd5dee30281494e3ab0a9319",
+    "notes": 108,
+    "durationBeat": 32,
+    "durationSeconds": 34.689,
+    "declaredSeconds": 34.6893
+   },
+   "focus": {
+    "headline": "Мелодія дихає",
+    "prompt": "Послухай плавний рух фрази, її вершину та завершення.",
+    "button": "Почути початок",
+    "reflection": "Зверни увагу, як виразність залежить від довжини й напрямку фрази.",
+    "previewWindow": "s1",
+    "requiresReview": true
+   },
+   "voiceControl": true,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "PD/CC0 declared; verify source and jurisdiction",
+    "hold": false,
+    "latest": "Public Domain",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "SchumannOp15No07.mid",
+    "sourceSha256": "6e0045d5783ff28dedcf05813074fe407ca3846e5e2a7246f2793ac5614e4851",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "Public Domain",
+     "digitalEditor": "Ying-Chun Liu",
+     "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=504",
+     "conditions": "Внести атрибуцію на окремій сторінці, не публікувати скани."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [],
+   "lessons": [
+    "6.8"
+   ]
+  },
+  {
+   "id": "W12",
+   "kind": "library",
+   "title": "Frère Jacques",
+   "composer": "Традиційна французька",
+   "region": "WORLD",
+   "skills": [
+    "канон",
+    "пам'ять"
+   ],
+   "engine": "layers",
+   "description": "Традиційна мелодія: 8 тактів, 4 попарно повторені фрази, транспонована з до мажору в соль мажор. Замінює некоректне джерело OpenSongs.",
+   "editorialRevision": "R6 baseline",
+   "edition": "Традиційна мелодія, власне перенесення та транспозиція",
+   "contentStatus": "source_revised_candidate",
+   "quality": "source_revised_candidate",
+   "scoreVerified": false,
+   "technicalReady": true,
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fr%C3%A8re_Jacques_four_voice_round.png",
+   "cover": {
+    "path": "design/art/W12.webp",
+    "width": 232,
+    "height": 232,
+    "sha256": "c80ecea1c59b504b98e570a60d9123dd7fffa4f64b4ec7cf43e92403342d0746",
+    "artStatus": "awaitingArtAcceptance",
+    "ownerApproved": true,
+    "sceneQuality": "native_card_resolution"
+   },
+   "full": {
+    "path": "content/W12/timeline.json",
+    "midi": "content/W12/performance.mid",
+    "sha256": "84d05edc0e6ac9c9f5fe43191b6eae6bbf67c47ad54b7b270a82659d47b68dbe",
+    "notes": 32,
+    "durationBeat": 32,
+    "durationSeconds": 20,
+    "polyphony": 1,
+    "layers": [
+     {
+      "id": "1",
+      "label": "Мелодія"
+     }
+    ],
+    "windows": [
+     {
+      "id": "s1",
+      "label": "Перша пара фраз",
+      "status": "source_review_candidate",
+      "startBeat": 0,
+      "endBeat": 8,
+      "start": 0,
+      "end": 5,
+      "notes": 8
+     },
+     {
+      "id": "s2",
+      "label": "Наступні фрази",
+      "status": "source_review_candidate",
+      "startBeat": 8,
+      "endBeat": 16,
+      "start": 5,
+      "end": 10,
+      "notes": 6
+     },
+     {
+      "id": "melody",
+      "label": "Уся мелодія",
+      "status": "source_review_candidate",
+      "startBeat": 0,
+      "endBeat": 32,
+      "start": 0,
+      "end": 20,
+      "notes": 32
+     }
+    ]
+   },
+   "excerpt": {
+    "path": "excerpts/W12/timeline.json",
+    "midi": "excerpts/W12/performance.mid",
+    "sha256": "d2603daa2790fb3b8223292efd707f88bc4999b005e8dd7a151038717c2f12c6",
+    "notes": 32,
+    "durationBeat": 32,
+    "durationSeconds": 20,
+    "declaredSeconds": 20
+   },
+   "focus": {
+    "headline": "Одна мелодія, кілька входів",
+    "prompt": "Спочатку почуй просту мелодію.",
+    "button": "Почути мелодію",
+    "reflection": "У навчальному каноні впізнай її, коли вона звучить одночасно в різних голосах.",
+    "previewWindow": "melody",
+    "requiresReview": true
+   },
+   "voiceControl": false,
+   "pianoAdaptation": false,
+   "rights": {
+    "status": "Conditional: attribution and ShareAlike",
+    "hold": false,
+    "latest": "Джерело нотного зображення: Hyacinth, Frère Jacques four voice round, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Fr%C3%A8re_Jacques_four_voice_round.png. Власна транскрипція і транспозиція традиційної мелодії; до редакційного приймання.",
+    "evidenceUrl": "",
+    "editorialAction": "Keep previous status; no new clearance",
+    "sourceFile": "reference_only/source_collection.zip::V6_MUSIC_SOURCE_COLLECTION/catalog/W12/Fr├¿re_Jacques_four_voice_round.png",
+    "sourceSha256": "c76d92565ac6baa0674e7ccf28eff1d27cdf1259cac1dc46814f4a1c7d7185c1",
+    "r5": {
+     "status": "documented_conditions",
+     "license": "CC BY-SA 4.0",
+     "digitalEditor": "Hyacinth; традиційна мелодія, транскрипція та транспозиція R4, навчальний канон",
+     "source": "https://commons.wikimedia.org/wiki/File:Fr%C3%A8re_Jacques_four_voice_round.png",
+     "conditions": "Внести атрибуцію на окремій сторінці, не публікувати скани. Публікувати похідні музичні дані окремо під тією самою сумісною ліцензією, із позначенням змін, без додаткових обмежень."
+    },
+    "notes": []
+   },
+   "release": {
+    "releaseReady": false,
+    "rightsClearedForPublicRelease": false,
+    "notBefore": null,
+    "blockers": [
+     "releaseReady=false у пакеті V6",
+     "rightsClearedForPublicRelease=false",
+     "слухове приймання авторкою не проведено"
+    ]
+   },
+   "aliases": [
+    "frere-jacques"
+   ],
+   "lessons": [
+    "1.6",
+    "1.9"
+   ]
+  }
+ ],
+ "bindings": [
+  {
+   "lesson": "1.1",
+   "lessonId": "pitch-direction",
+   "lessonTitle": "Куди рухається звук?",
+   "lessonStatus": "verified",
+   "reference": 1,
+   "workId": "W10",
+   "workTitle": "Ранковий настрій",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–12 долі, 8 с, 44 нот | s2: 12–24 долі, 8 с, 49 нот",
+   "windowStatus": "source_review_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "pitch-direction (без твору, еталон 1.1)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "1.2",
+   "lessonId": "feel-pulse",
+   "lessonTitle": "Відчуй пульс",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "UA01",
+   "workTitle": "Щедрик",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–12 долі, 6.667 с, 16 нот | s2: 12–36 долі, 13.333 с, 44 нот | s3: 36–48 долі, 6.667 с, 64 нот",
+   "windowStatus": "source_review_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "HOLD: edition/arrangement not cleared",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.shchedryk (pilots-v1 pulse)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "1.3",
+   "lessonId": "sound-duration",
+   "lessonTitle": "Довго чи коротко?",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W02",
+   "workTitle": "Ода до радості",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–16 долі, 9.6 с, 58 нот | s2: 16–32 долі, 9.6 с, 58 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "1.4",
+   "lessonId": "living-melody",
+   "lessonTitle": "Мелодія оживає",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "UA04",
+   "workTitle": "Елегія op.41 №3",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–18 долі, 12.857 с, 45 нот",
+   "windowStatus": "source_review_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "HOLD: edition/arrangement not cleared",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.shchedryk",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "1.5",
+   "lessonId": "repeat-rhythm",
+   "lessonTitle": "Повтори ритм",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "UA09",
+   "workTitle": "Подоляночка",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–16 долі, 12 с, 36 нот | s2: 16–32 долі, 12 с, 41 нот",
+   "windowStatus": "source_review_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "HOLD: edition/arrangement not cleared",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.shchedryk",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "1.6",
+   "lessonId": "sound-memory",
+   "lessonTitle": "Звукова пам’ять",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W12",
+   "workTitle": "Frère Jacques",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–8 долі, 5 с, 8 нот | s2: 8–16 долі, 5 с, 6 нот",
+   "windowStatus": "source_review_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Conditional: attribution and ShareAlike",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.twinkle + REPERTOIRE.odeToJoy",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "1.7",
+   "lessonId": "step-or-leap",
+   "lessonTitle": "Крок чи стрибок?",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W01",
+   "workTitle": "До Елізи WoO 59",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–2 долі, 1.667 с, 8 нот | s2: 0–13.5 долі, 11.25 с, 60 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.odeToJoy",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "1.8",
+   "lessonId": "strong-beat",
+   "lessonTitle": "Сильна доля",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W07",
+   "workTitle": "Гімнопедія №1",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–12 долі, 12 с, 16 нот | s2: 12–36 долі, 24 с, 42 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "1.9",
+   "lessonId": "melodic-echo",
+   "lessonTitle": "Мелодичне відлуння",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W12",
+   "workTitle": "Frère Jacques",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–8 долі, 5 с, 8 нот | s2: 8–16 долі, 5 с, 6 нот",
+   "windowStatus": "source_review_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Conditional: attribution and ShareAlike",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "1.10",
+   "lessonId": "question-answer",
+   "lessonTitle": "Музичне запитання і відповідь",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W05",
+   "workTitle": "Варіації K.265",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "theme: 0–96 долі, 57.6 с, 194 нот | theme-A: 0–16 долі, 9.6 с, 31 нот | variation-I: 96–192 долі, 57.6 с, 426 нот",
+   "windowStatus": "source_review_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Conditional: attribution and changes notice",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "1.11",
+   "lessonId": "first-laboratory",
+   "lessonTitle": "Музична лабораторія",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "UA09",
+   "workTitle": "Подоляночка",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–16 долі, 12 с, 36 нот | s2: 16–32 долі, 12 с, 41 нот",
+   "windowStatus": "source_review_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "HOLD: edition/arrangement not cleared",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "1.12",
+   "lessonId": "music-explorer",
+   "lessonTitle": "Місія: музичний дослідник",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "UA12",
+   "workTitle": "Їхав козак за Дунай",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "full: 0–192.80729166666666 долі, 88.988 с, 646 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "full",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.shchedryk + REPERTOIRE.odeToJoy",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "2.1",
+   "lessonId": "interval-distance",
+   "lessonTitle": "Знайомство з інтервалами",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W10",
+   "workTitle": "Ранковий настрій",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–12 долі, 8 с, 44 нот | s2: 12–24 долі, 8 с, 49 нот",
+   "windowStatus": "source_review_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.frereJacques",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "2.2",
+   "lessonId": "unison-octave",
+   "lessonTitle": "Прима й октава",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W08",
+   "workTitle": "The Entertainer",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–8 долі, 6.667 с, 50 нот | s2: 8–24 долі, 13.333 с, 139 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "2.3",
+   "lessonId": "seconds",
+   "lessonTitle": "Секунди",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W01",
+   "workTitle": "До Елізи WoO 59",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–2 долі, 1.667 с, 8 нот | s2: 0–13.5 долі, 11.25 с, 60 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.odeToJoy + REPERTOIRE.furElise",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "2.4",
+   "lessonId": "thirds",
+   "lessonTitle": "Терції",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W01",
+   "workTitle": "До Елізи WoO 59",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–2 долі, 1.667 с, 8 нот | s2: 0–13.5 долі, 11.25 с, 60 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.furElise (pilots-v1 thirds)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "2.5",
+   "lessonId": "fourth-fifth",
+   "lessonTitle": "Кварта й квінта",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "EXT-WAGNER",
+   "workTitle": "Весільний хор",
+   "workKind": "training",
+   "canonicalId": "ok",
+   "windows": "phrase: 0–8 долі, 5.455 с, 8 нот | fourth: 0–2 долі, 1.364 с, 3 нот | fifth: 4–6 долі, 1.364 с, 3 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "fourth знайдено: мелодично 65→70 | fifth знайдено: мелодично 65→72",
+   "semanticVerified": false,
+   "rights": "HOLD: edition/arrangement not cleared",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.twinkle",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "2.5",
+   "lessonId": "fourth-fifth",
+   "lessonTitle": "Кварта й квінта",
+   "lessonStatus": "implemented",
+   "reference": 2,
+   "workId": "W05",
+   "workTitle": "Варіації K.265",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "theme: 0–96 долі, 57.6 с, 194 нот | theme-A: 0–16 долі, 9.6 с, 31 нот | variation-I: 96–192 долі, 57.6 с, 426 нот",
+   "windowStatus": "source_review_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Conditional: attribution and changes notice",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.twinkle",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "2.6",
+   "lessonId": "sixths-sevenths",
+   "lessonTitle": "Сексти та септими",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "EXT-BWV775",
+   "workTitle": "EXT-BWV775",
+   "workKind": "training",
+   "canonicalId": "ok",
+   "windows": "minor-seventh: 6.5–8 долі, 1 с, 3 нот | major-seventh: 8–9.5 долі, 1 с, 3 нот",
+   "windowStatus": "semantic_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "minor-seventh знайдено: мелодично 62→52 | major-seventh знайдено: мелодично 61→50",
+   "semanticVerified": false,
+   "rights": "Publisher PD declaration; local archived hash matches",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "2.6",
+   "lessonId": "sixths-sevenths",
+   "lessonTitle": "Сексти та септими",
+   "lessonStatus": "implemented",
+   "reference": 2,
+   "workId": "EXT-MYBONNIE",
+   "workTitle": "EXT-MYBONNIE",
+   "workKind": "training",
+   "canonicalId": "ok",
+   "windows": "full: 0–291.0390625 долі, 100.938 с, 849 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "full",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "2.7",
+   "lessonId": "tritone",
+   "lessonTitle": "Тритон",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "EXT-SAINTSAENS",
+   "workTitle": "Танець смерті",
+   "workKind": "training",
+   "canonicalId": "ok",
+   "windows": "phrase: 0–12 долі, 6.667 с, 12 нот | tritone: 0–3 долі, 1.667 с, 2 нот | fifth: 3–6 долі, 1.667 с, 2 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "tritone знайдено: мелодично 69→75; гармонічно 69+75 | fifth знайдено: мелодично 62→69; гармонічно 62+69",
+   "semanticVerified": false,
+   "rights": "HOLD: edition/arrangement not cleared",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "2.8",
+   "lessonId": "interval-texture",
+   "lessonTitle": "Мелодичні й гармонічні інтервали",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "UA01",
+   "workTitle": "Щедрик",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–12 долі, 6.667 с, 16 нот | s2: 12–36 долі, 13.333 с, 44 нот | s3: 36–48 долі, 6.667 с, 64 нот",
+   "windowStatus": "source_review_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "HOLD: edition/arrangement not cleared",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.inventionOne",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "2.9",
+   "lessonId": "rhythm-combinations",
+   "lessonTitle": "Ритмічні комбінації",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W08",
+   "workTitle": "The Entertainer",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–8 долі, 6.667 с, 50 нот | s2: 8–24 долі, 13.333 с, 139 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.entertainer",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "2.10",
+   "lessonId": "distance-mission",
+   "lessonTitle": "Місія: звуки та відстані",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "UA10",
+   "workTitle": "Ой у вишневому саду",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–12.5 долі, 10 с, 29 нот | s2: 14.5–36 долі, 17.2 с, 68 нот",
+   "windowStatus": "R8_technical_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "New accompaniment created; traditional melody variant provenance pending",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.furElise",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "3.1",
+   "lessonId": "tonic",
+   "lessonTitle": "Тоніка",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W05",
+   "workTitle": "Варіації K.265",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "theme: 0–96 долі, 57.6 с, 194 нот | theme-A: 0–16 долі, 9.6 с, 31 нот | variation-I: 96–192 долі, 57.6 с, 426 нот",
+   "windowStatus": "source_review_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Conditional: attribution and changes notice",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.twinkle (pilots-v1 tonic)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "3.2",
+   "lessonId": "stable-unstable",
+   "lessonTitle": "Стійкі та нестійкі звуки",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W02",
+   "workTitle": "Ода до радості",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–16 долі, 9.6 с, 58 нот | s2: 16–32 долі, 9.6 с, 58 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.odeToJoy",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "3.3",
+   "lessonId": "major-mode",
+   "lessonTitle": "Мажор",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W05",
+   "workTitle": "Варіації K.265",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "theme: 0–96 долі, 57.6 с, 194 нот | theme-A: 0–16 долі, 9.6 с, 31 нот | variation-I: 96–192 долі, 57.6 с, 426 нот",
+   "windowStatus": "source_review_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Conditional: attribution and changes notice",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.odeToJoy",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "3.4",
+   "lessonId": "minor-mode",
+   "lessonTitle": "Мінор",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W01",
+   "workTitle": "До Елізи WoO 59",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–2 долі, 1.667 с, 8 нот | s2: 0–13.5 долі, 11.25 с, 60 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.shchedryk",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "3.5",
+   "lessonId": "mode-recognition",
+   "lessonTitle": "Розпізнавання ладів",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W05",
+   "workTitle": "Варіації K.265",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "theme: 0–96 долі, 57.6 с, 194 нот | theme-A: 0–16 долі, 9.6 с, 31 нот | variation-I: 96–192 долі, 57.6 с, 426 нот",
+   "windowStatus": "source_review_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Conditional: attribution and changes notice",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.twinkle + REPERTOIRE.furElise",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "3.5",
+   "lessonId": "mode-recognition",
+   "lessonTitle": "Розпізнавання ладів",
+   "lessonStatus": "implemented",
+   "reference": 2,
+   "workId": "W01",
+   "workTitle": "До Елізи WoO 59",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–2 долі, 1.667 с, 8 нот | s2: 0–13.5 долі, 11.25 с, 60 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.twinkle + REPERTOIRE.furElise",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "3.6",
+   "lessonId": "degrees-one-three",
+   "lessonTitle": "Ступені гами: перші опори",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W02",
+   "workTitle": "Ода до радості",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–16 долі, 9.6 с, 58 нот | s2: 16–32 долі, 9.6 с, 58 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.odeToJoy + навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "3.7",
+   "lessonId": "degrees-four-seven",
+   "lessonTitle": "Ступені гами: продовження",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "EXT-K331",
+   "workTitle": "EXT-K331",
+   "workKind": "training",
+   "canonicalId": "ok",
+   "windows": "full: 0–107.5 долі, 115.179 с, 478 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "full",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Publisher PD declaration; local file identity not independently re-downloaded",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "3.8",
+   "lessonId": "meter-two-three",
+   "lessonTitle": "Розміри 2/4 і 3/4",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W08",
+   "workTitle": "The Entertainer",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–8 долі, 6.667 с, 50 нот | s2: 8–24 долі, 13.333 с, 139 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "власні дані уроку",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "3.8",
+   "lessonId": "meter-two-three",
+   "lessonTitle": "Розміри 2/4 і 3/4",
+   "lessonStatus": "implemented",
+   "reference": 2,
+   "workId": "W07",
+   "workTitle": "Гімнопедія №1",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–12 долі, 12 с, 16 нот | s2: 12–36 долі, 24 с, 42 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "власні дані уроку",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "3.9",
+   "lessonId": "meter-four",
+   "lessonTitle": "Розмір 4/4",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W02",
+   "workTitle": "Ода до радості",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–16 долі, 9.6 с, 58 нот | s2: 16–32 долі, 9.6 с, 58 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.odeToJoy + навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "3.10",
+   "lessonId": "tonality-mission",
+   "lessonTitle": "Місія: тональна опора",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "UA07",
+   "workTitle": "Нова радість стала",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "full: 0–74.2265625 долі, 68.517 с, 350 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.frereJacques",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "4.1",
+   "lessonId": "chord-concept",
+   "lessonTitle": "Поняття акорду",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W04",
+   "workTitle": "Прелюдія BWV 846",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–16 долі, 16 с, 64 нот | s2: 0–32 долі, 32 с, 128 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.chopinPrelude20",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "4.2",
+   "lessonId": "major-minor-chords",
+   "lessonTitle": "Мажорний і мінорний тризвуки",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W06",
+   "workTitle": "Канон ре мажор",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–8 долі, 8.727 с, 8 нот | s2: 0–32 долі, 34.909 с, 88 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Conditional: attribution and changes notice",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.chopinPrelude20",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "4.3",
+   "lessonId": "altered-triads",
+   "lessonTitle": "Збільшений і зменшений тризвуки",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W10",
+   "workTitle": "Ранковий настрій",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "augmented-triad: 30–36 долі, 4 с, 24 нот | diminished-triad: 78–84 долі, 4 с, 32 нот",
+   "windowStatus": "semantic_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "augmented-triad знайдено: акорд на долі 31.5; акорд на долі 32; акорд на долі 32.5 | diminished-triad знайдено: акорд на долі 79.5; акорд на долі 80; акорд на долі 80.5",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "4.4",
+   "lessonId": "chord-inversions",
+   "lessonTitle": "Обернення",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W04",
+   "workTitle": "Прелюдія BWV 846",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–16 долі, 16 с, 64 нот | s2: 0–32 долі, 32 с, 128 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.prelude (pilots-v1 inversions)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "4.5",
+   "lessonId": "hear-bass",
+   "lessonTitle": "Почуй бас",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W06",
+   "workTitle": "Канон ре мажор",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–8 долі, 8.727 с, 8 нот | s2: 0–32 долі, 34.909 с, 88 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Conditional: attribution and changes notice",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.pachelbelCanon",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "4.6",
+   "lessonId": "seventh-chords",
+   "lessonTitle": "Септакорди",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W07",
+   "workTitle": "Гімнопедія №1",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–12 долі, 12 с, 16 нот | s2: 12–36 долі, 24 с, 42 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.gymnopedie1",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "4.7",
+   "lessonId": "harmonic-gravity",
+   "lessonTitle": "Гармонічне тяжіння",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W04",
+   "workTitle": "Прелюдія BWV 846",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–16 долі, 16 с, 64 нот | s2: 0–32 долі, 32 с, 128 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "4.8",
+   "lessonId": "harmonic-progressions",
+   "lessonTitle": "Гармонічні послідовності",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W06",
+   "workTitle": "Канон ре мажор",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–8 долі, 8.727 с, 8 нот | s2: 0–32 долі, 34.909 с, 88 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Conditional: attribution and changes notice",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "4.9",
+   "lessonId": "chord-arpeggios",
+   "lessonTitle": "Акорд і арпеджіо",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W04",
+   "workTitle": "Прелюдія BWV 846",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–16 долі, 16 с, 64 нот | s2: 0–32 долі, 32 с, 128 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "власні дані уроку",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "4.9",
+   "lessonId": "chord-arpeggios",
+   "lessonTitle": "Акорд і арпеджіо",
+   "lessonStatus": "implemented",
+   "reference": 2,
+   "workId": "EXT-CHOPIN10-1",
+   "workTitle": "EXT-CHOPIN10-1",
+   "workKind": "training",
+   "canonicalId": "ok",
+   "windows": "full: 0–316 долі, 110.468 с, 1337 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "full",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Conditional: attribution and ShareAlike",
+   "publicRelease": "blocked",
+   "currentV5Source": "власні дані уроку",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "4.10",
+   "lessonId": "harmony-mission",
+   "lessonTitle": "Місія: чуємо гармонію",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W09",
+   "workTitle": "Прелюдія op.28 №4",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–16 долі, 20 с, 99 нот | ending: 99–103 долі, 5.714 с, 0 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.pachelbelCanon",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "5.1",
+   "lessonId": "motif-phrase",
+   "lessonTitle": "Мотив і фраза",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "EXT-BEETHOVEN5",
+   "workTitle": "EXT-BEETHOVEN5",
+   "workKind": "training",
+   "canonicalId": "ok",
+   "windows": "full: 0–1010 долі, 280.555 с, 4223 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "full",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Publisher PD declaration; local archived hash matches",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.frereJacques + навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "5.2",
+   "lessonId": "melody-development",
+   "lessonTitle": "Розвиток мелодії",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W05",
+   "workTitle": "Варіації K.265",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "theme: 0–96 долі, 57.6 с, 194 нот | theme-A: 0–16 долі, 9.6 с, 31 нот | variation-I: 96–192 долі, 57.6 с, 426 нот",
+   "windowStatus": "source_review_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Conditional: attribution and changes notice",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.twinkle",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "5.3",
+   "lessonId": "syncopation",
+   "lessonTitle": "Синкопа",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W08",
+   "workTitle": "The Entertainer",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–8 долі, 6.667 с, 50 нот | s2: 8–24 долі, 13.333 с, 139 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "5.4",
+   "lessonId": "dotted-rhythm",
+   "lessonTitle": "Пунктирний ритм",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "EXT-MESSIAH",
+   "workTitle": "EXT-MESSIAH",
+   "workKind": "training",
+   "canonicalId": "ok",
+   "windows": "full: 0–147 долі, 110.25 с, 851 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "full",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Conditional: CC BY 3.0 publisher declaration; local file identity not independently re-downloaded",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "5.5",
+   "lessonId": "triplets",
+   "lessonTitle": "Тріолі",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W03",
+   "workTitle": "Місячна соната op.27 №2 I",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–16 долі, 16 с, 60 нот | s2: 16–36 долі, 20 с, 86 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Conditional: attribution and ShareAlike",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "5.6",
+   "lessonId": "melodic-dictation",
+   "lessonTitle": "Мелодичний диктант",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "UA06",
+   "workTitle": "Ой ходить сон коло вікон",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "full: 0–149.1015625 долі, 89.461 с, 422 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "full",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.lullaby (pilots-v1 dictation)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "5.7",
+   "lessonId": "rhythmic-dictation",
+   "lessonTitle": "Ритмічний диктант",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "UA09",
+   "workTitle": "Подоляночка",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–16 долі, 12 с, 36 нот | s2: 16–32 долі, 12 с, 41 нот",
+   "windowStatus": "source_review_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "HOLD: edition/arrangement not cleared",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "5.8",
+   "lessonId": "two-voices",
+   "lessonTitle": "Два голоси",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "EXT-BWV775",
+   "workTitle": "EXT-BWV775",
+   "workKind": "training",
+   "canonicalId": "ok",
+   "windows": "full: 0–78 долі, 52 с, 443 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Publisher PD declaration; local archived hash matches",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "5.9",
+   "lessonId": "language-mission",
+   "lessonTitle": "Місія: музична мова",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "EXT-K331",
+   "workTitle": "EXT-K331",
+   "workKind": "training",
+   "canonicalId": "ok",
+   "windows": "full: 0–107.5 долі, 115.179 с, 478 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "full",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Publisher PD declaration; local file identity not independently re-downloaded",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "6.1",
+   "lessonId": "musician-intervals",
+   "lessonTitle": "Інтервальний слух",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W01",
+   "workTitle": "До Елізи WoO 59",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–2 долі, 1.667 с, 8 нот | s2: 0–13.5 долі, 11.25 с, 60 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.twinkle",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "6.1",
+   "lessonId": "musician-intervals",
+   "lessonTitle": "Інтервальний слух",
+   "lessonStatus": "implemented",
+   "reference": 2,
+   "workId": "W10",
+   "workTitle": "Ранковий настрій",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–12 долі, 8 с, 44 нот | s2: 12–24 долі, 8 с, 49 нот",
+   "windowStatus": "source_review_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.twinkle",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "6.2",
+   "lessonId": "musician-modes",
+   "lessonTitle": "Ладовий слух",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "EXT-SCARBOROUGH",
+   "workTitle": "EXT-SCARBOROUGH",
+   "workKind": "training",
+   "canonicalId": "ok",
+   "windows": "full: 0–54.2265625 долі, 48.355 с, 419 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "6.3",
+   "lessonId": "musician-harmony",
+   "lessonTitle": "Гармонічний слух",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "EXT-CHOPIN28-7",
+   "workTitle": "EXT-CHOPIN28-7",
+   "workKind": "training",
+   "canonicalId": "ok",
+   "windows": "full: 0–48 долі, 24 с, 168 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Publisher PD declaration; local archived hash matches",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "6.4",
+   "lessonId": "rhythm-mastery",
+   "lessonTitle": "Ритмічна майстерність",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "EXT-BRAHMS5",
+   "workTitle": "Угорський танець №5",
+   "workKind": "training",
+   "canonicalId": "ok",
+   "windows": "phrase: 0–8 долі, 4.286 с, 8 нот | dotted: 0–4 долі, 2.143 с, 4 нот | sixteenths: 4–6 долі, 1.071 с, 3 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "HOLD: edition/arrangement not cleared",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "6.5",
+   "lessonId": "melody-mastery",
+   "lessonTitle": "Мелодична пам’ять",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "UA06",
+   "workTitle": "Ой ходить сон коло вікон",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "full: 0–149.1015625 долі, 89.461 с, 422 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "full",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.lullaby + навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "6.6",
+   "lessonId": "combined-dictation",
+   "lessonTitle": "Комплексний диктант",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "UA12",
+   "workTitle": "Їхав козак за Дунай",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "full: 0–192.80729166666666 долі, 88.988 с, 646 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "full",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.frereJacques",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "6.7",
+   "lessonId": "improvisation",
+   "lessonTitle": "Імпровізація",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W06",
+   "workTitle": "Канон ре мажор",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–8 долі, 8.727 с, 8 нот | s2: 0–32 долі, 34.909 с, 88 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "Conditional: attribution and changes notice",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "6.8",
+   "lessonId": "create-phrase",
+   "lessonTitle": "Створення музичної фрази",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "W11",
+   "workTitle": "Мрії op.15 №7",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–16 долі, 17.007 с, 55 нот",
+   "windowStatus": "candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "PD/CC0 declared; verify source and jurisdiction",
+   "publicRelease": "blocked",
+   "currentV5Source": "навчальна композиція (AUTHORED)",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  },
+  {
+   "lesson": "6.9",
+   "lessonId": "final-mission",
+   "lessonTitle": "Фінальна місія",
+   "lessonStatus": "implemented",
+   "reference": 1,
+   "workId": "UA01",
+   "workTitle": "Щедрик",
+   "workKind": "library",
+   "canonicalId": "ok",
+   "windows": "s1: 0–12 долі, 6.667 с, 16 нот | s2: 12–36 долі, 13.333 с, 44 нот | s3: 36–48 долі, 6.667 с, 64 нот",
+   "windowStatus": "source_review_candidate",
+   "noteIds": "ok",
+   "timeBounds": "ok",
+   "longWindows": "",
+   "musicalHint": "",
+   "semanticVerified": false,
+   "rights": "HOLD: edition/arrangement not cleared",
+   "publicRelease": "blocked",
+   "currentV5Source": "REPERTOIRE.furElise + REPERTOIRE.inventionOne + REPERTOIRE.gymnopedie1",
+   "decision": "keep-v5-example",
+   "bindingStatus": "candidate-technical-pass",
+   "note": "Технічно валідний кандидат V6. Педагогічна відповідність і рівень не підтверджені (semanticVerified=false): чинний приклад V5 збережено, логіку уроку не змінено."
+  }
+ ]
+}

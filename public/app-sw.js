@@ -57,6 +57,8 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== location.origin) return;
+  // V6 music (/music/) is never cached by this worker: release-gated files go to the network.
+  if (url.pathname.startsWith('/music/')) return;
   if (request.mode === 'navigate') event.respondWith(networkFirst(request));
   else if (url.pathname.startsWith('/assets/')) event.respondWith(cacheFirst(request));
   else if (url.pathname.startsWith('/audio/')) event.respondWith(audio(request));

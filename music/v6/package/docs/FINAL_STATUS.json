@@ -1,0 +1,29 @@
+{
+  "scope": "V6 Explore / Music integration package, not full application source or public release",
+  "technicalAcceptance": "PASS",
+  "mainWorks": 24,
+  "technicalTriplesPassed": 24,
+  "fullTimelinesAndMidi": 35,
+  "covers": 24,
+  "lessonCount": 60,
+  "lessonReferences": 66,
+  "editorialRevisions": {
+    "UA01": "R7",
+    "UA02": "R7",
+    "UA03": "R11",
+    "UA04": "R13",
+    "UA05": "R13",
+    "UA10": "R8"
+  },
+  "humanListening": "user after integration",
+  "productionSamplesTested": false,
+  "runtimeIntegrationTested": false,
+  "rightsClearedForPublicRelease": false,
+  "releaseNotBefore": {
+    "UA04": "2027-01-01",
+    "UA05": "2027-01-01"
+  },
+  "technicalFixes": "docs/technical_fixes.csv",
+  "lessonSemanticAcceptance": "not asserted; V5 replacement gate retained",
+  "previewTailSeconds": 0.25
+}

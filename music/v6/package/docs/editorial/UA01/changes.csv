@@ -1,0 +1,3 @@
+﻿writtenMeasure,performedMeasure,voice,before_pitch_offset_duration,after_pitch_offset_duration,reason
+27,27,2,"[(62, 0, 3)]","[(62, 0, 0.5), (64, 0.5, 0.5), (66, 1.0, 0.5), (67, 1.5, 0.5), (69, 2.0, 0.5), (70, 2.5, 0.5)]","PDF: unison ascent, shared staff; alto follows common line"
+27,59,2,"[(62, 0, 3)]","[(62, 0, 0.5), (64, 0.5, 0.5), (66, 1.0, 0.5), (67, 1.5, 0.5), (69, 2.0, 0.5), (70, 2.5, 0.5)]","PDF: unison ascent, shared staff; alto follows common line"

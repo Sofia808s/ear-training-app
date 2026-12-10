@@ -1,0 +1,1370 @@
+[
+  {
+    "id": "UA01",
+    "headline": "Як народжується багатоголосся",
+    "subtitle": "Три голоси одного мотиву",
+    "intro": "Почуй короткий мотив. Він повертається, а інші голоси змінюють його оточення.",
+    "steps": [
+      {
+        "id": "UA01.step1",
+        "name": "Мотив",
+        "prompt": "Прослухай мотив у першому голосі.",
+        "action": "loop_first",
+        "window": "s1",
+        "feedback": "Один короткий рисунок уже створює музичний образ.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA01.step2",
+        "name": "Два голоси",
+        "prompt": "Увімкни другий голос і послухай їх разом.",
+        "action": "layers",
+        "window": "s1",
+        "feedback": "Мотив зберігається, але фактура стає об’ємнішою.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA01.step3",
+        "name": "Три голоси",
+        "prompt": "Додай третій голос, потім вимкни його й порівняй.",
+        "action": "layers",
+        "window": "s1",
+        "feedback": "Ті самі звуки мотиву тепер мають інше гармонічне оточення.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA01.step4",
+        "name": "Разом",
+        "prompt": "Послухай увесь доступний фрагмент.",
+        "action": "full",
+        "window": null,
+        "feedback": "Остинато — повторюваний музичний рисунок.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла три голоси одного мотиву. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/UA01.svg"
+  },
+  {
+    "id": "UA02",
+    "headline": "Мелодія над витриманою опорою",
+    "subtitle": "Мотив і чотири хорові партії",
+    "intro": "Послухай, як нижні голоси починають твір, а сопрано й альт додають повторюваний мотив.",
+    "steps": [
+      {
+        "id": "UA02.step1",
+        "name": "Вступ",
+        "prompt": "Послухай тенор і бас, потім перший мотив сопрано.",
+        "action": "loop_first",
+        "window": "s1",
+        "feedback": "Спочатку звучить нижня опора, потім вступає мелодія.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA02.step2",
+        "name": "Два верхні голоси",
+        "prompt": "Увімкни сопрано й альт, вимкни нижні голоси.",
+        "action": "layers",
+        "window": "s2",
+        "feedback": "Верхні голоси рухаються разом, з різними висотами.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA02.step3",
+        "name": "Витримані звуки",
+        "prompt": "Додай тенор і бас. Порівняй з попереднім звучанням.",
+        "action": "layers",
+        "window": "s2",
+        "feedback": "Довгі витримані звуки створюють опору під рухомим мотивом.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA02.step4",
+        "name": "Ціле",
+        "prompt": "Послухай усі чотири партії у восьми тактах.",
+        "action": "full",
+        "window": null,
+        "feedback": "Повторюваний мотив і витримані звуки утворюють різні шари фактури.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти почув/-ла, як рухома мелодія поєднується з витриманими нижніми голосами.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/UA02.svg"
+  },
+  {
+    "id": "UA03",
+    "headline": "Ритм, що рухає музику",
+    "subtitle": "Ритмічна гра",
+    "intro": "Короткі звуки утворюють рухливий рисунок.",
+    "steps": [
+      {
+        "id": "UA03.step1",
+        "name": "Слухай",
+        "prompt": "Послухай першу фразу.",
+        "action": "loop_first",
+        "window": "s1",
+        "feedback": "Зверни увагу на довгі й короткі звуки.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA03.step2",
+        "name": "З опорою",
+        "prompt": "Відстукай рисунок за підсвічуванням.",
+        "action": "tap",
+        "window": "s1",
+        "feedback": "Ти відтворюєш ритм, а не висоту.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA03.step3",
+        "name": "Без опори",
+        "prompt": "Повтори рисунок на слух.",
+        "action": "tap_hidden",
+        "window": "s1",
+        "feedback": "Після спроби порівняй часові позиції.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA03.step4",
+        "name": "Разом",
+        "prompt": "Послухай повтор рисунка з голосами.",
+        "action": "next_window",
+        "window": "s2",
+        "feedback": "Ритм допомагає об’єднувати фрази.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла ритмічна гра. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/UA03.svg"
+  },
+  {
+    "id": "UA04",
+    "headline": "Лінія, що дихає",
+    "subtitle": "Мелодична фраза",
+    "intro": "Простеж, як мелодія рухається до вершини та від неї.",
+    "steps": [
+      {
+        "id": "UA04.step1",
+        "name": "Лінія",
+        "prompt": "Послухай верхню мелодію.",
+        "action": "loop_first",
+        "window": "s1",
+        "feedback": "Лінія складається з підйомів, спадів і зупинок.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA04.step2",
+        "name": "Вершина",
+        "prompt": "Знайди найвищий звук фрази на контурі.",
+        "action": "peak",
+        "window": "s1",
+        "feedback": "Найвищий звук не обов’язково є найгучнішим.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA04.step3",
+        "name": "Супровід",
+        "prompt": "Порівняй мелодію окремо і з супроводом.",
+        "action": "layers",
+        "window": "s1",
+        "feedback": "Супровід змінює відчуття руху.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA04.step4",
+        "name": "Ціле",
+        "prompt": "Послухай завершену фразу.",
+        "action": "full",
+        "window": null,
+        "feedback": "Фраза — музична думка, а не лише сума нот.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла мелодична фраза. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/UA04.svg"
+  },
+  {
+    "id": "UA05",
+    "headline": "Музика погойдується",
+    "subtitle": "Дві великі долі",
+    "intro": "Розмір 6/8 можна відчути як дві великі долі.",
+    "steps": [
+      {
+        "id": "UA05.step1",
+        "name": "Вступ",
+        "prompt": "Послухай початковий рух акомпанементу.",
+        "action": "loop_first",
+        "window": "s1",
+        "feedback": "У кожній великій долі три восьмі.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA05.step2",
+        "name": "Пульс",
+        "prompt": "Торкнися на початку кожної групи з трьох восьмих.",
+        "action": "pulse",
+        "window": "s1",
+        "feedback": "Дві великі долі, а не шість рівнозначних акцентів.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA05.step3",
+        "name": "Мелодія",
+        "prompt": "Додай мелодичний голос до акомпанементу.",
+        "action": "layers",
+        "window": "s1",
+        "feedback": "Мелодія рухається над регулярною основою.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA05.step4",
+        "name": "Разом",
+        "prompt": "Послухай фразу без підказок.",
+        "action": "full",
+        "window": null,
+        "feedback": "Пульс і рисунок акомпанементу — різні речі.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла дві великі долі. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/UA05.svg"
+  },
+  {
+    "id": "UA06",
+    "headline": "Запам’ятай маленьку мелодію",
+    "subtitle": "Мотив і пам’ять",
+    "intro": "Колискова запам’ятовується короткими музичними думками.",
+    "steps": [
+      {
+        "id": "UA06.step1",
+        "name": "Слухай",
+        "prompt": "Прослухай доступну редакцію.",
+        "action": "loop_first",
+        "window": "full",
+        "feedback": "Зосередься на мелодичному русі.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA06.step2",
+        "name": "Частини",
+        "prompt": "Вибери коротку групу нот і прослухай її повторно.",
+        "action": "select_range",
+        "window": "full",
+        "feedback": "Мотив легше запам’ятати, ніж довгу послідовність.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA06.step3",
+        "name": "Пам’ять",
+        "prompt": "Спробуй відтворити контур без зорової підказки.",
+        "action": "contour_hidden",
+        "window": "full",
+        "feedback": "Порівняй рух, не тембр і не гучність.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA06.step4",
+        "name": "Разом",
+        "prompt": "Повернися до всієї мелодії.",
+        "action": "full",
+        "window": null,
+        "feedback": "Окремі мотиви утворюють ціле.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла мотив і пам’ять. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/UA06.svg"
+  },
+  {
+    "id": "UA07",
+    "headline": "Звук, до якого хочеться повернутися",
+    "subtitle": "Тональна опора",
+    "intro": "Послухай завершення колядки, а потім — короткий незавершений відрізок.",
+    "steps": [
+      {
+        "id": "UA07.step1",
+        "name": "Закінчення",
+        "prompt": "Послухай доступний запис.",
+        "action": "full",
+        "window": null,
+        "feedback": "Завершення може відчуватися стійким.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA07.step2",
+        "name": "Порівняй",
+        "prompt": "Прослухай те саме з ранньою зупинкою.",
+        "action": "compare_stop",
+        "window": "full",
+        "feedback": "Рання зупинка може створювати очікування.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA07.step3",
+        "name": "Опора",
+        "prompt": "Прослухай фінальний звук разом із попередньою фразою.",
+        "action": "last_note",
+        "window": "full",
+        "feedback": "Не називай тоніку без підтвердженої тональності.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA07.step4",
+        "name": "Ціле",
+        "prompt": "Поверни повне звучання.",
+        "action": "full",
+        "window": null,
+        "feedback": "Тоніка — головна ладова опора, а не будь-яка остання нота.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла тональна опора. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/UA07.svg"
+  },
+  {
+    "id": "UA08",
+    "headline": "Як влаштована колядка",
+    "subtitle": "Заспів і приспів",
+    "intro": "Послухай, де закінчується початкова музична думка й починається приспів.",
+    "steps": [
+      {
+        "id": "UA08.step1",
+        "name": "Заспів",
+        "prompt": "Прослухай перші чотири такти.",
+        "action": "loop_first",
+        "window": "s1",
+        "feedback": "Заспів вводить музичну думку.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA08.step2",
+        "name": "Приспів",
+        "prompt": "Прослухай решту строфи.",
+        "action": "next_window",
+        "window": "s2",
+        "feedback": "Приспів повертає впізнавану формулу.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA08.step3",
+        "name": "Порядок",
+        "prompt": "Розташуй заспів перед приспівом.",
+        "action": "order",
+        "window": "s1",
+        "feedback": "Частини утворюють цілісну строфу.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA08.step4",
+        "name": "Разом",
+        "prompt": "Прослухай строфу у правильному порядку.",
+        "action": "full",
+        "window": null,
+        "feedback": "Форма допомагає передбачати розвиток музики.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла заспів і приспів. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/UA08.svg"
+  },
+  {
+    "id": "UA09",
+    "headline": "Коло ритму",
+    "subtitle": "Повтор у веснянці",
+    "intro": "Ритм можна повторювати навіть без слів і мелодії.",
+    "steps": [
+      {
+        "id": "UA09.step1",
+        "name": "Перші два такти",
+        "prompt": "Послухай рисунок із повтором.",
+        "action": "loop_first",
+        "window": "s1",
+        "feedback": "Впізнай короткі та довгі тривалості.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA09.step2",
+        "name": "Повторюй",
+        "prompt": "Відстукай ритм верхнього голосу.",
+        "action": "tap",
+        "window": "s1",
+        "feedback": "Порівняй свої удари з оригінальними початками.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA09.step3",
+        "name": "Без опори",
+        "prompt": "Повтори рисунок без підсвічування.",
+        "action": "tap_hidden",
+        "window": "s1",
+        "feedback": "Помилка — нагода повторити, а не втрата очок.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA09.step4",
+        "name": "Разом",
+        "prompt": "Послухай усю строфу.",
+        "action": "full",
+        "window": null,
+        "feedback": "Ритмічний рисунок підтримує рух гри.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла повтор у веснянці. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/UA09.svg"
+  },
+  {
+    "id": "UA10",
+    "headline": "Мелодія малює лінію",
+    "subtitle": "Кроки та стрибки",
+    "intro": "Простеж напрям кожного переходу між звуками.",
+    "steps": [
+      {
+        "id": "UA10.step1",
+        "name": "Контур",
+        "prompt": "Прослухай початкову мелодичну лінію.",
+        "action": "loop_first",
+        "window": "s1",
+        "feedback": "Висота змінюється, а ритм утримує фразу.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA10.step2",
+        "name": "Кроки",
+        "prompt": "Познач сусідні звуки, що рухаються вгору або вниз.",
+        "action": "contour",
+        "window": "s1",
+        "feedback": "Крок визначаємо за ступенями, не за довжиною ноти.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA10.step3",
+        "name": "Стрибки",
+        "prompt": "Знайди більший перехід і порівняй із кроком.",
+        "action": "interval",
+        "window": "s1",
+        "feedback": "Розмір інтервалу чути навіть без нот.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA10.step4",
+        "name": "Ціле",
+        "prompt": "Послухай фрагмент і перевір контур.",
+        "action": "full",
+        "window": null,
+        "feedback": "Контур передає напрям руху.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла кроки та стрибки. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/UA10.svg"
+  },
+  {
+    "id": "UA11",
+    "headline": "Музичне запитання і відповідь",
+    "subtitle": "Фрази народної пісні",
+    "intro": "Послухай, як музична думка продовжується або повторюється.",
+    "steps": [
+      {
+        "id": "UA11.step1",
+        "name": "Запитання",
+        "prompt": "Прослухай першу фразу.",
+        "action": "loop_first",
+        "window": "s1",
+        "feedback": "Фраза може потребувати продовження.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA11.step2",
+        "name": "Відповідь",
+        "prompt": "Порівняй із наступною фразою.",
+        "action": "next_window",
+        "window": "s2",
+        "feedback": "Завершення може відрізнятися.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA11.step3",
+        "name": "Повтор",
+        "prompt": "Порівняй другу фразу з її повтором.",
+        "action": "next_window",
+        "window": "s3",
+        "feedback": "Повторюється та сама нотна фраза, а не новий акомпанемент.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA11.step4",
+        "name": "Ціле",
+        "prompt": "Поверни оригінальну строфу.",
+        "action": "full",
+        "window": null,
+        "feedback": "Власна версія не змінює історичний запис.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла фрази народної пісні. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/UA11.svg"
+  },
+  {
+    "id": "UA12",
+    "headline": "Мелодія й новий супровід",
+    "subtitle": "Народна тема в іншій фактурі",
+    "intro": "Історичні записи мелодії можуть відрізнятися.",
+    "steps": [
+      {
+        "id": "UA12.step1",
+        "name": "Тема",
+        "prompt": "Прослухай вибрану історичну редакцію.",
+        "action": "loop_first",
+        "window": "full",
+        "feedback": "Назва редакції вказана в джерелі.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA12.step2",
+        "name": "Основа",
+        "prompt": "Вимкни інші доріжки й знайди мелодичну.",
+        "action": "layers",
+        "window": "full",
+        "feedback": "Інші доріжки не обов’язково є самостійними голосами.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA12.step3",
+        "name": "Копія",
+        "prompt": "Зміни лише супровід у навчальній копії.",
+        "action": "transform",
+        "window": "full",
+        "feedback": "Зміни не торкаються вихідної редакції.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "UA12.step4",
+        "name": "Разом",
+        "prompt": "Поверни історичний запис.",
+        "action": "full",
+        "window": null,
+        "feedback": "Одна мелодія допускає різні аранжування.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла народна тема в іншій фактурі. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/UA12.svg"
+  },
+  {
+    "id": "W01",
+    "headline": "Дві ноти, які впізнаєш",
+    "subtitle": "Мала секунда",
+    "intro": "Початок твору тримається на чергуванні мі й ре-дієза.",
+    "steps": [
+      {
+        "id": "W01.step1",
+        "name": "Мотив",
+        "prompt": "Прослухай перші звуки.",
+        "action": "loop_first",
+        "window": "s1",
+        "feedback": "Мі й ре-дієз віддалені на півтон.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W01.step2",
+        "name": "Зміна",
+        "prompt": "Збільш відстань у навчальній копії.",
+        "action": "transform",
+        "window": "s1",
+        "feedback": "Змінюється характер мотиву.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W01.step3",
+        "name": "Порівняй",
+        "prompt": "Почергово прослухай A — оригінал, B — копію.",
+        "action": "compare",
+        "window": "s1",
+        "feedback": "B — навчальна зміна, не Бетховен.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W01.step4",
+        "name": "Повернення",
+        "prompt": "Прослухай початок у вихідній редакції.",
+        "action": "next_window",
+        "window": "s2",
+        "feedback": "Мотив стає впізнаваним завдяки повторенню.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла мала секунда. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/W01.svg"
+  },
+  {
+    "id": "W02",
+    "headline": "Мелодія з простих фраз",
+    "subtitle": "Тема Оди до радості",
+    "intro": "У цьому дослідженні використано гімнову редакцію теми, а не оркестровий фінал.",
+    "steps": [
+      {
+        "id": "W02.step1",
+        "name": "Перша думка",
+        "prompt": "Послухай перше речення.",
+        "action": "loop_first",
+        "window": "s1",
+        "feedback": "Початкові повтори утворюють впізнавану тему.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W02.step2",
+        "name": "Наступна думка",
+        "prompt": "Послухай продовження.",
+        "action": "next_window",
+        "window": "s2",
+        "feedback": "Змінюється завершення.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W02.step3",
+        "name": "Порядок",
+        "prompt": "Поверни дві частини у вихідний порядок.",
+        "action": "order",
+        "window": "s1",
+        "feedback": "Перевір відповідь прослуховуванням.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W02.step4",
+        "name": "Разом",
+        "prompt": "Послухай всю тему.",
+        "action": "full",
+        "window": null,
+        "feedback": "Прості мотиви утворюють великі музичні форми.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла тема оди до радості. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/W02.svg"
+  },
+  {
+    "id": "W03",
+    "headline": "Три музичні плани",
+    "subtitle": "Бас, тріолі та мелодія",
+    "intro": "Початок сонати має рівномірний рух і довгі звуки.",
+    "steps": [
+      {
+        "id": "W03.step1",
+        "name": "Рух",
+        "prompt": "Послухай вступ і зверни увагу на три звуки в групі.",
+        "action": "loop_first",
+        "window": "s1",
+        "feedback": "Тріольний рисунок створює безперервний рух.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W03.step2",
+        "name": "Бас",
+        "prompt": "Вимкни праву руку, залиш нижню партію.",
+        "action": "layers",
+        "window": "s1",
+        "feedback": "Нижні звуки підтримують гармонію.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W03.step3",
+        "name": "Мелодія",
+        "prompt": "Прослухай місце входження мелодії.",
+        "action": "next_window",
+        "window": "s2",
+        "feedback": "Мелодію потрібно відділити від тріолей за партитурою.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W03.step4",
+        "name": "Разом",
+        "prompt": "Поверни всі шари.",
+        "action": "full",
+        "window": null,
+        "feedback": "Різні музичні плани звучать одночасно.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла бас, тріолі та мелодія. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/W03.svg"
+  },
+  {
+    "id": "W04",
+    "headline": "Акорди, приховані в русі",
+    "subtitle": "Арпеджіо й гармонія",
+    "intro": "Бах розкладає звуки акордів у послідовний рисунок.",
+    "steps": [
+      {
+        "id": "W04.step1",
+        "name": "Арпеджіо",
+        "prompt": "Прослухай перші чотири такти.",
+        "action": "loop_first",
+        "window": "s1",
+        "feedback": "Звуки акорду звучать один за одним.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W04.step2",
+        "name": "Збери",
+        "prompt": "Для кожного такту послухай одночасно його унікальні висоти.",
+        "action": "chord_reduce",
+        "window": "s1",
+        "feedback": "Це навчальне згортання, а не вихідна фактура.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W04.step3",
+        "name": "Бас",
+        "prompt": "Послухай нижню доріжку.",
+        "action": "layers",
+        "window": "s1",
+        "feedback": "Нижній звук допомагає почути зміну гармонії.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W04.step4",
+        "name": "Ціле",
+        "prompt": "Прослухай оригінальний рух.",
+        "action": "next_window",
+        "window": "s2",
+        "feedback": "Одна гармонія може мати різні форми звучання.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла арпеджіо й гармонія. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/W04.svg"
+  },
+  {
+    "id": "W05",
+    "headline": "Одна тема — різні образи",
+    "subtitle": "Тема і варіація",
+    "intro": "Знайому тему можна змінювати, не втрачаючи її впізнаваності.",
+    "steps": [
+      {
+        "id": "W05.step1",
+        "name": "Тема",
+        "prompt": "Прослухай тему.",
+        "action": "loop_first",
+        "window": "theme",
+        "feedback": "Запам’ятай основні опорні звуки.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W05.step2",
+        "name": "Варіація",
+        "prompt": "Прослухай першу варіацію в редакції Noctave.",
+        "action": "variation",
+        "window": "variation-I",
+        "feedback": "Більше руху не означає нову тему.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W05.step3",
+        "name": "Порівняй",
+        "prompt": "Зістав тему та варіацію, не запускаючи їх одночасно.",
+        "action": "compare",
+        "window": "theme",
+        "feedback": "Спільні опори допомагають упізнати тему.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W05.step4",
+        "name": "Копія",
+        "prompt": "Зміни ритм короткої копії теми.",
+        "action": "transform",
+        "window": "theme",
+        "feedback": "Власна варіація зберігається окремо.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла тема і варіація. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/W05.svg"
+  },
+  {
+    "id": "W06",
+    "headline": "Голоси зустрічаються",
+    "subtitle": "Канон і бас",
+    "intro": "Три скрипкові голоси розгортаються над повторюваним басом.",
+    "steps": [
+      {
+        "id": "W06.step1",
+        "name": "Бас",
+        "prompt": "Залиш лише бас і повтори його цикл.",
+        "action": "loop_first",
+        "window": "s1",
+        "feedback": "Бас утворює гармонічну опору.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W06.step2",
+        "name": "Входження",
+        "prompt": "Додай скрипкові партії по черзі.",
+        "action": "layers",
+        "window": "s1",
+        "feedback": "Кожний голос входить у свій час.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W06.step3",
+        "name": "Копія",
+        "prompt": "Створи короткий мотив над навчальною копією басу.",
+        "action": "transform",
+        "window": "s1",
+        "feedback": "Копія не змінює партії Пахельбеля.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W06.step4",
+        "name": "Разом",
+        "prompt": "Поверни всі голоси.",
+        "action": "next_window",
+        "window": "s2",
+        "feedback": "Канон — наслідування мелодії різними голосами.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла канон і бас. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/W06.svg"
+  },
+  {
+    "id": "W07",
+    "headline": "Три долі у спокійному русі",
+    "subtitle": "Метр 3/4",
+    "intro": "Послухай низький звук та акорди, які його оточують.",
+    "steps": [
+      {
+        "id": "W07.step1",
+        "name": "Бас",
+        "prompt": "Виділи нижню партію вступу.",
+        "action": "loop_first",
+        "window": "s1",
+        "feedback": "Перша доля має опору.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W07.step2",
+        "name": "Акорд",
+        "prompt": "Додай верхню партію.",
+        "action": "layers",
+        "window": "s1",
+        "feedback": "Акорд доповнює бас, не змінюючи метр.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W07.step3",
+        "name": "Пульс",
+        "prompt": "Відлічи 1–2–3, торкаючись на першій долі.",
+        "action": "pulse",
+        "window": "s1",
+        "feedback": "Групи по три долі залишаються рівними.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W07.step4",
+        "name": "Мелодія",
+        "prompt": "Прослухай наступний відрізок із мелодією.",
+        "action": "next_window",
+        "window": "s2",
+        "feedback": "Мелодія рухається над метричною основою.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла метр 3/4. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/W07.svg"
+  },
+  {
+    "id": "W08",
+    "headline": "Коли акцент не там, де чекаєш",
+    "subtitle": "Синкопа",
+    "intro": "Зістав регулярні долі та зміщений ритм.",
+    "steps": [
+      {
+        "id": "W08.step1",
+        "name": "Пульс",
+        "prompt": "Послухай відрізок і відбий рівні долі.",
+        "action": "pulse",
+        "window": "s1",
+        "feedback": "Пульс не повинен прискорюватися за мелодією.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W08.step2",
+        "name": "Рисунок",
+        "prompt": "Виділи початки звуків верхньої партії.",
+        "action": "tap",
+        "window": "s1",
+        "feedback": "Деякі звуки починаються між долями.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W08.step3",
+        "name": "Порівняй",
+        "prompt": "Прослухай копію з ритмічними акцентами на долях.",
+        "action": "transform",
+        "window": "s1",
+        "feedback": "Копія показує різницю, але не є твором Джопліна.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W08.step4",
+        "name": "Разом",
+        "prompt": "Поверни вихідний ритм.",
+        "action": "next_window",
+        "window": "s2",
+        "feedback": "Синкопа зміщує відчуття акценту.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла синкопа. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/W08.svg"
+  },
+  {
+    "id": "W09",
+    "headline": "Як гармонія змінює напруження",
+    "subtitle": "Хроматичний рух",
+    "intro": "Повільна мелодія співіснує з постійними гармонічними змінами.",
+    "steps": [
+      {
+        "id": "W09.step1",
+        "name": "Мелодія",
+        "prompt": "Послухай верхню партію.",
+        "action": "layers",
+        "window": "s1",
+        "feedback": "Лінія може бути простою, а гармонія складною.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W09.step2",
+        "name": "Зміни",
+        "prompt": "Залиш акомпанемент і простеж зміни висот.",
+        "action": "layers",
+        "window": "s1",
+        "feedback": "Хроматичні переходи змінюють напруження.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W09.step3",
+        "name": "Фінал",
+        "prompt": "Порівняй початок та останні звуки.",
+        "action": "ending",
+        "window": "ending",
+        "feedback": "Відчуття завершення створює ціла послідовність.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W09.step4",
+        "name": "Ціле",
+        "prompt": "Поверни повне звучання.",
+        "action": "full",
+        "window": null,
+        "feedback": "Гармонія формує напрям музичної думки.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла хроматичний рух. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/W09.svg"
+  },
+  {
+    "id": "W10",
+    "headline": "Мелодія світанку",
+    "subtitle": "Контур і повтор",
+    "intro": "Прослухай авторську фортепіанну версію теми.",
+    "steps": [
+      {
+        "id": "W10.step1",
+        "name": "Контур",
+        "prompt": "Послухай початок теми.",
+        "action": "loop_first",
+        "window": "s1",
+        "feedback": "Слідкуй, куди прямує мелодія.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W10.step2",
+        "name": "Рух",
+        "prompt": "Познач напрям переходів.",
+        "action": "contour",
+        "window": "s1",
+        "feedback": "Один і той самий напрям може мати різні інтервали.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W10.step3",
+        "name": "Повтор",
+        "prompt": "Порівняй наступне проведення.",
+        "action": "next_window",
+        "window": "s2",
+        "feedback": "Знайома фраза повертається у новому оточенні.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W10.step4",
+        "name": "Ціле",
+        "prompt": "Послухай доступний епізод.",
+        "action": "full",
+        "window": null,
+        "feedback": "Повтор і зміна допомагають розвитку мелодії.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла контур і повтор. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/W10.svg"
+  },
+  {
+    "id": "W11",
+    "headline": "Мелодія як музичне дихання",
+    "subtitle": "Фразування",
+    "intro": "Почуй, як музична думка піднімається та спадає.",
+    "steps": [
+      {
+        "id": "W11.step1",
+        "name": "Лінія",
+        "prompt": "Прослухай початковий епізод.",
+        "action": "loop_first",
+        "window": "s1",
+        "feedback": "Не кожен звук має однакову вагу.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W11.step2",
+        "name": "Вершина",
+        "prompt": "Знайди найвищу ноту мелодичної лінії.",
+        "action": "peak",
+        "window": "s1",
+        "feedback": "Найвищий звук і виразний акцент можуть не збігатися.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W11.step3",
+        "name": "Порівняй",
+        "prompt": "Прослухай верхню та нижню партії окремо.",
+        "action": "layers",
+        "window": "s1",
+        "feedback": "Обидві партії підтримують фразування.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W11.step4",
+        "name": "Ціле",
+        "prompt": "Послухай повний доступний запис.",
+        "action": "full",
+        "window": null,
+        "feedback": "Музична фраза подібна до думки у мовленні.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла фразування. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/W11.svg"
+  },
+  {
+    "id": "W12",
+    "headline": "Одна мелодія, кілька голосів",
+    "subtitle": "Канон на знайомій мелодії",
+    "intro": "Один голос починає мелодію, наступний повторює її із затримкою.",
+    "steps": [
+      {
+        "id": "W12.step1",
+        "name": "Один голос",
+        "prompt": "Прослухай традиційну мелодію.",
+        "action": "loop_first",
+        "window": "s1",
+        "feedback": "Впізнай короткі повторювані фрази.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W12.step2",
+        "name": "Другий голос",
+        "prompt": "Увімкни навчальну канонічну версію.",
+        "action": "canon",
+        "window": "s1",
+        "feedback": "Другий голос починає пізніше.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W12.step3",
+        "name": "Керуй",
+        "prompt": "Вимикай та повертай голоси, не зміщуючи час.",
+        "action": "layers",
+        "window": "s1",
+        "feedback": "Голоси незалежні, але утворюють ціле.",
+        "nextLabel": "Наступне відкриття",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      },
+      {
+        "id": "W12.step4",
+        "name": "Разом",
+        "prompt": "Послухай навчальний канон повністю.",
+        "action": "canon",
+        "window": "s1",
+        "feedback": "Це навчальна версія на основі традиційної мелодії.",
+        "nextLabel": "Завершити дослідження",
+        "completion": "explicit_user_confirmation_after_audio_or_interaction",
+        "requiresReview": true
+      }
+    ],
+    "completionCopy": "Ти дослідив/-ла канон на знайомій мелодії. Можеш повернутися до твору або відкрити інший.",
+    "assessment": "exploratory; no XP penalty; no answer graded until source confirmed",
+    "releaseReady": false,
+    "sourceReady": true,
+    "scene": "design/covers/W12.svg"
+  }
+]

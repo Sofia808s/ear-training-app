@@ -1,0 +1,62 @@
+[
+  {
+    "id": "EXT-WAGNER",
+    "title": "Весільний хор",
+    "lesson": "2.5",
+    "timeline": "content/EXT-WAGNER/timeline.json",
+    "musicxml": "content/EXT-WAGNER/score.musicxml",
+    "midi": "content/EXT-WAGNER/manual-candidate.mid",
+    "sourceLocator": "PDF с. 2, система 1, такти 5–8",
+    "sourceSHA256": "a2b4fedaadb263ebb1bb8fc0d81523dbf7549c21eec0f2e54c3b471414a1fef0",
+    "rights": "Історичне видання 1891; паспорт джерела: public domain у США, аранжувальник не встановлений. Окрему перевірку редакції для релізу збережено.",
+    "scoreAccepted": false,
+    "listeningAccepted": false,
+    "releaseReady": false,
+    "task": {
+      "instruction": "Послухай два мотиви. У першому визнач відстань між першими двома звуками; у другому порівняй її з наступним стрибком.",
+      "answer": "Чиста кварта (5 півтонів); чиста квінта (7 півтонів).",
+      "feedback": "Перші звуки фа–сі-бемоль охоплюють чотири ступені, фа–до — п’ять.",
+      "interaction": "Повторити перший або другий мотив; підсвічування лише після відповіді."
+    }
+  },
+  {
+    "id": "EXT-SAINTSAENS",
+    "title": "Танець смерті",
+    "lesson": "2.7",
+    "timeline": "content/EXT-SAINTSAENS/timeline.json",
+    "musicxml": "content/EXT-SAINTSAENS/score.musicxml",
+    "midi": "content/EXT-SAINTSAENS/manual-candidate.mid",
+    "sourceLocator": "PDF с. 6 (друкована с. 2), система 3, такти 6–9 системи",
+    "sourceSHA256": "fcece7e67264bad8ac3cf236d049ac0cad8901a2de30bc8c649f0e70cade5bbd",
+    "rights": "Паспорт джерела: PD за Commons/IA; історична транскрипція Ritter. Умови публікації цифрового витягу перевірити перед релізом.",
+    "scoreAccepted": false,
+    "listeningAccepted": false,
+    "releaseReady": false,
+    "task": {
+      "instruction": "Послухай два співзвуччя. Яке має відстань рівно шість півтонів?",
+      "answer": "Перше: ля–мі-бемоль, зменшена квінта. Друге — ре–ля, чиста квінта.",
+      "feedback": "Тритон ділить октаву навпіл; чиста квінта на півтон ширша.",
+      "interaction": "A/B без накладання. У першій спробі назви інтервалів приховані."
+    }
+  },
+  {
+    "id": "EXT-BRAHMS5",
+    "title": "Угорський танець №5",
+    "lesson": "6.4",
+    "timeline": "content/EXT-BRAHMS5/timeline.json",
+    "musicxml": "content/EXT-BRAHMS5/score.musicxml",
+    "midi": "content/EXT-BRAHMS5/manual-candidate.mid",
+    "sourceLocator": "PDF с. 21 (друкована с. 22), система 1, такти 1–4",
+    "sourceSHA256": "243f39509c169c2ffd4ca9ce0b994d03200cc696287a6a0ccc648196ebf610ab",
+    "rights": "У скані зазначено Copyright 1911 by Augener Limited; історичне перекладення Мошковського (паспорт: PD за Commons). Дата 1869 у метаданих стосується не цієї редакції. Умови релізу перевірити окремо.",
+    "scoreAccepted": false,
+    "listeningAccepted": false,
+    "releaseReady": false,
+    "task": {
+      "instruction": "Послухай фразу з метрономом у 2/4. Відбий рівні долі; потім повтори ритм мелодії в повільнішому темпі.",
+      "answer": "Такти 1–2: 1,5 + 0,5 чверті; такт 3: 1,5 + 0,25 + 0,25; такт 4: 2 чверті.",
+      "feedback": "Пульс залишається рівним, хоча мелодичні атаки між долями змінюються.",
+      "interaction": "Метроном 2/4 окремий від джерела; 80/112 BPM, акцент першої долі. Оцінювати відносний ритм, не абсолютний темп."
+    }
+  }
+]

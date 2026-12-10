@@ -1,0 +1,272 @@
+{
+ "package": "Package 01 / V6.1 Music Foundation",
+ "date": "2026-12-10",
+ "baseHead": "8d00480",
+ "boundary": "Stopped at V6.1. Template A «Дударик» not started.",
+ "import": {
+  "packageSha256": "b3f29d2f5c7541e83476fd3e294294b1fbb61c956b01731422315e42d892028e",
+  "sha256sums": "198/198",
+  "fullTimelines": 35,
+  "midi": 35,
+  "excerpts": 24,
+  "covers": 24,
+  "controlWav": "24, local QA only (music/v6-qa, gitignored, never served)",
+  "musicChanged": false,
+  "editorialRevisions": {
+   "UA01": "R7",
+   "UA02": "R7",
+   "UA03": "R11",
+   "UA04": "R13",
+   "UA05": "R13",
+   "UA10": "R8"
+  },
+  "ua10": "R8 only: 50 melody + 57 new lower-voice events, no Yashchenko lower parts",
+  "olderArchive": "V6_MUSIC_A_digital (1).zip = earlier MUSIC-A draft (W01–W12 subset, events.json); inspected, not imported",
+  "coverStatusConflict": "art-manifest.json: 6 approved / 18 awaitingArtAcceptance; ART_CONTRACT.md and the owner's order: all 24 approved 09.12.2026"
+ },
+ "rights": {
+  "r5Merged": true,
+  "r5EntriesKept": 35,
+  "conflicts": [
+   {
+    "id": "EXT-BRAHMS5",
+    "notes": [
+     "V6 повернув статус HOLD; R5 мав documented_conditions. Діє V6."
+    ]
+   },
+   {
+    "id": "EXT-SAINTSAENS",
+    "notes": [
+     "V6 повернув статус HOLD; R5 мав documented_conditions. Діє V6."
+    ]
+   },
+   {
+    "id": "UA08",
+    "notes": [
+     "V6 повернув статус HOLD; R5 мав documented_conditions. Діє V6."
+    ]
+   }
+  ],
+  "holdIds": [
+   "EXT-BRAHMS5",
+   "EXT-SAINTSAENS",
+   "EXT-WAGNER",
+   "UA01",
+   "UA02",
+   "UA03",
+   "UA04",
+   "UA05",
+   "UA08",
+   "UA09",
+   "UA10",
+   "UA11"
+  ]
+ },
+ "registry": {
+  "works": 35,
+  "library": 24,
+  "training": 11,
+  "lazyTimelines": true,
+  "lazySamples": true,
+  "v5Aliases": {
+   "EXT-SCARBOROUGH": [
+    "scarborough"
+   ],
+   "UA01": [
+    "shchedryk"
+   ],
+   "UA02": [
+    "dudaryk"
+   ],
+   "UA04": [
+    "lysenko-elegy"
+   ],
+   "UA06": [
+    "oi-khodyt-son"
+   ],
+   "UA07": [
+    "nova-radist"
+   ],
+   "UA10": [
+    "vyshnevyi-sad"
+   ],
+   "W01": [
+    "fur-elise"
+   ],
+   "W02": [
+    "ode-to-joy"
+   ],
+   "W04": [
+    "bach-prelude"
+   ],
+   "W05": [
+    "mozart-k265"
+   ],
+   "W06": [
+    "pachelbel-canon"
+   ],
+   "W07": [
+    "satie-gymnopedie-1"
+   ],
+   "W08": [
+    "joplin-entertainer"
+   ],
+   "W10": [
+    "grieg-morning"
+   ],
+   "W12": [
+    "frere-jacques"
+   ]
+  }
+ },
+ "releaseGate": {
+  "publicDistWorks": 0,
+  "publicDistMusicFiles": 0,
+  "previewDistMusicFiles": 84,
+  "swCachesMusic": false,
+  "releaseReadyTrue": 0,
+  "lysenkoNotBefore": "2027-01-01",
+  "channels": {
+   "npm run dev": "preview",
+   "npm run build:preview": "preview → dist-preview",
+   "npm run build": "public → dist"
+  }
+ },
+ "transport": {
+  "file": "src/music/transport.js",
+  "api": "docs/V6_1/V6_1_TRANSPORT_API.md",
+  "secondAudioContext": false,
+  "independentScheduler": "no separate engine; a lookahead scheduler on the shared LessonAudio context/voices"
+ },
+ "library": {
+  "previewWorks": 24,
+  "publicBuild": "V5 library (12 works) unchanged"
+ },
+ "bindings": {
+  "references": 66,
+  "lessons": 60,
+  "technicalPass": 66,
+  "replacedInLessons": 0,
+  "decision": "keep V5 examples; V6 candidates recorded",
+  "lessonStatusesChanged": 0,
+  "xpChanged": false,
+  "stableIdsChanged": false
+ },
+ "tests": {
+  "total": 506,
+  "pass": 506,
+  "fail": 0,
+  "v5Baseline": 475,
+  "v61New": 31
+ },
+ "build": {
+  "public": "ok",
+  "preview": "ok",
+  "diffCheck": "ok"
+ },
+ "samples": {
+  "checked": 219,
+  "ok": 219,
+  "m4a": 216,
+  "changed": 0
+ },
+ "browser": {
+  "server": "vite dev 127.0.0.1:5230 (preview)",
+  "worksPlayed": "24/24",
+  "pilots": {
+   "UA02 Дударик": "voices, held notes, mute/solo, detail window — pass",
+   "UA10 R8": "plays, 4 layers — pass",
+   "UA01 Щедрик": "excerpt 55 s (full form 204 beats via registry) — pass",
+   "UA03 same-pitch": "two same-pitch notes active and highlighted together — pass",
+   "Course lesson": "1.4 Мелодія оживає and 1.6 story play after leaving a playing work — pass"
+  },
+  "screens": [
+   {
+    "name": "library-desktop-1440",
+    "overflowX": false,
+    "status": null
+   },
+   {
+    "name": "library-tablet-768",
+    "overflowX": false,
+    "status": null
+   },
+   {
+    "name": "library-mobile-375",
+    "overflowX": false,
+    "status": null
+   },
+   {
+    "name": "library-mobile-320",
+    "overflowX": false,
+    "status": null
+   },
+   {
+    "name": "library-empty-search-375",
+    "overflowX": false,
+    "status": null
+   },
+   {
+    "name": "player-dudaryk-desktop-1440",
+    "overflowX": false,
+    "status": "ready"
+   },
+   {
+    "name": "player-dudaryk-playing-1440",
+    "overflowX": false,
+    "status": "playing"
+   },
+   {
+    "name": "voices-dudaryk-solo-1440",
+    "overflowX": false,
+    "status": "playing"
+   },
+   {
+    "name": "player-dudaryk-mobile-375",
+    "overflowX": false,
+    "status": "playing"
+   },
+   {
+    "name": "voices-dudaryk-mobile-375",
+    "overflowX": false,
+    "status": "playing"
+   },
+   {
+    "name": "player-shchedryk-playing-1440",
+    "overflowX": false,
+    "status": "playing"
+   },
+   {
+    "name": "player-vyshnevyi-sad-r8-768",
+    "overflowX": false,
+    "status": "playing"
+   },
+   {
+    "name": "player-zaichyk-same-pitch-1440",
+    "overflowX": false,
+    "status": "playing"
+   },
+   {
+    "name": "detail-dudaryk-window-1440",
+    "overflowX": false,
+    "status": "playing"
+   },
+   {
+    "name": "player-world-small-cover-320",
+    "overflowX": false,
+    "status": "ready"
+   },
+   {
+    "name": "sources-1440",
+    "overflowX": false,
+    "status": null
+   }
+  ]
+ },
+ "notClaimed": [
+  "listening acceptance by the owner",
+  "art acceptance of the work page",
+  "pedagogical acceptance of any V6 binding",
+  "public release"
+ ]
+}

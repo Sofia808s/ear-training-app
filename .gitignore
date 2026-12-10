@@ -1,5 +1,6 @@
 node_modules
 dist
+dist-preview
 .DS_Store
 *.local
 
@@ -11,3 +12,6 @@ dist
 /EarTraining_ART_ALIGNMENT/
 /EarTraining_Production_Contract*/
 /EarTraining_V5*/
+
+# V6 control WAV renders: local QA material only, never served or bundled
+/music/v6-qa/

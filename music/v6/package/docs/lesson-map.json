@@ -1,0 +1,952 @@
+[
+  {
+    "lesson": "1.1",
+    "references": [
+      {
+        "id": "W10",
+        "timeline": "content/W10/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "1.2",
+    "references": [
+      {
+        "id": "UA01",
+        "timeline": "content/UA01/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "1.3",
+    "references": [
+      {
+        "id": "W02",
+        "timeline": "content/W02/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "1.4",
+    "references": [
+      {
+        "id": "UA04",
+        "timeline": "content/UA04/timeline.json",
+        "candidateWindows": [
+          "s1"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "1.5",
+    "references": [
+      {
+        "id": "UA09",
+        "timeline": "content/UA09/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "1.6",
+    "references": [
+      {
+        "id": "W12",
+        "timeline": "content/W12/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "1.7",
+    "references": [
+      {
+        "id": "W01",
+        "timeline": "content/W01/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "1.8",
+    "references": [
+      {
+        "id": "W07",
+        "timeline": "content/W07/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "1.9",
+    "references": [
+      {
+        "id": "W12",
+        "timeline": "content/W12/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "1.10",
+    "references": [
+      {
+        "id": "W05",
+        "timeline": "content/W05/timeline.json",
+        "candidateWindows": [
+          "theme",
+          "theme-A",
+          "variation-I"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "1.11",
+    "references": [
+      {
+        "id": "UA09",
+        "timeline": "content/UA09/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "1.12",
+    "references": [
+      {
+        "id": "UA12",
+        "timeline": "content/UA12/timeline.json",
+        "candidateWindows": [
+          "full"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "2.1",
+    "references": [
+      {
+        "id": "W10",
+        "timeline": "content/W10/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "2.2",
+    "references": [
+      {
+        "id": "W08",
+        "timeline": "content/W08/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "2.3",
+    "references": [
+      {
+        "id": "W01",
+        "timeline": "content/W01/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "2.4",
+    "references": [
+      {
+        "id": "W01",
+        "timeline": "content/W01/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "2.5",
+    "references": [
+      {
+        "id": "EXT-WAGNER",
+        "timeline": "content/EXT-WAGNER/timeline.json",
+        "candidateWindows": [
+          "phrase",
+          "fourth",
+          "fifth"
+        ],
+        "semanticVerified": false
+      },
+      {
+        "id": "W05",
+        "timeline": "content/W05/timeline.json",
+        "candidateWindows": [
+          "theme",
+          "theme-A",
+          "variation-I"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "2.6",
+    "references": [
+      {
+        "id": "EXT-BWV775",
+        "timeline": "content/EXT-BWV775/timeline.json",
+        "candidateWindows": [
+          "minor-seventh",
+          "major-seventh"
+        ],
+        "semanticVerified": false
+      },
+      {
+        "id": "EXT-MYBONNIE",
+        "timeline": "content/EXT-MYBONNIE/timeline.json",
+        "candidateWindows": [
+          "full"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "2.7",
+    "references": [
+      {
+        "id": "EXT-SAINTSAENS",
+        "timeline": "content/EXT-SAINTSAENS/timeline.json",
+        "candidateWindows": [
+          "phrase",
+          "tritone",
+          "fifth"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "2.8",
+    "references": [
+      {
+        "id": "UA01",
+        "timeline": "content/UA01/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "2.9",
+    "references": [
+      {
+        "id": "W08",
+        "timeline": "content/W08/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "2.10",
+    "references": [
+      {
+        "id": "UA10",
+        "timeline": "content/UA10/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "3.1",
+    "references": [
+      {
+        "id": "W05",
+        "timeline": "content/W05/timeline.json",
+        "candidateWindows": [
+          "theme",
+          "theme-A",
+          "variation-I"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "3.2",
+    "references": [
+      {
+        "id": "W02",
+        "timeline": "content/W02/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "3.3",
+    "references": [
+      {
+        "id": "W05",
+        "timeline": "content/W05/timeline.json",
+        "candidateWindows": [
+          "theme",
+          "theme-A",
+          "variation-I"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "3.4",
+    "references": [
+      {
+        "id": "W01",
+        "timeline": "content/W01/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "3.5",
+    "references": [
+      {
+        "id": "W05",
+        "timeline": "content/W05/timeline.json",
+        "candidateWindows": [
+          "theme",
+          "theme-A",
+          "variation-I"
+        ],
+        "semanticVerified": false
+      },
+      {
+        "id": "W01",
+        "timeline": "content/W01/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "3.6",
+    "references": [
+      {
+        "id": "W02",
+        "timeline": "content/W02/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "3.7",
+    "references": [
+      {
+        "id": "EXT-K331",
+        "timeline": "content/EXT-K331/timeline.json",
+        "candidateWindows": [
+          "full"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "3.8",
+    "references": [
+      {
+        "id": "W08",
+        "timeline": "content/W08/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      },
+      {
+        "id": "W07",
+        "timeline": "content/W07/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "3.9",
+    "references": [
+      {
+        "id": "W02",
+        "timeline": "content/W02/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "3.10",
+    "references": [
+      {
+        "id": "UA07",
+        "timeline": "content/UA07/timeline.json",
+        "candidateWindows": [
+          "full"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "4.1",
+    "references": [
+      {
+        "id": "W04",
+        "timeline": "content/W04/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "4.2",
+    "references": [
+      {
+        "id": "W06",
+        "timeline": "content/W06/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "4.3",
+    "references": [
+      {
+        "id": "W10",
+        "timeline": "content/W10/timeline.json",
+        "candidateWindows": [
+          "augmented-triad",
+          "diminished-triad"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "4.4",
+    "references": [
+      {
+        "id": "W04",
+        "timeline": "content/W04/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "4.5",
+    "references": [
+      {
+        "id": "W06",
+        "timeline": "content/W06/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "4.6",
+    "references": [
+      {
+        "id": "W07",
+        "timeline": "content/W07/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "4.7",
+    "references": [
+      {
+        "id": "W04",
+        "timeline": "content/W04/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "4.8",
+    "references": [
+      {
+        "id": "W06",
+        "timeline": "content/W06/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "4.9",
+    "references": [
+      {
+        "id": "W04",
+        "timeline": "content/W04/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      },
+      {
+        "id": "EXT-CHOPIN10-1",
+        "timeline": "content/EXT-CHOPIN10-1/timeline.json",
+        "candidateWindows": [
+          "full"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "4.10",
+    "references": [
+      {
+        "id": "W09",
+        "timeline": "content/W09/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "ending"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "5.1",
+    "references": [
+      {
+        "id": "EXT-BEETHOVEN5",
+        "timeline": "content/EXT-BEETHOVEN5/timeline.json",
+        "candidateWindows": [
+          "full"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "5.2",
+    "references": [
+      {
+        "id": "W05",
+        "timeline": "content/W05/timeline.json",
+        "candidateWindows": [
+          "theme",
+          "theme-A",
+          "variation-I"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "5.3",
+    "references": [
+      {
+        "id": "W08",
+        "timeline": "content/W08/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "5.4",
+    "references": [
+      {
+        "id": "EXT-MESSIAH",
+        "timeline": "content/EXT-MESSIAH/timeline.json",
+        "candidateWindows": [
+          "full"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "5.5",
+    "references": [
+      {
+        "id": "W03",
+        "timeline": "content/W03/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "5.6",
+    "references": [
+      {
+        "id": "UA06",
+        "timeline": "content/UA06/timeline.json",
+        "candidateWindows": [
+          "full"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "5.7",
+    "references": [
+      {
+        "id": "UA09",
+        "timeline": "content/UA09/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "5.8",
+    "references": [
+      {
+        "id": "EXT-BWV775",
+        "timeline": "content/EXT-BWV775/timeline.json",
+        "candidateWindows": [
+          "full"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "5.9",
+    "references": [
+      {
+        "id": "EXT-K331",
+        "timeline": "content/EXT-K331/timeline.json",
+        "candidateWindows": [
+          "full"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "6.1",
+    "references": [
+      {
+        "id": "W01",
+        "timeline": "content/W01/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      },
+      {
+        "id": "W10",
+        "timeline": "content/W10/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "6.2",
+    "references": [
+      {
+        "id": "EXT-SCARBOROUGH",
+        "timeline": "content/EXT-SCARBOROUGH/timeline.json",
+        "candidateWindows": [
+          "full"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "6.3",
+    "references": [
+      {
+        "id": "EXT-CHOPIN28-7",
+        "timeline": "content/EXT-CHOPIN28-7/timeline.json",
+        "candidateWindows": [
+          "full"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "6.4",
+    "references": [
+      {
+        "id": "EXT-BRAHMS5",
+        "timeline": "content/EXT-BRAHMS5/timeline.json",
+        "candidateWindows": [
+          "phrase",
+          "dotted",
+          "sixteenths"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "6.5",
+    "references": [
+      {
+        "id": "UA06",
+        "timeline": "content/UA06/timeline.json",
+        "candidateWindows": [
+          "full"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "6.6",
+    "references": [
+      {
+        "id": "UA12",
+        "timeline": "content/UA12/timeline.json",
+        "candidateWindows": [
+          "full"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "6.7",
+    "references": [
+      {
+        "id": "W06",
+        "timeline": "content/W06/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "6.8",
+    "references": [
+      {
+        "id": "W11",
+        "timeline": "content/W11/timeline.json",
+        "candidateWindows": [
+          "s1"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  },
+  {
+    "lesson": "6.9",
+    "references": [
+      {
+        "id": "UA01",
+        "timeline": "content/UA01/timeline.json",
+        "candidateWindows": [
+          "s1",
+          "s2",
+          "s3"
+        ],
+        "semanticVerified": false
+      }
+    ],
+    "releaseRule": "Keep existing V5 accepted lesson content unless replacement passes exact musical and pedagogical acceptance. Do not change lesson logic."
+  }
+]

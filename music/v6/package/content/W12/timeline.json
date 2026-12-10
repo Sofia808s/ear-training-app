@@ -1,0 +1,410 @@
+{
+  "id": "W12",
+  "edition": "Традиційна мелодія, власне перенесення та транспозиція",
+  "source": "reference_only/source_collection.zip::V6_MUSIC_SOURCE_COLLECTION/catalog/W12/Fr├¿re_Jacques_four_voice_round.png",
+  "sourceSHA256": "c76d92565ac6baa0674e7ccf28eff1d27cdf1259cac1dc46814f4a1c7d7185c1",
+  "sourceMetadata": {
+    "author": "Hyacinth",
+    "license": "CC BY-SA 4.0",
+    "changes": "Transcribed, transposed C to G; no image published."
+  },
+  "rights": "Джерело нотного зображення: Hyacinth, Frère Jacques four voice round, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Fr%C3%A8re_Jacques_four_voice_round.png. Власна транскрипція і транспозиція традиційної мелодії; до редакційного приймання.",
+  "notes": [
+    {
+      "id": "W12-p1-v1-n1",
+      "pitch": 67,
+      "startBeat": 0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 1
+    },
+    {
+      "id": "W12-p1-v1-n2",
+      "pitch": 69,
+      "startBeat": 1,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 1
+    },
+    {
+      "id": "W12-p1-v1-n3",
+      "pitch": 71,
+      "startBeat": 2,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 1
+    },
+    {
+      "id": "W12-p1-v1-n4",
+      "pitch": 67,
+      "startBeat": 3,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 1
+    },
+    {
+      "id": "W12-p2-v1-n5",
+      "pitch": 67,
+      "startBeat": 4,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 2
+    },
+    {
+      "id": "W12-p2-v1-n6",
+      "pitch": 69,
+      "startBeat": 5,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 2
+    },
+    {
+      "id": "W12-p2-v1-n7",
+      "pitch": 71,
+      "startBeat": 6,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 2
+    },
+    {
+      "id": "W12-p2-v1-n8",
+      "pitch": 67,
+      "startBeat": 7,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 2
+    },
+    {
+      "id": "W12-p3-v1-n9",
+      "pitch": 71,
+      "startBeat": 8,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 3
+    },
+    {
+      "id": "W12-p3-v1-n10",
+      "pitch": 72,
+      "startBeat": 9,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 3
+    },
+    {
+      "id": "W12-p3-v1-n11",
+      "pitch": 74,
+      "startBeat": 10,
+      "durationBeat": 2,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 3
+    },
+    {
+      "id": "W12-p4-v1-n12",
+      "pitch": 71,
+      "startBeat": 12,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 4
+    },
+    {
+      "id": "W12-p4-v1-n13",
+      "pitch": 72,
+      "startBeat": 13,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 4
+    },
+    {
+      "id": "W12-p4-v1-n14",
+      "pitch": 74,
+      "startBeat": 14,
+      "durationBeat": 2,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 4
+    },
+    {
+      "id": "W12-p5-v1-n15",
+      "pitch": 74,
+      "startBeat": 16,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 5
+    },
+    {
+      "id": "W12-p5-v1-n16",
+      "pitch": 76,
+      "startBeat": 16.5,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 5
+    },
+    {
+      "id": "W12-p5-v1-n17",
+      "pitch": 74,
+      "startBeat": 17.0,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 5
+    },
+    {
+      "id": "W12-p5-v1-n18",
+      "pitch": 72,
+      "startBeat": 17.5,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 5
+    },
+    {
+      "id": "W12-p5-v1-n19",
+      "pitch": 71,
+      "startBeat": 18.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 5
+    },
+    {
+      "id": "W12-p5-v1-n20",
+      "pitch": 67,
+      "startBeat": 19.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 5
+    },
+    {
+      "id": "W12-p6-v1-n21",
+      "pitch": 74,
+      "startBeat": 20,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 6
+    },
+    {
+      "id": "W12-p6-v1-n22",
+      "pitch": 76,
+      "startBeat": 20.5,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 6
+    },
+    {
+      "id": "W12-p6-v1-n23",
+      "pitch": 74,
+      "startBeat": 21.0,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 6
+    },
+    {
+      "id": "W12-p6-v1-n24",
+      "pitch": 72,
+      "startBeat": 21.5,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 6
+    },
+    {
+      "id": "W12-p6-v1-n25",
+      "pitch": 71,
+      "startBeat": 22.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 6
+    },
+    {
+      "id": "W12-p6-v1-n26",
+      "pitch": 67,
+      "startBeat": 23.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 6
+    },
+    {
+      "id": "W12-p7-v1-n27",
+      "pitch": 67,
+      "startBeat": 24,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 7
+    },
+    {
+      "id": "W12-p7-v1-n28",
+      "pitch": 62,
+      "startBeat": 25,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 7
+    },
+    {
+      "id": "W12-p7-v1-n29",
+      "pitch": 67,
+      "startBeat": 26,
+      "durationBeat": 2,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 7
+    },
+    {
+      "id": "W12-p8-v1-n30",
+      "pitch": 67,
+      "startBeat": 28,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 8
+    },
+    {
+      "id": "W12-p8-v1-n31",
+      "pitch": 62,
+      "startBeat": 29,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 8
+    },
+    {
+      "id": "W12-p8-v1-n32",
+      "pitch": 67,
+      "startBeat": 30,
+      "durationBeat": 2,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 8
+    }
+  ],
+  "tempo": [
+    {
+      "beat": 0,
+      "bpm": 96
+    }
+  ],
+  "meter": [
+    {
+      "beat": 0,
+      "numerator": 4,
+      "denominator": 4
+    }
+  ],
+  "layers": [
+    {
+      "id": "1",
+      "label": "Мелодія"
+    }
+  ],
+  "durationBeat": 32.0,
+  "sections": [],
+  "quality": "source_revised_candidate",
+  "releaseReady": false,
+  "scoreVerified": false,
+  "anomalies": [],
+  "studyWindows": [
+    {
+      "id": "s1",
+      "label": "Перша пара фраз",
+      "startBeat": 0,
+      "endBeat": 8,
+      "noteIds": [
+        "W12-p1-v1-n1",
+        "W12-p1-v1-n2",
+        "W12-p1-v1-n3",
+        "W12-p1-v1-n4",
+        "W12-p2-v1-n5",
+        "W12-p2-v1-n6",
+        "W12-p2-v1-n7",
+        "W12-p2-v1-n8"
+      ],
+      "status": "source_review_candidate"
+    },
+    {
+      "id": "s2",
+      "label": "Наступні фрази",
+      "startBeat": 8,
+      "endBeat": 16,
+      "noteIds": [
+        "W12-p3-v1-n9",
+        "W12-p3-v1-n10",
+        "W12-p3-v1-n11",
+        "W12-p4-v1-n12",
+        "W12-p4-v1-n13",
+        "W12-p4-v1-n14"
+      ],
+      "status": "source_review_candidate"
+    },
+    {
+      "id": "melody",
+      "label": "Уся мелодія",
+      "startBeat": 0,
+      "endBeat": 32,
+      "noteIds": [
+        "W12-p1-v1-n1",
+        "W12-p1-v1-n2",
+        "W12-p1-v1-n3",
+        "W12-p1-v1-n4",
+        "W12-p2-v1-n5",
+        "W12-p2-v1-n6",
+        "W12-p2-v1-n7",
+        "W12-p2-v1-n8",
+        "W12-p3-v1-n9",
+        "W12-p3-v1-n10",
+        "W12-p3-v1-n11",
+        "W12-p4-v1-n12",
+        "W12-p4-v1-n13",
+        "W12-p4-v1-n14",
+        "W12-p5-v1-n15",
+        "W12-p5-v1-n16",
+        "W12-p5-v1-n17",
+        "W12-p5-v1-n18",
+        "W12-p5-v1-n19",
+        "W12-p5-v1-n20",
+        "W12-p6-v1-n21",
+        "W12-p6-v1-n22",
+        "W12-p6-v1-n23",
+        "W12-p6-v1-n24",
+        "W12-p6-v1-n25",
+        "W12-p6-v1-n26",
+        "W12-p7-v1-n27",
+        "W12-p7-v1-n28",
+        "W12-p7-v1-n29",
+        "W12-p8-v1-n30",
+        "W12-p8-v1-n31",
+        "W12-p8-v1-n32"
+      ],
+      "status": "source_review_candidate"
+    }
+  ],
+  "schema": "eartraining.music.timeline.v1",
+  "description": "Традиційна мелодія: 8 тактів, 4 попарно повторені фрази, транспонована з до мажору в соль мажор. Замінює некоректне джерело OpenSongs.",
+  "technicalReady": true,
+  "midiChannelMap": {
+    "1": [
+      0
+    ]
+  }
+}

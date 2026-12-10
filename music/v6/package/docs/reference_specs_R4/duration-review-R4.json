@@ -1,0 +1,170 @@
+[
+  {
+    "id": "UA01",
+    "title": "Щедрик",
+    "seconds": 20.0,
+    "shorterThan40": true,
+    "listeningAccepted": false
+  },
+  {
+    "id": "UA02",
+    "title": "Дударик",
+    "seconds": 21.818,
+    "shorterThan40": true,
+    "listeningAccepted": false
+  },
+  {
+    "id": "UA03",
+    "title": "Гра в зайчика",
+    "seconds": 7.5,
+    "shorterThan40": true,
+    "listeningAccepted": false
+  },
+  {
+    "id": "UA04",
+    "title": "Елегія op.41 №3",
+    "seconds": 30.0,
+    "shorterThan40": true,
+    "listeningAccepted": false
+  },
+  {
+    "id": "UA05",
+    "title": "Баркарола op.15",
+    "seconds": 25.0,
+    "shorterThan40": true,
+    "listeningAccepted": false
+  },
+  {
+    "id": "UA06",
+    "title": "Ой ходить сон коло вікон",
+    "seconds": 89.461,
+    "shorterThan40": false,
+    "listeningAccepted": false
+  },
+  {
+    "id": "UA07",
+    "title": "Нова радість стала",
+    "seconds": 68.517,
+    "shorterThan40": false,
+    "listeningAccepted": false
+  },
+  {
+    "id": "UA08",
+    "title": "Добрий вечір тобі",
+    "seconds": 15.0,
+    "shorterThan40": true,
+    "listeningAccepted": false
+  },
+  {
+    "id": "UA09",
+    "title": "Подоляночка",
+    "seconds": 24.0,
+    "shorterThan40": true,
+    "listeningAccepted": false
+  },
+  {
+    "id": "UA10",
+    "title": "Ой у вишневому саду",
+    "seconds": 28.8,
+    "shorterThan40": true,
+    "listeningAccepted": false
+  },
+  {
+    "id": "UA11",
+    "title": "Несе Галя воду",
+    "seconds": 19.091,
+    "shorterThan40": true,
+    "listeningAccepted": false
+  },
+  {
+    "id": "UA12",
+    "title": "Їхав козак за Дунай",
+    "seconds": 88.988,
+    "shorterThan40": false,
+    "listeningAccepted": false
+  },
+  {
+    "id": "W01",
+    "title": "До Елізи WoO 59",
+    "seconds": 130.417,
+    "shorterThan40": false,
+    "listeningAccepted": false
+  },
+  {
+    "id": "W02",
+    "title": "Ода до радості",
+    "seconds": 38.4,
+    "shorterThan40": true,
+    "listeningAccepted": false
+  },
+  {
+    "id": "W03",
+    "title": "Місячна соната op.27 №2 I",
+    "seconds": 276.0,
+    "shorterThan40": false,
+    "listeningAccepted": false
+  },
+  {
+    "id": "W04",
+    "title": "Прелюдія BWV 846",
+    "seconds": 140.0,
+    "shorterThan40": false,
+    "listeningAccepted": false
+  },
+  {
+    "id": "W05",
+    "title": "Варіації K.265",
+    "seconds": 115.2,
+    "shorterThan40": false,
+    "listeningAccepted": false
+  },
+  {
+    "id": "W06",
+    "title": "Канон ре мажор",
+    "seconds": 245.455,
+    "shorterThan40": false,
+    "listeningAccepted": false
+  },
+  {
+    "id": "W07",
+    "title": "Гімнопедія №1",
+    "seconds": 141.0,
+    "shorterThan40": false,
+    "listeningAccepted": false
+  },
+  {
+    "id": "W08",
+    "title": "The Entertainer",
+    "seconds": 252.917,
+    "shorterThan40": false,
+    "listeningAccepted": false
+  },
+  {
+    "id": "W09",
+    "title": "Прелюдія op.28 №4",
+    "seconds": 132.765,
+    "shorterThan40": false,
+    "listeningAccepted": false
+  },
+  {
+    "id": "W10",
+    "title": "Ранковий настрій",
+    "seconds": 174.0,
+    "shorterThan40": false,
+    "listeningAccepted": false
+  },
+  {
+    "id": "W11",
+    "title": "Мрії op.15 №7",
+    "seconds": 110.683,
+    "shorterThan40": false,
+    "listeningAccepted": false
+  },
+  {
+    "id": "W12",
+    "title": "Frère Jacques",
+    "seconds": 20.0,
+    "shorterThan40": true,
+    "listeningAccepted": false
+  }
+]

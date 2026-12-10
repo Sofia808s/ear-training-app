@@ -1,0 +1,195 @@
+{
+  "id": "EXT-BRAHMS5",
+  "schema": "eartraining.music.timeline.v1",
+  "edition": "Brahms–Moszkowski, Augener Limited, 1911, фортепіанне перекладення",
+  "source": "reference_only/new_scores/EXT-BRAHMS5/Brahms-Moszkowski_Hungarian_Dances.pdf",
+  "sourceUrl": "https://archive.org/details/imslp-hungarian-dances-piano-woo-1-brahms-johannes",
+  "sourcePage": 21,
+  "sourceLocator": "PDF с. 21 (друкована с. 22), система 1, такти 1–4",
+  "sourceSHA256": "243f39509c169c2ffd4ca9ce0b994d03200cc696287a6a0ccc648196ebf610ab",
+  "rights": "У скані зазначено Copyright 1911 by Augener Limited; історичне перекладення Мошковського (паспорт: PD за Commons). Дата 1869 у метаданих стосується не цієї редакції. Умови релізу перевірити окремо.",
+  "notes": [
+    {
+      "id": "EXT-BRAHMS5-n1",
+      "pitch": 61,
+      "spelling": "C#4",
+      "startBeat": 0,
+      "durationBeat": 1.5,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 1
+    },
+    {
+      "id": "EXT-BRAHMS5-n2",
+      "pitch": 66,
+      "spelling": "F#4",
+      "startBeat": 1.5,
+      "durationBeat": 0.5,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 1
+    },
+    {
+      "id": "EXT-BRAHMS5-n3",
+      "pitch": 69,
+      "spelling": "A4",
+      "startBeat": 2,
+      "durationBeat": 1.5,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 2
+    },
+    {
+      "id": "EXT-BRAHMS5-n4",
+      "pitch": 66,
+      "spelling": "F#4",
+      "startBeat": 3.5,
+      "durationBeat": 0.5,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 2
+    },
+    {
+      "id": "EXT-BRAHMS5-n5",
+      "pitch": 65,
+      "spelling": "E#4",
+      "startBeat": 4,
+      "durationBeat": 1.5,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 3
+    },
+    {
+      "id": "EXT-BRAHMS5-n6",
+      "pitch": 66,
+      "spelling": "F#4",
+      "startBeat": 5.5,
+      "durationBeat": 0.25,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 3
+    },
+    {
+      "id": "EXT-BRAHMS5-n7",
+      "pitch": 68,
+      "spelling": "G#4",
+      "startBeat": 5.75,
+      "durationBeat": 0.25,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 3
+    },
+    {
+      "id": "EXT-BRAHMS5-n8",
+      "pitch": 66,
+      "spelling": "F#4",
+      "startBeat": 6,
+      "durationBeat": 2,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 4
+    }
+  ],
+  "tempo": [
+    {
+      "beat": 0,
+      "bpm": 112
+    }
+  ],
+  "meter": [
+    {
+      "beat": 0,
+      "numerator": 2,
+      "denominator": 4
+    }
+  ],
+  "layers": [
+    {
+      "id": "1",
+      "label": "Верхня мелодія"
+    }
+  ],
+  "durationBeat": 8.0,
+  "sections": [
+    {
+      "id": "m1",
+      "label": "Такт фрагмента 1",
+      "startBeat": 0,
+      "endBeat": 2
+    },
+    {
+      "id": "m2",
+      "label": "Такт фрагмента 2",
+      "startBeat": 2,
+      "endBeat": 4
+    },
+    {
+      "id": "m3",
+      "label": "Такт фрагмента 3",
+      "startBeat": 4,
+      "endBeat": 6
+    },
+    {
+      "id": "m4",
+      "label": "Такт фрагмента 4",
+      "startBeat": 6,
+      "endBeat": 8
+    }
+  ],
+  "description": "Верхня мелодія першої чотиритактової фрази, без акомпанементу. 2/4, пунктирна чверть з восьмою у тактах 1–2, пунктирна чверть із двома шістнадцятими в такті 3. Темпи 80 і 112 BPM — навчальні, а не авторські вказівки.",
+  "quality": "manual_candidate",
+  "releaseReady": false,
+  "scoreVerified": false,
+  "studyWindows": [
+    {
+      "id": "phrase",
+      "label": "Чотиритактова фраза",
+      "startBeat": 0,
+      "endBeat": 8,
+      "status": "candidate",
+      "noteIds": [
+        "EXT-BRAHMS5-n1",
+        "EXT-BRAHMS5-n2",
+        "EXT-BRAHMS5-n3",
+        "EXT-BRAHMS5-n4",
+        "EXT-BRAHMS5-n5",
+        "EXT-BRAHMS5-n6",
+        "EXT-BRAHMS5-n7",
+        "EXT-BRAHMS5-n8"
+      ]
+    },
+    {
+      "id": "dotted",
+      "label": "Пунктирний ритм",
+      "startBeat": 0,
+      "endBeat": 4,
+      "status": "candidate",
+      "noteIds": [
+        "EXT-BRAHMS5-n1",
+        "EXT-BRAHMS5-n2",
+        "EXT-BRAHMS5-n3",
+        "EXT-BRAHMS5-n4"
+      ]
+    },
+    {
+      "id": "sixteenths",
+      "label": "Дві шістнадцяті",
+      "startBeat": 4,
+      "endBeat": 6,
+      "status": "candidate",
+      "noteIds": [
+        "EXT-BRAHMS5-n5",
+        "EXT-BRAHMS5-n6",
+        "EXT-BRAHMS5-n7"
+      ]
+    }
+  ],
+  "tempoPolicy": "preview BPM; not a source metronome marking",
+  "transcriptionScope": "selected melodic/interval voices only",
+  "technicalReady": true,
+  "midiChannelMap": {
+    "1": [
+      0
+    ]
+  }
+}

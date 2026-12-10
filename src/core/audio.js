@@ -80,6 +80,30 @@ class LessonAudio{
  noteOff(voiceId){const node=this.liveVoices?.get(voiceId);this.liveVoices?.delete(voiceId);if(!node||node.pending)return;const now=this.context.currentTime,gain=node.gain.gain;
   const held=nodeGainAt(node,now);if(typeof gain.cancelAndHoldAtTime==='function')gain.cancelAndHoldAtTime(now);else{gain.cancelScheduledValues(now);gain.setValueAtTime(held,now);}gain.linearRampToValueAtTime(0,now+.09);node.releaseRamp={start:now,end:now+.09,from:held,to:0};try{node.osc.stop(now+.1);}catch{}
  }
+
+ // ---- V6.1 music transport bridge (src/music/transport.js) ------------------------------
+ // The music transport is not a second engine: it plays through this context, this output,
+ // this instrument and this voice registry, so stop() silences it like any other playback.
+
+ /** Stops whatever plays, prepares the shared context and returns a playback ticket. */
+ async claimChannel(){
+  this.stop();
+  const version=this.version;
+  const context=await this.prepare();
+  if(version!==this.version)return null;
+  this.busy=true;
+  return {context,version};
+ }
+
+ /** True while the ticket from claimChannel() is still the current playback. */
+ ownsChannel(version){return version===this.version;}
+
+ /** Registers a voice created by the transport so stop() fades and releases it. */
+ adoptVoice(node){
+  this.nodes.add(node);
+  node.osc.onended=()=>{this.nodes.delete(node);node.osc.disconnect();node.gain.disconnect();};
+ }
+
  playLoop(score,onFrame=()=>{}){return this.playScore({...score,loop:true},onFrame);}
  async playScore(score,onFrame=()=>{},onSchedule=()=>{},{leadSeconds=RHYTHM.startLeadSeconds}={}){
   if(!Number.isFinite(leadSeconds)||leadSeconds<.005||leadSeconds>1)throw Error('Некоректна затримка запуску.');

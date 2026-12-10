@@ -16,6 +16,8 @@ import {exploreVignette} from '../design/vignettes.js';
 import {statistics} from '../personal/statistics.js';
 import {categorySkill} from '../personal/taxonomy.js';
 import ExploreGames from './ExploreGames.jsx';
+import {MusicLibrary, WorkPage, MusicSources} from './MusicLibrary.jsx';
+import {MUSIC_CHANNEL} from '../music/registry.js';
 import {KnowledgeLibrary, MusicStory} from './ExperienceSpaces.jsx';
 import Laboratory from './Laboratory.jsx';
 import {OneTimeHint} from './Settings.jsx';
@@ -24,7 +26,9 @@ import '../explore/explore.css';
 const KEYS = [60, 62, 64, 65, 67, 69, 71, 72];
 const KEY_NAMES = ['До', 'Ре', 'Мі', 'Фа', 'Соль', 'Ля', 'Сі', 'До'];
 // Where the back button of each inner page leads.
-const PARENT = {piece: 'music', knowledge: 'music', stories: 'music', game: 'games', studio: 'experiments'};
+const PARENT = {piece: 'music', work: 'music', sources: 'music', knowledge: 'music', stories: 'music', game: 'games', studio: 'experiments'};
+// V6.1: the 24-work library is an internal preview; the public build keeps the V5 library.
+const V6_LIBRARY = MUSIC_CHANNEL === 'preview';
 
 function HostedSpace({title, text, children}) {
   return <div className="hosted-space">
@@ -43,7 +47,9 @@ export default function Explore({section, navigate, services, store, catalog, op
   const go = useCallback(next => { services.audio.stop(); navigate('explore', next); }, [navigate, services]);
 
   let body;
-  if (area === 'music') body = <MusicSpace explore={explore} changed={changed} go={go}/>;
+  if (area === 'music') body = V6_LIBRARY ? <MusicLibrary explore={explore} changed={changed} go={go}/> : <MusicSpace explore={explore} changed={changed} go={go}/>;
+  else if (area === 'work' && V6_LIBRARY) body = <WorkPage key={id} id={id} explore={explore} changed={changed} services={services} go={go}/>;
+  else if (area === 'sources' && V6_LIBRARY) body = <MusicSources/>;
   else if (area === 'piece') body = <PiecePage catalog={catalog} piece={pieceById(id)} explore={explore} changed={changed} services={services} navigate={navigate} go={go}/>;
   else if (area === 'games' || area === 'game') body = <ExploreGames game={area === 'game' ? id : null} explore={explore} changed={changed} services={services} go={go}/>;
   else if (area === 'trainer') body = <TrainerSpace store={store} catalog={catalog} navigate={navigate}/>;

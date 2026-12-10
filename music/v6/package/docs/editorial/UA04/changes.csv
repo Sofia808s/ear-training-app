@@ -1,0 +1,18 @@
+﻿measure,layer,id,before,after,reason
+4,2,UA04-p4-v2-n41,"{""durationBeat"": 1.5}","{""durationBeat"": 3}",p.101 system 2: dotted half C#3 sustained under moving voice
+4,2,UA04-p4-v2-n42,"{""startBeat"": 16.5}","{""startBeat"": 16.0}",p.101 system 2: B3 eighth after C#3 quarter
+4,2,UA04-p4-v2-n43,"{""startBeat"": 17.0, ""durationBeat"": 0.5}","{""startBeat"": 16.5, ""durationBeat"": 1.0}",p.101 system 2: A3 quarter
+5,1,UA04-p5-v1-n45,"{""durationBeat"": 1.5}","{""durationBeat"": 2.0}",p.101 system 2: tie F#4 dotted quarter to eighth
+5,1,UA04-p5-v1-n46,"{""id"": ""UA04-p5-v1-n46"", ""pitch"": 66, ""startBeat"": 19.5, ""durationBeat"": 0.5, ""velocity"": 76, ""layer"": ""1"", ""measure"": 5}",merged into UA04-p5-v1-n45,p.101 system 2: tie F#4 dotted quarter to eighth
+6,1,UA04-p6-v1-n60,"{""durationBeat"": 3}","{""durationBeat"": 4.5}",p.101 system 2: tie G#4 dotted half to dotted quarter
+6,1,UA04-p6-v1-n61,"{""id"": ""UA04-p6-v1-n61"", ""pitch"": 68, ""startBeat"": 25.5, ""durationBeat"": 1.5, ""velocity"": 76, ""layer"": ""1"", ""measure"": 6}",merged into UA04-p6-v1-n60,p.101 system 2: tie G#4 dotted half to dotted quarter
+7,1,UA04-p7-v1-n70,"{""durationBeat"": 1.5}","{""durationBeat"": 1.875}",p.101 system 2: tie F#4 dotted quarter to first quadruplet note
+7,1,UA04-p7-v1-n71,"{""id"": ""UA04-p7-v1-n71"", ""pitch"": 66, ""startBeat"": 28.5, ""durationBeat"": 0.375, ""velocity"": 76, ""layer"": ""1"", ""measure"": 7}",merged into UA04-p7-v1-n70,p.101 system 2: tie F#4 dotted quarter to first quadruplet note
+10,3,UA04-p10-v3-n132,"{""pitch"": 59}","{""pitch"": 61}",p.101 system 3: lower head C#4 on ledger line
+10,3,UA04-p10-v3-n131,"{""pitch"": 68}","{""pitch"": 69}",p.101 system 3: upper head A4
+11,2,UA04-p11-v2-n140,"{""pitch"": 50}","{""pitch"": 54}","p.101 system 3: bass-clef staff positions, A# accidental"
+11,2,UA04-p11-v2-n141,"{""pitch"": 52}","{""pitch"": 56}","p.101 system 3: bass-clef staff positions, A# accidental"
+11,2,UA04-p11-v2-n142,"{""pitch"": 54}","{""pitch"": 58}","p.101 system 3: bass-clef staff positions, A# accidental"
+11,2,UA04-p11-v2-n143,"{""pitch"": 57}","{""pitch"": 59}","p.101 system 3: bass-clef staff positions, A# accidental"
+17,1,UA04-R11-m17-n220,"{""durationBeat"": 4.125}","{""durationBeat"": 3.75}",p.102 system 2: dotted half + tied dotted eighth = 3.75 quarters; printed rhythm totals 4 quarters
+17,1,UA04-R11-m17-n222,"{""startBeat"": 76.125, ""durationBeat"": 0.375}","{""startBeat"": 75.75, ""durationBeat"": 0.25}",p.102 system 2: sixteenth; editorial eighth rest at end of upper voice to retain 9/8 bar

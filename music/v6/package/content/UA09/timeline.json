@@ -1,0 +1,938 @@
+{
+  "id": "UA09",
+  "edition": "Ручне перенесення навчального фрагмента; не повна партитура",
+  "source": "music_work/source/V6_MUSIC_SOURCE_COLLECTION/catalog/UA09/Podoljanochka_v7_NOTY.pdf",
+  "sourcePage": 1,
+  "sourceSHA256": "d17a50a8191142bf1a39237f47e00c3c17e8290e4da83f2ee0c293124fe80577",
+  "rights": "Modern engraving from printed sources; rights unclear.",
+  "notes": [
+    {
+      "id": "UA09-p1-v1-n1",
+      "pitch": 62,
+      "startBeat": 0,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 1,
+      "writtenMeasure": 1
+    },
+    {
+      "id": "UA09-p1-v1-n2",
+      "pitch": 65,
+      "startBeat": 0.5,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 1,
+      "writtenMeasure": 1
+    },
+    {
+      "id": "UA09-p1-v1-n3",
+      "pitch": 69,
+      "startBeat": 1.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 1,
+      "writtenMeasure": 1
+    },
+    {
+      "id": "UA09-p1-v2-n4",
+      "pitch": 65,
+      "startBeat": 1.0,
+      "durationBeat": 1,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 1,
+      "writtenMeasure": 1
+    },
+    {
+      "id": "UA09-p1-v1-n5",
+      "pitch": 69,
+      "startBeat": 2.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 1,
+      "writtenMeasure": 1
+    },
+    {
+      "id": "UA09-p1-v2-n6",
+      "pitch": 65,
+      "startBeat": 2.0,
+      "durationBeat": 1,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 1,
+      "writtenMeasure": 1
+    },
+    {
+      "id": "UA09-p1-v1-n7",
+      "pitch": 69,
+      "startBeat": 3.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 1,
+      "writtenMeasure": 1
+    },
+    {
+      "id": "UA09-p1-v2-n8",
+      "pitch": 65,
+      "startBeat": 3.0,
+      "durationBeat": 1,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 1,
+      "writtenMeasure": 1
+    },
+    {
+      "id": "UA09-p2-v1-n9",
+      "pitch": 67,
+      "startBeat": 4,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 2,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p2-v2-n10",
+      "pitch": 64,
+      "startBeat": 4,
+      "durationBeat": 0.5,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 2,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p2-v1-n11",
+      "pitch": 69,
+      "startBeat": 4.5,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 2,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p2-v2-n12",
+      "pitch": 65,
+      "startBeat": 4.5,
+      "durationBeat": 0.5,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 2,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p2-v1-n13",
+      "pitch": 70,
+      "startBeat": 5.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 2,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p2-v2-n14",
+      "pitch": 67,
+      "startBeat": 5.0,
+      "durationBeat": 1,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 2,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p2-v1-n15",
+      "pitch": 69,
+      "startBeat": 6.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 2,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p2-v2-n16",
+      "pitch": 65,
+      "startBeat": 6.0,
+      "durationBeat": 1,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 2,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p2-v1-n17",
+      "pitch": 69,
+      "startBeat": 7.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 2,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p2-v2-n18",
+      "pitch": 65,
+      "startBeat": 7.0,
+      "durationBeat": 1,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 2,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p3-v1-n19",
+      "pitch": 62,
+      "startBeat": 8,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 3,
+      "writtenMeasure": 1
+    },
+    {
+      "id": "UA09-p3-v1-n20",
+      "pitch": 65,
+      "startBeat": 8.5,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 3,
+      "writtenMeasure": 1
+    },
+    {
+      "id": "UA09-p3-v1-n21",
+      "pitch": 69,
+      "startBeat": 9.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 3,
+      "writtenMeasure": 1
+    },
+    {
+      "id": "UA09-p3-v2-n22",
+      "pitch": 65,
+      "startBeat": 9.0,
+      "durationBeat": 1,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 3,
+      "writtenMeasure": 1
+    },
+    {
+      "id": "UA09-p3-v1-n23",
+      "pitch": 69,
+      "startBeat": 10.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 3,
+      "writtenMeasure": 1
+    },
+    {
+      "id": "UA09-p3-v2-n24",
+      "pitch": 65,
+      "startBeat": 10.0,
+      "durationBeat": 1,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 3,
+      "writtenMeasure": 1
+    },
+    {
+      "id": "UA09-p3-v1-n25",
+      "pitch": 69,
+      "startBeat": 11.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 3,
+      "writtenMeasure": 1
+    },
+    {
+      "id": "UA09-p3-v2-n26",
+      "pitch": 65,
+      "startBeat": 11.0,
+      "durationBeat": 1,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 3,
+      "writtenMeasure": 1
+    },
+    {
+      "id": "UA09-p4-v1-n27",
+      "pitch": 67,
+      "startBeat": 12,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 4,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p4-v2-n28",
+      "pitch": 64,
+      "startBeat": 12,
+      "durationBeat": 0.5,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 4,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p4-v1-n29",
+      "pitch": 69,
+      "startBeat": 12.5,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 4,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p4-v2-n30",
+      "pitch": 65,
+      "startBeat": 12.5,
+      "durationBeat": 0.5,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 4,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p4-v1-n31",
+      "pitch": 70,
+      "startBeat": 13.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 4,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p4-v2-n32",
+      "pitch": 67,
+      "startBeat": 13.0,
+      "durationBeat": 1,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 4,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p4-v1-n33",
+      "pitch": 69,
+      "startBeat": 14.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 4,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p4-v2-n34",
+      "pitch": 65,
+      "startBeat": 14.0,
+      "durationBeat": 1,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 4,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p4-v1-n35",
+      "pitch": 69,
+      "startBeat": 15.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 4,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p4-v2-n36",
+      "pitch": 65,
+      "startBeat": 15.0,
+      "durationBeat": 1,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 4,
+      "writtenMeasure": 2
+    },
+    {
+      "id": "UA09-p5-v1-n37",
+      "pitch": 67,
+      "startBeat": 16,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 5,
+      "writtenMeasure": 3
+    },
+    {
+      "id": "UA09-p5-v2-n38",
+      "pitch": 64,
+      "startBeat": 16,
+      "durationBeat": 1,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 5,
+      "writtenMeasure": 3
+    },
+    {
+      "id": "UA09-p5-v1-n39",
+      "pitch": 65,
+      "startBeat": 17,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 5,
+      "writtenMeasure": 3
+    },
+    {
+      "id": "UA09-p5-v2-n40",
+      "pitch": 62,
+      "startBeat": 17,
+      "durationBeat": 0.5,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 5,
+      "writtenMeasure": 3
+    },
+    {
+      "id": "UA09-p5-v1-n41",
+      "pitch": 64,
+      "startBeat": 17.5,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 5,
+      "writtenMeasure": 3
+    },
+    {
+      "id": "UA09-p5-v2-n42",
+      "pitch": 61,
+      "startBeat": 17.5,
+      "durationBeat": 0.5,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 5,
+      "writtenMeasure": 3
+    },
+    {
+      "id": "UA09-p5-v1-n43",
+      "pitch": 62,
+      "startBeat": 18.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 5,
+      "writtenMeasure": 3
+    },
+    {
+      "id": "UA09-p5-v1-n44",
+      "pitch": 65,
+      "startBeat": 19.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 5,
+      "writtenMeasure": 3
+    },
+    {
+      "id": "UA09-p5-v2-n45",
+      "pitch": 62,
+      "startBeat": 19.0,
+      "durationBeat": 1,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 5,
+      "writtenMeasure": 3
+    },
+    {
+      "id": "UA09-p6-v1-n46",
+      "pitch": 67,
+      "startBeat": 20,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 6,
+      "writtenMeasure": 4
+    },
+    {
+      "id": "UA09-p6-v2-n47",
+      "pitch": 64,
+      "startBeat": 20,
+      "durationBeat": 0.5,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 6,
+      "writtenMeasure": 4
+    },
+    {
+      "id": "UA09-p6-v1-n48",
+      "pitch": 67,
+      "startBeat": 20.5,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 6,
+      "writtenMeasure": 4
+    },
+    {
+      "id": "UA09-p6-v2-n49",
+      "pitch": 64,
+      "startBeat": 20.5,
+      "durationBeat": 0.5,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 6,
+      "writtenMeasure": 4
+    },
+    {
+      "id": "UA09-p6-v1-n50",
+      "pitch": 65,
+      "startBeat": 21.0,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 6,
+      "writtenMeasure": 4
+    },
+    {
+      "id": "UA09-p6-v2-n51",
+      "pitch": 62,
+      "startBeat": 21.0,
+      "durationBeat": 0.5,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 6,
+      "writtenMeasure": 4
+    },
+    {
+      "id": "UA09-p6-v1-n52",
+      "pitch": 64,
+      "startBeat": 21.5,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 6,
+      "writtenMeasure": 4
+    },
+    {
+      "id": "UA09-p6-v2-n53",
+      "pitch": 61,
+      "startBeat": 21.5,
+      "durationBeat": 0.5,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 6,
+      "writtenMeasure": 4
+    },
+    {
+      "id": "UA09-p6-v1-n54",
+      "pitch": 62,
+      "startBeat": 22.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 6,
+      "writtenMeasure": 4
+    },
+    {
+      "id": "UA09-p6-v1-n55",
+      "pitch": 65,
+      "startBeat": 23.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 6,
+      "writtenMeasure": 4
+    },
+    {
+      "id": "UA09-p6-v2-n56",
+      "pitch": 62,
+      "startBeat": 23.0,
+      "durationBeat": 1,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 6,
+      "writtenMeasure": 4
+    },
+    {
+      "id": "UA09-p7-v1-n57",
+      "pitch": 67,
+      "startBeat": 24,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 7,
+      "writtenMeasure": 5
+    },
+    {
+      "id": "UA09-p7-v2-n58",
+      "pitch": 64,
+      "startBeat": 24,
+      "durationBeat": 0.5,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 7,
+      "writtenMeasure": 5
+    },
+    {
+      "id": "UA09-p7-v1-n59",
+      "pitch": 67,
+      "startBeat": 24.5,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 7,
+      "writtenMeasure": 5
+    },
+    {
+      "id": "UA09-p7-v2-n60",
+      "pitch": 64,
+      "startBeat": 24.5,
+      "durationBeat": 0.5,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 7,
+      "writtenMeasure": 5
+    },
+    {
+      "id": "UA09-p7-v1-n61",
+      "pitch": 65,
+      "startBeat": 25.0,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 7,
+      "writtenMeasure": 5
+    },
+    {
+      "id": "UA09-p7-v2-n62",
+      "pitch": 62,
+      "startBeat": 25.0,
+      "durationBeat": 0.5,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 7,
+      "writtenMeasure": 5
+    },
+    {
+      "id": "UA09-p7-v1-n63",
+      "pitch": 64,
+      "startBeat": 25.5,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 7,
+      "writtenMeasure": 5
+    },
+    {
+      "id": "UA09-p7-v2-n64",
+      "pitch": 61,
+      "startBeat": 25.5,
+      "durationBeat": 0.5,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 7,
+      "writtenMeasure": 5
+    },
+    {
+      "id": "UA09-p7-v1-n65",
+      "pitch": 62,
+      "startBeat": 26.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 7,
+      "writtenMeasure": 5
+    },
+    {
+      "id": "UA09-p7-v1-n66",
+      "pitch": 65,
+      "startBeat": 27.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 7,
+      "writtenMeasure": 5
+    },
+    {
+      "id": "UA09-p7-v2-n67",
+      "pitch": 62,
+      "startBeat": 27.0,
+      "durationBeat": 1,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 7,
+      "writtenMeasure": 5
+    },
+    {
+      "id": "UA09-p8-v1-n68",
+      "pitch": 67,
+      "startBeat": 28,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 8,
+      "writtenMeasure": 6
+    },
+    {
+      "id": "UA09-p8-v2-n69",
+      "pitch": 64,
+      "startBeat": 28,
+      "durationBeat": 0.5,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 8,
+      "writtenMeasure": 6
+    },
+    {
+      "id": "UA09-p8-v1-n70",
+      "pitch": 67,
+      "startBeat": 28.5,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 8,
+      "writtenMeasure": 6
+    },
+    {
+      "id": "UA09-p8-v2-n71",
+      "pitch": 64,
+      "startBeat": 28.5,
+      "durationBeat": 0.5,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 8,
+      "writtenMeasure": 6
+    },
+    {
+      "id": "UA09-p8-v1-n72",
+      "pitch": 65,
+      "startBeat": 29.0,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 8,
+      "writtenMeasure": 6
+    },
+    {
+      "id": "UA09-p8-v2-n73",
+      "pitch": 62,
+      "startBeat": 29.0,
+      "durationBeat": 0.5,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 8,
+      "writtenMeasure": 6
+    },
+    {
+      "id": "UA09-p8-v1-n74",
+      "pitch": 64,
+      "startBeat": 29.5,
+      "durationBeat": 0.5,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 8,
+      "writtenMeasure": 6
+    },
+    {
+      "id": "UA09-p8-v2-n75",
+      "pitch": 61,
+      "startBeat": 29.5,
+      "durationBeat": 0.5,
+      "velocity": 65,
+      "layer": "2",
+      "measure": 8,
+      "writtenMeasure": 6
+    },
+    {
+      "id": "UA09-p8-v1-n76",
+      "pitch": 62,
+      "startBeat": 30.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 8,
+      "writtenMeasure": 6
+    },
+    {
+      "id": "UA09-p8-v1-n77",
+      "pitch": 62,
+      "startBeat": 31.0,
+      "durationBeat": 1,
+      "velocity": 74,
+      "layer": "1",
+      "measure": 8,
+      "writtenMeasure": 6
+    }
+  ],
+  "tempo": [
+    {
+      "beat": 0,
+      "bpm": 80
+    }
+  ],
+  "meter": [
+    {
+      "beat": 0,
+      "numerator": 4,
+      "denominator": 4
+    }
+  ],
+  "layers": [
+    {
+      "id": "1",
+      "label": "Мелодія"
+    },
+    {
+      "id": "2",
+      "label": "Другий голос"
+    }
+  ],
+  "durationBeat": 32.0,
+  "sections": [],
+  "description": "Повна строфа з повтором тактів 1–2. Виправлено початковий рух ре–фа, двоголосні співзвуччя і дієз до в кінцівках. Авторський нотний темп чверть=80.",
+  "quality": "source_revised_candidate",
+  "releaseReady": false,
+  "scoreVerified": false,
+  "studyWindows": [
+    {
+      "id": "s1",
+      "label": "Заспів із повтором",
+      "startBeat": 0,
+      "endBeat": 16,
+      "noteIds": [
+        "UA09-p1-v1-n1",
+        "UA09-p1-v1-n2",
+        "UA09-p1-v1-n3",
+        "UA09-p1-v2-n4",
+        "UA09-p1-v1-n5",
+        "UA09-p1-v2-n6",
+        "UA09-p1-v1-n7",
+        "UA09-p1-v2-n8",
+        "UA09-p2-v1-n9",
+        "UA09-p2-v2-n10",
+        "UA09-p2-v1-n11",
+        "UA09-p2-v2-n12",
+        "UA09-p2-v1-n13",
+        "UA09-p2-v2-n14",
+        "UA09-p2-v1-n15",
+        "UA09-p2-v2-n16",
+        "UA09-p2-v1-n17",
+        "UA09-p2-v2-n18",
+        "UA09-p3-v1-n19",
+        "UA09-p3-v1-n20",
+        "UA09-p3-v1-n21",
+        "UA09-p3-v2-n22",
+        "UA09-p3-v1-n23",
+        "UA09-p3-v2-n24",
+        "UA09-p3-v1-n25",
+        "UA09-p3-v2-n26",
+        "UA09-p4-v1-n27",
+        "UA09-p4-v2-n28",
+        "UA09-p4-v1-n29",
+        "UA09-p4-v2-n30",
+        "UA09-p4-v1-n31",
+        "UA09-p4-v2-n32",
+        "UA09-p4-v1-n33",
+        "UA09-p4-v2-n34",
+        "UA09-p4-v1-n35",
+        "UA09-p4-v2-n36"
+      ],
+      "status": "source_review_candidate"
+    },
+    {
+      "id": "s2",
+      "label": "Продовження строфи",
+      "startBeat": 16,
+      "endBeat": 32,
+      "noteIds": [
+        "UA09-p5-v1-n37",
+        "UA09-p5-v2-n38",
+        "UA09-p5-v1-n39",
+        "UA09-p5-v2-n40",
+        "UA09-p5-v1-n41",
+        "UA09-p5-v2-n42",
+        "UA09-p5-v1-n43",
+        "UA09-p5-v1-n44",
+        "UA09-p5-v2-n45",
+        "UA09-p6-v1-n46",
+        "UA09-p6-v2-n47",
+        "UA09-p6-v1-n48",
+        "UA09-p6-v2-n49",
+        "UA09-p6-v1-n50",
+        "UA09-p6-v2-n51",
+        "UA09-p6-v1-n52",
+        "UA09-p6-v2-n53",
+        "UA09-p6-v1-n54",
+        "UA09-p6-v1-n55",
+        "UA09-p6-v2-n56",
+        "UA09-p7-v1-n57",
+        "UA09-p7-v2-n58",
+        "UA09-p7-v1-n59",
+        "UA09-p7-v2-n60",
+        "UA09-p7-v1-n61",
+        "UA09-p7-v2-n62",
+        "UA09-p7-v1-n63",
+        "UA09-p7-v2-n64",
+        "UA09-p7-v1-n65",
+        "UA09-p7-v1-n66",
+        "UA09-p7-v2-n67",
+        "UA09-p8-v1-n68",
+        "UA09-p8-v2-n69",
+        "UA09-p8-v1-n70",
+        "UA09-p8-v2-n71",
+        "UA09-p8-v1-n72",
+        "UA09-p8-v2-n73",
+        "UA09-p8-v1-n74",
+        "UA09-p8-v2-n75",
+        "UA09-p8-v1-n76",
+        "UA09-p8-v1-n77"
+      ],
+      "status": "source_review_candidate"
+    }
+  ],
+  "schema": "eartraining.music.timeline.v1",
+  "anomalies": [],
+  "repeatPlan": {
+    "writtenMeasures": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "performanceMeasures": [
+      1,
+      2,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "realizedInTimeline": true
+  },
+  "technicalReady": true,
+  "midiChannelMap": {
+    "1": [
+      0
+    ],
+    "2": [
+      1
+    ]
+  }
+}

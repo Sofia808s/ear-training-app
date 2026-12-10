@@ -1,0 +1,3354 @@
+{
+  "id": "W05",
+  "sourceTimelineSHA256": "f73a1e2eabad093c91bd0d95724edaf9a1e2c0407c54814ba6a93ba911f697c0",
+  "startBeat": 0,
+  "endBeat": 96.0,
+  "durationBeat": 96.0,
+  "notes": [
+    {
+      "id": "W05-p1-W05-m1-n1",
+      "pitch": 72,
+      "startBeat": 0.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 1,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 1,
+      "sourceNoteId": "W05-m1-n1"
+    },
+    {
+      "id": "W05-p1-W05-m1-n3",
+      "pitch": 48,
+      "startBeat": 0.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 1,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 1,
+      "sourceNoteId": "W05-m1-n3"
+    },
+    {
+      "id": "W05-p1-W05-m1-n2",
+      "pitch": 72,
+      "startBeat": 1.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 1,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 1,
+      "sourceNoteId": "W05-m1-n2"
+    },
+    {
+      "id": "W05-p1-W05-m1-n4",
+      "pitch": 60,
+      "startBeat": 1.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 1,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 1,
+      "sourceNoteId": "W05-m1-n4"
+    },
+    {
+      "id": "W05-p2-W05-m2-n1",
+      "pitch": 79,
+      "startBeat": 2.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 2,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 2,
+      "sourceNoteId": "W05-m2-n1"
+    },
+    {
+      "id": "W05-p2-W05-m2-n3",
+      "pitch": 64,
+      "startBeat": 2.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 2,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 2,
+      "sourceNoteId": "W05-m2-n3"
+    },
+    {
+      "id": "W05-p2-W05-m2-n2",
+      "pitch": 79,
+      "startBeat": 3.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 2,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 2,
+      "sourceNoteId": "W05-m2-n2"
+    },
+    {
+      "id": "W05-p2-W05-m2-n4",
+      "pitch": 60,
+      "startBeat": 3.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 2,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 2,
+      "sourceNoteId": "W05-m2-n4"
+    },
+    {
+      "id": "W05-p3-W05-m3-n1",
+      "pitch": 81,
+      "startBeat": 4.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 3,
+      "spelling": {
+        "step": "A",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 3,
+      "sourceNoteId": "W05-m3-n1"
+    },
+    {
+      "id": "W05-p3-W05-m3-n3",
+      "pitch": 65,
+      "startBeat": 4.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 3,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 3,
+      "sourceNoteId": "W05-m3-n3"
+    },
+    {
+      "id": "W05-p3-W05-m3-n2",
+      "pitch": 81,
+      "startBeat": 5.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 3,
+      "spelling": {
+        "step": "A",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 3,
+      "sourceNoteId": "W05-m3-n2"
+    },
+    {
+      "id": "W05-p3-W05-m3-n4",
+      "pitch": 60,
+      "startBeat": 5.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 3,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 3,
+      "sourceNoteId": "W05-m3-n4"
+    },
+    {
+      "id": "W05-p4-W05-m4-n1",
+      "pitch": 79,
+      "startBeat": 6.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 4,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 4,
+      "sourceNoteId": "W05-m4-n1"
+    },
+    {
+      "id": "W05-p4-W05-m4-n3",
+      "pitch": 64,
+      "startBeat": 6.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 4,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 4,
+      "sourceNoteId": "W05-m4-n3"
+    },
+    {
+      "id": "W05-p4-W05-m4-n2",
+      "pitch": 79,
+      "startBeat": 7.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 4,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 4,
+      "sourceNoteId": "W05-m4-n2"
+    },
+    {
+      "id": "W05-p4-W05-m4-n4",
+      "pitch": 60,
+      "startBeat": 7.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 4,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 4,
+      "sourceNoteId": "W05-m4-n4"
+    },
+    {
+      "id": "W05-p5-W05-m5-n1",
+      "pitch": 77,
+      "startBeat": 8.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 5,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 5,
+      "sourceNoteId": "W05-m5-n1"
+    },
+    {
+      "id": "W05-p5-W05-m5-n3",
+      "pitch": 62,
+      "startBeat": 8.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 5,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 5,
+      "sourceNoteId": "W05-m5-n3"
+    },
+    {
+      "id": "W05-p5-W05-m5-n2",
+      "pitch": 77,
+      "startBeat": 9.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 5,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 5,
+      "sourceNoteId": "W05-m5-n2"
+    },
+    {
+      "id": "W05-p5-W05-m5-n4",
+      "pitch": 59,
+      "startBeat": 9.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 5,
+      "spelling": {
+        "step": "B",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 5,
+      "sourceNoteId": "W05-m5-n4"
+    },
+    {
+      "id": "W05-p6-W05-m6-n1",
+      "pitch": 76,
+      "startBeat": 10.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 6,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 6,
+      "sourceNoteId": "W05-m6-n1"
+    },
+    {
+      "id": "W05-p6-W05-m6-n3",
+      "pitch": 60,
+      "startBeat": 10.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 6,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 6,
+      "sourceNoteId": "W05-m6-n3"
+    },
+    {
+      "id": "W05-p6-W05-m6-n2",
+      "pitch": 76,
+      "startBeat": 11.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 6,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 6,
+      "sourceNoteId": "W05-m6-n2"
+    },
+    {
+      "id": "W05-p6-W05-m6-n4",
+      "pitch": 57,
+      "startBeat": 11.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 6,
+      "spelling": {
+        "step": "A",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 6,
+      "sourceNoteId": "W05-m6-n4"
+    },
+    {
+      "id": "W05-p7-W05-m7-n1",
+      "pitch": 74,
+      "startBeat": 12.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 7,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 7,
+      "sourceNoteId": "W05-m7-n1"
+    },
+    {
+      "id": "W05-p7-W05-m7-n4",
+      "pitch": 53,
+      "startBeat": 12.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 7,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 7,
+      "sourceNoteId": "W05-m7-n4"
+    },
+    {
+      "id": "W05-p7-W05-m7-n2",
+      "pitch": 74,
+      "startBeat": 13.0,
+      "durationBeat": 0.75,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 7,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 7,
+      "sourceNoteId": "W05-m7-n2"
+    },
+    {
+      "id": "W05-p7-W05-m7-n5",
+      "pitch": 55,
+      "startBeat": 13.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 7,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 7,
+      "sourceNoteId": "W05-m7-n5"
+    },
+    {
+      "id": "W05-p7-W05-m7-n3",
+      "pitch": 76,
+      "startBeat": 13.75,
+      "durationBeat": 0.25,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 7,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 7,
+      "sourceNoteId": "W05-m7-n3"
+    },
+    {
+      "id": "W05-p8-W05-m8-n1",
+      "pitch": 72,
+      "startBeat": 14.0,
+      "durationBeat": 2.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 8,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 8,
+      "sourceNoteId": "W05-m8-n1"
+    },
+    {
+      "id": "W05-p8-W05-m8-n2",
+      "pitch": 48,
+      "startBeat": 14.0,
+      "durationBeat": 2.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 8,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 8,
+      "sourceNoteId": "W05-m8-n2"
+    },
+    {
+      "id": "W05-p9-W05-m1-n1",
+      "pitch": 72,
+      "startBeat": 16.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 9,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 1,
+      "sourceNoteId": "W05-m1-n1"
+    },
+    {
+      "id": "W05-p9-W05-m1-n3",
+      "pitch": 48,
+      "startBeat": 16.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 9,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 1,
+      "sourceNoteId": "W05-m1-n3"
+    },
+    {
+      "id": "W05-p9-W05-m1-n2",
+      "pitch": 72,
+      "startBeat": 17.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 9,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 1,
+      "sourceNoteId": "W05-m1-n2"
+    },
+    {
+      "id": "W05-p9-W05-m1-n4",
+      "pitch": 60,
+      "startBeat": 17.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 9,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 1,
+      "sourceNoteId": "W05-m1-n4"
+    },
+    {
+      "id": "W05-p10-W05-m2-n1",
+      "pitch": 79,
+      "startBeat": 18.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 10,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 2,
+      "sourceNoteId": "W05-m2-n1"
+    },
+    {
+      "id": "W05-p10-W05-m2-n3",
+      "pitch": 64,
+      "startBeat": 18.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 10,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 2,
+      "sourceNoteId": "W05-m2-n3"
+    },
+    {
+      "id": "W05-p10-W05-m2-n2",
+      "pitch": 79,
+      "startBeat": 19.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 10,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 2,
+      "sourceNoteId": "W05-m2-n2"
+    },
+    {
+      "id": "W05-p10-W05-m2-n4",
+      "pitch": 60,
+      "startBeat": 19.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 10,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 2,
+      "sourceNoteId": "W05-m2-n4"
+    },
+    {
+      "id": "W05-p11-W05-m3-n1",
+      "pitch": 81,
+      "startBeat": 20.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 11,
+      "spelling": {
+        "step": "A",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 3,
+      "sourceNoteId": "W05-m3-n1"
+    },
+    {
+      "id": "W05-p11-W05-m3-n3",
+      "pitch": 65,
+      "startBeat": 20.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 11,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 3,
+      "sourceNoteId": "W05-m3-n3"
+    },
+    {
+      "id": "W05-p11-W05-m3-n2",
+      "pitch": 81,
+      "startBeat": 21.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 11,
+      "spelling": {
+        "step": "A",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 3,
+      "sourceNoteId": "W05-m3-n2"
+    },
+    {
+      "id": "W05-p11-W05-m3-n4",
+      "pitch": 60,
+      "startBeat": 21.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 11,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 3,
+      "sourceNoteId": "W05-m3-n4"
+    },
+    {
+      "id": "W05-p12-W05-m4-n1",
+      "pitch": 79,
+      "startBeat": 22.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 12,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 4,
+      "sourceNoteId": "W05-m4-n1"
+    },
+    {
+      "id": "W05-p12-W05-m4-n3",
+      "pitch": 64,
+      "startBeat": 22.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 12,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 4,
+      "sourceNoteId": "W05-m4-n3"
+    },
+    {
+      "id": "W05-p12-W05-m4-n2",
+      "pitch": 79,
+      "startBeat": 23.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 12,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 4,
+      "sourceNoteId": "W05-m4-n2"
+    },
+    {
+      "id": "W05-p12-W05-m4-n4",
+      "pitch": 60,
+      "startBeat": 23.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 12,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 4,
+      "sourceNoteId": "W05-m4-n4"
+    },
+    {
+      "id": "W05-p13-W05-m5-n1",
+      "pitch": 77,
+      "startBeat": 24.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 13,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 5,
+      "sourceNoteId": "W05-m5-n1"
+    },
+    {
+      "id": "W05-p13-W05-m5-n3",
+      "pitch": 62,
+      "startBeat": 24.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 13,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 5,
+      "sourceNoteId": "W05-m5-n3"
+    },
+    {
+      "id": "W05-p13-W05-m5-n2",
+      "pitch": 77,
+      "startBeat": 25.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 13,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 5,
+      "sourceNoteId": "W05-m5-n2"
+    },
+    {
+      "id": "W05-p13-W05-m5-n4",
+      "pitch": 59,
+      "startBeat": 25.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 13,
+      "spelling": {
+        "step": "B",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 5,
+      "sourceNoteId": "W05-m5-n4"
+    },
+    {
+      "id": "W05-p14-W05-m6-n1",
+      "pitch": 76,
+      "startBeat": 26.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 14,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 6,
+      "sourceNoteId": "W05-m6-n1"
+    },
+    {
+      "id": "W05-p14-W05-m6-n3",
+      "pitch": 60,
+      "startBeat": 26.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 14,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 6,
+      "sourceNoteId": "W05-m6-n3"
+    },
+    {
+      "id": "W05-p14-W05-m6-n2",
+      "pitch": 76,
+      "startBeat": 27.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 14,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 6,
+      "sourceNoteId": "W05-m6-n2"
+    },
+    {
+      "id": "W05-p14-W05-m6-n4",
+      "pitch": 57,
+      "startBeat": 27.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 14,
+      "spelling": {
+        "step": "A",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 6,
+      "sourceNoteId": "W05-m6-n4"
+    },
+    {
+      "id": "W05-p15-W05-m7-n1",
+      "pitch": 74,
+      "startBeat": 28.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 15,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 7,
+      "sourceNoteId": "W05-m7-n1"
+    },
+    {
+      "id": "W05-p15-W05-m7-n4",
+      "pitch": 53,
+      "startBeat": 28.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 15,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 7,
+      "sourceNoteId": "W05-m7-n4"
+    },
+    {
+      "id": "W05-p15-W05-m7-n2",
+      "pitch": 74,
+      "startBeat": 29.0,
+      "durationBeat": 0.75,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 15,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 7,
+      "sourceNoteId": "W05-m7-n2"
+    },
+    {
+      "id": "W05-p15-W05-m7-n5",
+      "pitch": 55,
+      "startBeat": 29.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 15,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 7,
+      "sourceNoteId": "W05-m7-n5"
+    },
+    {
+      "id": "W05-p15-W05-m7-n3",
+      "pitch": 76,
+      "startBeat": 29.75,
+      "durationBeat": 0.25,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 15,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 7,
+      "sourceNoteId": "W05-m7-n3"
+    },
+    {
+      "id": "W05-p16-W05-m8-n1",
+      "pitch": 72,
+      "startBeat": 30.0,
+      "durationBeat": 2.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 16,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 8,
+      "sourceNoteId": "W05-m8-n1"
+    },
+    {
+      "id": "W05-p16-W05-m8-n2",
+      "pitch": 48,
+      "startBeat": 30.0,
+      "durationBeat": 2.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 16,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 8,
+      "sourceNoteId": "W05-m8-n2"
+    },
+    {
+      "id": "W05-p17-W05-m9-n1",
+      "pitch": 79,
+      "startBeat": 32.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 17,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 9,
+      "sourceNoteId": "W05-m9-n1"
+    },
+    {
+      "id": "W05-p17-W05-m9-n3",
+      "pitch": 64,
+      "startBeat": 32.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 17,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 9,
+      "sourceNoteId": "W05-m9-n3"
+    },
+    {
+      "id": "W05-p17-W05-m9-n2",
+      "pitch": 79,
+      "startBeat": 33.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 17,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 9,
+      "sourceNoteId": "W05-m9-n2"
+    },
+    {
+      "id": "W05-p17-W05-m9-n4",
+      "pitch": 55,
+      "startBeat": 33.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 17,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 9,
+      "sourceNoteId": "W05-m9-n4"
+    },
+    {
+      "id": "W05-p18-W05-m10-n1",
+      "pitch": 77,
+      "startBeat": 34.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 18,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 10,
+      "sourceNoteId": "W05-m10-n1"
+    },
+    {
+      "id": "W05-p18-W05-m10-n3",
+      "pitch": 62,
+      "startBeat": 34.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 18,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 10,
+      "sourceNoteId": "W05-m10-n3"
+    },
+    {
+      "id": "W05-p18-W05-m10-n2",
+      "pitch": 77,
+      "startBeat": 35.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 18,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 10,
+      "sourceNoteId": "W05-m10-n2"
+    },
+    {
+      "id": "W05-p18-W05-m10-n4",
+      "pitch": 55,
+      "startBeat": 35.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 18,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 10,
+      "sourceNoteId": "W05-m10-n4"
+    },
+    {
+      "id": "W05-p19-W05-m11-n1",
+      "pitch": 76,
+      "startBeat": 36.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 19,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 11,
+      "sourceNoteId": "W05-m11-n1"
+    },
+    {
+      "id": "W05-p19-W05-m11-n3",
+      "pitch": 60,
+      "startBeat": 36.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 19,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 11,
+      "sourceNoteId": "W05-m11-n3"
+    },
+    {
+      "id": "W05-p19-W05-m11-n2",
+      "pitch": 76,
+      "startBeat": 37.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 19,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 11,
+      "sourceNoteId": "W05-m11-n2"
+    },
+    {
+      "id": "W05-p19-W05-m11-n4",
+      "pitch": 55,
+      "startBeat": 37.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 19,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 11,
+      "sourceNoteId": "W05-m11-n4"
+    },
+    {
+      "id": "W05-p20-W05-m12-n1",
+      "pitch": 74,
+      "startBeat": 38.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 20,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 12,
+      "sourceNoteId": "W05-m12-n1"
+    },
+    {
+      "id": "W05-p20-W05-m12-n3",
+      "pitch": 59,
+      "startBeat": 38.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 20,
+      "spelling": {
+        "step": "B",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 12,
+      "sourceNoteId": "W05-m12-n3"
+    },
+    {
+      "id": "W05-p20-W05-m12-n2",
+      "pitch": 74,
+      "startBeat": 39.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 20,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 12,
+      "sourceNoteId": "W05-m12-n2"
+    },
+    {
+      "id": "W05-p20-W05-m12-n4",
+      "pitch": 55,
+      "startBeat": 39.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 20,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 12,
+      "sourceNoteId": "W05-m12-n4"
+    },
+    {
+      "id": "W05-p21-W05-m13-n1",
+      "pitch": 79,
+      "startBeat": 40.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 21,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 13,
+      "sourceNoteId": "W05-m13-n1"
+    },
+    {
+      "id": "W05-p21-W05-m13-n3",
+      "pitch": 64,
+      "startBeat": 40.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 21,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 13,
+      "sourceNoteId": "W05-m13-n3"
+    },
+    {
+      "id": "W05-p21-W05-m13-n2",
+      "pitch": 79,
+      "startBeat": 41.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 21,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 13,
+      "sourceNoteId": "W05-m13-n2"
+    },
+    {
+      "id": "W05-p21-W05-m13-n4",
+      "pitch": 55,
+      "startBeat": 41.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 21,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 13,
+      "sourceNoteId": "W05-m13-n4"
+    },
+    {
+      "id": "W05-p22-W05-m14-n1",
+      "pitch": 77,
+      "startBeat": 42.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 22,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 14,
+      "sourceNoteId": "W05-m14-n1"
+    },
+    {
+      "id": "W05-p22-W05-m14-n3",
+      "pitch": 62,
+      "startBeat": 42.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 22,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 14,
+      "sourceNoteId": "W05-m14-n3"
+    },
+    {
+      "id": "W05-p22-W05-m14-n2",
+      "pitch": 77,
+      "startBeat": 43.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 22,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 14,
+      "sourceNoteId": "W05-m14-n2"
+    },
+    {
+      "id": "W05-p22-W05-m14-n4",
+      "pitch": 55,
+      "startBeat": 43.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 22,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 14,
+      "sourceNoteId": "W05-m14-n4"
+    },
+    {
+      "id": "W05-p23-W05-m15-n1",
+      "pitch": 76,
+      "startBeat": 44.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 23,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 15,
+      "sourceNoteId": "W05-m15-n1"
+    },
+    {
+      "id": "W05-p23-W05-m15-n7",
+      "pitch": 60,
+      "startBeat": 44.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 23,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 15,
+      "sourceNoteId": "W05-m15-n7"
+    },
+    {
+      "id": "W05-p23-W05-m15-n5",
+      "pitch": 76,
+      "startBeat": 45.0,
+      "durationBeat": 0.75,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 23,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 15,
+      "sourceNoteId": "W05-m15-n5"
+    },
+    {
+      "id": "W05-p23-W05-m15-n8",
+      "pitch": 60,
+      "startBeat": 45.0,
+      "durationBeat": 0.75,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 23,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 15,
+      "sourceNoteId": "W05-m15-n8"
+    },
+    {
+      "id": "W05-p23-W05-m15-n6",
+      "pitch": 77,
+      "startBeat": 45.75,
+      "durationBeat": 0.25,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 23,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 15,
+      "sourceNoteId": "W05-m15-n6"
+    },
+    {
+      "id": "W05-p23-W05-m15-n9",
+      "pitch": 62,
+      "startBeat": 45.75,
+      "durationBeat": 0.25,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 23,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 15,
+      "sourceNoteId": "W05-m15-n9"
+    },
+    {
+      "id": "W05-p24-W05-m16-n1",
+      "pitch": 76,
+      "startBeat": 46.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 24,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 16,
+      "sourceNoteId": "W05-m16-n1"
+    },
+    {
+      "id": "W05-p24-W05-m16-n3",
+      "pitch": 55,
+      "startBeat": 46.0,
+      "durationBeat": 2.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 24,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [
+        "start"
+      ],
+      "writtenMeasure": 16,
+      "sourceNoteId": "W05-m16-n3",
+      "sourceNoteIds": [
+        "W05-m16-n3",
+        "W05-m16-n5"
+      ]
+    },
+    {
+      "id": "W05-p24-W05-m16-n4",
+      "pitch": 60,
+      "startBeat": 46.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 24,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 16,
+      "sourceNoteId": "W05-m16-n4"
+    },
+    {
+      "id": "W05-p24-W05-m16-n2",
+      "pitch": 74,
+      "startBeat": 47.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 24,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 16,
+      "sourceNoteId": "W05-m16-n2"
+    },
+    {
+      "id": "W05-p24-W05-m16-n6",
+      "pitch": 59,
+      "startBeat": 47.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 24,
+      "spelling": {
+        "step": "B",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 16,
+      "sourceNoteId": "W05-m16-n6"
+    },
+    {
+      "id": "W05-p25-W05-m17-n1",
+      "pitch": 72,
+      "startBeat": 48.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 25,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 17,
+      "sourceNoteId": "W05-m17-n1"
+    },
+    {
+      "id": "W05-p25-W05-m17-n3",
+      "pitch": 48,
+      "startBeat": 48.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 25,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 17,
+      "sourceNoteId": "W05-m17-n3"
+    },
+    {
+      "id": "W05-p25-W05-m17-n2",
+      "pitch": 72,
+      "startBeat": 49.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 25,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 17,
+      "sourceNoteId": "W05-m17-n2"
+    },
+    {
+      "id": "W05-p25-W05-m17-n4",
+      "pitch": 60,
+      "startBeat": 49.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 25,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 17,
+      "sourceNoteId": "W05-m17-n4"
+    },
+    {
+      "id": "W05-p26-W05-m18-n1",
+      "pitch": 79,
+      "startBeat": 50.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 26,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 18,
+      "sourceNoteId": "W05-m18-n1"
+    },
+    {
+      "id": "W05-p26-W05-m18-n3",
+      "pitch": 64,
+      "startBeat": 50.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 26,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 18,
+      "sourceNoteId": "W05-m18-n3"
+    },
+    {
+      "id": "W05-p26-W05-m18-n2",
+      "pitch": 79,
+      "startBeat": 51.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 26,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 18,
+      "sourceNoteId": "W05-m18-n2"
+    },
+    {
+      "id": "W05-p26-W05-m18-n4",
+      "pitch": 60,
+      "startBeat": 51.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 26,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 18,
+      "sourceNoteId": "W05-m18-n4"
+    },
+    {
+      "id": "W05-p27-W05-m19-n1",
+      "pitch": 81,
+      "startBeat": 52.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 27,
+      "spelling": {
+        "step": "A",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 19,
+      "sourceNoteId": "W05-m19-n1"
+    },
+    {
+      "id": "W05-p27-W05-m19-n3",
+      "pitch": 65,
+      "startBeat": 52.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 27,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 19,
+      "sourceNoteId": "W05-m19-n3"
+    },
+    {
+      "id": "W05-p27-W05-m19-n2",
+      "pitch": 81,
+      "startBeat": 53.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 27,
+      "spelling": {
+        "step": "A",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 19,
+      "sourceNoteId": "W05-m19-n2"
+    },
+    {
+      "id": "W05-p27-W05-m19-n4",
+      "pitch": 60,
+      "startBeat": 53.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 27,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 19,
+      "sourceNoteId": "W05-m19-n4"
+    },
+    {
+      "id": "W05-p28-W05-m20-n1",
+      "pitch": 79,
+      "startBeat": 54.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 28,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 20,
+      "sourceNoteId": "W05-m20-n1"
+    },
+    {
+      "id": "W05-p28-W05-m20-n3",
+      "pitch": 64,
+      "startBeat": 54.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 28,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 20,
+      "sourceNoteId": "W05-m20-n3"
+    },
+    {
+      "id": "W05-p28-W05-m20-n2",
+      "pitch": 79,
+      "startBeat": 55.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 28,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 20,
+      "sourceNoteId": "W05-m20-n2"
+    },
+    {
+      "id": "W05-p28-W05-m20-n4",
+      "pitch": 60,
+      "startBeat": 55.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 28,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 20,
+      "sourceNoteId": "W05-m20-n4"
+    },
+    {
+      "id": "W05-p29-W05-m21-n1",
+      "pitch": 77,
+      "startBeat": 56.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 29,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 21,
+      "sourceNoteId": "W05-m21-n1"
+    },
+    {
+      "id": "W05-p29-W05-m21-n3",
+      "pitch": 62,
+      "startBeat": 56.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 29,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 21,
+      "sourceNoteId": "W05-m21-n3"
+    },
+    {
+      "id": "W05-p29-W05-m21-n2",
+      "pitch": 77,
+      "startBeat": 57.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 29,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 21,
+      "sourceNoteId": "W05-m21-n2"
+    },
+    {
+      "id": "W05-p29-W05-m21-n4",
+      "pitch": 59,
+      "startBeat": 57.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 29,
+      "spelling": {
+        "step": "B",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 21,
+      "sourceNoteId": "W05-m21-n4"
+    },
+    {
+      "id": "W05-p30-W05-m22-n1",
+      "pitch": 76,
+      "startBeat": 58.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 30,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 22,
+      "sourceNoteId": "W05-m22-n1"
+    },
+    {
+      "id": "W05-p30-W05-m22-n3",
+      "pitch": 60,
+      "startBeat": 58.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 30,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 22,
+      "sourceNoteId": "W05-m22-n3"
+    },
+    {
+      "id": "W05-p30-W05-m22-n2",
+      "pitch": 76,
+      "startBeat": 59.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 30,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 22,
+      "sourceNoteId": "W05-m22-n2"
+    },
+    {
+      "id": "W05-p30-W05-m22-n4",
+      "pitch": 57,
+      "startBeat": 59.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 30,
+      "spelling": {
+        "step": "A",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 22,
+      "sourceNoteId": "W05-m22-n4"
+    },
+    {
+      "id": "W05-p31-W05-m23-n1",
+      "pitch": 74,
+      "startBeat": 60.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 31,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 23,
+      "sourceNoteId": "W05-m23-n1"
+    },
+    {
+      "id": "W05-p31-W05-m23-n7",
+      "pitch": 53,
+      "startBeat": 60.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 31,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 23,
+      "sourceNoteId": "W05-m23-n7"
+    },
+    {
+      "id": "W05-p31-W05-m23-n5",
+      "pitch": 74,
+      "startBeat": 61.0,
+      "durationBeat": 0.75,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 31,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 23,
+      "sourceNoteId": "W05-m23-n5"
+    },
+    {
+      "id": "W05-p31-W05-m23-n8",
+      "pitch": 55,
+      "startBeat": 61.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 31,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 23,
+      "sourceNoteId": "W05-m23-n8"
+    },
+    {
+      "id": "W05-p31-W05-m23-n6",
+      "pitch": 76,
+      "startBeat": 61.75,
+      "durationBeat": 0.25,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 31,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 23,
+      "sourceNoteId": "W05-m23-n6"
+    },
+    {
+      "id": "W05-p32-W05-m24-n1",
+      "pitch": 72,
+      "startBeat": 62.0,
+      "durationBeat": 2.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 32,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 24,
+      "sourceNoteId": "W05-m24-n1"
+    },
+    {
+      "id": "W05-p32-W05-m24-n2",
+      "pitch": 48,
+      "startBeat": 62.0,
+      "durationBeat": 2.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 32,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 24,
+      "sourceNoteId": "W05-m24-n2"
+    },
+    {
+      "id": "W05-p33-W05-m9-n1",
+      "pitch": 79,
+      "startBeat": 64.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 33,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 9,
+      "sourceNoteId": "W05-m9-n1"
+    },
+    {
+      "id": "W05-p33-W05-m9-n3",
+      "pitch": 64,
+      "startBeat": 64.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 33,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 9,
+      "sourceNoteId": "W05-m9-n3"
+    },
+    {
+      "id": "W05-p33-W05-m9-n2",
+      "pitch": 79,
+      "startBeat": 65.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 33,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 9,
+      "sourceNoteId": "W05-m9-n2"
+    },
+    {
+      "id": "W05-p33-W05-m9-n4",
+      "pitch": 55,
+      "startBeat": 65.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 33,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 9,
+      "sourceNoteId": "W05-m9-n4"
+    },
+    {
+      "id": "W05-p34-W05-m10-n1",
+      "pitch": 77,
+      "startBeat": 66.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 34,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 10,
+      "sourceNoteId": "W05-m10-n1"
+    },
+    {
+      "id": "W05-p34-W05-m10-n3",
+      "pitch": 62,
+      "startBeat": 66.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 34,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 10,
+      "sourceNoteId": "W05-m10-n3"
+    },
+    {
+      "id": "W05-p34-W05-m10-n2",
+      "pitch": 77,
+      "startBeat": 67.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 34,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 10,
+      "sourceNoteId": "W05-m10-n2"
+    },
+    {
+      "id": "W05-p34-W05-m10-n4",
+      "pitch": 55,
+      "startBeat": 67.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 34,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 10,
+      "sourceNoteId": "W05-m10-n4"
+    },
+    {
+      "id": "W05-p35-W05-m11-n1",
+      "pitch": 76,
+      "startBeat": 68.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 35,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 11,
+      "sourceNoteId": "W05-m11-n1"
+    },
+    {
+      "id": "W05-p35-W05-m11-n3",
+      "pitch": 60,
+      "startBeat": 68.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 35,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 11,
+      "sourceNoteId": "W05-m11-n3"
+    },
+    {
+      "id": "W05-p35-W05-m11-n2",
+      "pitch": 76,
+      "startBeat": 69.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 35,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 11,
+      "sourceNoteId": "W05-m11-n2"
+    },
+    {
+      "id": "W05-p35-W05-m11-n4",
+      "pitch": 55,
+      "startBeat": 69.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 35,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 11,
+      "sourceNoteId": "W05-m11-n4"
+    },
+    {
+      "id": "W05-p36-W05-m12-n1",
+      "pitch": 74,
+      "startBeat": 70.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 36,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 12,
+      "sourceNoteId": "W05-m12-n1"
+    },
+    {
+      "id": "W05-p36-W05-m12-n3",
+      "pitch": 59,
+      "startBeat": 70.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 36,
+      "spelling": {
+        "step": "B",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 12,
+      "sourceNoteId": "W05-m12-n3"
+    },
+    {
+      "id": "W05-p36-W05-m12-n2",
+      "pitch": 74,
+      "startBeat": 71.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 36,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 12,
+      "sourceNoteId": "W05-m12-n2"
+    },
+    {
+      "id": "W05-p36-W05-m12-n4",
+      "pitch": 55,
+      "startBeat": 71.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 36,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 12,
+      "sourceNoteId": "W05-m12-n4"
+    },
+    {
+      "id": "W05-p37-W05-m13-n1",
+      "pitch": 79,
+      "startBeat": 72.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 37,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 13,
+      "sourceNoteId": "W05-m13-n1"
+    },
+    {
+      "id": "W05-p37-W05-m13-n3",
+      "pitch": 64,
+      "startBeat": 72.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 37,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 13,
+      "sourceNoteId": "W05-m13-n3"
+    },
+    {
+      "id": "W05-p37-W05-m13-n2",
+      "pitch": 79,
+      "startBeat": 73.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 37,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 13,
+      "sourceNoteId": "W05-m13-n2"
+    },
+    {
+      "id": "W05-p37-W05-m13-n4",
+      "pitch": 55,
+      "startBeat": 73.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 37,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 13,
+      "sourceNoteId": "W05-m13-n4"
+    },
+    {
+      "id": "W05-p38-W05-m14-n1",
+      "pitch": 77,
+      "startBeat": 74.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 38,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 14,
+      "sourceNoteId": "W05-m14-n1"
+    },
+    {
+      "id": "W05-p38-W05-m14-n3",
+      "pitch": 62,
+      "startBeat": 74.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 38,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 14,
+      "sourceNoteId": "W05-m14-n3"
+    },
+    {
+      "id": "W05-p38-W05-m14-n2",
+      "pitch": 77,
+      "startBeat": 75.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 38,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 14,
+      "sourceNoteId": "W05-m14-n2"
+    },
+    {
+      "id": "W05-p38-W05-m14-n4",
+      "pitch": 55,
+      "startBeat": 75.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 38,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 14,
+      "sourceNoteId": "W05-m14-n4"
+    },
+    {
+      "id": "W05-p39-W05-m15-n1",
+      "pitch": 76,
+      "startBeat": 76.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 39,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 15,
+      "sourceNoteId": "W05-m15-n1"
+    },
+    {
+      "id": "W05-p39-W05-m15-n7",
+      "pitch": 60,
+      "startBeat": 76.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 39,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 15,
+      "sourceNoteId": "W05-m15-n7"
+    },
+    {
+      "id": "W05-p39-W05-m15-n5",
+      "pitch": 76,
+      "startBeat": 77.0,
+      "durationBeat": 0.75,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 39,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 15,
+      "sourceNoteId": "W05-m15-n5"
+    },
+    {
+      "id": "W05-p39-W05-m15-n8",
+      "pitch": 60,
+      "startBeat": 77.0,
+      "durationBeat": 0.75,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 39,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 15,
+      "sourceNoteId": "W05-m15-n8"
+    },
+    {
+      "id": "W05-p39-W05-m15-n6",
+      "pitch": 77,
+      "startBeat": 77.75,
+      "durationBeat": 0.25,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 39,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 15,
+      "sourceNoteId": "W05-m15-n6"
+    },
+    {
+      "id": "W05-p39-W05-m15-n9",
+      "pitch": 62,
+      "startBeat": 77.75,
+      "durationBeat": 0.25,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 39,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 15,
+      "sourceNoteId": "W05-m15-n9"
+    },
+    {
+      "id": "W05-p40-W05-m16-n1",
+      "pitch": 76,
+      "startBeat": 78.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 40,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 16,
+      "sourceNoteId": "W05-m16-n1"
+    },
+    {
+      "id": "W05-p40-W05-m16-n3",
+      "pitch": 55,
+      "startBeat": 78.0,
+      "durationBeat": 2.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 40,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [
+        "start"
+      ],
+      "writtenMeasure": 16,
+      "sourceNoteId": "W05-m16-n3",
+      "sourceNoteIds": [
+        "W05-m16-n3",
+        "W05-m16-n5"
+      ]
+    },
+    {
+      "id": "W05-p40-W05-m16-n4",
+      "pitch": 60,
+      "startBeat": 78.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 40,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 16,
+      "sourceNoteId": "W05-m16-n4"
+    },
+    {
+      "id": "W05-p40-W05-m16-n2",
+      "pitch": 74,
+      "startBeat": 79.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 40,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 16,
+      "sourceNoteId": "W05-m16-n2"
+    },
+    {
+      "id": "W05-p40-W05-m16-n6",
+      "pitch": 59,
+      "startBeat": 79.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 40,
+      "spelling": {
+        "step": "B",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 16,
+      "sourceNoteId": "W05-m16-n6"
+    },
+    {
+      "id": "W05-p41-W05-m17-n1",
+      "pitch": 72,
+      "startBeat": 80.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 41,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 17,
+      "sourceNoteId": "W05-m17-n1"
+    },
+    {
+      "id": "W05-p41-W05-m17-n3",
+      "pitch": 48,
+      "startBeat": 80.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 41,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 17,
+      "sourceNoteId": "W05-m17-n3"
+    },
+    {
+      "id": "W05-p41-W05-m17-n2",
+      "pitch": 72,
+      "startBeat": 81.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 41,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 17,
+      "sourceNoteId": "W05-m17-n2"
+    },
+    {
+      "id": "W05-p41-W05-m17-n4",
+      "pitch": 60,
+      "startBeat": 81.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 41,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 17,
+      "sourceNoteId": "W05-m17-n4"
+    },
+    {
+      "id": "W05-p42-W05-m18-n1",
+      "pitch": 79,
+      "startBeat": 82.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 42,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 18,
+      "sourceNoteId": "W05-m18-n1"
+    },
+    {
+      "id": "W05-p42-W05-m18-n3",
+      "pitch": 64,
+      "startBeat": 82.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 42,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 18,
+      "sourceNoteId": "W05-m18-n3"
+    },
+    {
+      "id": "W05-p42-W05-m18-n2",
+      "pitch": 79,
+      "startBeat": 83.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 42,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 18,
+      "sourceNoteId": "W05-m18-n2"
+    },
+    {
+      "id": "W05-p42-W05-m18-n4",
+      "pitch": 60,
+      "startBeat": 83.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 42,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 18,
+      "sourceNoteId": "W05-m18-n4"
+    },
+    {
+      "id": "W05-p43-W05-m19-n1",
+      "pitch": 81,
+      "startBeat": 84.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 43,
+      "spelling": {
+        "step": "A",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 19,
+      "sourceNoteId": "W05-m19-n1"
+    },
+    {
+      "id": "W05-p43-W05-m19-n3",
+      "pitch": 65,
+      "startBeat": 84.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 43,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 19,
+      "sourceNoteId": "W05-m19-n3"
+    },
+    {
+      "id": "W05-p43-W05-m19-n2",
+      "pitch": 81,
+      "startBeat": 85.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 43,
+      "spelling": {
+        "step": "A",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 19,
+      "sourceNoteId": "W05-m19-n2"
+    },
+    {
+      "id": "W05-p43-W05-m19-n4",
+      "pitch": 60,
+      "startBeat": 85.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 43,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 19,
+      "sourceNoteId": "W05-m19-n4"
+    },
+    {
+      "id": "W05-p44-W05-m20-n1",
+      "pitch": 79,
+      "startBeat": 86.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 44,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 20,
+      "sourceNoteId": "W05-m20-n1"
+    },
+    {
+      "id": "W05-p44-W05-m20-n3",
+      "pitch": 64,
+      "startBeat": 86.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 44,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 20,
+      "sourceNoteId": "W05-m20-n3"
+    },
+    {
+      "id": "W05-p44-W05-m20-n2",
+      "pitch": 79,
+      "startBeat": 87.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 44,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 20,
+      "sourceNoteId": "W05-m20-n2"
+    },
+    {
+      "id": "W05-p44-W05-m20-n4",
+      "pitch": 60,
+      "startBeat": 87.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 44,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 20,
+      "sourceNoteId": "W05-m20-n4"
+    },
+    {
+      "id": "W05-p45-W05-m21-n1",
+      "pitch": 77,
+      "startBeat": 88.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 45,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 21,
+      "sourceNoteId": "W05-m21-n1"
+    },
+    {
+      "id": "W05-p45-W05-m21-n3",
+      "pitch": 62,
+      "startBeat": 88.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 45,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 21,
+      "sourceNoteId": "W05-m21-n3"
+    },
+    {
+      "id": "W05-p45-W05-m21-n2",
+      "pitch": 77,
+      "startBeat": 89.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 45,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 21,
+      "sourceNoteId": "W05-m21-n2"
+    },
+    {
+      "id": "W05-p45-W05-m21-n4",
+      "pitch": 59,
+      "startBeat": 89.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 45,
+      "spelling": {
+        "step": "B",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 21,
+      "sourceNoteId": "W05-m21-n4"
+    },
+    {
+      "id": "W05-p46-W05-m22-n1",
+      "pitch": 76,
+      "startBeat": 90.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 46,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 22,
+      "sourceNoteId": "W05-m22-n1"
+    },
+    {
+      "id": "W05-p46-W05-m22-n3",
+      "pitch": 60,
+      "startBeat": 90.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 46,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 4
+      },
+      "ties": [],
+      "writtenMeasure": 22,
+      "sourceNoteId": "W05-m22-n3"
+    },
+    {
+      "id": "W05-p46-W05-m22-n2",
+      "pitch": 76,
+      "startBeat": 91.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 46,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 22,
+      "sourceNoteId": "W05-m22-n2"
+    },
+    {
+      "id": "W05-p46-W05-m22-n4",
+      "pitch": 57,
+      "startBeat": 91.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 46,
+      "spelling": {
+        "step": "A",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 22,
+      "sourceNoteId": "W05-m22-n4"
+    },
+    {
+      "id": "W05-p47-W05-m23-n1",
+      "pitch": 74,
+      "startBeat": 92.0,
+      "durationBeat": 1.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 47,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 23,
+      "sourceNoteId": "W05-m23-n1"
+    },
+    {
+      "id": "W05-p47-W05-m23-n7",
+      "pitch": 53,
+      "startBeat": 92.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 47,
+      "spelling": {
+        "step": "F",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 23,
+      "sourceNoteId": "W05-m23-n7"
+    },
+    {
+      "id": "W05-p47-W05-m23-n5",
+      "pitch": 74,
+      "startBeat": 93.0,
+      "durationBeat": 0.75,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 47,
+      "spelling": {
+        "step": "D",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 23,
+      "sourceNoteId": "W05-m23-n5"
+    },
+    {
+      "id": "W05-p47-W05-m23-n8",
+      "pitch": 55,
+      "startBeat": 93.0,
+      "durationBeat": 1.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 47,
+      "spelling": {
+        "step": "G",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 23,
+      "sourceNoteId": "W05-m23-n8"
+    },
+    {
+      "id": "W05-p47-W05-m23-n6",
+      "pitch": 76,
+      "startBeat": 93.75,
+      "durationBeat": 0.25,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 47,
+      "spelling": {
+        "step": "E",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 23,
+      "sourceNoteId": "W05-m23-n6"
+    },
+    {
+      "id": "W05-p48-W05-m24-n1",
+      "pitch": 72,
+      "startBeat": 94.0,
+      "durationBeat": 2.0,
+      "velocity": 75,
+      "layer": "1",
+      "measure": 48,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 5
+      },
+      "ties": [],
+      "writtenMeasure": 24,
+      "sourceNoteId": "W05-m24-n1"
+    },
+    {
+      "id": "W05-p48-W05-m24-n2",
+      "pitch": 48,
+      "startBeat": 94.0,
+      "durationBeat": 2.0,
+      "velocity": 64,
+      "layer": "2",
+      "measure": 48,
+      "spelling": {
+        "step": "C",
+        "alter": "0",
+        "octave": 3
+      },
+      "ties": [],
+      "writtenMeasure": 24,
+      "sourceNoteId": "W05-m24-n2"
+    }
+  ],
+  "tempo": [
+    {
+      "beat": 0,
+      "bpm": 100
+    }
+  ],
+  "layers": [
+    {
+      "id": "1",
+      "label": "Права рука"
+    },
+    {
+      "id": "2",
+      "label": "Ліва рука"
+    }
+  ],
+  "meter": [
+    {
+      "beat": 0,
+      "numerator": 2,
+      "denominator": 4
+    }
+  ],
+  "releaseReady": false,
+  "scoreVerified": false,
+  "status": "contiguous_excerpt_candidate",
+  "technicalReady": true,
+  "midiChannelMap": {
+    "1": [
+      0
+    ],
+    "2": [
+      1
+    ]
+  }
+}

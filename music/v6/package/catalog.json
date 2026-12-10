@@ -1,0 +1,718 @@
+[
+  {
+    "id": "UA01",
+    "title": "Щедрик",
+    "composer": "Микола Леонтович",
+    "region": "UA",
+    "skills": [
+      "мотив",
+      "голоси"
+    ],
+    "engine": "layers",
+    "cover": "design/art/UA01.webp",
+    "timeline": "content/UA01/timeline.json",
+    "contentStatus": "practical_editorial_review",
+    "releaseReady": false,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%D0%A9%D0%B5%D0%B4%D1%80%D0%B8%D0%BA.pdf",
+    "actions": [
+      "Виділи мотив",
+      "Додай голоси по одному",
+      "Вимкни один голос",
+      "Послухай повну фактуру"
+    ],
+    "description": "37 записаних тактів, 68 у виконанні; повтор 2–33, потім 2–32 і друга вольта 34–37. Темп і динаміка демонстраційні. Незалежна нотна та слухова звірка відкрита.",
+    "listeningTimeline": "excerpts/UA01/timeline.json",
+    "listeningMidi": "excerpts/UA01/performance.mid",
+    "listeningPreview": "excerpts/UA01/preview.wav",
+    "listeningDurationSeconds": 55.0,
+    "technicalReady": true,
+    "rightsStatus": "HOLD: edition/arrangement not cleared",
+    "editorialRevision": "R7"
+  },
+  {
+    "id": "UA02",
+    "title": "Дударик",
+    "composer": "Микола Леонтович",
+    "region": "UA",
+    "skills": [
+      "остинато",
+      "фактура"
+    ],
+    "engine": "layers",
+    "cover": "design/art/UA02.webp",
+    "timeline": "content/UA02/timeline.json",
+    "contentStatus": "practical_score_review",
+    "releaseReady": false,
+    "sourceUrl": "https://odma.edu.ua/wp-content/uploads/m.leontovych-dudaryk-1.pdf",
+    "actions": [
+      "Знайди повтор",
+      "Виділи супровід",
+      "Додай мелодичні голоси",
+      "Порівняй фактури"
+    ],
+    "description": "Повна авторська форма, 38 тактів. Повторний візуальний прохід усіх чотирьох сторінок; суттєвих нотних розбіжностей не виявлено. Темп, velocity, реалізація фермат — редакційна інтерпретація. Правове та слухове приймання окремо.",
+    "listeningTimeline": "excerpts/UA02/timeline.json",
+    "listeningMidi": "excerpts/UA02/performance.mid",
+    "listeningPreview": "excerpts/UA02/preview.wav",
+    "listeningDurationSeconds": 63.6507,
+    "technicalReady": true,
+    "rightsStatus": "HOLD: edition/arrangement not cleared",
+    "editorialRevision": "R7"
+  },
+  {
+    "id": "UA03",
+    "title": "Гра в зайчика",
+    "composer": "Микола Леонтович",
+    "region": "UA",
+    "skills": [
+      "ритм",
+      "рух"
+    ],
+    "engine": "rhythm",
+    "cover": "design/art/UA03.webp",
+    "timeline": "content/UA03/timeline.json",
+    "contentStatus": "editorial_working_acceptance",
+    "releaseReady": false,
+    "sourceUrl": "https://odma.edu.ua/wp-content/uploads/m.leontovych.-gra-v-zajchyka.pdf",
+    "actions": [
+      "Послухай",
+      "Відстукай рисунок з опорою",
+      "Повтори без опори",
+      "Поєднай з мелодією"
+    ],
+    "description": "Targeted correction of measures 46–64 from source page 3. Full independent score verification not established; editorial candidate for user acceptance. Rights and listening acceptance separate.",
+    "listeningTimeline": "excerpts/UA03/timeline.json",
+    "listeningMidi": "excerpts/UA03/performance.mid",
+    "listeningPreview": "excerpts/UA03/preview.wav",
+    "listeningDurationSeconds": 59.4444,
+    "technicalReady": true,
+    "rightsStatus": "HOLD: edition/arrangement not cleared",
+    "editorialRevision": "R11"
+  },
+  {
+    "id": "UA04",
+    "title": "Елегія op.41 №3",
+    "composer": "Микола Лисенко",
+    "region": "UA",
+    "skills": [
+      "фраза",
+      "супровід"
+    ],
+    "engine": "contour",
+    "cover": "design/art/UA04.webp",
+    "timeline": "content/UA04/timeline.json",
+    "contentStatus": "r13_visual_review_with_unresolved_notation",
+    "releaseReady": false,
+    "sourceUrl": "https://imslp.org/wiki/Elegy_No.3%2C_Op.41_(Lysenko,_Mykola)",
+    "actions": [
+      "Виділи мелодію",
+      "Знайди вершину фрази",
+      "Порівняй окреме й повне звучання"
+    ],
+    "description": "R13: звірка з друкованими сторінками 101–102; виправлення тактів 4–7, 10–11 та ритму 17. Такт 17: редакційна пауза через невідповідність надрукованих тривалостей розміру. Форшлаг т.9 і арпеджіо т.11 збережено як позначення без реалізації у MIDI.",
+    "listeningTimeline": "excerpts/UA04/timeline.json",
+    "listeningMidi": "excerpts/UA04/performance.mid",
+    "listeningPreview": "excerpts/UA04/preview.wav",
+    "listeningDurationSeconds": 58.3929,
+    "technicalReady": true,
+    "rightsStatus": "HOLD: edition/arrangement not cleared",
+    "editorialRevision": "R13",
+    "releaseNotBefore": "2027-01-01"
+  },
+  {
+    "id": "UA05",
+    "title": "Баркарола op.15",
+    "composer": "Микола Лисенко",
+    "region": "UA",
+    "skills": [
+      "пульс",
+      "супровід"
+    ],
+    "engine": "rhythm",
+    "cover": "design/art/UA05.webp",
+    "timeline": "content/UA05/timeline.json",
+    "contentStatus": "editorial_accepted_candidate",
+    "releaseReady": false,
+    "sourceUrl": "https://imslp.org/wiki/Barcarolle%2C_Op.15_(Lysenko,_Mykola)",
+    "actions": [
+      "Послухай супровід",
+      "Відчуй пульс",
+      "Додай мелодію",
+      "Порівняй звучання"
+    ],
+    "description": "Авторський фрагмент до завершення початкового розділу. R13: повторне читання т.1–17, т.18–22 збережено з R12. Без штучних повторів.",
+    "listeningTimeline": "excerpts/UA05/timeline.json",
+    "listeningMidi": "excerpts/UA05/performance.mid",
+    "listeningPreview": "excerpts/UA05/preview.wav",
+    "listeningDurationSeconds": 55.2083,
+    "technicalReady": true,
+    "rightsStatus": "HOLD: edition/arrangement not cleared",
+    "editorialRevision": "R13",
+    "releaseNotBefore": "2027-01-01"
+  },
+  {
+    "id": "UA06",
+    "title": "Ой ходить сон коло вікон",
+    "composer": "Традиційна",
+    "region": "UA",
+    "skills": [
+      "пам'ять",
+      "контур"
+    ],
+    "engine": "form",
+    "cover": "design/art/UA06.webp",
+    "timeline": "content/UA06/timeline.json",
+    "contentStatus": "source_extracted",
+    "releaseReady": false,
+    "sourceUrl": "https://oumk.od.ua/wp-content/uploads/2025/11/%D0%9B%D1%8C%D0%B2%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0-%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D0%B2%D0%BD%D0%B0-%D1%87%D0%BE%D0%BB%D0%BE%D0%B2%D1%96%D1%87%D0%B0-%D1%85%D0%BE%D1%80%D0%BE%D0%B2%D0%B0-%D0%BA%D0%B0%D0%BF%D0%B5%D0%BB%D0%B0-%D0%94%D1%83%D0%B4%D0%B0%D1%80%D0%B8%D0%BA-%D0%A5%D0%BE%D1%80%D0%BE%D0%B2%D1%96-%D1%82%D0%B2%D0%BE%D1%80%D0%B8.pdf#page=46",
+    "actions": [
+      "Послухай",
+      "Розділи на мотиви",
+      "Віднови один мотив",
+      "Звір із цілою фразою"
+    ],
+    "description": "Повний куплет документованої редакції",
+    "listeningTimeline": "excerpts/UA06/timeline.json",
+    "listeningMidi": "excerpts/UA06/performance.mid",
+    "listeningPreview": "excerpts/UA06/preview.wav",
+    "listeningDurationSeconds": 59.4609,
+    "technicalReady": true,
+    "rightsStatus": "PD/CC0 declared; verify source and jurisdiction",
+    "editorialRevision": "R6 baseline"
+  },
+  {
+    "id": "UA07",
+    "title": "Нова радість стала",
+    "composer": "Традиційна",
+    "region": "UA",
+    "skills": [
+      "тоніка",
+      "фраза"
+    ],
+    "engine": "compare",
+    "cover": "design/art/UA07.webp",
+    "timeline": "content/UA07/timeline.json",
+    "contentStatus": "source_extracted",
+    "releaseReady": false,
+    "sourceUrl": "https://irbis-nbuv.gov.ua/dlib/item/0000022",
+    "actions": [
+      "Порівняй завершення",
+      "Знайди опору",
+      "Послухай повну мелодію"
+    ],
+    "description": "Повний куплет",
+    "listeningTimeline": "excerpts/UA07/timeline.json",
+    "listeningMidi": "excerpts/UA07/performance.mid",
+    "listeningPreview": "excerpts/UA07/preview.wav",
+    "listeningDurationSeconds": 68.5168,
+    "technicalReady": true,
+    "rightsStatus": "PD/CC0 declared; verify source and jurisdiction",
+    "editorialRevision": "R6 baseline"
+  },
+  {
+    "id": "UA08",
+    "title": "Добрий вечір тобі",
+    "composer": "Традиційна",
+    "region": "UA",
+    "skills": [
+      "форма",
+      "повтор"
+    ],
+    "engine": "form",
+    "cover": "design/art/UA08.webp",
+    "timeline": "content/UA08/timeline.json",
+    "contentStatus": "manual_candidate",
+    "releaseReady": false,
+    "sourceUrl": "https://irbis-nbuv.gov.ua/dlib/item/0000022",
+    "actions": [
+      "Виділи частини",
+      "Збери послідовність",
+      "Послухай строфу"
+    ],
+    "description": "Повна строфа за нотним зображенням, такти 1–12.",
+    "listeningTimeline": "excerpts/UA08/timeline.json",
+    "listeningMidi": "excerpts/UA08/performance.mid",
+    "listeningPreview": "excerpts/UA08/preview.wav",
+    "listeningDurationSeconds": 15.0,
+    "technicalReady": true,
+    "rightsStatus": "HOLD: edition/arrangement not cleared",
+    "editorialRevision": "R6 baseline"
+  },
+  {
+    "id": "UA09",
+    "title": "Подоляночка",
+    "composer": "Традиційна",
+    "region": "UA",
+    "skills": [
+      "ритм",
+      "повтор"
+    ],
+    "engine": "rhythm",
+    "cover": "design/art/UA09.webp",
+    "timeline": "content/UA09/timeline.json",
+    "contentStatus": "source_revised_candidate",
+    "releaseReady": false,
+    "sourceUrl": "https://torba.infoua.net/audio/homin/Podoljanochka_v7_NOTY.pdf",
+    "actions": [
+      "Послухай",
+      "Відтворюй ритм",
+      "Зістав із мелодією"
+    ],
+    "description": "Повна строфа з повтором тактів 1–2. Виправлено початковий рух ре–фа, двоголосні співзвуччя і дієз до в кінцівках. Авторський нотний темп чверть=80.",
+    "listeningTimeline": "excerpts/UA09/timeline.json",
+    "listeningMidi": "excerpts/UA09/performance.mid",
+    "listeningPreview": "excerpts/UA09/preview.wav",
+    "listeningDurationSeconds": 24.0,
+    "technicalReady": true,
+    "rightsStatus": "HOLD: edition/arrangement not cleared",
+    "editorialRevision": "R6 baseline"
+  },
+  {
+    "id": "UA10",
+    "title": "Ой у вишневому саду",
+    "composer": "Українська народна пісня; нова навчальна гармонізація R8",
+    "region": "UA",
+    "skills": [
+      "кроки",
+      "стрибки"
+    ],
+    "engine": "contour",
+    "cover": "design/art/UA10.webp",
+    "timeline": "content/UA10/timeline.json",
+    "contentStatus": "new_harmonization_technical_pass",
+    "releaseReady": false,
+    "sourceUrl": "music_work/source/V6_MUSIC_SOURCE_COLLECTION/catalog/UA10/Oj-u-vyshnevomu-sadu_v7_NOTY.pdf",
+    "actions": [
+      "Побудуй контур",
+      "Виділи кроки й стрибки",
+      "Послухай оригінал"
+    ],
+    "description": "Перша строфа, незмінена мелодія R7; нові три нижні голоси, проста акордова фактура фа мінору.",
+    "listeningTimeline": "excerpts/UA10/timeline.json",
+    "listeningMidi": "excerpts/UA10/performance.mid",
+    "listeningPreview": "excerpts/UA10/preview.wav",
+    "listeningDurationSeconds": 28.8,
+    "technicalReady": true,
+    "rightsStatus": "New accompaniment created; traditional melody variant provenance pending",
+    "editorialRevision": "R8",
+    "sourceUrlRole": "provenance only; lower parts not used"
+  },
+  {
+    "id": "UA11",
+    "title": "Несе Галя воду",
+    "composer": "Традиційна",
+    "region": "UA",
+    "skills": [
+      "фрази",
+      "розвиток"
+    ],
+    "engine": "transform",
+    "cover": "design/art/UA11.webp",
+    "timeline": "content/UA11/timeline.json",
+    "contentStatus": "manual_candidate",
+    "releaseReady": false,
+    "sourceUrl": "https://nashe.com.ua/song/3805/notes",
+    "actions": [
+      "Порівняй фрази",
+      "Знайди повтор",
+      "Створи власне продовження"
+    ],
+    "description": "Повний наданий нотний куплет: 4 записані такти, 6 у виконанні через повтор другої пари; 5/4, 5/4, 4/4, 5/4. Помірно — 88 BPM для preview, не авторська метрономічна вказівка. Без доданого акомпанементу.",
+    "listeningTimeline": "excerpts/UA11/timeline.json",
+    "listeningMidi": "excerpts/UA11/performance.mid",
+    "listeningPreview": "excerpts/UA11/preview.wav",
+    "listeningDurationSeconds": 19.0909,
+    "technicalReady": true,
+    "rightsStatus": "HOLD: edition/arrangement not cleared",
+    "editorialRevision": "R6 baseline"
+  },
+  {
+    "id": "UA12",
+    "title": "Їхав козак за Дунай",
+    "composer": "Традиційна, пов’язана із Семеном Климовським",
+    "region": "UA",
+    "skills": [
+      "ритм",
+      "лад"
+    ],
+    "engine": "transform",
+    "cover": "design/art/UA12.webp",
+    "timeline": "content/UA12/timeline.json",
+    "contentStatus": "source_extracted",
+    "releaseReady": false,
+    "sourceUrl": "https://svitdovkola.org/files/books/2021/svitych-stetsenko-mystectvo-4klas.pdf#page=97",
+    "actions": [
+      "Виділи ритм",
+      "Знайди повтор",
+      "Зміни супровід у копії"
+    ],
+    "description": "Повна мелодія історичної редакції",
+    "listeningTimeline": "excerpts/UA12/timeline.json",
+    "listeningMidi": "excerpts/UA12/performance.mid",
+    "listeningPreview": "excerpts/UA12/preview.wav",
+    "listeningDurationSeconds": 58.8233,
+    "technicalReady": true,
+    "rightsStatus": "PD/CC0 declared; verify source and jurisdiction",
+    "editorialRevision": "R6 baseline"
+  },
+  {
+    "id": "W01",
+    "title": "До Елізи WoO 59",
+    "composer": "Людвіг ван Бетховен",
+    "region": "WORLD",
+    "skills": [
+      "півтон",
+      "мотив",
+      "інтервали"
+    ],
+    "engine": "compare",
+    "cover": "design/art/W01.webp",
+    "timeline": "content/W01/timeline.json",
+    "contentStatus": "source_extracted",
+    "releaseReady": false,
+    "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=931",
+    "actions": [
+      "Виділи Мі–Ре-дієз",
+      "Зміни інтервал у копії",
+      "Порівняй",
+      "Поверни оригінал"
+    ],
+    "description": "Початковий завершений розділ",
+    "listeningTimeline": "excerpts/W01/timeline.json",
+    "listeningMidi": "excerpts/W01/performance.mid",
+    "listeningPreview": "excerpts/W01/preview.wav",
+    "listeningDurationSeconds": 57.9166,
+    "technicalReady": true,
+    "rightsStatus": "PD/CC0 declared; verify source and jurisdiction",
+    "editorialRevision": "R6 baseline"
+  },
+  {
+    "id": "W02",
+    "title": "Ода до радості",
+    "composer": "Людвіг ван Бетховен",
+    "region": "WORLD",
+    "skills": [
+      "фраза",
+      "ступені"
+    ],
+    "engine": "form",
+    "cover": "design/art/W02.webp",
+    "timeline": "content/W02/timeline.json",
+    "contentStatus": "source_extracted",
+    "releaseReady": false,
+    "sourceUrl": "https://imslp.org/wiki/Symphony_No.9,_Op.125_(Beethoven,_Ludwig_van)",
+    "actions": [
+      "Послухай",
+      "Збери фрази",
+      "Віднови мотив",
+      "Звір"
+    ],
+    "description": "Повна основна тема",
+    "listeningTimeline": "excerpts/W02/timeline.json",
+    "listeningMidi": "excerpts/W02/performance.mid",
+    "listeningPreview": "excerpts/W02/preview.wav",
+    "listeningDurationSeconds": 38.4,
+    "technicalReady": true,
+    "rightsStatus": "PD/CC0 declared; verify source and jurisdiction",
+    "editorialRevision": "R6 baseline"
+  },
+  {
+    "id": "W03",
+    "title": "Місячна соната op.27 №2 I",
+    "composer": "Людвіг ван Бетховен",
+    "region": "WORLD",
+    "skills": [
+      "тріолі",
+      "шари"
+    ],
+    "engine": "layers",
+    "cover": "design/art/W03.webp",
+    "timeline": "content/W03/timeline.json",
+    "contentStatus": "source_extracted",
+    "releaseReady": false,
+    "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=276",
+    "actions": [
+      "Виділи тріолі",
+      "Додай бас",
+      "Додай мелодію",
+      "Послухай разом"
+    ],
+    "description": "Завершений початковий епізод",
+    "listeningTimeline": "excerpts/W03/timeline.json",
+    "listeningMidi": "excerpts/W03/performance.mid",
+    "listeningPreview": "excerpts/W03/preview.wav",
+    "listeningDurationSeconds": 56.0,
+    "technicalReady": true,
+    "rightsStatus": "Conditional: attribution and ShareAlike",
+    "editorialRevision": "R6 baseline"
+  },
+  {
+    "id": "W04",
+    "title": "Прелюдія BWV 846",
+    "composer": "Йоганн Себастьян Бах",
+    "region": "WORLD",
+    "skills": [
+      "арпеджіо",
+      "гармонія"
+    ],
+    "engine": "transform",
+    "cover": "design/art/W04.webp",
+    "timeline": "content/W04/timeline.json",
+    "contentStatus": "source_extracted",
+    "releaseReady": false,
+    "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=5",
+    "actions": [
+      "Послухай арпеджіо",
+      "Збери акорди",
+      "Виділи бас",
+      "Досліди каденцію"
+    ],
+    "description": "Початковий епізод і фінальна каденція окремо",
+    "listeningTimeline": "excerpts/W04/timeline.json",
+    "listeningMidi": "excerpts/W04/performance.mid",
+    "listeningPreview": "excerpts/W04/preview.wav",
+    "listeningDurationSeconds": 76.0,
+    "technicalReady": true,
+    "rightsStatus": "PD/CC0 declared; verify source and jurisdiction",
+    "editorialRevision": "R6 baseline"
+  },
+  {
+    "id": "W05",
+    "title": "Варіації K.265",
+    "composer": "Вольфганг Амадей Моцарт",
+    "region": "WORLD",
+    "skills": [
+      "тема",
+      "варіація"
+    ],
+    "engine": "compare",
+    "cover": "design/art/W05.webp",
+    "timeline": "content/W05/timeline.json",
+    "contentStatus": "source_revised_candidate",
+    "releaseReady": false,
+    "sourceUrl": "https://imslp.org/wiki/12_Variations_on_%27Ah%2C_vous_dirai-je_maman%27%2C_K.265%2F300e_(Mozart,_Wolfgang_Amadeus)",
+    "actions": [
+      "Послухай тему",
+      "Послухай варіацію",
+      "Знайди незмінне",
+      "Створи копію"
+    ],
+    "description": "Тема й перша варіація у редакції Noctave. Повтори теми та варіації розгорнуто за barline, вольти 1/2 враховано; решта варіацій збережена у вихідному XML. Виконавська реалізація прикрас і ліг ще потребує перевірки. З’єднано 12 продовжень ліг; прикраси залишені в оригінальному MusicXML.",
+    "listeningTimeline": "excerpts/W05/timeline.json",
+    "listeningMidi": "excerpts/W05/performance.mid",
+    "listeningPreview": "excerpts/W05/preview.wav",
+    "listeningDurationSeconds": 57.6,
+    "technicalReady": true,
+    "rightsStatus": "Conditional: attribution and changes notice",
+    "editorialRevision": "R6 baseline"
+  },
+  {
+    "id": "W06",
+    "title": "Канон ре мажор",
+    "composer": "Йоганн Пахельбель",
+    "region": "WORLD",
+    "skills": [
+      "бас",
+      "канон"
+    ],
+    "engine": "layers",
+    "cover": "design/art/W06.webp",
+    "timeline": "content/W06/timeline.json",
+    "contentStatus": "source_extracted",
+    "releaseReady": false,
+    "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2047",
+    "actions": [
+      "Послухай бас",
+      "Додай голоси",
+      "Створи мотив над басом",
+      "Послухай оригінал"
+    ],
+    "description": "Кілька повних циклів із музичним завершенням",
+    "listeningTimeline": "excerpts/W06/timeline.json",
+    "listeningMidi": "excerpts/W06/performance.mid",
+    "listeningPreview": "excerpts/W06/preview.wav",
+    "listeningDurationSeconds": 62.1818,
+    "technicalReady": true,
+    "rightsStatus": "Conditional: attribution and changes notice",
+    "editorialRevision": "R6 baseline"
+  },
+  {
+    "id": "W07",
+    "title": "Гімнопедія №1",
+    "composer": "Ерік Саті",
+    "region": "WORLD",
+    "skills": [
+      "3/4",
+      "септакорди"
+    ],
+    "engine": "layers",
+    "cover": "design/art/W07.webp",
+    "timeline": "content/W07/timeline.json",
+    "contentStatus": "source_extracted",
+    "releaseReady": false,
+    "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=37",
+    "actions": [
+      "Виділи бас",
+      "Додай акорд",
+      "Відчуй три долі",
+      "Додай мелодію"
+    ],
+    "description": "Вступ і завершений мелодичний епізод",
+    "listeningTimeline": "excerpts/W07/timeline.json",
+    "listeningMidi": "excerpts/W07/performance.mid",
+    "listeningPreview": "excerpts/W07/preview.wav",
+    "listeningDurationSeconds": 54.0,
+    "technicalReady": true,
+    "rightsStatus": "PD/CC0 declared; verify source and jurisdiction",
+    "editorialRevision": "R6 baseline"
+  },
+  {
+    "id": "W08",
+    "title": "The Entertainer",
+    "composer": "Скотт Джоплін",
+    "region": "WORLD",
+    "skills": [
+      "синкопа",
+      "пульс"
+    ],
+    "engine": "rhythm",
+    "cover": "design/art/W08.webp",
+    "timeline": "content/W08/timeline.json",
+    "contentStatus": "source_extracted",
+    "releaseReady": false,
+    "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=263",
+    "actions": [
+      "Відстукай пульс",
+      "Додай ритм мелодії",
+      "Порівняй із несинкопованою копією",
+      "Послухай оригінал"
+    ],
+    "description": "Вступ і завершена фраза першої теми",
+    "listeningTimeline": "excerpts/W08/timeline.json",
+    "listeningMidi": "excerpts/W08/performance.mid",
+    "listeningPreview": "excerpts/W08/preview.wav",
+    "listeningDurationSeconds": 63.3333,
+    "technicalReady": true,
+    "rightsStatus": "PD/CC0 declared; verify source and jurisdiction",
+    "editorialRevision": "R6 baseline"
+  },
+  {
+    "id": "W09",
+    "title": "Прелюдія op.28 №4",
+    "composer": "Фридерик Шопен",
+    "region": "WORLD",
+    "skills": [
+      "хроматизм",
+      "гармонія"
+    ],
+    "engine": "microscope",
+    "cover": "design/art/W09.webp",
+    "timeline": "content/W09/timeline.json",
+    "contentStatus": "source_extracted",
+    "releaseReady": false,
+    "sourceUrl": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=921",
+    "actions": [
+      "Послухай",
+      "Виділи зміни супроводу",
+      "Зістав напруження й розв'язання",
+      "Послухай фінал"
+    ],
+    "description": "Цілий твір",
+    "listeningTimeline": "excerpts/W09/timeline.json",
+    "listeningMidi": "excerpts/W09/performance.mid",
+    "listeningPreview": "excerpts/W09/preview.wav",
+    "listeningDurationSeconds": 65.4776,
+    "technicalReady": true,
+    "rightsStatus": "PD/CC0 declared; verify source and jurisdiction",
+    "editorialRevision": "R6 baseline"
+  },
+  {
+    "id": "W10",
+    "title": "Ранковий настрій",
+    "composer": "Едвард Ґріґ",
+    "region": "WORLD",
+    "skills": [
+      "контур",
+      "розвиток"
+    ],
+    "engine": "contour",
+    "cover": "design/art/W10.webp",
+    "timeline": "content/W10/timeline.json",
+    "contentStatus": "xml_ties_revised_candidate",
+    "releaseReady": false,
+    "sourceUrl": "https://imslp.org/wiki/Peer_Gynt_Suite_No.1,_Op.46_(Grieg,_Edvard)",
+    "actions": [
+      "Побудуй контур",
+      "Знайди повтор",
+      "Порівняй проведення"
+    ],
+    "description": "Авторська фортепіанна редакція;  З’єднано 51 продовжень ліг; прикраси залишені в оригінальному MusicXML.",
+    "listeningTimeline": "excerpts/W10/timeline.json",
+    "listeningMidi": "excerpts/W10/performance.mid",
+    "listeningPreview": "excerpts/W10/preview.wav",
+    "listeningDurationSeconds": 44.0,
+    "technicalReady": true,
+    "rightsStatus": "PD/CC0 declared; verify source and jurisdiction",
+    "editorialRevision": "R6 baseline"
+  },
+  {
+    "id": "W11",
+    "title": "Мрії op.15 №7",
+    "composer": "Роберт Шуман",
+    "region": "WORLD",
+    "skills": [
+      "фраза",
+      "мелодія"
+    ],
+    "engine": "contour",
+    "cover": "design/art/W11.webp",
+    "timeline": "content/W11/timeline.json",
+    "contentStatus": "source_extracted",
+    "releaseReady": false,
+    "sourceUrl": "https://www.mutopiaproject.org/ftp/SchumannR/O15/SchumannOp15No07/SchumannOp15No07-a4.pdf",
+    "actions": [
+      "Виділи мелодію",
+      "Знайди вершину",
+      "Порівняй фразування",
+      "Послухай ціле"
+    ],
+    "description": "Завершений початковий період",
+    "listeningTimeline": "excerpts/W11/timeline.json",
+    "listeningMidi": "excerpts/W11/performance.mid",
+    "listeningPreview": "excerpts/W11/preview.wav",
+    "listeningDurationSeconds": 34.6893,
+    "technicalReady": true,
+    "rightsStatus": "PD/CC0 declared; verify source and jurisdiction",
+    "editorialRevision": "R6 baseline"
+  },
+  {
+    "id": "W12",
+    "title": "Frère Jacques",
+    "composer": "Традиційна французька",
+    "region": "WORLD",
+    "skills": [
+      "канон",
+      "пам'ять"
+    ],
+    "engine": "layers",
+    "cover": "design/art/W12.webp",
+    "timeline": "content/W12/timeline.json",
+    "contentStatus": "source_revised_candidate",
+    "releaseReady": false,
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fr%C3%A8re_Jacques_four_voice_round.png",
+    "actions": [
+      "Послухай один голос",
+      "Запусти другий за підказкою",
+      "Керуй голосами",
+      "Послухай завершення"
+    ],
+    "description": "Традиційна мелодія: 8 тактів, 4 попарно повторені фрази, транспонована з до мажору в соль мажор. Замінює некоректне джерело OpenSongs.",
+    "listeningTimeline": "excerpts/W12/timeline.json",
+    "listeningMidi": "excerpts/W12/performance.mid",
+    "listeningPreview": "excerpts/W12/preview.wav",
+    "listeningDurationSeconds": 20.0,
+    "technicalReady": true,
+    "rightsStatus": "Conditional: attribution and ShareAlike",
+    "editorialRevision": "R6 baseline"
+  }
+]

@@ -1,0 +1,194 @@
+{
+  "id": "EXT-WAGNER",
+  "schema": "eartraining.music.timeline.v1",
+  "edition": "Carl Fischer, New York, 1891, фортепіанне перекладення",
+  "source": "reference_only/new_scores/EXT-WAGNER/Wagner_BridalChorus_piano_CarlFischer1891.pdf",
+  "sourceUrl": "https://archive.org/details/bridalchoruswedd00wagn",
+  "sourcePage": 2,
+  "sourceLocator": "PDF с. 2, система 1, такти 5–8",
+  "sourceSHA256": "a2b4fedaadb263ebb1bb8fc0d81523dbf7549c21eec0f2e54c3b471414a1fef0",
+  "rights": "Історичне видання 1891; паспорт джерела: public domain у США, аранжувальник не встановлений. Окрему перевірку редакції для релізу збережено.",
+  "notes": [
+    {
+      "id": "EXT-WAGNER-n1",
+      "pitch": 65,
+      "spelling": "F4",
+      "startBeat": 0,
+      "durationBeat": 1,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 1
+    },
+    {
+      "id": "EXT-WAGNER-n2",
+      "pitch": 70,
+      "spelling": "Bb4",
+      "startBeat": 1,
+      "durationBeat": 0.75,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 1
+    },
+    {
+      "id": "EXT-WAGNER-n3",
+      "pitch": 70,
+      "spelling": "Bb4",
+      "startBeat": 1.75,
+      "durationBeat": 0.25,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 1
+    },
+    {
+      "id": "EXT-WAGNER-n4",
+      "pitch": 70,
+      "spelling": "Bb4",
+      "startBeat": 2,
+      "durationBeat": 1.5,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 2
+    },
+    {
+      "id": "EXT-WAGNER-n5",
+      "pitch": 65,
+      "spelling": "F4",
+      "startBeat": 4,
+      "durationBeat": 1,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 3
+    },
+    {
+      "id": "EXT-WAGNER-n6",
+      "pitch": 72,
+      "spelling": "C5",
+      "startBeat": 5,
+      "durationBeat": 0.75,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 3
+    },
+    {
+      "id": "EXT-WAGNER-n7",
+      "pitch": 69,
+      "spelling": "A4",
+      "startBeat": 5.75,
+      "durationBeat": 0.25,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 3
+    },
+    {
+      "id": "EXT-WAGNER-n8",
+      "pitch": 70,
+      "spelling": "Bb4",
+      "startBeat": 6,
+      "durationBeat": 1.5,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 4
+    }
+  ],
+  "tempo": [
+    {
+      "beat": 0,
+      "bpm": 88
+    }
+  ],
+  "meter": [
+    {
+      "beat": 0,
+      "numerator": 2,
+      "denominator": 4
+    }
+  ],
+  "layers": [
+    {
+      "id": "1",
+      "label": "Верхня мелодія"
+    }
+  ],
+  "durationBeat": 8.0,
+  "sections": [
+    {
+      "id": "m1",
+      "label": "Такт фрагмента 1",
+      "startBeat": 0,
+      "endBeat": 2
+    },
+    {
+      "id": "m2",
+      "label": "Такт фрагмента 2",
+      "startBeat": 2,
+      "endBeat": 4
+    },
+    {
+      "id": "m3",
+      "label": "Такт фрагмента 3",
+      "startBeat": 4,
+      "endBeat": 6
+    },
+    {
+      "id": "m4",
+      "label": "Такт фрагмента 4",
+      "startBeat": 6,
+      "endBeat": 8
+    }
+  ],
+  "description": "Верхня мелодична лінія двох початкових мотивів весільної теми, без вступу та супроводу. Чиста кварта F4–Bb4 (5 півтонів) і чиста квінта F4–C5 (7 півтонів).",
+  "quality": "manual_candidate",
+  "releaseReady": false,
+  "scoreVerified": false,
+  "studyWindows": [
+    {
+      "id": "phrase",
+      "label": "Два мотиви",
+      "startBeat": 0,
+      "endBeat": 8,
+      "status": "candidate",
+      "noteIds": [
+        "EXT-WAGNER-n1",
+        "EXT-WAGNER-n2",
+        "EXT-WAGNER-n3",
+        "EXT-WAGNER-n4",
+        "EXT-WAGNER-n5",
+        "EXT-WAGNER-n6",
+        "EXT-WAGNER-n7",
+        "EXT-WAGNER-n8"
+      ]
+    },
+    {
+      "id": "fourth",
+      "label": "Чиста кварта в темі",
+      "startBeat": 0,
+      "endBeat": 2,
+      "status": "candidate",
+      "noteIds": [
+        "EXT-WAGNER-n1",
+        "EXT-WAGNER-n2",
+        "EXT-WAGNER-n3"
+      ]
+    },
+    {
+      "id": "fifth",
+      "label": "Чиста квінта в темі",
+      "startBeat": 4,
+      "endBeat": 6,
+      "status": "candidate",
+      "noteIds": [
+        "EXT-WAGNER-n5",
+        "EXT-WAGNER-n6",
+        "EXT-WAGNER-n7"
+      ]
+    }
+  ],
+  "tempoPolicy": "preview BPM; not a source metronome marking",
+  "transcriptionScope": "selected melodic/interval voices only",
+  "technicalReady": true,
+  "midiChannelMap": {
+    "1": [
+      0
+    ]
+  }
+}

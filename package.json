@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:preview": "vite build --mode preview --outDir dist-preview",
     "preview": "vite preview",
     "test": "node --test tests/*.test.js"
   },

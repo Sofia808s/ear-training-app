@@ -1,0 +1,236 @@
+{
+  "id": "EXT-SAINTSAENS",
+  "schema": "eartraining.music.timeline.v1",
+  "edition": "Транскрипція Théodore Ritter, Durand & Schoenewerk, Paris, plate 2676",
+  "source": "reference_only/new_scores/EXT-SAINTSAENS/SaintSaens_DanseMacabre_Op40_Durand.pdf",
+  "sourceUrl": "https://archive.org/details/31761048735393",
+  "sourcePage": 6,
+  "sourceLocator": "PDF с. 6 (друкована с. 2), система 3, такти 6–9 системи",
+  "sourceSHA256": "fcece7e67264bad8ac3cf236d049ac0cad8901a2de30bc8c649f0e70cade5bbd",
+  "rights": "Паспорт джерела: PD за Commons/IA; історична транскрипція Ritter. Умови публікації цифрового витягу перевірити перед релізом.",
+  "notes": [
+    {
+      "id": "EXT-SAINTSAENS-n1",
+      "pitch": 69,
+      "spelling": "A4",
+      "startBeat": 0,
+      "durationBeat": 3,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 1
+    },
+    {
+      "id": "EXT-SAINTSAENS-n2",
+      "pitch": 75,
+      "spelling": "Eb5",
+      "startBeat": 0,
+      "durationBeat": 3,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 1
+    },
+    {
+      "id": "EXT-SAINTSAENS-n3",
+      "pitch": 62,
+      "spelling": "D4",
+      "startBeat": 3,
+      "durationBeat": 3,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 2
+    },
+    {
+      "id": "EXT-SAINTSAENS-n4",
+      "pitch": 69,
+      "spelling": "A4",
+      "startBeat": 3,
+      "durationBeat": 3,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 2
+    },
+    {
+      "id": "EXT-SAINTSAENS-n5",
+      "pitch": 69,
+      "spelling": "A4",
+      "startBeat": 6,
+      "durationBeat": 2,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 3
+    },
+    {
+      "id": "EXT-SAINTSAENS-n6",
+      "pitch": 75,
+      "spelling": "Eb5",
+      "startBeat": 6,
+      "durationBeat": 2,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 3
+    },
+    {
+      "id": "EXT-SAINTSAENS-n7",
+      "pitch": 69,
+      "spelling": "A4",
+      "startBeat": 8,
+      "durationBeat": 1,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 3
+    },
+    {
+      "id": "EXT-SAINTSAENS-n8",
+      "pitch": 75,
+      "spelling": "Eb5",
+      "startBeat": 8,
+      "durationBeat": 1,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 3
+    },
+    {
+      "id": "EXT-SAINTSAENS-n9",
+      "pitch": 62,
+      "spelling": "D4",
+      "startBeat": 9,
+      "durationBeat": 2,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 4
+    },
+    {
+      "id": "EXT-SAINTSAENS-n10",
+      "pitch": 69,
+      "spelling": "A4",
+      "startBeat": 9,
+      "durationBeat": 2,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 4
+    },
+    {
+      "id": "EXT-SAINTSAENS-n11",
+      "pitch": 62,
+      "spelling": "D4",
+      "startBeat": 11,
+      "durationBeat": 1,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 4
+    },
+    {
+      "id": "EXT-SAINTSAENS-n12",
+      "pitch": 69,
+      "spelling": "A4",
+      "startBeat": 11,
+      "durationBeat": 1,
+      "velocity": 76,
+      "layer": "1",
+      "measure": 4
+    }
+  ],
+  "tempo": [
+    {
+      "beat": 0,
+      "bpm": 108
+    }
+  ],
+  "meter": [
+    {
+      "beat": 0,
+      "numerator": 3,
+      "denominator": 4
+    }
+  ],
+  "layers": [
+    {
+      "id": "1",
+      "label": "Інтервальний діалог"
+    }
+  ],
+  "durationBeat": 12.0,
+  "sections": [
+    {
+      "id": "m1",
+      "label": "Такт фрагмента 1",
+      "startBeat": 0,
+      "endBeat": 3
+    },
+    {
+      "id": "m2",
+      "label": "Такт фрагмента 2",
+      "startBeat": 3,
+      "endBeat": 6
+    },
+    {
+      "id": "m3",
+      "label": "Такт фрагмента 3",
+      "startBeat": 6,
+      "endBeat": 9
+    },
+    {
+      "id": "m4",
+      "label": "Такт фрагмента 4",
+      "startBeat": 9,
+      "endBeat": 12
+    }
+  ],
+  "description": "Витяг інтервального діалогу: верхня пара ля–мі-бемоль (тритон), відповідь у нижньому нотному стані ре–ля (чиста квінта). Басове підґрунтя та інші голоси не включені. Не оркестровий оригінал.",
+  "quality": "manual_candidate",
+  "releaseReady": false,
+  "scoreVerified": false,
+  "studyWindows": [
+    {
+      "id": "phrase",
+      "label": "Діалог двох інтервалів",
+      "startBeat": 0,
+      "endBeat": 12,
+      "status": "candidate",
+      "noteIds": [
+        "EXT-SAINTSAENS-n1",
+        "EXT-SAINTSAENS-n2",
+        "EXT-SAINTSAENS-n3",
+        "EXT-SAINTSAENS-n4",
+        "EXT-SAINTSAENS-n5",
+        "EXT-SAINTSAENS-n6",
+        "EXT-SAINTSAENS-n7",
+        "EXT-SAINTSAENS-n8",
+        "EXT-SAINTSAENS-n9",
+        "EXT-SAINTSAENS-n10",
+        "EXT-SAINTSAENS-n11",
+        "EXT-SAINTSAENS-n12"
+      ]
+    },
+    {
+      "id": "tritone",
+      "label": "Тритон",
+      "startBeat": 0,
+      "endBeat": 3,
+      "status": "candidate",
+      "noteIds": [
+        "EXT-SAINTSAENS-n1",
+        "EXT-SAINTSAENS-n2"
+      ]
+    },
+    {
+      "id": "fifth",
+      "label": "Відповідь — чиста квінта",
+      "startBeat": 3,
+      "endBeat": 6,
+      "status": "candidate",
+      "noteIds": [
+        "EXT-SAINTSAENS-n3",
+        "EXT-SAINTSAENS-n4"
+      ]
+    }
+  ],
+  "tempoPolicy": "preview BPM; not a source metronome marking",
+  "transcriptionScope": "selected melodic/interval voices only",
+  "technicalReady": true,
+  "midiChannelMap": {
+    "1": [
+      0
+    ]
+  }
+}

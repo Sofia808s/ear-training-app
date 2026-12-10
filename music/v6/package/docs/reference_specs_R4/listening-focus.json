@@ -1,0 +1,638 @@
+{
+  "UA01": {
+    "id": "UA01",
+    "headline": "Одна мелодія — багато голосів",
+    "prompt": "Прислухайся до короткої фрази, яка повертається знову.",
+    "button": "Почути мотив",
+    "reflection": "Порівняй його з цілим хором: чи впізнається він серед інших звуків?",
+    "interaction": "motif",
+    "prerequisite": "Підтвердити партії та продовжити фрагмент до завершеного хорового епізоду.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Мотив",
+        "startBeat": 0,
+        "endBeat": 12
+      },
+      {
+        "id": "s2",
+        "label": "Два голоси",
+        "startBeat": 12,
+        "endBeat": 24
+      },
+      {
+        "id": "s3",
+        "label": "Три голоси",
+        "startBeat": 24,
+        "endBeat": 36
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "UA02": {
+    "id": "UA02",
+    "headline": "Мелодія над довгим звуком",
+    "prompt": "Почуй, як мелодія рухається, поки нижні голоси тримають звук.",
+    "button": "Почути початок",
+    "reflection": "Під час повторного слухання зверни увагу на нерухомий звуковий фон.",
+    "interaction": "layers",
+    "prerequisite": "Звірити SATB, ліги й фермату; розширити за отриманою повною партитурою.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Вступ і перший мотив",
+        "startBeat": 0,
+        "endBeat": 8
+      },
+      {
+        "id": "s2",
+        "label": "Повторюваний мотив і витримані голоси",
+        "startBeat": 4,
+        "endBeat": 32
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "UA03": {
+    "id": "UA03",
+    "headline": "Музика, що рухається",
+    "prompt": "Прислухайся до коротких і довших звуків. Вони ніби задають рух.",
+    "button": "Почути ритм",
+    "reflection": "Відчуй рисунок разом із мелодією, без оцінювання.",
+    "interaction": "pulse",
+    "prerequisite": "Розширити хоровий епізод за PDF; розмітити акценти.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Перша фраза",
+        "startBeat": 0,
+        "endBeat": 6
+      },
+      {
+        "id": "s2",
+        "label": "Повтор рисунка",
+        "startBeat": 6,
+        "endBeat": 12
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "UA04": {
+    "id": "UA04",
+    "headline": "Дихання мелодії",
+    "prompt": "Послухай, куди прямує мелодія і де ніби зупиняється.",
+    "button": "Почути фразу",
+    "reflection": "Чи відчуваєш момент найбільшої напруги, а потім спокій?",
+    "interaction": "contour",
+    "prerequisite": "Наявний один верхній голос одного такту. Потрібен повний епізод обома руками.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Початкова фраза",
+        "startBeat": 0,
+        "endBeat": 18
+      },
+      {
+        "id": "s2",
+        "label": "Продовження",
+        "startBeat": 18,
+        "endBeat": 36
+      },
+      {
+        "id": "full",
+        "label": "Перші вісім тактів",
+        "startBeat": 0,
+        "endBeat": 36
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "UA05": {
+    "id": "UA05",
+    "headline": "Музичне погойдування",
+    "prompt": "Знайди відчуття плавного руху, не рахуючи нот.",
+    "button": "Почути рух",
+    "reflection": "Послухай, як плавність зберігається, коли з’являється мелодія.",
+    "interaction": "pulse",
+    "prerequisite": "Наявний лише початок вступу. Перенести вступ і завершену тему обома руками.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Вступ",
+        "startBeat": 0,
+        "endBeat": 15
+      },
+      {
+        "id": "s2",
+        "label": "Поява мелодії",
+        "startBeat": 15,
+        "endBeat": 30
+      },
+      {
+        "id": "full",
+        "label": "Перші десять тактів",
+        "startBeat": 0,
+        "endBeat": 30
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "UA06": {
+    "id": "UA06",
+    "headline": "Колискова інтонація",
+    "prompt": "Зверни увагу на м’який рух і повернення знайомих звуків.",
+    "button": "Почути фразу",
+    "reflection": "У наступному проведенні спробуй подумки передбачити мелодію.",
+    "interaction": "motif",
+    "prerequisite": "Вибрати завершений куплет, підтвердити редакцію та мелодичний голос.",
+    "sourceWindowCandidates": [
+      {
+        "id": "full",
+        "label": "Доступний запис",
+        "startBeat": 0,
+        "endBeat": 149.1015625
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "full"
+  },
+  "UA07": {
+    "id": "UA07",
+    "headline": "Звукова домівка",
+    "prompt": "Прислухайся, як мелодія завершується.",
+    "button": "Почути завершення",
+    "reflection": "Останній звук може створювати відчуття повернення додому.",
+    "interaction": "ending",
+    "prerequisite": "Підтвердити тоніку та завершення конкретної редакції; вибрати куплет.",
+    "sourceWindowCandidates": [
+      {
+        "id": "full",
+        "label": "Доступний запис",
+        "startBeat": 0,
+        "endBeat": 74.2265625
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "full"
+  },
+  "UA08": {
+    "id": "UA08",
+    "headline": "Знайома фраза повертається",
+    "prompt": "Почуй, де музика повторюється або відповідає сама собі.",
+    "button": "Почути заспів",
+    "reflection": "Слухаючи далі, упізнай знайомий рисунок.",
+    "interaction": "motif",
+    "prerequisite": "Звірити повний заспів і приспів; за потреби розширити історичне джерело.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Заспів",
+        "startBeat": 0,
+        "endBeat": 8
+      },
+      {
+        "id": "s2",
+        "label": "Приспів",
+        "startBeat": 8,
+        "endBeat": 24
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "UA09": {
+    "id": "UA09",
+    "headline": "Ритм у колі",
+    "prompt": "Прислухайся до повторюваного руху в народній мелодії.",
+    "button": "Почути ритм",
+    "reflection": "Можеш легко відбивати пульс пальцем, не проходячи вправу.",
+    "interaction": "pulse",
+    "prerequisite": "Звірити строфу та повтори, перевірити редакцію.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Заспів із повтором",
+        "startBeat": 0,
+        "endBeat": 16
+      },
+      {
+        "id": "s2",
+        "label": "Продовження строфи",
+        "startBeat": 16,
+        "endBeat": 32
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "UA10": {
+    "id": "UA10",
+    "headline": "Мелодія ніби розмовляє",
+    "prompt": "Простеж, як мелодія піднімається й опускається.",
+    "button": "Почути фразу",
+    "reflection": "Під час повтору спробуй передбачити напрям наступних звуків.",
+    "interaction": "contour",
+    "prerequisite": "Перенести повну строфу, а не тільки початкові чотири такти; перевірити права.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Початкова мелодія",
+        "startBeat": 0,
+        "endBeat": 12.5
+      },
+      {
+        "id": "s2",
+        "label": "Закінчення строфи",
+        "startBeat": 14.5,
+        "endBeat": 36.0
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "UA11": {
+    "id": "UA11",
+    "headline": "Музичне запитання й відповідь",
+    "prompt": "Послухай, як одна фраза переходить у наступну.",
+    "button": "Почути першу фразу",
+    "reflection": "Під час повтору впізнай знайоме завершення.",
+    "interaction": "motif",
+    "prerequisite": "Повний наданий куплет уже є; звірити повтор. Короткий природний куплет допустимий.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Початкова фраза",
+        "startBeat": 0,
+        "endBeat": 10
+      },
+      {
+        "id": "s2",
+        "label": "Друга фраза",
+        "startBeat": 10,
+        "endBeat": 19
+      },
+      {
+        "id": "s3",
+        "label": "Повтор другої фрази",
+        "startBeat": 19,
+        "endBeat": 28
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "UA12": {
+    "id": "UA12",
+    "headline": "Мелодія на тлі супроводу",
+    "prompt": "Прислухайся до знайомої мелодії, навіть коли навколо багато звуків.",
+    "button": "Почути початок",
+    "reflection": "Повернися до цілого та спробуй стежити тільки за мелодією.",
+    "interaction": "layers",
+    "prerequisite": "Вибрати один завершений куплет із MIDI; звірити з історичною редакцією та розмітити голос.",
+    "sourceWindowCandidates": [
+      {
+        "id": "full",
+        "label": "Доступний запис",
+        "startBeat": 0,
+        "endBeat": 192.80729166666666
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "full"
+  },
+  "W01": {
+    "id": "W01",
+    "headline": "Два близькі звуки",
+    "prompt": "Прислухайся до знайомого коливання на початку.",
+    "button": "Почути мотив",
+    "reflection": "Тепер знайди його повернення у музиці.",
+    "interaction": "motif",
+    "prerequisite": "Звірити мотив мі–ре♯ та повернення; вибрати завершений початковий розділ.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Півтоновий мотив",
+        "startBeat": 0,
+        "endBeat": 2
+      },
+      {
+        "id": "s2",
+        "label": "Початковий епізод",
+        "startBeat": 0,
+        "endBeat": 13.5
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "W02": {
+    "id": "W02",
+    "headline": "Мелодія, яку легко впізнати",
+    "prompt": "Послухай, як фраза починається і чим завершується.",
+    "button": "Почути першу фразу",
+    "reflection": "Впізнай знайомий початок, коли він повернеться.",
+    "interaction": "motif",
+    "prerequisite": "Звірити гімнову редакцію; не називати оркестровим оригіналом.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Перше речення",
+        "startBeat": 0,
+        "endBeat": 16
+      },
+      {
+        "id": "s2",
+        "label": "Наступне речення",
+        "startBeat": 16,
+        "endBeat": 32
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "W03": {
+    "id": "W03",
+    "headline": "Мелодія над тихим рухом",
+    "prompt": "Прислухайся до рівного руху під мелодією.",
+    "button": "Почути вступ",
+    "reflection": "Спробуй стежити за мелодією, поки решта музики звучить разом.",
+    "interaction": "layers",
+    "prerequisite": "Окремо розмітити мелодію, бас і тріолі за нотами, не за руками MIDI.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Вступ",
+        "startBeat": 0,
+        "endBeat": 16
+      },
+      {
+        "id": "s2",
+        "label": "Поява мелодії",
+        "startBeat": 16,
+        "endBeat": 36
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "W04": {
+    "id": "W04",
+    "headline": "Приховані співзвуччя",
+    "prompt": "Послухай, як послідовні звуки разом створюють враження гармонії.",
+    "button": "Почути початок",
+    "reflection": "Після порівняння акордової навчальної копії з оригіналом повернися до прелюдії.",
+    "interaction": "compare",
+    "prerequisite": "Звірити такти; створити перевірену акордову копію окремим ID, не змінювати оригінал.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Перші чотири такти",
+        "startBeat": 0,
+        "endBeat": 16
+      },
+      {
+        "id": "s2",
+        "label": "Початкова гармонія",
+        "startBeat": 0,
+        "endBeat": 32
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "W05": {
+    "id": "W05",
+    "headline": "Знайома тема в іншому вбранні",
+    "prompt": "Послухай знайому мелодію та зверни увагу на те, що в ній незмінне.",
+    "button": "Почути тему",
+    "reflection": "Порівняй її з першою варіацією: впізнаєш мелодію за новим рисунком?",
+    "interaction": "compare",
+    "prerequisite": "Відтворити повтори та альтернативні закінчення теми і варіації; звірити адаптацію.",
+    "sourceWindowCandidates": [
+      {
+        "id": "theme",
+        "label": "Тема з повторами",
+        "startBeat": 0,
+        "endBeat": 96.0
+      },
+      {
+        "id": "theme-A",
+        "label": "Початкова фраза",
+        "startBeat": 0,
+        "endBeat": 16
+      },
+      {
+        "id": "variation-I",
+        "label": "Перша варіація з повторами",
+        "startBeat": 96.0,
+        "endBeat": 192.0
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "variation-I"
+  },
+  "W06": {
+    "id": "W06",
+    "headline": "Мелодії наздоганяють одна одну",
+    "prompt": "Прислухайся, як знайомий рух продовжується, а інші мелодії приєднуються.",
+    "button": "Почути вступ",
+    "reflection": "Під час цілого звучання спробуй упізнати повтор у нижніх звуках.",
+    "interaction": "layers",
+    "prerequisite": "Звірити партії; використовувати просте порівняння ціле/низькі звуки, не мікшер.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Басовий цикл",
+        "startBeat": 0,
+        "endBeat": 8
+      },
+      {
+        "id": "s2",
+        "label": "Вступ голосів",
+        "startBeat": 0,
+        "endBeat": 32
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "W07": {
+    "id": "W07",
+    "headline": "Три долі, один рух",
+    "prompt": "Послухай, як музика м’яко погойдується.",
+    "button": "Почути початок",
+    "reflection": "Відчуй повернення першої долі. Не потрібно рахувати вголос.",
+    "interaction": "pulse",
+    "prerequisite": "Підтвердити метр, позиції акцентів та MIDI-аномалії.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Вступ",
+        "startBeat": 0,
+        "endBeat": 12
+      },
+      {
+        "id": "s2",
+        "label": "Мелодія з акомпанементом",
+        "startBeat": 12,
+        "endBeat": 36
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "W08": {
+    "id": "W08",
+    "headline": "Ритм, який дивує",
+    "prompt": "Прислухайся, як мелодія іноді ніби випереджає рівний рух супроводу.",
+    "button": "Почути ритм",
+    "reflection": "Зверни увагу на синкопу у підтвердженій темі, а не довільному вступі.",
+    "interaction": "pulse",
+    "prerequisite": "Знайти головну завершену тему, перевірити синкоповані позиції та пульс.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Початкові такти",
+        "startBeat": 0,
+        "endBeat": 8
+      },
+      {
+        "id": "s2",
+        "label": "Ритмічна взаємодія",
+        "startBeat": 8,
+        "endBeat": 24
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "W09": {
+    "id": "W09",
+    "headline": "Напруження і спокій",
+    "prompt": "Послухай, як змінюється настрій навіть за повільного руху мелодії.",
+    "button": "Почути початок",
+    "reflection": "Прислухайся, коли гармонія створює очікування й коли воно минає.",
+    "interaction": "ending",
+    "prerequisite": "Вибрати розділ з підтвердженим завершенням; за потреби залишити повний короткий твір.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Початковий епізод",
+        "startBeat": 0,
+        "endBeat": 16
+      },
+      {
+        "id": "ending",
+        "label": "Останні 4 чвертні долі (контрольний відрізок)",
+        "startBeat": 99.0,
+        "endBeat": 103.0
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "W10": {
+    "id": "W10",
+    "headline": "Мелодія розгортається",
+    "prompt": "Простеж, як знайома тема поступово підіймається й змінюється.",
+    "button": "Почути тему",
+    "reflection": "Під час цілого звучання відчуй розширення музичного образу.",
+    "interaction": "contour",
+    "prerequisite": "Звірити авторське фортепіанне перекладення та межі тематичного проведення.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Початкова тема",
+        "startBeat": 0,
+        "endBeat": 12
+      },
+      {
+        "id": "s2",
+        "label": "Наступне проведення",
+        "startBeat": 12,
+        "endBeat": 24
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "W11": {
+    "id": "W11",
+    "headline": "Мелодія дихає",
+    "prompt": "Послухай плавний рух фрази, її вершину та завершення.",
+    "button": "Почути початок",
+    "reflection": "Зверни увагу, як виразність залежить від довжини й напрямку фрази.",
+    "interaction": "contour",
+    "prerequisite": "Виділити верхній голос за партитурою, врахувати агогіку.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Початок мелодії",
+        "startBeat": 0,
+        "endBeat": 16
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "s1"
+  },
+  "W12": {
+    "id": "W12",
+    "headline": "Одна мелодія, кілька входів",
+    "prompt": "Спочатку почуй просту мелодію.",
+    "button": "Почути мелодію",
+    "reflection": "У навчальному каноні впізнай її, коли вона звучить одночасно в різних голосах.",
+    "interaction": "compare",
+    "prerequisite": "Підключити окремий навчальний канон із R3, позначити як навчальну версію; не вигадувати його у UI.",
+    "sourceWindowCandidates": [
+      {
+        "id": "s1",
+        "label": "Перша пара фраз",
+        "startBeat": 0,
+        "endBeat": 8
+      },
+      {
+        "id": "s2",
+        "label": "Наступні фрази",
+        "startBeat": 8,
+        "endBeat": 16
+      },
+      {
+        "id": "melody",
+        "label": "Уся мелодія",
+        "startBeat": 0,
+        "endBeat": 32
+      }
+    ],
+    "requiresReview": true,
+    "optional": true,
+    "previewWindow": "melody"
+  }
+}

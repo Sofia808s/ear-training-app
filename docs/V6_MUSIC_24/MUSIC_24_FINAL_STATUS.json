@@ -1,0 +1,27 @@
+{
+ "package": "PACKAGE 03.B–05.D",
+ "date": "2026-12-10",
+ "base": "3c497d7",
+ "commits": {"B.2": "639e37f", "B.3": "d3a93ad", "B.4": "9c6b154", "B.5": "f17cafa", "C": "6a68b94", "D.1": "4da4aa9", "D.2": "4d16309", "docs": "final commit of this package"},
+ "templates": {
+  "A": {"count": "6/6", "works": ["UA01", "UA02", "UA03", "UA10", "W06", "W12"]},
+  "B": {"count": "8/8", "works": ["W03", "UA04", "UA06", "UA07", "UA12", "W04", "W09", "W11"]},
+  "C": {"count": "4/4", "works": ["W08", "UA05", "UA09", "W07"]},
+  "D": {"count": "6/6", "works": ["W01", "UA08", "UA11", "W02", "W05", "W10"]}
+ },
+ "musicExplorations": "24/24 technically implemented",
+ "ownerAcceptance": "listening, art and pedagogy pending (OC-06, OC-09, OC-11, OC-12, OC-14..OC-17)",
+ "tests": {"base": "561/561", "afterB": "593/593", "afterC": "612/612", "afterD1": "618/618", "final": "638/638"},
+ "builds": {"public": "ok, 0 works, no exploration config", "preview": "ok, chunks for all 24"},
+ "samples": "219/219 unchanged",
+ "musicPackage": "unchanged",
+ "canonicalTimelines": "unchanged",
+ "releaseGates": "unchanged",
+ "xp": "unchanged, explorations graded=false xp=false",
+ "library": "35 materials unchanged, no new cards",
+ "browser": {"widths": [375, 1440], "passes": "48/48", "overflow": 0, "smallTargets": 0, "consoleErrors": 0, "exitRestoresExcerpt": "48/48", "progressSaved": "48/48", "routeCleanupIdle": "48/48"},
+ "openChecks": ["OC-08 (notation microscope) open", "OC-14..OC-19 added"],
+ "pushed": false,
+ "deployed": false,
+ "next": "stop: PACKAGE 06 (games, trainer, experiments, art-resource audit) is a separate task"
+}

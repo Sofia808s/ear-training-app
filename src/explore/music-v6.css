@@ -474,3 +474,9 @@ button.form-block:focus-visible { outline: 3px solid #8950db; outline-offset: 2p
   .form-gap.is-long { width: 64px; font-size: 10.5px; }
 }
 .voice-exploration { scroll-margin-top: 12px; }
+
+/* One switch between the two ways of looking at the music (sound contour · notation microscope). */
+.contour-head .view-switch { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: #f1e7fd; border: 1px solid #e3d5f3; }
+.contour-head .view-switch button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: transparent; color: #4b2190; font: inherit; font-weight: 600; cursor: pointer; }
+.contour-head .view-switch button[aria-pressed="true"] { background: #8950db; color: #fff; cursor: default; }
+.contour-head .view-switch button:focus-visible { outline: 3px solid #8950db; outline-offset: 2px; }

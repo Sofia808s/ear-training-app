@@ -37,3 +37,9 @@ html[data-light-shell] :focus-visible { outline-color: #8950db; }
 .settings-choices button { min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); }
 .settings-choices button[aria-pressed=true] { background: #8950db; border-color: #8950db; color: #fff; }
 .settings-choices button:disabled { opacity: .5; }
+
+/* Dialogs and panels (help, theory, pause, mentor): the same light system as the screens. */
+html[data-light-shell] dialog { background: #fffdf9; color: #24163b; border: 1px solid #e3d5f3; box-shadow: 0 24px 80px #5b2c8a33; }
+html[data-light-shell] dialog::backdrop { background: #2a1c3d66; backdrop-filter: blur(3px); }
+html[data-light-shell] .panel-heading { border-bottom-color: #e3d5f3; }
+html[data-light-shell] .panel-body, html[data-light-shell] .panel-body p { color: #3a2a52; }

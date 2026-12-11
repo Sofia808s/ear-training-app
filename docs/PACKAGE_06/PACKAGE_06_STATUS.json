@@ -1,0 +1,178 @@
+{
+ "package": "06 Explore Completion & Art Asset Audit",
+ "date": "2026-12-11",
+ "baseline": "e74b216",
+ "commits": [
+  "9edd493",
+  "61ac1b4",
+  "b97c582",
+  "e1ef02a",
+  "2803b31"
+ ],
+ "checks": {
+  "npmTest": "662/662",
+  "buildPublic": "ok",
+  "buildPreview": "ok",
+  "diffCheck": "ok",
+  "samples": "219/219 unchanged",
+  "musicPackage": "public/ і music/ без змін від e74b216",
+  "browser": "25 сцен (375, 1440, 320 для редакторів): 0 overflow, 0 цілей <44 px, 0 помилок консолі"
+ },
+ "items": [
+  {
+   "id": "G01",
+   "title": "Звуковий маршрут",
+   "implementation": "done",
+   "technicalQA": "passed",
+   "pedagogicalQA": "pending-owner",
+   "visualQA": "pending-owner",
+   "ownerAcceptance": "pending",
+   "releaseReady": false,
+   "note": "5 раундів, 3/4/6 переходів, траєкторія з помилками"
+  },
+  {
+   "id": "G02",
+   "title": "Не загуби пульс",
+   "implementation": "done",
+   "technicalQA": "passed",
+   "pedagogicalQA": "pending-owner",
+   "visualQA": "pending-owner",
+   "ownerAcceptance": "pending",
+   "releaseReady": false,
+   "note": "затримка натискань на реальному пристрої — OC-21"
+  },
+  {
+   "id": "G03",
+   "title": "Звукове меморі",
+   "implementation": "done",
+   "technicalQA": "passed",
+   "pedagogicalQA": "pending-owner",
+   "visualQA": "pending-owner",
+   "ownerAcceptance": "pending",
+   "releaseReady": false,
+   "note": ""
+  },
+  {
+   "id": "G04",
+   "title": "Музичний детектив",
+   "implementation": "done",
+   "technicalQA": "passed",
+   "pedagogicalQA": "pending-owner",
+   "visualQA": "pending-owner",
+   "ownerAcceptance": "pending",
+   "releaseReady": false,
+   "note": ""
+  },
+  {
+   "id": "TR",
+   "title": "Тренажер (TR01–TR04)",
+   "implementation": "done",
+   "technicalQA": "passed",
+   "pedagogicalQA": "pending-owner",
+   "visualQA": "pending-owner",
+   "ownerAcceptance": "pending",
+   "releaseReady": false,
+   "note": "герой R18 — кодова заміна"
+  },
+  {
+   "id": "EX11",
+   "title": "Піаніно",
+   "implementation": "done",
+   "technicalQA": "passed",
+   "pedagogicalQA": "pending-owner",
+   "visualQA": "pending-owner",
+   "ownerAcceptance": "pending",
+   "releaseReady": false,
+   "note": "на вузькому екрані клавіатура гортається — OC-22"
+  },
+  {
+   "id": "EX12",
+   "title": "Ритмічна студія",
+   "implementation": "done",
+   "technicalQA": "passed",
+   "pedagogicalQA": "pending-owner",
+   "visualQA": "pending-owner",
+   "ownerAcceptance": "pending",
+   "releaseReady": false,
+   "note": ""
+  },
+  {
+   "id": "EX13",
+   "title": "Мелодична майстерня",
+   "implementation": "done",
+   "technicalQA": "passed",
+   "pedagogicalQA": "pending-owner",
+   "visualQA": "pending-owner",
+   "ownerAcceptance": "pending",
+   "releaseReady": false,
+   "note": ""
+  },
+  {
+   "id": "EX14",
+   "title": "Діалог",
+   "implementation": "done",
+   "technicalQA": "passed",
+   "pedagogicalQA": "pending-owner",
+   "visualQA": "pending-owner",
+   "ownerAcceptance": "pending",
+   "releaseReady": false,
+   "note": ""
+  },
+  {
+   "id": "EX15",
+   "title": "Конструктор акордів",
+   "implementation": "done",
+   "technicalQA": "passed",
+   "pedagogicalQA": "pending-owner",
+   "visualQA": "pending-owner",
+   "ownerAcceptance": "pending",
+   "releaseReady": false,
+   "note": ""
+  },
+  {
+   "id": "EX16",
+   "title": "Мої роботи",
+   "implementation": "done",
+   "technicalQA": "passed",
+   "pedagogicalQA": "pending-owner",
+   "visualQA": "pending-owner",
+   "ownerAcceptance": "pending",
+   "releaseReady": false,
+   "note": ""
+  },
+  {
+   "id": "PR",
+   "title": "Профіль: роботи, рекорди, історія тренувань",
+   "implementation": "done",
+   "technicalQA": "passed",
+   "pedagogicalQA": "pending-owner",
+   "visualQA": "pending-owner",
+   "ownerAcceptance": "pending",
+   "releaseReady": false,
+   "note": ""
+  },
+  {
+   "id": "ART",
+   "title": "Аудит R1–R20 і ТЗ",
+   "implementation": "done",
+   "technicalQA": "passed",
+   "pedagogicalQA": "n/a",
+   "visualQA": "pending-owner",
+   "ownerAcceptance": "pending",
+   "releaseReady": false,
+   "note": "0 approved-integrated; матеріали від авторки"
+  },
+  {
+   "id": "MUSIC-POLISH",
+   "title": "Полірування Music: W10, W05, висота C/D",
+   "implementation": "done",
+   "technicalQA": "passed",
+   "pedagogicalQA": "pending-owner",
+   "visualQA": "pending-owner",
+   "ownerAcceptance": "pending",
+   "releaseReady": false,
+   "note": "OC-17, OC-18 лишаються відкритими"
+  }
+ ],
+ "boundary": "Зупинено на межі PACKAGE 06: масове редагування уроків, сцени фестивалю, англійська локалізація й реліз не починалися. Push і deploy не виконувалися."
+}

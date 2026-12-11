@@ -451,8 +451,8 @@
 .form-map-row { display: flex; gap: 4px; align-items: stretch; min-width: 0; }
 .form-block { flex: 1 1 0; min-width: 0; min-height: 44px; display: grid; align-content: center; gap: 1px; padding: 4px 8px;
   border-radius: 12px; border: 1.5px solid #e9d9ff; background: #fcfaf7; color: #3f3150; text-align: left; font: inherit; line-height: 1.15; overflow: hidden; }
-.form-block strong { font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.form-kind { font-size: 11.5px; color: #5c4c70; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.form-block strong { font-size: 13.5px; overflow-wrap: break-word; }
+.form-kind { font-size: 11.5px; color: #5c4c70; overflow-wrap: break-word; }
 .form-block.is-theme, .form-block.is-return { background: #f7f2ff; }
 .form-block.is-variant, .form-block.is-related { background: repeating-linear-gradient(135deg, #f7f2ff 0 6px, #fcfaf7 6px 12px); }
 .form-block.is-ending, .form-block.is-intro, .form-block.is-contrast { background: #fbf6ea; border-color: #ead9b4; }
@@ -467,7 +467,10 @@ button.form-block:focus-visible { outline: 3px solid #8950db; outline-offset: 2p
 .form-map-hint { font-size: 12.5px; color: #5c4c70; }
 .ve-relation { font-weight: 600; color: #3f3150; }
 @media (max-width: 520px) {
-  .form-block { padding: 4px 6px; }
+  .form-block { padding: 4px 5px; min-width: 64px; }
   .form-block strong { font-size: 12.5px; }
+  .form-kind { font-size: 10px; letter-spacing: -.01em; }
+  .form-block { padding: 4px; }
   .form-gap.is-long { width: 64px; font-size: 10.5px; }
 }
+.voice-exploration { scroll-margin-top: 12px; }

@@ -152,7 +152,14 @@ function Scene({setup, state, transport, onExit}) {
     return () => globalThis.removeEventListener('keydown', onKey);
   }, [exploration, playing, preparing, tapStep]);
 
-  useEffect(() => { heading.current?.focus({preventScroll: false}); }, []);
+  // On entry the scene moves to the top of the viewport, so the step and its main control are
+  // visible without scrolling past the work page (a phone shows the cover above the scene).
+  useEffect(() => {
+    const section = heading.current?.closest('.voice-exploration');
+    const reduce = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches || document.documentElement.hasAttribute('data-reduced-motion');
+    section?.scrollIntoView?.({block: 'start', behavior: reduce ? 'auto' : 'smooth'});
+    heading.current?.focus({preventScroll: true});
+  }, []);
 
   if (state.phase === 'completed') {
     return <section className="voice-exploration" aria-labelledby="ve-title">

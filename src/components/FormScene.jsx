@@ -83,9 +83,11 @@ export function FormMap({resolved, step, state, transport, exploration}) {
             {long && <span>{gapText(segment, timeline, resolved.showMeasures)}</span>}
           </span>;
         }
+        const kind = t(`explore.form.kind.${segment.kind}`);
+        const repeats = segment.label.toLowerCase().slice(0, 3) === kind.toLowerCase().slice(0, 3);
         const text = <>
           <strong>{segment.label}</strong>
-          <span className="form-kind">{t(`explore.form.kind.${segment.kind}`)}</span>
+          {!repeats && <span className="form-kind">{kind}</span>}
         </>;
         const className = `form-block is-${segment.kind}${involved.has(segment.id) ? ' is-current' : ''}`;
         const style = {flexGrow: segment.endBeat - segment.startBeat};
@@ -104,10 +106,15 @@ export function FormMap({resolved, step, state, transport, exploration}) {
   </section>;
 }
 
+// Relations that only restate an authored discovery (it is validated by the same evidence
+// checks): shown only when the step has no discovery text of its own. Exact, transposed and
+// shared-start relations add a count, the voices or the octave, so they always stay.
+const RESTATING = new Set(['partial', 'contrast', 'same-rhythm-contour', 'different']);
+
 /** What the compared pair really has in common, computed from the notes (shown after both). */
 export function RelationNote({step, resolved}) {
   const relation = step.relation;
-  if (!relation) return null;
+  if (!relation || (step.discovery && RESTATING.has(relation.kind))) return null;
   const nameOf = key => resolved.voices.find(v => v.key === key)?.label || '';
   const voice = nameOf(relation.voice);
   const voices = (relation.voices || []).map(nameOf).join(', ');

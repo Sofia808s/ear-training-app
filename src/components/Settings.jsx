@@ -5,6 +5,36 @@ import {preferences} from '../personal/preferences.js';
 import {unlockAll, setUnlockAll} from '../course-map/unlock.js';
 import {ambientEnabled, setAmbientEnabled} from '../audio/ambient.js';
 import {MUSIC_CHANNEL} from '../music/registry.js';
+import {readDaily, setReminder, REMINDER_TIMES} from '../personal/daily.js';
+import '../course-map/daily-plate.css';
+
+const NOTIFY = typeof Notification !== 'undefined';
+const permissionText = state => state === 'granted' ? 'Сповіщення дозволено: нагадування прийде, якщо застосунок відкритий у фоні.'
+  : state === 'denied' ? 'Сповіщення заборонено в браузері. Нагадаємо м\'яко всередині застосунку, щойно ти його відкриєш.'
+  : !NOTIFY ? 'Цей браузер не показує сповіщень. Нагадаємо м\'яко всередині застосунку, щойно ти його відкриєш.'
+  : 'Без дозволу на сповіщення нагадаємо м\'яко всередині застосунку, щойно ти його відкриєш.';
+
+/** «Щоденні нагадування»: on/off, one of three times; the browser is asked for permission once, on turning it on. */
+function ReminderCard() {
+  const [reminder, setState] = useState(() => readDaily().reminder);
+  const [permission, setPermission] = useState(() => NOTIFY ? Notification.permission : 'unsupported');
+  async function toggle(on) {
+    setState(setReminder({on}));
+    if (on && NOTIFY && Notification.permission === 'default') {
+      try { setPermission(await Notification.requestPermission()); } catch { setPermission(Notification.permission); }
+    }
+  }
+  return <fieldset className="settings-card"><legend>Щоденні нагадування</legend>
+    <label className="settings-switch"><input type="checkbox" checked={reminder.on} onChange={e => toggle(e.target.checked)}/>
+      <span>Нагадувати про 5 хвилин музики</span></label>
+    {reminder.on && <>
+      <div className="reminder-times" role="radiogroup" aria-label="Час нагадування">
+        {REMINDER_TIMES.map(r => <button key={r.time} type="button" role="radio" aria-checked={reminder.time === r.time} onClick={() => setState(setReminder({time: r.time, lastShown: null}))}>{r.time} {r.label}</button>)}
+      </div>
+      <p className="reminder-note">{permissionText(permission)} Якщо мету дня вже виконано, нагадування не з'явиться.</p>
+    </>}
+  </fieldset>;
+}
 
 /** Interface preferences shown inside the profile's «Налаштування» tab:
  *  one-time hints (theme and language choices return when complete). Sound, motion and backup stay in the profile form. */
@@ -40,6 +70,7 @@ export default function InterfacePreferences({onState, onTour, store}) {
           <input type="range" min=".05" max=".8" step=".01" value={volume} onChange={e => changeVolume(Number(e.target.value))} aria-valuetext={`${Math.round(volume / .8 * 100)}%`}/>
           <output>{Math.round(volume / .8 * 100)}%</output></label>}
       </fieldset>
+      <ReminderCard/>
       <fieldset className="settings-card"><legend>Мова</legend>
         <div className="settings-choices"><button type="button" aria-pressed="true">Українська</button><button type="button" disabled>English · готується</button></div>
       </fieldset>

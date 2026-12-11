@@ -1,4 +1,5 @@
 // Explore state in its own localStorage key, so course progress is never touched.
+import {recordActivity} from '../personal/daily.js';
 // version 1: {favorites[], discovered{pieceId: [feature]}, games{id: {record, session}}, motifs[]}
 // Optional, additive (V6.2): explorations{explorationId: {step, steps{stepId: status}, finished}}.
 // Older saved data without it stays valid; nothing is converted.
@@ -14,6 +15,9 @@ export function validExplore(value) {
   return Boolean(value && value.version === 1 && Array.isArray(value.favorites) && value.discovered && typeof value.discovered === 'object'
     && value.games && typeof value.games === 'object' && Array.isArray(value.motifs));
 }
+
+// A finished game round counts as a win of the day (daily goal, streak).
+function recordGameWin() { try { recordActivity('game', {win: true}); } catch { /* optional */ } }
 
 export function createExploreStore(storage = globalThis.localStorage) {
   let cache = null;
@@ -32,14 +36,15 @@ export function createExploreStore(storage = globalThis.localStorage) {
     saveSession: (game, session) => update(s => { s.games[game] = {...(s.games[game] || {}), session}; return s; }),
     clearSession: game => update(s => { if (s.games[game]) delete s.games[game].session; return s; }),
     /** Keeps the better record; `better(a, b)` says whether a beats b. */
-    record: (game, level, result, better) => update(s => {
+    record: (game, level, result, better) => { recordGameWin(); return update(s => {
       const g = s.games[game] || {}, records = g.records || {};
       if (!records[level] || better(result, records[level])) records[level] = {...result, at: new Date().toISOString()};
       s.games[game] = {...g, records};
       return s;
-    }),
+    }); },
     /** Like record(), and says whether this result became the new record. */
     recordBest(game, key, result, better) {
+      recordGameWin();
       const previous = read().games[game]?.records?.[key];
       const isNew = !previous || better(result, previous);
       if (isNew) update(s => { const g = s.games[game] || {}; s.games[game] = {...g, records: {...(g.records || {}), [key]: {...result, at: new Date().toISOString()}}}; return s; });

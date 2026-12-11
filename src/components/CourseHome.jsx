@@ -12,6 +12,7 @@ import {openLessons} from '../course-map/unlock.js';
 import {startTarget} from '../personal/start-target.js';
 import {progressFor} from '../personal/statistics.js';
 import FestivalCard from './FestivalCard.jsx';
+import DailyPlate from './DailyPlate.jsx';
 import '../course-map/course-home.css';
 
 const TEXT = {
@@ -134,6 +135,7 @@ export default function CourseHome({store, catalog, start, navigate, now}) {
       </div>
       {xp > 0 && <span className="courses-xp"><strong>{formatNumber(xp)}</strong> <small>{TEXT.xp}</small></span>}
     </header>
+    <DailyPlate now={now} navigate={navigate}/>
     <FestivalCard navigate={navigate} now={now}/>
     {finished ? <ProgrammeBand navigate={navigate}/> : showStart ? <StartBand target={target} start={start} navigate={navigate}/> : lesson && course &&
       <ContinueBand course={course} lesson={lesson} resuming={course.resuming && course.recommended === lesson.id} fresh={view.completed === 0} start={start}/>}

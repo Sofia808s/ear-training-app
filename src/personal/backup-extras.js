@@ -4,11 +4,16 @@
 import {EXPLORE_KEY, validExplore} from '../explore/state.js';
 import {FESTIVAL_KEY, validFestivalData} from '../festivals/store.js';
 import {PREFERENCES_KEY, validPreferences} from './preferences.js';
+import {DAILY_KEY} from './daily.js';
+
+const validDaily = v => Boolean(v && v.version === 1 && v.days && typeof v.days === 'object' && !Array.isArray(v.days));
 
 export const EXTRA_PARTS = Object.freeze([
   {id: 'explore', key: EXPLORE_KEY, valid: validExplore},
   {id: 'festival', key: FESTIVAL_KEY, valid: validFestivalData},
-  {id: 'interface', key: PREFERENCES_KEY, valid: validPreferences}
+  {id: 'interface', key: PREFERENCES_KEY, valid: validPreferences},
+  // Daily goal, streak and reminder choice (FINAL V7, additive).
+  {id: 'daily', key: DAILY_KEY, valid: validDaily}
 ]);
 
 /** Valid stored parts only; a damaged part is left out rather than copied. */

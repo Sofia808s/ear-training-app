@@ -8,6 +8,7 @@ import { localDay } from '../personal/calendar.js';
 import { Avatar,AchievementArt,AVATAR_LABELS } from './PersonalArt.jsx';
 import StatisticsPanel from './StatisticsPanel.jsx';
 import InterfacePreferences from './Settings.jsx';
+import DailyPlate from './DailyPlate.jsx';
 import MedallionCollection from './MedallionCollection.jsx';
 import { CollectionPanel,AboutPanel,ResetPanel } from './ProfileExtras.jsx';
 import { ProfileHero,ProfileShowcase,SupportCard,rankOf } from './ProfileHome.jsx';
@@ -24,6 +25,7 @@ export default function Profile({store,catalog,navigate,onState,now,initialTab,a
  function importData(){const result=store.importBackup(backup,{confirmed});if(result.ok){try{applyExtras(backup.extras);}catch{}setForm(store.profileState());setBackup(null);setConfirmed(false);onState();navigate('home');}else setMessage(result.error);}
  return <section className="profile-screen profile-v2">
  <ProfileHero profile={profile} rank={rank} stats={stats} xp={reward.xp} onSettings={()=>setSheet('settings')}/>
+ <DailyPlate now={now} variant="profile"/>
  <ProfileShowcase achievements={reward.achievements} stats={stats} onMore={id=>setSheet(id)}/>
  <SupportCard/>
  {message&&<p className="profile-message" role="status">{message}</p>}

@@ -32,9 +32,8 @@ export default function FestivalPage({navigate, services, now = new Date()}) {
       onClose={() => { setOpenId(null); changed(); }} onChanged={changed}
       onNext={opened + 1 < state.openChapters ? () => { setOpenId(f.chapters[opened + 1].id); changed(); } : null}/>;
   return <section className="explore festival">
-    {preview && import.meta.env?.DEV && <p className="piece-warning" role="note">{t('festival.preview')} Прогрес preview зберігається окремо від справжнього.</p>}
     <header className="explore-head">
-      <span className="eyebrow">{state.phase === 'announce' ? t('festival.soon', {days: state.daysToStart}) : state.phase === 'ended' ? t('festival.ended') : state.countdown ? t('festival.countdown', {days: state.daysLeft + 1}) : t('festival.day', {n: state.dayNumber, total: state.length})}</span>
+      <span className="eyebrow">{preview ? 'Сім вечорів · усі відкрито для перегляду' : state.phase === 'announce' ? t('festival.soon', {days: state.daysToStart}) : state.phase === 'ended' ? t('festival.ended') : state.countdown ? t('festival.countdown', {days: state.daysLeft + 1}) : t('festival.day', {n: state.dayNumber, total: state.length})}</span>
       <h1>{f.title}</h1>
       <p>{state.phase === 'announce' ? f.teaser : f.subtitle}</p>
     </header>

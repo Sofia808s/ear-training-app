@@ -7,6 +7,9 @@ import {courseMapState} from '../course-map/model.js';
 import {courseIdentity} from '../design/courses.js';
 import {rewards} from '../personal/rewards.js';
 import {formatNumber} from '../i18n/index.js';
+import {goalCourses, GOALS} from '../personal/profile.js';
+import {openLessons} from '../course-map/unlock.js';
+import FestivalCard from './FestivalCard.jsx';
 import '../course-map/course-home.css';
 
 const TEXT = {
@@ -92,16 +95,30 @@ export default function CourseHome({store, catalog, start, navigate, now}) {
   const course = view.courses.find(c => c.current);
   const xp = rewards(data, catalog, now).xp;
   const finished = view.total > 0 && view.completed === view.total;
+  // Start recommendation from the goals chosen in the first run: the first matching course
+  // whose first lesson is already open; otherwise the plain way in (course 1) is kept.
+  const profile = store.profileState?.() || {goals: []};
+  const open = openLessons(catalog, data);
+  const wanted = goalCourses(profile.goals).find(n => view.courses.find(c => c.number === n && !c.done));
+  const wantedOpen = wanted && (() => { const first = catalog.lessons.find(l => l.level === wanted); return Boolean(first && open.has(first.id)); })();
+  const goalCourse = wanted;
+  const goalTitle = wanted && view.courses.find(c => c.number === wanted)?.title;
+  const goalName = profile.goals.filter(g => GOALS[g]).map(g => GOALS[g].toLowerCase()).join(', ');
   return <section className="courses-home" aria-labelledby="courses-title">
     <header className="courses-head">
       <div>
         <h1 id="courses-title">{TEXT.title}</h1>
         <p>{TEXT.subtitle}</p>
       </div>
+      <button type="button" className="quiet courses-settings" onClick={() => navigate('profile', 'settings')}><span aria-hidden="true">⚙</span> Налаштування</button>
       {xp > 0 && <span className="courses-xp"><strong>{formatNumber(xp)}</strong> <small>{TEXT.xp}</small></span>}
     </header>
+    <FestivalCard navigate={navigate} now={now}/>
     {finished ? <ProgrammeBand navigate={navigate}/> : lesson && course &&
       <ContinueBand course={course} lesson={lesson} resuming={course.resuming && course.recommended === lesson.id} fresh={view.completed === 0} start={start}/>}
+    {goalCourse && goalCourse !== course?.number && <p className="goal-hint">{wantedOpen
+      ? <>Ти хочеш розвинути: {goalName}. Їм пасує курс {goalCourse} «{goalTitle}». <button type="button" className="quiet" onClick={() => navigate('course', String(goalCourse))}>Відкрити курс</button></>
+      : <>Ти хочеш розвинути: {goalName}. Вони ведуть до курсу {goalCourse} «{goalTitle}». Туди ти дійдеш по порядку, а починати варто з поточного курсу.</>}</p>}
     <ol className="course-corners" aria-label={TEXT.title}>
       {view.courses.map((c, i) => <CourseCorner key={c.number} course={c} index={i} navigate={navigate}/>)}
     </ol>

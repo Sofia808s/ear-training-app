@@ -1,0 +1,21 @@
+/* Seasonal festival announcement: lavender with a warm brass glow. */
+.festival-card { position: relative; display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; align-items: center; gap: 18px; margin: 0 0 20px; padding: 18px 24px 18px 14px; border-radius: 26px; overflow: hidden; color: #2e1a4d; border: 1px solid #e6cf91; background: radial-gradient(120% 160% at 0% 50%, #fff3cf 0%, #f7ecff 46%, #efe2ff 100%); box-shadow: 0 14px 40px #8f642026; font-family: 'Nunito', system-ui, sans-serif; }
+.festival-card-star { width: 110px; height: 110px; filter: drop-shadow(0 0 14px #ffe08a); animation: festival-glow 4.5s ease-in-out infinite; }
+.festival-card-eyebrow { display: block; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: #7a5a1a; }
+.festival-card h2 { margin: 2px 0 4px; font: 700 clamp(22px, 2.6vw, 28px)/1.15 'Montserrat', 'Nunito', sans-serif; color: #2e1a4d; }
+.festival-card p { margin: 0; font-size: 15px; line-height: 1.4; color: #4a3a60; max-width: 60ch; }
+.festival-card-season { display: flex; align-items: center; gap: 12px; margin-top: 10px; font-size: 14px; color: #5b3a92; }
+.festival-card-dots { display: inline-flex; gap: 6px; }
+.festival-card-dots i { width: 12px; height: 12px; border-radius: 50%; background: #8950db26; border: 1px solid #8950db55; }
+.festival-card-dots i.is-lit { background: #d9a93f; border-color: #a37a22; box-shadow: 0 0 8px #ffd96b; }
+.festival-card-go { min-height: 48px; padding: 0 22px; white-space: nowrap; }
+.festival-card-go:focus-visible { outline: 3px solid #8950db; outline-offset: 3px; }
+@keyframes festival-glow { 0%, 100% { filter: drop-shadow(0 0 8px #ffe08a); } 50% { filter: drop-shadow(0 0 18px #ffd05a); } }
+@media (max-width: 719.98px) {
+  .festival-card { grid-template-columns: 72px minmax(0, 1fr); padding: 14px; gap: 12px; }
+  .festival-card-star { width: 72px; height: 72px; }
+  .festival-card-go { grid-column: 1 / -1; width: 100%; }
+  .festival-card p { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .festival-card-star { animation: none; } }
+html[data-reduced-motion] .festival-card-star { animation: none; }

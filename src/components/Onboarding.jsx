@@ -3,6 +3,8 @@
 // is on every step. Nothing here awards XP or marks a lesson as passed. After the last
 // step the short tour of the real interface (Tour.jsx) starts on the Courses screen.
 import {useEffect, useMemo, useRef, useState} from 'react';
+import AmbientToggle from './AmbientToggle.jsx';
+import {startAmbient} from '../audio/ambient.js';
 import {EXPERIENCES, GOALS, FIRST_RUN_EXPERIENCES, FIRST_RUN_GOALS} from '../personal/profile.js';
 import {placementItems, placementScore, placementAdvice, UNKNOWN} from '../personal/placement.js';
 import {lessonMedallion} from '../design/medallions.js';
@@ -129,7 +131,7 @@ export default function Onboarding({store, catalog, audio, onState, navigate}) {
       <p className="onboarding-lead">Навчися чути музику уважніше.</p>
       <p className="onboarding-sub">Слухай, відкривай, створюй.</p>
       <div className="actions onboarding-actions">
-        <button type="button" className="primary" onClick={() => go(STEP.experience)}>Почати</button>
+        <button type="button" className="primary" onClick={() => { startAmbient(audio); go(STEP.experience); }}>Почати</button>
         <button type="button" className="secondary" onClick={() => { if (save({...profile, onboarding: {status: 'skipped', step: 0}})) navigate('profile', 'settings'); }}>Відновити з резервної копії</button>
       </div>
     </>}
@@ -176,6 +178,7 @@ export default function Onboarding({store, catalog, audio, onState, navigate}) {
       </div>
     </>}
 
+    {step !== STEP.welcome && step !== STEP.check && <div className="onboarding-music"><AmbientToggle audio={audio}/></div>}
     {error && <p className="error" role="alert">{error}</p>}
     {step !== STEP.check && <p className="local-profile-note">Усе зберігається лише на цьому пристрої. Відповіді можна змінити в профілі.</p>}
   </section>;

@@ -34,3 +34,7 @@ export function openLessons(catalog, data, {all = unlockAll()} = {}) {
   }
   return open;
 }
+
+export function setUnlockAll(on, storage = globalThis.localStorage) {
+  try { if (on) storage?.setItem(KEY, '1'); else storage?.removeItem(KEY); } catch { /* private mode */ }
+}

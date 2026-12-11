@@ -14,3 +14,10 @@ export function recommendation(profile,diagnostic=null){
  if(diagnostic){const first=Array.isArray(diagnostic.evidence)?diagnostic.evidence.filter(e=>e?.independent&&!(e.firstAssisted??e.assisted)&&typeof e.first==='boolean'):[],correct=first.filter(e=>e.first).length,total=first.length,weak=first.find(e=>!e.first&&['pitch','intervals','rhythm','mode','harmony','memory'].includes(e.skill)),labels={pitch:'порівняння висот',intervals:'інтервали',rhythm:'ритм',mode:'лади',harmony:'акорди',memory:'мелодичну пам’ять'},categories={pitch:'pitch',intervals:'intervals',rhythm:'rhythm',mode:'scales',harmony:'chords',memory:'memory'};return {title:weak?'Є тема для спокійного повторення':total?'Обери зручну точку входу':'Продовжуй із навчальними опорами',text:(total?`У короткому орієнтуванні: ${correct} із ${total} перших відповідей без допомоги. `:'У цій спробі немає окремих незалежних відповідей; можна продовжити навчання з допомогою. ')+(weak?`У цьому зразку варто ще послухати ${labels[weak.skill]}. `:'')+'Це невелика вибірка, а не визначення рівня. Жоден урок не зараховується автоматично.',practiceCategory:weak?categories[weak.skill]:null,lessonId:'pitch-direction'};}
  return {title:familiar?'Обери зручну точку входу':'Почни з руху звуків',text:familiar?'Коротка діагностика допоможе обрати, що повторити. У каталозі можна відкрити знайому тему; жоден урок не зараховується автоматично.':profile.goals.includes('school')?'Послідовно закріплюй висоту й пульс, а потім інтервали та ритм. Почни з першого уроку.':'Перший урок допоможе почути рух звуків без знання нот. Далі поступово додаватимуться пульс, мелодія та гармонія.',lessonId:'pitch-direction'};
 }
+
+/** Course that best fits a chosen goal (first-run goals only); 1 for «explore» and unknown goals. */
+export const GOAL_COURSE = Object.freeze({rhythm: 1, ear: 2, memory: 5, harmony: 4, explore: 1});
+export function goalCourses(goals = []) {
+  const courses = goals.filter(g => Object.hasOwn(GOAL_COURSE, g)).map(g => GOAL_COURSE[g]);
+  return [...new Set(courses)].sort((a, b) => a - b);
+}

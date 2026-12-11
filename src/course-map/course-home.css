@@ -188,3 +188,8 @@ html[data-reduced-motion] .course-corner:hover { transform: none; }
 @media (max-width: 599.98px) {
   .course-corner-art[data-art="island"] img { padding: 6px 4px; object-position: 50% 50%; }
 }
+
+.goal-hint { margin: 0 0 16px; padding: 10px 14px; border-radius: 14px; background: #f3ebff; font-size: 15px; color: #4a3a60; }
+.goal-hint .quiet { min-height: 44px; font-weight: 700; color: #5b2cb8; }
+.courses-settings { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #8950db44; background: #fcfaf7; color: #4b2190; font: 600 14px 'Nunito', system-ui, sans-serif; cursor: pointer; }
+.courses-settings:focus-visible { outline: 3px solid #8950db; outline-offset: 2px; }

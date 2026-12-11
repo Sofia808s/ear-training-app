@@ -397,3 +397,7 @@
   .workshop .motif-staff svg { min-width: 460px; }
   .melody-slots button small { font-size: 12px; }
 }
+@media (max-width: 560px) {
+  .rhythm-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rhythm-cell.is-bar { box-shadow: inset 0 3px 0 #b08af7; }
+}

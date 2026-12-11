@@ -26,6 +26,18 @@ const durationName = beats => t(`workshops.melody.durations.${DURATION_KEY[beats
 const DURATION_SHORT = {.25: '1/16', .5: '1/8', 1: '1/4', 2: '1/2', 4: '1'};
 const capital = text => text.charAt(0).toUpperCase() + text.slice(1);
 
+/**
+ * The existing «Власний музичний жест» activity (V5, src/personal/rewards.js) that the earlier
+ * Laboratory recorded: three different piano sounds, a played melody of 3+ sounds, an own rhythm,
+ * a chord of 3 sounds. Kept with the same conditions so nothing earned before becomes unreachable;
+ * no new XP rule is introduced here.
+ */
+function useCreative(services, onState) {
+  return useCallback((tool, signature) => {
+    try { if (services.store?.recordCreativeSession?.(tool, signature)) onState?.(); } catch { /* storage full: the workshop stays usable */ }
+  }, [services, onState]);
+}
+
 // ---------------------------------------------------------------- Hub
 
 export function ExperimentsHub({explore, changed, services, go}) {
@@ -74,7 +86,7 @@ function toolIcon(tool) {
 
 // ---------------------------------------------------------------- Workshop frame
 
-export function Workshop({tool, param, explore, changed, services, go}) {
+export function Workshop({tool, param, explore, changed, services, go, onState}) {
   const host = useRef(null);
   const guideId = `lab-${tool}`;
   const [guide, setGuide] = useState(() => explore.seen(guideId) ? null : 0);
@@ -95,7 +107,7 @@ export function Workshop({tool, param, explore, changed, services, go}) {
 
   const work = param && !param.startsWith('legacy') ? explore.work(param) : null;
   const legacy = param?.startsWith('legacy') ? explore.read().motifs[Number(param.slice(6))] : null;
-  const props = {explore, changed, services, work, legacy, go};
+  const props = {explore, changed, services, work, legacy, go, onState};
 
   return <div className="workshop" data-tool={tool} ref={host}>
     <header className="explore-head compact workshop-head">
@@ -169,8 +181,10 @@ function useHistory(initial) {
 
 // ---------------------------------------------------------------- Piano (EX11)
 
-function PianoLab({services}) {
+function PianoLab({services, onState}) {
   const {audio} = services;
+  const creative = useCreative(services, onState);
+  const touched = useRef(new Set());
   const [octave, setOctave] = useState(4);
   const [voices, setVoices] = useState(() => new Map());
   const held = useRef(new Set());
@@ -179,9 +193,13 @@ function PianoLab({services}) {
   const press = useCallback(async (midi, id, options = {}) => {
     try {
       const ok = await audio.noteOn(midi, id, {...options, onEnded: () => setVoices(old => { const next = new Map(old); next.delete(id); return next; })});
-      if (ok) setVoices(old => new Map(old).set(id, midi));
+      if (ok) {
+        setVoices(old => new Map(old).set(id, midi));
+        touched.current.add(midi);
+        if (touched.current.size === 3) creative('piano', [...touched.current].sort((a, b) => a - b).join(','));
+      }
     } catch { /* a refused note leaves the keyboard usable */ }
-  }, [audio]);
+  }, [audio, creative]);
   const release = useCallback(id => { audio.noteOff(id); setVoices(old => { const next = new Map(old); next.delete(id); return next; }); }, [audio]);
   const stopAll = useCallback(() => { audio.stop(); held.current.clear(); setVoices(new Map()); }, [audio]);
 
@@ -230,8 +248,9 @@ function PianoLab({services}) {
 
 // ---------------------------------------------------------------- Rhythm studio (EX12)
 
-function RhythmLab({services, work, explore, changed, go}) {
+function RhythmLab({services, work, explore, changed, onState}) {
   const {play, stop, playing} = usePlayer(services.audio);
+  const creative = useCreative(services, onState);
   const [rhythm, setRhythm, undo, canUndo] = useHistory(() => work?.data ? structuredClone(work.data) : newRhythm());
   const [cleared, setCleared] = useState(null);
   const [loop, setLoop] = useState(false);
@@ -249,10 +268,14 @@ function RhythmLab({services, work, explore, changed, go}) {
     if (!rhythm.cells.some(Boolean)) { setMessage(t('workshops.rhythm.empty')); return; }
     setMessage('');
     const score = rhythmScore(rhythm);
+    const own = rhythm.cells.filter(Boolean).length >= 2 && JSON.stringify(rhythm.cells) !== JSON.stringify(newRhythm().cells);
+    let recorded = false;
+    const record = () => { if (own && !recorded) { recorded = true; creative('rhythm', JSON.stringify(rhythm)); } };
     play(loop ? {...score, loop: true} : score, frame => {
+      if (frame.cycle >= 1) record();
       const cell = (frame.active || []).map(i => score.events[i]?.step).find(s => Number.isInteger(s));
       setStep(frame.done ? -1 : cell ?? -1);
-    });
+    }).then(finished => { if (finished && !loop) record(); });
   };
 
   return <section className="piece-section workshop-panel">
@@ -338,7 +361,7 @@ function KeyRow({onKey, sounding = []}) {
   </div>;
 }
 
-function MelodyLab({services, work, legacy, explore, changed, go}) {
+function MelodyLab({services, work, legacy, explore, changed, go, onState}) {
   const [tab, setTab] = useState('melody');
   return <>
     <div className="explore-tabs workshop-tabs" role="group" aria-label={t('workshops.tools.melody.title')}>
@@ -346,13 +369,14 @@ function MelodyLab({services, work, legacy, explore, changed, go}) {
         {t(`workshops.melody.${id === 'melody' ? 'tabMelody' : 'tabDialogue'}`)}
       </button>)}
     </div>
-    <MelodyEditor hidden={tab !== 'melody'} services={services} work={work} legacy={legacy} explore={explore} changed={changed} go={go}/>
+    <MelodyEditor hidden={tab !== 'melody'} services={services} work={work} legacy={legacy} explore={explore} changed={changed} onState={onState}/>
     {tab === 'dialogue' && <Dialogue services={services} go={go}/>}
   </>;
 }
 
-function MelodyEditor({hidden, services, work, legacy, explore, changed, go}) {
+function MelodyEditor({hidden, services, work, legacy, explore, changed, onState}) {
   const {play, stop, playing} = usePlayer(services.audio);
+  const creative = useCreative(services, onState);
   const initial = () => work?.data ? structuredClone(work.data)
     : legacy ? {...newMelody(), notes: legacy.notes.slice(0, MELODY_SLOTS), rhythm: legacy.rhythm.slice(0, MELODY_SLOTS)} : newMelody();
   const [melody, setMelody, undo, canUndo] = useHistory(initial);
@@ -383,7 +407,8 @@ function MelodyEditor({hidden, services, work, legacy, explore, changed, go}) {
     if (value.notes.length < 2) { setMessage(t('workshops.melody.needNotes')); return; }
     setMessage('');
     const score = melodyScore(value);
-    play(score, frame => setActive(frame.done ? null : score.events[frame.active?.[0]]?.slot ?? null));
+    play(score, frame => setActive(frame.done ? null : score.events[frame.active?.[0]]?.slot ?? null))
+      .then(finished => { if (finished && value.notes.length >= 3) creative('melody', JSON.stringify(value)); });
   };
   const compare = () => {
     if (playing) { quiet(); return; }
@@ -482,8 +507,9 @@ function Dialogue({services, go}) {
 
 // ---------------------------------------------------------------- Chord builder (EX15)
 
-function ChordLab({services, work, explore, changed, go}) {
+function ChordLab({services, work, explore, changed, onState}) {
   const {play, stop, playing} = usePlayer(services.audio);
+  const creative = useCreative(services, onState);
   const [notes, setNotes, undo, canUndo] = useHistory(() => work?.data ? [...work.data.notes] : []);
   const [sounding, setSounding] = useState([]);
   const [message, setMessage] = useState('');
@@ -500,7 +526,8 @@ function ChordLab({services, work, explore, changed, go}) {
   const listen = arpeggio => {
     if (playing) { quiet(); return; }
     const score = chordScore(notes, arpeggio);
-    play(score, frame => setSounding(frame.done ? [] : (frame.active || []).flatMap(i => score.events[i]?.notes || [])));
+    play(score, frame => setSounding(frame.done ? [] : (frame.active || []).flatMap(i => score.events[i]?.notes || [])))
+      .then(finished => { if (finished && notes.length >= CHORD_SIZE) creative('chord', notes.join(',')); });
   };
 
   let title, detail;

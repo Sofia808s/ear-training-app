@@ -167,5 +167,7 @@ test('routes and profile: Experiments hub, lab:<tool>.<work>, old studio link, w
   assert.match(profile, /<PlayRecords/);
   assert.match(profile, /<TrainerHistory/);
   const source = readFileSync(new URL('../src/components/Workshops.jsx', import.meta.url), 'utf8');
-  assert.doesNotMatch(source.replace(/\/\/.*$/gm, ''), /addXp|saveResult|recordCreativeSession/, 'experiments give no XP');
+  const code = source.replace(/\/\/.*$/gm, '');
+  assert.doesNotMatch(code, /addXp|saveResult|completeLesson/, 'experiments complete no lessons and add no XP rule');
+  assert.equal(code.match(/recordCreativeSession/g).length, 1, 'only the existing creative activity of the earlier Laboratory is kept');
 });

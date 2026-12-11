@@ -5,6 +5,7 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import AmbientToggle from './AmbientToggle.jsx';
 import {startAmbient} from '../audio/ambient.js';
+import {artImage} from '../design/art-v7.js';
 import {EXPERIENCES, GOALS, FIRST_RUN_EXPERIENCES, FIRST_RUN_GOALS} from '../personal/profile.js';
 import {placementItems, placementScore, placementAdvice, UNKNOWN} from '../personal/placement.js';
 import {lessonMedallion} from '../design/medallions.js';
@@ -125,11 +126,7 @@ export default function Onboarding({store, catalog, audio, onState, navigate}) {
       {skip}
     </div>
     {step === STEP.welcome && <div className="welcome-stage">
-      <img className="onboarding-room" src="/art/course-corners/welcome.webp" alt="" width="1280" height="720" decoding="async"/>
-      <div className="welcome-logo" aria-hidden="true">
-        <span className="welcome-ring r1"/><span className="welcome-ring r2"/><span className="welcome-ring r3"/>
-        <span className="welcome-mark"><b>e</b><i>♪</i></span>
-      </div>
+      <img className="onboarding-room welcome-art" {...artImage('onboarding-welcome', '(max-width: 700px) 100vw, 860px')} alt="Рояль у світлій залі, над ним золоті звукові хвилі" decoding="async" fetchPriority="high"/>
       <span className="welcome-note n1" aria-hidden="true">♪</span><span className="welcome-note n2" aria-hidden="true">♫</span><span className="welcome-note n3" aria-hidden="true">♩</span>
     </div>}
     {step !== STEP.check && step !== STEP.welcome && <div className="onboarding-art onboarding-emblem" aria-hidden="true" dangerouslySetInnerHTML={{__html: emblem(step)}}/>}

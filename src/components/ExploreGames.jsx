@@ -13,9 +13,12 @@ import {
 } from '../explore/games.js';
 import {usePlayer} from '../explore/use-player.js';
 import {gameScene, gameDemo} from '../explore/game-art.js';
+import {artImage, GAME_ART} from '../design/art-v7.js';
 import {trailRoute, pulseLanes, melodyStaff} from '../explore/game-views.js';
 
 export const GAMES = ['trail', 'pulse', 'memory', 'detective'];
+// The painted cover of each game (public/art/v7): the trail is the «route».
+const GAME_KEY = {trail: 'route', pulse: 'pulse', memory: 'memory', detective: 'detective'};
 // Three or four words per card; the longer rules live inside each game.
 const GAME_TAGLINES = {trail: 'Піднімайся звуковими кроками', pulse: 'Лови рівний пульс', memory: 'Знайди пару звуків', detective: 'Знайди змінену ноту'};
 export const recordKey = level => `${level}@${GAME_SCHEMA}`;
@@ -47,7 +50,7 @@ function GameList({explore, go}) {
         const legacy = !best.length && LEVELS.some(l => records[l.id]);
         const live = games[id]?.session?.schema === GAME_SCHEMA && !games[id].session.done;
         return <article key={id} className={`game-card game-${id}`}>
-          <div className="game-card-art" aria-hidden="true" dangerouslySetInnerHTML={{__html: gameScene(id)}}/>
+          <div className="game-card-art is-painted" aria-hidden="true"><img {...artImage(GAME_ART[GAME_KEY[id]], '(max-width: 700px) 100vw, 420px')} alt="" loading="lazy" decoding="async"/></div>
           <h2>{t(`explore.games.${id}.title`)}</h2>
           <p className="game-tagline">{GAME_TAGLINES[id]}</p>
           <small>{best.length ? best.join(' · ') : legacy ? t('explore.games.legacyRecord') : t('explore.games.noRecord')}</small>
@@ -106,6 +109,7 @@ function GameRunner({game, explore, changed, services, go}) {
   else body = <Detective session={session} update={update} finish={finish} services={services}/>;
 
   return <article className={`game-runner game-${game}`}>
+    <figure className="game-stage-art" aria-hidden="true"><img {...artImage(GAME_ART[GAME_KEY[game]], '(max-width: 700px) 100vw, 780px')} alt="" decoding="async"/></figure>
     <header className="explore-head compact">
       <h1>{t(`explore.games.${game}.title`)}</h1>
       <p>{t(`explore.games.${game}.text`)}</p>

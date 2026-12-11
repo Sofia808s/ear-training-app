@@ -6,6 +6,7 @@
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {t, messages, formatDate} from '../i18n/index.js';
 import {usePlayer} from '../explore/use-player.js';
+import {artImage} from '../design/art-v7.js';
 import {engrave} from '../lesson-art/engraver.js';
 import {KEY_MAP} from '../lab/model.js';
 import {TRANSFORMS, QUESTIONS} from '../explore/transform.js';
@@ -53,6 +54,7 @@ export function ToolSwitch({current, go}) {
 export function ExperimentsHub({explore, changed, services, go}) {
   const [tool, setTool] = useState('piano');
   return <>
+    <figure className="section-banner" aria-hidden="true"><img {...artImage('workshop', '(max-width: 700px) 100vw, 1100px')} alt="" decoding="async"/></figure>
     <header className="explore-head compact">
       <span className="eyebrow">{t('workshops.eyebrow')}</span>
       <h1>Музична майстерня</h1>

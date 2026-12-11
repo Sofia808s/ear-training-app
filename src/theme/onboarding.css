@@ -129,3 +129,7 @@ html[data-reduced-motion] .welcome-ring, html[data-reduced-motion] .welcome-note
 .tour-bubble.is-left::after { left: auto; right: -8px; top: 22px; border-radius: 0 4px 0 0; transform: rotate(45deg); }
 /* While the tour talks over the settings sheet, the sheet leaves the upper part of the screen free for the bubble. */
 @media (max-width: 899px) { html[data-tour] .profile-sheet { max-height: 56dvh; } }
+/* v7 welcome art: the piano with golden waves is the first screen's centre */
+.v5-onboarding .welcome-art { height: clamp(220px, 46vh, 480px); object-position: 50% 55%; border-radius: 32px; box-shadow: 0 22px 50px #5b2c8a33; }
+@media (max-width: 520px) { .v5-onboarding .welcome-art { height: clamp(200px, 36vh, 300px); object-position: 42% 55%; } }
+html[data-theme="dark"] .v5-onboarding .welcome-art { filter: url(#ear-dark-undo); }

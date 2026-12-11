@@ -170,3 +170,10 @@ html[data-light-shell] .panel-body, html[data-light-shell] .panel-body p { color
 .practice-screen .practice-pool:nth-of-type(1) { background: linear-gradient(145deg, #1fb5a6, #0b6f7a); } .practice-screen .practice-pool:nth-of-type(2) { background: linear-gradient(145deg, #ff7a66, #c93c52); } .practice-screen .practice-pool:nth-of-type(n+3) { background: linear-gradient(145deg, #e8a928, #a8620a); }
 .practice-screen .practice-pool legend { float: none; padding: 0 6px; font: 800 18px 'Montserrat', 'Nunito', sans-serif; color: #fff; } .practice-screen .practice-pool label { display: flex; align-items: center; gap: 10px; min-height: 44px; color: #fff; font-weight: 700; }
 .practice-screen .practice-submit { min-height: 52px; border-radius: 18px; }
+
+/* v7 painted banners at the top of Trainer and Workshop */
+.section-banner { margin: 0 0 14px; border-radius: 30px; overflow: hidden; aspect-ratio: 16 / 6; box-shadow: 0 18px 40px #3b246633; background: #e9d9ff; }
+.section-banner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+@media (max-width: 700px) { .section-banner { aspect-ratio: 16 / 9; border-radius: 22px; } }
+.explore .explore-head.trainer-head { grid-template-columns: 1fr; }
+html[data-theme="dark"] #root .section-banner { filter: url(#ear-dark-undo); }

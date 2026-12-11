@@ -38,6 +38,8 @@ function roadPath(count) {
   const pts = Array.from({length: count}, (_, i) => [i % 2 ? 89 : 11, (i + .5) / count * 100]);
   return 'M' + pts[0].join(' ') + pts.slice(1).map((b, i) => { const a = pts[i], mid = (a[1] + b[1]) / 2; return ` C${a[0]} ${mid},${b[0]} ${mid},${b.join(' ')}`; }).join('');
 }
+import {artImage} from '../design/art-v7.js';
+
 export default function CourseRoute({catalog, store, level, start, navigate}) {
   const data = store.read();
   const list = routeEntries(catalog, data, level.number);
@@ -52,6 +54,9 @@ export default function CourseRoute({catalog, store, level, start, navigate}) {
   return <section className="course-page" style={{'--course-main': identity.colors.main, '--course-second': identity.colors.accent}} aria-labelledby="course-page-title">
     <header className="course-page-head">
       <button className="course-page-back" onClick={() => navigate('home')}>← {TEXT.back}</button>
+      {artImage(`course-${level.number}`) && <figure className="course-banner">
+        <img {...artImage(`course-${level.number}`, '(max-width: 700px) 100vw, 1100px')} alt="" decoding="async" fetchPriority="high"/>
+      </figure>}
       <h1 id="course-page-title">{TEXT.course} {level.number} · {level.title}</h1>
       <p className="course-page-skill">{identity.skill}</p>
       <div className="course-page-progress">

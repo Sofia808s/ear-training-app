@@ -3,6 +3,7 @@
 // with a level, the last session with its main confusion and the next training, and the
 // per-skill bars. Sessions run in Practice with the shared, tested course controllers.
 
+import {artImage} from '../design/art-v7.js';
 import {useMemo, useState} from 'react';
 import {t} from '../i18n/index.js';
 import {statistics} from '../personal/statistics.js';
@@ -32,17 +33,13 @@ export default function TrainerSpace({store, catalog, navigate}) {
   const quick = advice.kind === 'general' || !advice.category ? quickIntent() : quickIntent(advice.category);
 
   return <>
+    <figure className="section-banner" role="img" aria-label={t('trainer.heroLabel')}><img {...artImage('trainer', '(max-width: 700px) 100vw, 1100px')} alt="" decoding="async"/></figure>
     <header className="explore-head compact trainer-head">
       <div>
         <span className="eyebrow">{t('trainer.eyebrow')}</span>
         <h1>{t('trainer.title')}</h1>
         <p>{t('trainer.intro')}</p>
       </div>
-      {/* R18 tuning fork, static: the delivered file has no separate tines layer, so nothing
-          vibrates (docs/FINAL/ART_INTAKE.json). Decorative here; no learning mechanic depends on it. */}
-      <span className="trainer-hero trainer-hero-art" role="img" aria-label={t('trainer.heroLabel')}>
-        <img src="/art/objects/r18-tuning-fork-static.webp" alt="" width="500" height="750" decoding="async"/>
-      </span>
     </header>
 
     <section className="piece-section trainer-card">

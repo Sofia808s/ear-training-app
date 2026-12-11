@@ -101,3 +101,6 @@ main:focus-visible{outline:none}
 .audio-preparing[hidden]{display:none}
 .practice-submit { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .summary .trainer-advice p { margin: 6px 0; }
+
+/* FINAL.7: sliders keep a 44 px touch band (the track itself stays thin). */
+input[type="range"] { min-height: 44px; }

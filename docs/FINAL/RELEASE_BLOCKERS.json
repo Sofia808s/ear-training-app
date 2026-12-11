@@ -1,0 +1,15 @@
+{
+  "updatedAt": "2026-12-11",
+  "note": "Що блокує публічний реліз. Жоден пункт не знято автоматично; ownerAcceptance і releaseReady не встановлено.",
+  "blockers": [
+    {"id": "owner-acceptance", "area": "усе", "status": "open", "who": "авторка", "what": "Слухове, педагогічне й художнє приймання: 6 пілотів (1.1 еталон, 1.2, 2.4, 3.1, 4.4, 5.6), 54 уроки, Music 24/24, фестиваль. Реальний пристрій iPhone/Android + desktop (OC-01)."},
+    {"id": "art-r1-r20", "area": "мистецтво", "status": "open", "who": "художнє виробництво", "what": "Растрових R1–R20 немає (аудит: 101 missing-raster, 8 needs-adaptation, 7 placeholder, 2 vector-eligible). Точні брифи: docs/PACKAGE_06/MISSING_ART_PRODUCTION_BRIEFS.md (набори А–Г, розміри, палітра, права). R19 — лише після погодження авторки."},
+    {"id": "english", "area": "локалізація", "status": "open", "who": "Claude + авторка", "what": "Повної англійської немає. Словник i18n має 857 ключів (≈29 тис. символів), але понад 650 тис. символів українського тексту вбудовано в 293 файли (уроки, історії, сцени, компоненти). Перемикач мови в налаштуваннях вимкнено з приміткою. Потрібно: винести тексти уроків у словники, переклад із музично точною термінологією (pitch, pulse, beat, rhythm, meter, tempo, tonic, root, bass note, chord inversion, texture, motif, phrase; «Щедрик» → Shchedryk), перевірка носієм мови, лише тоді публічний перемикач."},
+    {"id": "patreon-url", "area": "підтримка", "status": "open", "who": "авторка", "what": "Немає підтвердженого Patreon URL. Блок «Підтримати EarTrainingApp» готовий і вмикається лише після внесення адреси в src/core/support.js (PATREON_URL); до того не показується ніде."},
+    {"id": "rights-v6", "area": "права", "status": "open", "who": "авторка + Claude", "what": "Усі 66 прив'язок V6 мають publicRelease=blocked; 10 творів HOLD (редакція/аранжування), умовні ліцензії потребують атрибуції. Лисенко — не раніше 2027-01-01. Старі 12 творів V5 — OC-03."},
+    {"id": "bindings-semantic", "area": "курси", "status": "open", "who": "авторка", "what": "66 прив'язок технічно валідні, semanticVerified=false; уроки зберігають приклади V5. Пропозиції скорочення 10 довгих вікон за межами фраз — docs/FINAL/COURSE_60_MUSIC_BINDINGS.csv, потрібне прослуховування."},
+    {"id": "notation-microscope", "area": "Music", "status": "open", "who": "Claude після даних", "what": "OC-08: для режиму «Ноти» бракує тональності, ключів, правопису альтерацій, ліг, пауз і фермат з першоджерела (UA02, UA01, UA03, UA10, W06, W12, W03). Фальшивих партитур із MIDI не створено."},
+    {"id": "festival-dates", "area": "фестиваль", "status": "open", "who": "авторка", "what": "«Різдвяна мандрівка» лише preview (?festival-preview=christmas). Дати, публічна активація й ілюстрації R19/R20 — окремий дозвіл."},
+    {"id": "deploy", "area": "реліз", "status": "open", "who": "авторка", "what": "Push і deploy не виконувались; лише локальні коміти."}
+  ]
+}

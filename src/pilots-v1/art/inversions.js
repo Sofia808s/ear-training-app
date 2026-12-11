@@ -410,9 +410,10 @@ function preludeSheet(ctx, {bars = [1, 2, 3, 4, 5], reductions = null, bassLine 
       low.push(...e.low.map(x => ({...x, at: x.at + bi * 4})));
     });
     const dimBar = n => focus && !focus.includes(n);
-    const t = engrave({events: up, meter: [4, 4], x: 100, y, width, space: 11, showMeter: ri === 0, finalBar: false, bars: row.length, stemDirection: 'down',
+    const both = [...up, ...low];
+    const t = engrave({events: up, spacingEvents: both, meter: [4, 4], x: 100, y, width, space: 11, showMeter: ri === 0, finalBar: false, bars: row.length, stemDirection: 'down',
       cls: i => { const n = row[Math.floor(i / 12)]; return lit.has(`${n}:up:${i % 12}`) ? 'sounding' : dimBar(n) ? 'future' : ''; }});
-    const b = engrave({events: low, meter: [4, 4], clef: 'bass', x: 100, y: y + 92, width, space: 11, showMeter: ri === 0, finalBar: false, bars: row.length, stemDirection: 'down',
+    const b = engrave({events: low, spacingEvents: both, meter: [4, 4], clef: 'bass', x: 100, y: y + 92, width, space: 11, showMeter: ri === 0, finalBar: false, bars: row.length, stemDirection: 'down',
       cls: i => { const n = row[Math.floor(i / 2)]; return lit.has(`${n}:low:${i % 2}`) ? 'sounding' : bassLine ? 'tonic' : dimBar(n) ? 'future' : ''; }});
     body += t.svg + b.svg + `<path d="M96 ${y} V${y + 92 + 44}" stroke="#2b1d3d" stroke-width="2.5"/>`;
     row.forEach((n, bi) => {

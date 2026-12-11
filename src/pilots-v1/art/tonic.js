@@ -96,9 +96,10 @@ function metricSystem({cueEvents, offset, local, active, fifths = 0, title = '',
   const idx = cueEvents.map((e, i) => i);
   const activeNotes = active.flatMap(i => cueEvents[i]?.notes || []);
   const heard = q => local === null || local >= q.at * BEAT - .01;
-  const t = engrave({events: melody, meter: [4, 4], fifths, x: 120, y: top + 120, width: 960, space: 18, bars: 4, finalBar: !open, endAt: open ? 12 : null, cls: i => activeNotes.includes(melody[i].notes[0]) && local >= melody[i].at * BEAT ? 'sounding' : heard(melody[i]) ? (melody[i].notes[0] % 12 === (fifths ? 7 : 0) && i === melody.length - 1 ? 'tonic' : '') : 'future',
+  const both = [...melody, ...merged];
+  const t = engrave({events: melody, spacingEvents: both, meter: [4, 4], fifths, x: 120, y: top + 120, width: 960, space: 18, bars: 4, finalBar: !open, endAt: open ? 12 : null, cls: i => activeNotes.includes(melody[i].notes[0]) && local >= melody[i].at * BEAT ? 'sounding' : heard(melody[i]) ? (melody[i].notes[0] % 12 === (fifths ? 7 : 0) && i === melody.length - 1 ? 'tonic' : '') : 'future',
     labels: i => showDegrees && heard(melody[i]) ? String(degree(spell(melody[i].notes[0], fifths), spell(fifths ? 67 : 60, fifths))) : ''});
-  const b = engrave({events: merged.map(e => ({...e, value: 2})), meter: [4, 4], fifths, clef: 'bass', x: 120, y: top + 280, width: 960, space: 18, bars: 4, finalBar: !open, stemDirection: 'down',
+  const b = engrave({events: merged.map(e => ({...e, value: 2})), spacingEvents: both, meter: [4, 4], fifths, clef: 'bass', x: 120, y: top + 280, width: 960, space: 18, bars: 4, finalBar: !open, stemDirection: 'down',
     cls: i => merged[i].notes.some(n => activeNotes.includes(n)) && local >= merged[i].at * BEAT ? 'sounding' : heard(merged[i]) ? '' : 'future'});
   const tonicT = spell(fifths ? 67 : 60, fifths), tonicB = spell(fifths ? 43 : 48, fifths);
   const band = (st, p) => `<rect x="${st.x + 130}" y="${st.yOf(p) - 10}" width="${st.width - 136}" height="20" rx="10" fill="#b08af7" opacity=".18"/>`;

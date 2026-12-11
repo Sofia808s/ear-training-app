@@ -107,7 +107,7 @@ input[type="range"] { min-height: 44px; }
 
 /* Side menu badge */
 .app-nav-icon { position: relative; }
-.app-nav-badge { position: absolute; top: -9px; left: 58%; padding: 1px 6px; border-radius: 999px; background: #140d24; color: #f1c869; font-size: .66rem; line-height: 1.4; font-weight: 800; white-space: nowrap; box-shadow: 0 0 0 2px #fffdf9, 0 0 10px #f1c86966; pointer-events: none; }
+.app-nav-badge { position: absolute; top: -10px; left: 50%; transform: translateX(-28%); padding: 1px 5px; border-radius: 999px; background: #140d24; color: #f1c869; font-size: .66rem; line-height: 1.4; font-weight: 800; white-space: nowrap; box-shadow: 0 0 0 2px #fffdf9, 0 0 10px #f1c86966; pointer-events: none; }
 
 .festival-trophy-award img { width: 72px; height: 72px; flex: none; border-radius: 14px; object-fit: cover; box-shadow: 0 0 18px #f1c86966; }
 html[data-theme="dark"] #root .festival-trophy-award img { filter: url(#ear-dark-undo); }

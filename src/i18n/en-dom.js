@@ -94,11 +94,55 @@ const PATTERNS = [
   [/^(\d+) (уроків|уроки|урок)$/, (m, n) => plural(n, 'lesson', 'lessons')]
 ];
 
+// ───────── Content dictionary (FINAL V9): lessons, works, festival, onboarding ─────────
+// Entries are [Ukrainian, English]. A Ukrainian key may hold `${…}` places (as written in the
+// source); its English uses {1}, {2}… in the order of those places, and each captured piece is
+// translated again. Numbers never need their own entries: «Етап 3 із 5» finds «Етап # із #».
+const content = new Map();
+const numeric = new Map();
+const templates = [];
+const squash = s => s.replace(/\s+/g, ' ').trim();
+const NUM = /\d+(?:[.,]\d+)?/g;
+const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export function addContent(entries) {
+  for (const [ukRaw, en] of entries) {
+    const uk = squash(ukRaw);
+    if (!uk || typeof en !== 'string') continue;
+    if (uk.includes('${')) {
+      const parts = uk.split(/\$\{[^}]*\}/);
+      if (parts.length < 2) continue;
+      const re = new RegExp('^' + parts.map(p => escapeRe(p).replace(/ /g, '\\s*')).join('(.+?)') + '$', 's');
+      templates.push({re, en, weight: parts.join('').length});
+      continue;
+    }
+    if (!content.has(uk)) content.set(uk, en);
+    if (NUM.test(uk)) { NUM.lastIndex = 0; numeric.set(uk.replace(NUM, '#'), en); }
+    NUM.lastIndex = 0;
+  }
+  templates.sort((a, b) => b.weight - a.weight);
+}
+function fromContent(s) {
+  if (content.has(s)) return content.get(s);
+  const nums = s.match(NUM);
+  if (nums) {
+    const en = numeric.get(s.replace(NUM, '#'));
+    if (en) { let k = 0; return en.replace(NUM, () => nums[k++] ?? ''); }
+  }
+  for (const t of templates) {
+    const m = s.match(t.re);
+    if (!m) continue;
+    return t.en.replace(/\{(\d)\}/g, (x, i) => { const v = m[Number(i)] ?? ''; return translate(v)?.trim() ?? v; });
+  }
+  return null;
+}
+
 export function translate(raw) {
   if (typeof raw !== 'string' || !CYR.test(raw)) return null;
-  const lead = raw.match(/^\s*/)[0], tail = raw.match(/\s*$/)[0], s = raw.trim();
+  const lead = raw.match(/^\s*/)[0], tail = raw.match(/\s*$/)[0], s = squash(raw);
   const wrap = v => lead + v + tail;
   if (exact.has(s)) return wrap(exact.get(s));
+  const c = fromContent(s);
+  if (c !== null) return wrap(c);
   for (const [re, fn] of PATTERNS) {
     const m = s.match(re);
     if (m) return wrap(fn(...m));
@@ -110,22 +154,65 @@ export function translate(raw) {
     const out = parts.map(p => (exact.has(p) ? exact.get(p) : translate(p)?.trim() ?? null));
     if (out.every(Boolean)) return wrap(out.join(' · '));
   }
-  if (/^▶ /.test(s)) { const t = translate(s.slice(2)); if (t) return wrap('▶ ' + t.trim()); }
-  if (/^← /.test(s)) { const t = translate(s.slice(2)); if (t) return wrap('← ' + t.trim()); }
+  // A text of several sentences that is not known whole is translated sentence by sentence.
+  const sentences = s.match(/[^.!?…]+[.!?…]+["»”]?|[^.!?…]+$/g);
+  if (sentences && sentences.length > 1) {
+    const out = sentences.map(x => { const t = x.trim(); return CYR.test(t) ? (exact.get(t) ?? fromContent(t)) : t; });
+    if (out.every(x => x !== null && x !== undefined)) return wrap(out.join(' '));
+  }
+  if (/^[▶↺←→✓] /.test(s)) { const t = translate(s.slice(2)); if (t) return wrap(s.slice(0, 2) + t.trim()); }
   if (/^« ?(.+?) ?»$/.test(s)) { const t = translate(s.slice(1, -1)); if (t) return wrap('“' + t.trim() + '”'); }
+  const colon = s.match(/^([^:]{2,60}): (.+)$/);
+  if (colon) { const a = translate(colon[1]), b = translate(colon[2]); if (a && b) return wrap(`${a.trim()}: ${b.trim()}`); }
   return null;
 }
 
 const ATTRS = ['aria-label', 'placeholder', 'title', 'alt', 'aria-valuetext'];
 
+// What the layer wrote into a text node, and the Ukrainian it came from: when the app changes the
+// node again, the new value is the source; when the value is still ours, the source is remembered.
+const written = new WeakMap();
+const source = new WeakMap();
+function sourceOf(node) {
+  if (written.get(node) === node.nodeValue && source.has(node)) return source.get(node);
+  source.set(node, node.nodeValue);
+  return node.nodeValue;
+}
+function write(node, value, from) {
+  source.set(node, from);
+  written.set(node, value);
+  if (node.nodeValue !== value) node.nodeValue = value;
+}
+
+/**
+ * React renders «Фраза з {n} звуків» as three text nodes. When an element holds only text nodes
+ * and they are not all translated one by one, the joined sentence is translated and written into
+ * the first node (the others are emptied); the sources stay remembered for the next update.
+ */
+function translateJoined(el) {
+  if (!el || el.nodeType !== 1 || el.childNodes.length < 2 || el.closest('script,style,[data-no-translate]')) return false;
+  const nodes = [...el.childNodes];
+  if (!nodes.every(n => n.nodeType === 3)) return false;
+  const parts = nodes.map(sourceOf);
+  const joined = parts.join('');
+  if (!CYR.test(joined)) return false;
+  const v = translate(joined);
+  if (v === null) return false;
+  nodes.forEach((n, i) => write(n, i === 0 ? v : '', parts[i]));
+  return true;
+}
+
+function translateText(node) {
+  const p = node.parentElement;
+  if (!p || p.closest('script,style,[data-no-translate]')) return;
+  if (p.childNodes.length > 1 && translateJoined(p)) return;
+  const from = sourceOf(node);
+  const v = translate(from);
+  if (v !== null) write(node, v, from);
+}
+
 function translateNode(node) {
-  if (node.nodeType === 3) {
-    const p = node.parentElement;
-    if (!p || p.closest('script,style,[data-no-translate]')) return;
-    const v = translate(node.nodeValue);
-    if (v !== null && v !== node.nodeValue) node.nodeValue = v;
-    return;
-  }
+  if (node.nodeType === 3) { translateText(node); return; }
   if (node.nodeType !== 1 || node.closest?.('[data-no-translate]')) return;
   for (const a of ATTRS) {
     const value = node.getAttribute(a);
@@ -134,7 +221,7 @@ function translateNode(node) {
   const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
   let n;
   while ((n = walker.nextNode())) {
-    if (n.nodeType === 3) translateNode(n);
+    if (n.nodeType === 3) translateText(n);
     else for (const a of ATTRS) { const value = n.getAttribute(a); if (value && CYR.test(value)) { const v = translate(value); if (v !== null && v !== value) n.setAttribute(a, v); } }
   }
 }
@@ -155,6 +242,9 @@ export function startEnglish(root = document.body) {
   });
   observer.observe(root, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS});
 }
+
+/** Runs the layer over the whole page again (after the content dictionary has arrived). */
+export function retranslate(root = document.body) { if (observer) translateNode(root); }
 
 export function storedLanguage() {
   try { return localStorage.getItem(LANGUAGE_KEY) === 'en' ? 'en' : 'uk'; } catch { return 'uk'; }

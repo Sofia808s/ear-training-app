@@ -46,7 +46,9 @@ export default function CourseRoute({catalog, store, level, start, navigate}) {
   const open = openLessons(catalog, data);
   const identity = courseIdentity(level.number);
   const completed = list.filter(e => e.completed).length;
-  const startId = startLessonOf(data.profile);
+  // The lesson the first-run check placed the learner at leads, then the goal's start lesson.
+  const placedId = data.profile?.onboarding?.status === 'completed' ? data.profile?.placement?.lessonId : null;
+  const startId = (placedId && list.some(e => e.lesson.id === placedId && !e.completed) ? placedId : null) ?? startLessonOf(data.profile);
   const startEntry = startId && list.find(e => e.lesson.id === startId && !e.completed);
   const recommendedId = startEntry?.lesson.id ?? (list.find(e => e.pending) || list.find(e => e.current) || list.find(e => !e.completed))?.lesson.id;
   const finished = list.length > 0 && completed === list.length;

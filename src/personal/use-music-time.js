@@ -2,7 +2,7 @@
 // the window is visible and the learner touched or typed within the last 90 s (7.5 min while sound plays),
 // five seconds are added every five seconds. Nothing is counted in the background.
 import {useEffect} from 'react';
-import {recordActivity, reminderDue, markReminderShown, readDaily} from './daily.js';
+import {recordActivity, reminderDue, markReminderShown, readDaily, goalMinutes} from './daily.js';
 import {audioStatus} from '../core/playback-status.js';
 
 const STEP = 5000, IDLE = 90000;
@@ -44,7 +44,7 @@ export function useReminders(onInApp) {
       const allowed = typeof Notification !== 'undefined' && Notification.permission === 'granted';
       if (allowed && document.hidden) {
         markReminderShown(now);
-        const title = 'Час на 5 хвилин музики', body = 'Один урок або гра — і серія триває.';
+        const title = `Час на ${goalMinutes()} хвилин музики`, body = 'Один урок або гра — і серія триває.';
         try {
           const reg = await navigator.serviceWorker?.getRegistration?.();
           if (reg?.showNotification) await reg.showNotification(title, {body, icon: '/icons/icon-192.png', tag: 'daily-reminder'});

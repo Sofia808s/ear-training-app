@@ -31,10 +31,12 @@ test('scenes open on 11, 19 and 25 December; preview opens all three', () => {
   assert.equal(opensLabel(s3), 'Відкриється 25 грудня (на Різдво)');
 });
 
-test('nine acts light the eight rays; the trophy needs all of them', () => {
-  assert.equal(ACT_IDS.length, 9);
-  const acts = Object.fromEntries(ACT_IDS.slice(0, 5).map(id => [id, {done: true}]));
-  assert.deepEqual(journeyProgress({acts}), {done: 5, total: 9, rays: 4, complete: false, trophy: false});
+test('fourteen numbers (8 + 3 + 3) light the eight rays; the trophy needs all of them', () => {
+  assert.equal(ACT_IDS.length, 14);
+  assert.equal(JOURNEY.scenes[0].acts.length, 8);
+  const acts = Object.fromEntries(ACT_IDS.slice(0, 7).map(id => [id, {done: true}]));
+  assert.deepEqual(journeyProgress({acts}), {done: 7, total: 14, rays: 4, complete: false, trophy: false});
+  assert.equal(journeyProgress({acts: {'square.enter': {done: true}}}).done, 1, 'a finished act of the earlier week 1 still counts');
   const all = Object.fromEntries(ACT_IDS.map(id => [id, {done: true}]));
   assert.equal(journeyProgress({acts: all}).rays, 8);
   assert.equal(sceneProgress(JOURNEY.scenes[0], {acts: all}).complete, true);
@@ -126,12 +128,12 @@ test('the live ensemble schedules looping tracks on one clock and can mute them'
 test('daily rehearsal: one challenge per day from the open scenes, more on demand, premieres labelled', async () => {
   const {rehearsalOfDay, rehearsalActs, rehearsalOpen, rehearsalDays, JOURNEY} = await import('../src/festivals/journey.js');
   const d1 = new Date('2026-12-12T10:00:00+02:00'), d2 = new Date('2026-12-13T10:00:00+02:00');
-  assert.equal(rehearsalActs(d1).length, 3, 'only the first scene is open in the first week');
-  assert.equal(rehearsalActs(d1, {preview: true}).length, 9);
+  assert.equal(rehearsalActs(d1).length, 8, 'only the first scene is open in the first week');
+  assert.equal(rehearsalActs(d1, {preview: true}).length, 14);
   assert.notEqual(rehearsalOfDay(d1).key, rehearsalOfDay(d2).key, 'a new day brings a new challenge');
   assert.notEqual(rehearsalOfDay(d1, 0).key, rehearsalOfDay(d1, 1).key, 'the next challenge of the same day differs');
   assert.equal(rehearsalOpen(new Date('2027-01-07T20:00:00+02:00')), true);
   assert.equal(rehearsalOpen(new Date('2027-01-08T10:00:00+02:00')), false);
   assert.equal(rehearsalDays({rehearsals: {'2026-12-12': true, '2026-12-13': true}}), 2);
-  assert.deepEqual(JOURNEY.scenes.map(s => s.premiere), ['Прем\'єра 1-го тижня', 'Прем\'єра 2-го тижня · 19 грудня', 'Різдвяна прем\'єра · 25 грудня']);
+  assert.deepEqual(JOURNEY.scenes.map(s => s.premiere), ['Тиждень 1 · 11–18 грудня', 'Тиждень 2 · з 19 грудня', 'Тиждень 3 · Різдвяна прем\'єра 25 грудня']);
 });

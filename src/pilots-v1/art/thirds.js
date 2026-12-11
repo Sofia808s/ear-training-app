@@ -211,8 +211,9 @@ function outroScenes() {
     const activeB = isFull && !quiet ? c.active.filter(i => full.index.bass.includes(i)).map(i => full.index.bass.indexOf(i)) : [];
     const pairActive = c && c.name === 'pair' ? c.active : [];
     const clsT = i => activeT.includes(i) || (focus && pairActive.includes(i === focus.from ? 0 : i === focus.to ? 1 : -1)) ? 'sounding' : focus && ![focus.from, focus.to].includes(i) ? 'future' : '';
-    const t = engrave({events: ex.staves.treble, meter: ex.meter, fifths: 0, pickup: ex.pickup, x: 100, y: 160, width: 1000, space: 17, finalBar: false, cls: clsT});
-    const b = engrave({events: ex.staves.bass, meter: ex.meter, fifths: 0, pickup: ex.pickup, clef: 'bass', x: 100, y: 300, width: 1000, space: 17, bars: t.barStarts.length, finalBar: false, cls: i => activeB.includes(i) ? 'sounding' : focus ? 'future' : ''});
+    const both = [...ex.staves.treble, ...ex.staves.bass];
+    const t = engrave({events: ex.staves.treble, spacingEvents: both, meter: ex.meter, fifths: 0, pickup: ex.pickup, x: 100, y: 160, width: 1000, space: 17, finalBar: false, cls: clsT});
+    const b = engrave({events: ex.staves.bass, spacingEvents: both, meter: ex.meter, fifths: 0, pickup: ex.pickup, clef: 'bass', x: 100, y: 300, width: 1000, space: 17, bars: t.barStarts.length, finalBar: false, cls: i => activeB.includes(i) ? 'sounding' : focus ? 'future' : ''});
     const brace = `<path d="M96 160 V${300 + 68}" stroke="#2b1d3d" stroke-width="3"/>`;
     const brackets = spans.map((s, i) => noteSpan(t.staff, t.positions[s.from], t.positions[s.to], s.label, {below: i === 2, level: i === 1 ? 1 : 0, cls: focus && focus !== s ? 'quiet' : ''})).join('');
     return frame(`<g filter="url(#${P}-shadow)"><rect x="70" y="24" width="1060" height="430" rx="8" fill="url(#${P}-paper)"/></g>

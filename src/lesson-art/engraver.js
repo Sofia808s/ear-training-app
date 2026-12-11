@@ -99,14 +99,44 @@ function restGlyph(st, cx, value, cls) {
  *  cls(i): extra classes per event index; labels(i): text under a note
  *  showRests: fill silence with rests (default true); finalBar: true
  */
+/** Minimal spacing of one onset, in staff spaces (head ≈ 1.32 spaces + air). */
+export const MIN_STEP = 2.05;
+
+/**
+ * How much room an engraving needs, in staff spaces: the header plus every bar's onsets.
+ * {bars: [spaces per bar], header, spaces: total}. Multiply by `space` for viewBox units.
+ */
+export function engravingNeeds({events, meter = [4, 4], fifths = 0, pickup = 0, bars: count = null, showMeter = true, spacingEvents = null}) {
+  const barLength = meter[0] * 4 / meter[1];
+  const all = spacingEvents || events;
+  const end = Math.max(...all.map(e => e.at + e.duration), pickup, 0);
+  const bars = count ?? Math.max(1, Math.ceil((end - pickup - .01) / barLength) + (pickup ? 1 : 0));
+  const header = 3.4 + Math.abs(fifths) * .95 + (showMeter ? 2.4 : 0) + .8;
+  const per = Array.from({length: bars}, (_, b) => {
+    const start = pickup && b === 0 ? 0 : pickup + (b - (pickup ? 1 : 0)) * barLength;
+    const length = pickup && b === 0 ? pickup : barLength;
+    const inBar = all.filter(e => e.at >= start - 1e-6 && e.at < start + length - 1e-6);
+    const onsets = new Set(inBar.map(e => Math.round(e.at * 96))).size;
+    const chromatic = inBar.filter(e => e.notes?.some(m => [1, 3, 6, 8, 10].includes(((m % 12) + 12) % 12))).length;
+    return 2.6 + Math.max(1, onsets) * MIN_STEP + Math.min(onsets, chromatic) * .5;
+  });
+  return {bars: per, header, spaces: header + per.reduce((a, n) => a + n, 0)};
+}
+
 export function engrave(options) {
   const {
-    events, meter = [4, 4], fifths = 0, clef = 'treble', x, y, width, space = 14,
+    events, meter = [4, 4], fifths = 0, clef = 'treble', x, y, width,
     pickup = 0, cls = () => '', labels = () => '', showRests = true, finalBar = true,
-    showMeter = true, stemDirection = 'auto', prefer = null, endAt = null, spacing = 'time', spacingEvents = null
+    showMeter = true, stemDirection = 'auto', prefer = null, endAt = null, spacing = 'balanced', spacingEvents = null
   } = options;
-  const st = staff({x, y, width, space, clef});
   const barLength = meter[0] * 4 / meter[1];
+  // Room check (FINAL V9): every onset needs at least MIN_STEP spaces, so heads, accidentals and
+  // beamed sixteenths never stick together. When the caller's width is too small, the whole
+  // engraving is drawn a little smaller (down to 62 %); callers with even less room ask
+  // engravingNeeds() first and stack or scroll.
+  const need = engravingNeeds({...options, meter, pickup});
+  const space = Math.min(options.space ?? 14, Math.max((options.space ?? 14) * .62, width / need.spaces));
+  const st = staff({x, y, width, space, clef});
   // Beam groups: compound meters beam by dotted quarter, x/8 simple by the whole bar, else by quarter.
   const beat = meter[1] === 8 ? (meter[0] % 3 === 0 && meter[0] > 3 ? 1.5 : barLength) : meter[1] === 4 ? 1 : 2;
   const end = Math.max(...events.map(e => e.at + e.duration), pickup);
@@ -124,13 +154,19 @@ export function engrave(options) {
 
   // Bar geometry: a pickup bar gets width proportional to its length.
   const bodyX = x + headerW, bodyW = width - headerW;
-  const units = (pickup ? pickup / barLength + .25 : 0) + (bars - (pickup ? 1 : 0));
-  const unitW = bodyW / units;
+  // `barWeights` (optional) gives each bar its own share of the width, e.g. by how many notes it holds.
+  // Without explicit weights a bar's share follows how many notes it holds: equal bars when there
+  // is plenty of room, by need when the room is tight.
+  const tight = Math.min(1, Math.max(0, (need.spaces * space / width - .55) / .45));
+  const meanNeed = need.bars.reduce((a, n) => a + n, 0) / Math.max(1, need.bars.length);
+  const weights = Array.from({length: bars}, (_, b) => options.barWeights?.[b]
+    ?? ((pickup && b === 0 ? pickup / barLength + .25 : 1) * (1 - tight) + tight * (need.bars[b] ?? meanNeed) / meanNeed));
+  const unitW = bodyW / weights.reduce((a, w) => a + w, 0);
   const barStarts = [];
   let cursor = bodyX;
   for (let b = 0; b < bars; b++) {
     const isPickup = pickup && b === 0;
-    const w = isPickup ? unitW * (pickup / barLength + .25) : unitW;
+    const w = unitW * weights[b];
     barStarts.push({x: cursor, w, start: isPickup ? 0 : pickup + (b - (pickup ? 1 : 0)) * barLength, length: isPickup ? pickup : barLength});
     cursor += w;
   }

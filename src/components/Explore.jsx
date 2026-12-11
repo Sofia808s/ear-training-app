@@ -4,7 +4,7 @@
 // Free space, independent of the course: no course XP, no locks.
 
 import KnowledgeEntry, {knownRules} from './KnowledgeEntry.jsx';
-import {lazy, Suspense, useCallback, useMemo, useRef, useState} from 'react';
+import {lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {usePlayer} from '../explore/use-player.js';
 import {t, messages} from '../i18n/index.js';
 import {COLLECTIONS, RIGHTS, LAYER_NAMES, ABOUT, QUESTIONS as PIECE_QUESTIONS, searchPieces, pieceById, excerptOf} from '../explore/catalog.js';
@@ -127,7 +127,16 @@ function PiecePage({catalog, piece, explore, changed, services, navigate, go}) {
   const [hidden, setHidden] = useState([]);
   const {play, stop, playing} = usePlayer(services.audio);
   const graph = useRef(null);
-  const view = useMemo(() => excerpt && microscopeSvg(excerpt, {hidden}), [excerpt, hidden]);
+  // The score is drawn at 1:1 for the room the paper really has, so short notes keep their spacing.
+  const [room, setRoom] = useState(900);
+  useEffect(() => {
+    const host = graph.current;
+    if (!host || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(([entry]) => setRoom(Math.max(280, Math.floor(entry.contentRect.width))));
+    observer.observe(host);
+    return () => observer.disconnect();
+  }, [excerpt]);
+  const view = useMemo(() => excerpt && microscopeSvg(excerpt, {hidden, width: room}), [excerpt, hidden, room]);
   if (!piece) return <p className="explore-empty">{t('explore.music.empty')}</p>;
   const favorite = explore.read().favorites.includes(piece.id);
   const found = explore.read().discovered[piece.id] || [];
@@ -145,6 +154,12 @@ function PiecePage({catalog, piece, explore, changed, services, navigate, go}) {
       const on = new Set(frame.active || []);
       for (const [staffName, list] of Object.entries(index))
         list.forEach((scoreIndex, noteIndex) => host.querySelector(`[data-staff="${staffName}"] [data-event="${noteIndex}"]`)?.classList.toggle('is-sounding', on.has(scoreIndex)));
+      // A wide score follows the sounding notes sideways, smoothly.
+      const lit = host.querySelector('.is-sounding');
+      if (lit && host.scrollWidth > host.clientWidth) {
+        const box = lit.getBoundingClientRect(), view = host.getBoundingClientRect();
+        if (box.left < view.left + 24 || box.right > view.right - 24) host.scrollTo({left: host.scrollLeft + box.left - view.left - view.width * .3, behavior: 'smooth'});
+      }
     });
   }
   const toggleLayer = name => { stop(); setHidden(h => h.includes(name) ? h.filter(x => x !== name) : [...h, name]); };

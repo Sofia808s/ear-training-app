@@ -1,11 +1,21 @@
 // Explore → Music: the "music microscope" — the excerpt engraved as a real score,
 // one staff per layer, aligned bar by bar; every note carries data-staff/data-event so the
 // player can light exactly the notes that sound.
+//
+// Layout (FINAL V9): the width of every bar comes from the notes inside it. Each distinct onset
+// of a bar (across all staves, so simultaneous notes stay aligned) gets at least MIN_STEP px, the
+// bars are packed into systems that fit the available width, and a bar that cannot fit alone
+// widens the score, which then scrolls sideways at 1:1 scale. Staves and systems are stacked by
+// their real ink extents (stems, beams, ledger lines), so nothing leaves the paper or collides.
 
 import {engrave} from '../lesson-art/engraver.js';
 import {toScore} from '../lesson-art/repertoire.js';
 
 const CLEF = {treble: 'treble', bass: 'bass'};
+
+/** Minimum horizontal room of one onset, in screen pixels (the score is drawn at 1:1). */
+export const MIN_STEP = 24;
+const SPACE = 10, MARGIN = 16, HEADER = SPACE * 7.2, BAR_PAD = SPACE * 3;
 
 /** Number of bars needed by all staves together. */
 function barsOf(excerpt) {
@@ -15,48 +25,109 @@ function barsOf(excerpt) {
   return Math.max(1, Math.ceil((end - pickup - .01) / barLength) + (pickup ? 1 : 0));
 }
 
-/** Bars per system: long excerpts wrap so that short values keep readable spacing. */
-export const BARS_PER_SYSTEM = 4;
+/** Start and length (quarters) of bar `b`, with an optional pickup bar first. */
+function barSpan(b, barLength, pickup) {
+  if (pickup && b === 0) return {start: 0, length: pickup};
+  return {start: pickup + (b - (pickup ? 1 : 0)) * barLength, length: barLength};
+}
+
+/** Pixel width each bar needs so that every onset keeps MIN_STEP. */
+export function barNeeds(excerpt) {
+  const barLength = excerpt.meter[0] * 4 / excerpt.meter[1], pickup = excerpt.pickup || 0;
+  const all = Object.values(excerpt.staves).flat();
+  const needs = Array.from({length: barsOf(excerpt)}, (_, b) => {
+    const {start, length} = barSpan(b, barLength, pickup);
+    const onsets = new Set(all.filter(e => e.at >= start - 1e-6 && e.at < start + length - 1e-6).map(e => Math.round((e.at - start) * 1000)));
+    return Math.max(onsets.size, 1) * MIN_STEP * 1.25 + BAR_PAD;
+  });
+  return needs;
+}
+
+/** Bars grouped into systems that fit `width` (each system repeats clef and key). */
+export function systemsOf(excerpt, width) {
+  const needs = barNeeds(excerpt), room = width - 2 * MARGIN - HEADER;
+  const systems = [];
+  let current = [], used = 0;
+  needs.forEach((need, b) => {
+    if (current.length && used + need > room) { systems.push(current); current = []; used = 0; }
+    current.push(b);
+    used += need;
+  });
+  if (current.length) systems.push(current);
+  return systems.map(bars => ({bars, need: bars.reduce((s, b) => s + needs[b], 0)}));
+}
+
+/** Vertical ink extent of an engraved staff, from its note positions and its five lines. */
+function extentOf(out) {
+  const st = out.staff;
+  let top = st.y - st.space * 1.5, bottom = st.bottomY + st.space * 1.5;
+  for (const p of out.positions) {
+    if (!p) continue;
+    top = Math.min(top, p.top - st.space, p.stem?.tip ?? Infinity);
+    bottom = Math.max(bottom, p.bottom + st.space, p.stem?.tip ?? -Infinity);
+  }
+  return {top: top - st.space * .8, bottom: bottom + st.space * .8};
+}
 
 /**
  * SVG of the excerpt. `hidden` lists layers drawn faintly (muted in the audio too).
- * Excerpts longer than four bars (without a pickup) wrap into systems of four bars;
- * every note keeps its index in its staff, so the player lights the right note on any line.
- * Returns {svg, width, height}.
+ * `width` is the room available on screen in px; the result may be wider (then it scrolls).
+ * Every note keeps its index in its staff, so the player lights the right note on any line.
+ * Returns {svg, width, height, systems}.
  */
 export function microscopeSvg(excerpt, {hidden = [], width = 900} = {}) {
-  const staves = Object.keys(excerpt.staves), space = 12, gap = 96;
-  const bars = barsOf(excerpt), pickup = excerpt.pickup || 0;
+  const staves = Object.keys(excerpt.staves), pickup = excerpt.pickup || 0;
   const barLength = excerpt.meter[0] * 4 / excerpt.meter[1];
-  const systems = !pickup && bars > BARS_PER_SYSTEM ? Math.ceil(bars / BARS_PER_SYSTEM) : 1;
-  const perSystem = systems > 1 ? BARS_PER_SYSTEM : bars;
-  const top = 40, systemGap = 40, systemHeight = staves.length * gap;
-  const height = top + systems * systemHeight + (systems - 1) * systemGap + 30;
-  let body = '', braces = '';
-  for (let sys = 0; sys < systems; sys++) {
-    const from = sys * perSystem * barLength, to = from + perSystem * barLength;
-    const sysBars = Math.min(perSystem, bars - sys * perSystem);
-    const y0 = top + sys * (systemHeight + systemGap);
-    const shift = systems > 1 ? from : 0;
-    const together = staves.flatMap(name => excerpt.staves[name]).filter(e => systems === 1 || (e.at >= from - 1e-6 && e.at < to - 1e-6)).map(e => ({...e, at: e.at - shift}));
-    staves.forEach((name, i) => {
-      const indexed = excerpt.staves[name].map((e, index) => ({e, index}));
-      const inside = systems > 1 ? indexed.filter(({e}) => e.at >= from - 1e-6 && e.at < to - 1e-6) : indexed;
+  const bars = barsOf(excerpt);
+  const systems = systemsOf(excerpt, width), needs = barNeeds(excerpt);
+  const scoreWidth = Math.max(width, ...systems.map(s => s.need + HEADER + 2 * MARGIN));
+  let y = 8, body = '', braces = '', labels = '';
+  systems.forEach((system, sysIndex) => {
+    const first = system.bars[0], last = system.bars.at(-1);
+    const from = barSpan(first, barLength, pickup).start;
+    const toSpan = barSpan(last, barLength, pickup);
+    const to = toSpan.start + toSpan.length;
+    const isLast = last === bars - 1;
+    // The system's width follows its needs, stretched to the full line unless it is a short last line.
+    const natural = system.need + HEADER;
+    const lineWidth = systems.length === 1 || !isLast ? scoreWidth - 2 * MARGIN : Math.max(natural, (scoreWidth - 2 * MARGIN) * .55);
+    const inSystem = e => e.at >= from - 1e-6 && e.at < to - 1e-6;
+    const shift = sysIndex === 0 ? 0 : from;
+    const together = staves.flatMap(name => excerpt.staves[name]).filter(inSystem).map(e => ({...e, at: e.at - shift}));
+    const labelY = y + 10;
+    if ((excerpt.barLabels || []).some((label, b) => system.bars.includes(b))) y += 16;
+    let staffTops = [], firstBars = null;
+    staves.forEach(name => {
+      const indexed = excerpt.staves[name].map((e, index) => ({e, index})).filter(({e}) => inSystem(e));
       const out = engrave({
-        events: inside.map(({e}) => ({...e, at: e.at - (systems > 1 ? from : 0)})), meter: excerpt.meter, fifths: excerpt.fifths || 0,
-        clef: CLEF[name] || 'treble', x: 24, y: y0 + i * gap, width: (width - 48) * (systems > 1 ? sysBars / perSystem : 1), space,
-        pickup, bars: systems > 1 ? sysBars : bars, endAt: systems > 1 ? null : excerpt.endAt ?? null, finalBar: false, showMeter: sys === 0, spacing: 'balanced', spacingEvents: together
+        events: indexed.map(({e}) => ({...e, at: e.at - shift})), meter: excerpt.meter, fifths: excerpt.fifths || 0,
+        clef: CLEF[name] || 'treble', x: MARGIN, y: 0, width: lineWidth, space: SPACE,
+        pickup: sysIndex === 0 ? pickup : 0, bars: system.bars.length,
+        endAt: isLast ? excerpt.endAt ?? null : null, finalBar: false, showMeter: sysIndex === 0,
+        spacing: 'balanced', spacingEvents: together, barWeights: system.bars.map(b => needs[b])
       });
+      const {top, bottom} = extentOf(out);
+      firstBars ??= out.barStarts;
+      const dy = y - top;
       // Restore each note's index within the whole staff (engrave numbers only what it drew).
-      const svg = out.svg.replace(/data-event="(\d+)"/g, (m, k) => `data-event="${inside[Number(k)].index}"`);
-      body += `<g class="microscope-staff${hidden.includes(name) ? ' is-muted' : ''}" data-staff="${name}">${svg}</g>`;
+      const svg = out.svg.replace(/data-event="(\d+)"/g, (m, k) => `data-event="${indexed[Number(k)].index}"`);
+      body += `<g class="microscope-staff${hidden.includes(name) ? ' is-muted' : ''}" data-staff="${name}" transform="translate(0 ${dy.toFixed(1)})">${svg}</g>`;
+      staffTops.push({line: dy, bottom: dy + SPACE * 4});
+      y = dy + bottom + 6;
     });
-    if (staves.length > 1) braces += `<line class="system-line" x1="24" x2="24" y1="${y0}" y2="${y0 + gap + space * 4}"/>`;
-  }
-  const labels = (excerpt.barLabels || []).map((label, i) => `<text class="bar-label" x="${24 + 90 + i * (width - 140) / excerpt.barLabels.length}" y="${top - 18}">${label}</text>`).join('');
+    if (staves.length > 1) braces += `<line class="system-line" x1="${MARGIN}" x2="${MARGIN}" y1="${staffTops[0].line.toFixed(1)}" y2="${staffTops.at(-1).bottom.toFixed(1)}"/>`;
+    // Bar labels (e.g. «т. 1», «т. 5») sit over the bar they name, on whichever line it landed.
+    (excerpt.barLabels || []).forEach((label, b) => {
+      const k = system.bars.indexOf(b);
+      if (k < 0 || !firstBars) return;
+      labels += `<text class="bar-label" x="${(firstBars[k].x + 4).toFixed(1)}" y="${labelY.toFixed(1)}">${label}</text>`;
+    });
+    y += 18;
+  });
+  const height = Math.ceil(y);
   return {
-    svg: `<svg class="lesson-svg microscope" viewBox="0 0 ${width} ${height}" role="img" aria-label="${excerpt.title}: нотний запис фрагмента">${braces}${labels}${body}</svg>`,
-    width, height
+    svg: `<svg class="lesson-svg microscope" width="${scoreWidth}" height="${height}" viewBox="0 0 ${scoreWidth} ${height}" role="img" aria-label="${excerpt.title}: нотний запис фрагмента">${braces}${labels}${body}</svg>`,
+    width: scoreWidth, height, systems: systems.map(s => s.bars)
   };
 }
 

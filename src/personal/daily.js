@@ -2,11 +2,24 @@
 // Stored on this device only, separate from lesson progress and XP:
 // localStorage `ear-training-daily`, version 1:
 // {version: 1, days: {'YYYY-MM-DD': {seconds, wins, sources: {lesson, game, trainer, festival}}},
-//  reminder: {on, time: '10:00'|'14:00'|'19:30', lastShown: 'YYYY-MM-DD' | null}}
+//  reminder: {on, time: '10:00'|'14:00'|'19:30', lastShown: 'YYYY-MM-DD' | null},
+//  goalMinutes?: 5 | 10 | 15}   (FINAL V9, additive: the learner's daily goal; each day keeps the goal it was played with)
 // Nothing here changes XP or lesson results; a missed day never takes anything away except the streak.
 
 export const DAILY_KEY = 'ear-training-daily';
 export const GOAL_SECONDS = 300;
+export const GOAL_CHOICES = Object.freeze([5, 10, 15]);
+const goalOf = data => (GOAL_CHOICES.includes(data?.goalMinutes) ? data.goalMinutes : 5) * 60;
+/** Current daily goal in minutes (5 unless the learner chose 10 or 15). */
+export const goalMinutes = (data = readDaily()) => goalOf(data) / 60;
+/** Chooses the daily goal; today's bar is recounted at once, earlier days keep their own goal. */
+export function setGoalMinutes(minutes, storage = globalThis.localStorage) {
+  if (!GOAL_CHOICES.includes(minutes)) return readDaily(storage);
+  const data = readDaily(storage), key = dayKey();
+  data.goalMinutes = minutes;
+  if (data.days[key]) data.days[key] = {...data.days[key], goal: minutes * 60};
+  return write(data, storage);
+}
 export const REMINDER_TIMES = Object.freeze([
   {time: '10:00', label: 'Ранок'}, {time: '14:00', label: 'День'}, {time: '19:30', label: 'Вечір'}
 ]);
@@ -37,6 +50,7 @@ export function recordActivity(source, {seconds = 0, minutes = 0, win = false} =
   const day = data.days[key] ?? {seconds: 0, wins: 0, sources: {}};
   const add = Math.max(0, Math.min(600, seconds + minutes * 60));
   day.seconds = Math.round(day.seconds + add);
+  day.goal = goalOf(data);
   day.wins += win ? 1 : 0;
   day.sources = {...day.sources, [source]: Math.round((day.sources[source] ?? 0) + add)};
   data.days[key] = day;
@@ -48,20 +62,21 @@ export function recordActivity(source, {seconds = 0, minutes = 0, win = false} =
 /** Today's goal, the streak (days in a row with the goal reached) and a greeting for the time of day. */
 export function dailyState(now = new Date(), data = readDaily()) {
   const key = dayKey(now), today = data.days[key] ?? {seconds: 0, wins: 0, sources: {}};
-  const met = k => (data.days[k]?.seconds ?? 0) >= GOAL_SECONDS;
+  const goal = goalOf(data);
+  const met = k => (data.days[k]?.seconds ?? 0) >= (k === key ? goal : data.days[k]?.goal ?? GOAL_SECONDS);
   let streak = 0, k = met(key) ? key : shiftDay(key, -1);
   while (met(k) && streak < 400) { streak++; k = shiftDay(k, -1); }
   return {
     seconds: today.seconds, wins: today.wins, sources: today.sources,
-    goal: GOAL_SECONDS, ratio: Math.min(1, today.seconds / GOAL_SECONDS), done: met(key),
-    streak, greeting: greeting(now)
+    goal, goalMinutes: goal / 60, ratio: Math.min(1, today.seconds / goal), done: met(key),
+    streak, greeting: greeting(now, goal / 60)
   };
 }
 
-export function greeting(now = new Date()) {
+export function greeting(now = new Date(), minutes = 5) {
   const h = now.getHours();
   if (h >= 5 && h < 12) return 'Доброго ранку!';
-  if (h >= 12 && h < 18) return 'Час на 5 хвилин музики';
+  if (h >= 12 && h < 18) return `Час на ${minutes} хвилин музики`;
   return 'Вечірній настрій для слуху';
 }
 

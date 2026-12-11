@@ -1,6 +1,6 @@
 // The two zones of the profile: a hero card and a showcase (medals + skill cards).
 // Settings are open on the page; name/backup, works, awards and the about page open as sheets.
-import {Flame, BookOpen, Sparkles, Settings as Gear, ChevronRight, Heart} from 'lucide-react';
+import {Flame, BookOpen, Sparkles, Settings as Gear, ChevronRight, Heart, Pencil} from 'lucide-react';
 import {PATREON_URL, supportAvailable} from '../core/support.js';
 import {Avatar, AchievementArt} from './PersonalArt.jsx';
 import {useDaily} from './DailyPlate.jsx';
@@ -21,13 +21,13 @@ export function skillPercent(stats, parts) {
   return total ? Math.round((correct / total) * 100) : null;
 }
 
-export function ProfileHero({profile, rank, stats, xp, now, onSettings}) {
+export function ProfileHero({profile, rank, stats, xp, now, onSettings, onEdit}) {
   const daily = useDaily(now);
   return <section className="profile-hero-card" aria-label="Мій профіль">
     <button type="button" className="profile-gear" onClick={onSettings} aria-label="Налаштування"><Gear size={26} aria-hidden="true"/><span>Налаштування</span></button>
     <div className="profile-hero-main">
       <span className="profile-hero-avatar"><Avatar kind={profile.avatar} size={96}/></span>
-      <div className="profile-hero-text"><h1>{profile.name || 'Твій профіль'}</h1><p className="profile-rank">Рівень: {rank}</p></div>
+      <div className="profile-hero-text"><h1>{profile.name || 'Твій профіль'}{onEdit && <button type="button" className="profile-edit" onClick={onEdit} aria-label="Змінити ім’я та образ"><Pencil size={18} aria-hidden="true"/></button>}</h1><p className="profile-rank">Рівень: {rank}</p></div>
     </div>
     <ul className="profile-badges" aria-label="Мої цифри">
       <li className={daily.done ? 'is-lit' : ''}><Flame size={22} aria-hidden="true"/><strong>{daily.streak}</strong><span>дн. серія</span></li>
@@ -35,8 +35,8 @@ export function ProfileHero({profile, rank, stats, xp, now, onSettings}) {
       <li><Sparkles size={22} aria-hidden="true"/><strong>{xp}</strong><span>XP</span></li>
     </ul>
     <div className="profile-hero-goal">
-      <span>{daily.greeting} · Мета дня: {daily.done ? 'виконано!' : `${Math.min(5, Math.floor(daily.seconds / 60))} / 5 хв`}</span>
-      <span className="daily-bar" role="progressbar" aria-label="Мета дня" aria-valuemin={0} aria-valuemax={5} aria-valuenow={Math.min(5, Math.floor(daily.seconds / 60))}><i style={{width: `${Math.round(daily.ratio * 100)}%`}}/></span>
+      <span>{daily.greeting} · Мета дня: {daily.done ? 'виконано!' : `${Math.min(daily.goalMinutes, Math.floor(daily.seconds / 60))} / ${daily.goalMinutes} хв`}</span>
+      <span className="daily-bar" role="progressbar" aria-label="Мета дня" aria-valuemin={0} aria-valuemax={daily.goalMinutes} aria-valuenow={Math.min(daily.goalMinutes, Math.floor(daily.seconds / 60))}><i style={{width: `${Math.round(daily.ratio * 100)}%`}}/></span>
     </div>
   </section>;
 }
@@ -55,7 +55,6 @@ export function ProfileShowcase({achievements, stats, onMore}) {
       </li>)}
     </ul>
     <div className="showcase-more">
-      <button type="button" className="profile-link" onClick={() => onMore('works')}>Роботи й обране<ChevronRight size={18} aria-hidden="true"/></button>
       <button type="button" className="profile-link" onClick={() => onMore('achievements')}>Усі нагороди<ChevronRight size={18} aria-hidden="true"/></button>
     </div>
   </section>;

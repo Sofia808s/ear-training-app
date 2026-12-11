@@ -12,7 +12,7 @@
  */
 import {svgFrame} from '../pilots-v1/art/common.js';
 import {wall, desk, paperSheet, pencil} from '../lesson-art/materials.js';
-import {engrave, noteSpan} from '../lesson-art/engraver.js';
+import {engrave, engravingNeeds, noteSpan} from '../lesson-art/engraver.js';
 import {keyboard} from '../lesson-art/keyboard.js';
 import {metronome, pendulumAngle} from '../lesson-art/instruments.js';
 import {esc} from '../pilots-v4/html.js';
@@ -93,7 +93,7 @@ function staffLayer(p, box, o) {
   };
   const labels = i => (o.names ? spelledName(shown[i]) : o.labels ? o.labels(shown[i].i) ?? '' : '');
   const list = shown.length ? shown : [{at: 0, duration: barQ, value: barQ, notes: [71], i: -1}];
-  const eng = engrave({events: list, meter, fifths: o.fifths ?? 0, clef: o.clef ?? 'treble', x: box.x, y, width: box.w, space, pickup: o.pickup ?? 0, bars, cls, labels, showRests: shown.length > 0 && !o.progressive, showMeter: o.showMeter ?? true});
+  const eng = engrave({events: list, spacingEvents: o.spacingEvents ?? null, meter, fifths: o.fifths ?? 0, clef: o.clef ?? 'treble', x: box.x, y, width: box.w, space, pickup: o.pickup ?? 0, bars, cls, labels, showRests: shown.length > 0 && !o.progressive, showMeter: o.showMeter ?? true});
   let svg = eng.svg;
   if (!shown.length) svg = svg.replace(/<g class="note[^"]*"[^>]*>[\s\S]*?<\/g>/, '');
   const pos = idx => eng.positions[shown.findIndex(e => e.i === idx)];
@@ -120,7 +120,15 @@ function staffLayer(p, box, o) {
  */
 function minisLayer(p, area, o, frame) {
   // Side by side on wide screens; stacked on phones so each staff stays readable.
-  const n = o.items.length, stack = narrow(), gap = stack ? 16 : 40;
+  // Dense staves that would not get MIN_STEP per note side by side are stacked as well (FINAL V9).
+  const n = o.items.length, space = o.space ?? 15;
+  const engraved = it => it.events.map(e => ({at: e.q, duration: e.qd, notes: e.notes}));
+  const needOf = it => engravingNeeds({events: engraved(it), meter: it.meter ?? [it.events.length, 4], bars: it.bars ?? null, showMeter: false, fifths: it.fifths ?? 0, pickup: it.pickup ?? 0}).spaces * space * .75;
+  const sideW = (area.w - 40 * (n - 1)) / n - 36;
+  const stack = narrow() || (n > 1 && o.items.some(it => it.events.length && needOf(it) > sideW) && area.h / n >= 120), gap = stack ? 16 : 40;
+  // Staves of one piece (same meter and bars) share their note spacing, so stacked voices line up.
+  const same = n > 1 && o.items.every(it => String(it.meter) === String(o.items[0].meter) && (it.bars ?? 0) === (o.items[0].bars ?? 0) && it.meter);
+  const shared = same ? o.items.flatMap(engraved) : null;
   const w = stack ? area.w : (area.w - gap * (n - 1)) / n;
   const h = stack ? (area.h - gap * (n - 1)) / n : area.h;
   let svg = '';
@@ -131,7 +139,7 @@ function minisLayer(p, area, o, frame) {
     svg += `<g class="v5-mini${sel}"><rect x="${f(x)}" y="${box.y}" width="${f(w)}" height="${box.h}" rx="16" fill="#fffdf8" stroke="${it.state === 'right' ? '#397b79' : it.state === 'wrong' ? '#b2473f' : '#d8cbe6'}" stroke-width="${it.state ? 3.5 : 2}"/>`;
     svg += `<text x="${f(x + 22)}" y="${box.y + 38}" class="v5-mini-label">${esc(it.label)}</text>`;
     if (it.caption) svg += `<text x="${f(x + w - 18)}" y="${box.y + 36}" text-anchor="end" class="v5-subtitle">${esc(it.caption)}</text>`;
-    svg += staffLayer(p, {x: x + 18, y: box.y + 34, w: w - 36, h: box.h - 40}, {events: it.events, frame: it.frame ?? (o.followFrame ? frame : null), showMeter: false, line: it.line ?? true, lineColor: '#8950db', marks: it.marks, space: o.space ?? 15, bars: it.bars ?? 1, meter: it.meter ?? [it.events.length, 4], clef: it.clef, fifths: it.fifths, pickup: it.pickup, brackets: it.brackets, hide: it.hide}).svg + '</g>';
+    svg += staffLayer(p, {x: x + 18, y: box.y + 34, w: w - 36, h: box.h - 40}, {events: it.events, frame: it.frame ?? (o.followFrame ? frame : null), showMeter: false, line: it.line ?? true, lineColor: '#8950db', marks: it.marks, space, bars: it.bars, meter: it.meter ?? [it.events.length, 4], clef: it.clef, fifths: it.fifths, pickup: it.pickup, brackets: it.brackets, hide: it.hide, spacingEvents: shared}).svg + '</g>';
   });
   return svg;
 }

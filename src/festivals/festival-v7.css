@@ -211,3 +211,118 @@ html[data-reduced-motion] .festival-v7 *, html[data-reduced-motion] .fest-splash
 .festival-v7 .fest-rehearsal-next { justify-content: flex-end; margin-top: 14px; }
 @media (max-width: 640px) { .festival-v7 .fest-rehearsal { grid-template-columns: auto minmax(0, 1fr); } .festival-v7 .fest-rehearsal > button { grid-column: 1 / -1; } }
 @media (prefers-reduced-motion: reduce) { .festival-v7 .fest-rehearsal-bell { animation: none; } }
+
+/* FINAL V9 · week 1 «Колядницька площа під зорями»: eight numbers, each with its own staging. */
+.festival-v7 .fest-act-tabs { grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); }
+.fest-teaser { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.fest-teaser li { padding: 4px 10px; border-radius: 999px; background: #ffffff0d; border: 1px solid #f1c86933; color: var(--ink-2); font-size: .84rem; }
+.w1-number svg[role="img"] { width: min(560px, 100%); height: auto; display: block; border-radius: 20px; background: linear-gradient(180deg, #24184a, #140d24 80%); box-shadow: inset 0 0 0 1px #f1c86926, 0 12px 30px #0006; }
+.w1-stages { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; color: var(--gold-soft); font-weight: 800; }
+.w1-stages ol { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; }
+.w1-stages li { width: 14px; height: 14px; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); background: #ffffff30; }
+.w1-stages li.is-done { background: var(--gold); }
+.w1-stages li.is-now { background: var(--gold-soft); box-shadow: 0 0 10px var(--gold); }
+.fest-choices.is-many { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); width: min(640px, 100%); }
+.fest-choice:disabled { opacity: .55; }
+
+/* 1 · star over the city */
+.w1-sky .w1-roofs { fill: #0b0718; }
+.w1-sky .w1-lit-window { fill: #f6d27f; opacity: .85; }
+.w1-sky .w1-twinkle { fill: #fff3c4; animation: fest-twinkle 3.2s ease-in-out infinite; }
+.w1-sky .w1-trail { fill: none; stroke: #f1c869aa; stroke-width: 2.5; stroke-dasharray: 4 5; }
+.w1-sky .w1-trail-dot { fill: #f1c869; }
+.w1-star { transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); }
+.w1-star-shape { fill: #fff3c4; stroke: #f1c869; stroke-width: 1.5; filter: drop-shadow(0 0 6px #f1c869); }
+.w1-path-icon { width: 72px; height: 56px; }
+.w1-path-icon polyline { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linejoin: round; }
+.w1-path-icon circle { fill: var(--gold-soft); }
+
+/* 2 · carolers under the window */
+.w1-window .w1-wall { fill: #2b1f4a; }
+.w1-window .w1-window-glow { opacity: .7; transition: opacity .3s, filter .3s; }
+.w1-procession .w1-window-glow { fill: #f6c66a; opacity: .8; }
+.w1-window.is-singing .w1-window-glow { opacity: 1; filter: drop-shadow(0 0 14px #f6c66a); }
+.w1-window .w1-window-frame { stroke: #5a3a16; stroke-width: 5; }
+.w1-window .w1-sill { fill: #6b4a24; }
+.w1-snow { fill: #e9e3f5; }
+.w1-shadow { fill: #0005; }
+.w1-coat { fill: #6b3fb0; stroke: #2b1f4a; stroke-width: 1; }
+.w1-coat.is-red { fill: #9c2f33; }
+.w1-scarf { fill: #f1c869; }
+.w1-log { stroke: #22183d; stroke-width: 2; }
+.w1-corner { stroke: #1a1230; stroke-width: 6; }
+.w1-hand-lantern line { stroke: #8a5a1f; stroke-width: 2; }
+.w1-hand-lantern rect { fill: #ffe08a; filter: drop-shadow(0 0 6px #f1c869); }
+.w1-face { fill: #f2d6b8; }
+.w1-hat { fill: #2a1a0e; }
+.w1-pole { stroke: #8a5a1f; stroke-width: 3; }
+.w1-pole-star polygon, polygon.w1-pole-star { fill: #f1c869; filter: drop-shadow(0 0 6px #f1c869); }
+.w1-window.is-singing .w1-caroler { animation: w1-sing .6s ease-in-out infinite alternate; animation-delay: var(--d); }
+.w1-window.is-answering .w1-pole-star { animation: w1-turn 2.4s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes w1-sing { to { transform: translateY(-3px); } }
+@keyframes w1-turn { to { transform: translate(151px, 56px) rotate(360deg); } }
+
+/* 3 · procession with the vertep */
+.w1-vertep { transition: transform .2s linear; }
+.w1-vertep-box { fill: #6b3f1a; stroke: #f1c869; stroke-width: 1.5; }
+.w1-vertep-roof { fill: #8950db; }
+.w1-lantern line { stroke: #8a5a1f; stroke-width: 2; }
+.w1-lantern rect { fill: #3c2a10; stroke: #f1c869aa; stroke-width: 1.5; transition: fill .12s; }
+.w1-lantern.is-strong rect { stroke-width: 3; }
+.w1-lantern.is-on rect { fill: #ffe08a; filter: drop-shadow(0 0 10px #f1c869); }
+.w1-baton { font-size: 1.4rem; }
+
+/* 4 · three bells */
+.w1-belfry .w1-belfry-wall { fill: #2b1f4a; stroke: #f1c86955; stroke-width: 2; }
+.w1-belfry .w1-beam { stroke: #8a5a1f; stroke-width: 6; }
+.w1-bell-body { fill: #d8a23f; stroke: #fff1c9; stroke-width: 1.5; }
+.w1-bell-tongue { fill: #6b3f1a; }
+.w1-bell { transform-box: view-box; }
+.w1-bell.is-ringing { animation: w1-swing .9s ease-in-out infinite alternate; }
+.w1-bell.is-ringing .w1-bell-body { fill: #f6d27f; filter: drop-shadow(0 0 10px #f1c869); }
+.w1-bell-label { fill: var(--gold-soft); font: 800 14px Nunito, sans-serif; text-anchor: middle; }
+@keyframes w1-swing { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+
+/* 5 · echo in the winter forest */
+.w1-forest .w1-fir { fill: #1d3b34; stroke: #e9e3f566; stroke-width: 1; }
+.w1-echo-point circle { fill: #ffffff18; transition: fill .15s, r .15s; }
+.w1-echo-point line { stroke: #ffffff14; stroke-width: 2; }
+.w1-echo-point.is-shown circle { fill: #f1c86955; }
+.w1-echo-point.is-shown line { stroke: #f1c86955; stroke-dasharray: 3 4; }
+.w1-echo-point.is-on circle { fill: #fff1c9; filter: drop-shadow(0 0 8px #f1c869); }
+.w1-echo-point.is-on line { stroke: #f1c869; }
+
+/* 6 · the community sings in two voices */
+.w1-choir .w1-row circle { fill: #f2d6b866; }
+.w1-choir .w1-row path { fill: #8950db55; }
+.w1-choir .w1-row.is-on circle { fill: #f2d6b8; }
+.w1-choir .w1-row.is-on path { fill: #8950db; filter: drop-shadow(0 0 8px #b08af7); }
+.w1-choir .w1-row:last-child.is-on path { fill: #b0393b; filter: drop-shadow(0 0 8px #e07b6a); }
+.w1-row-label { fill: var(--ink-2); font: 700 12px Nunito, sans-serif; text-anchor: middle; }
+.w1-choir.is-cue { box-shadow: 0 0 0 3px var(--gold), 0 0 30px #f1c86966; }
+
+/* 7 · ensemble rehearsal strip: bead height = pitch */
+.w1-strip { align-items: flex-end; min-height: 120px; }
+.w1-strip .fest-bead { position: relative; min-height: 44px; height: calc(44px + var(--h) * 64px); }
+.w1-strip .fest-bead i { position: absolute; left: 50%; top: 8px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--gold); }
+
+/* 8 · encore fireworks */
+.w1-fireworks i { animation-duration: 1.4s; }
+
+/* «Святкова скринька дня» */
+.fest-box-icon, .w1-box-lid { position: relative; display: block; width: 56px; height: 48px; }
+.fest-box-icon i, .w1-box-lid i { position: absolute; left: 4px; right: 4px; bottom: 0; height: 30px; border-radius: 6px; background: linear-gradient(180deg, #b08af7, #6b3fb0); box-shadow: inset 0 0 0 2px #f1c869; }
+.fest-box-icon b, .w1-box-lid b { position: absolute; left: 0; right: 0; top: 6px; height: 12px; border-radius: 5px; background: linear-gradient(180deg, #f6d27f, #d8a23f); transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 0 100%; }
+.fest-box-icon b::after, .w1-box-lid b::after { content: ''; position: absolute; left: 50%; top: -6px; width: 6px; height: 48px; margin-left: -3px; background: #f1c869; }
+.w1-box-lid.is-open b { transform: rotate(-28deg) translateY(-8px); }
+.w1-box { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.w1-box h2 { font-size: 1.4rem; }
+.w1-box .fest-actions { justify-content: center; }
+.w1-box-lid { width: 84px; height: 72px; }
+.w1-box-lid i { height: 46px; }
+.w1-box-lid b { height: 18px; top: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .w1-star, .w1-vertep { transition: none; }
+  .w1-bell.is-ringing, .w1-window.is-singing .w1-caroler, .w1-window.is-answering .w1-pole-star, .w1-sky .w1-twinkle { animation: none; }
+}

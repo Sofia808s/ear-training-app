@@ -1,0 +1,1982 @@
+[
+[
+"Порівнюй висоту другого звука з першим.",
+"Compare the pitch of the second note with the first."
+],
+[
+"Утримай рівні долі та відділи їх від ударів малюнка.",
+"Keep the even beats and tell them apart from the strikes of the pattern."
+],
+[
+"Відкриваємо знайомство…",
+"Opening the introduction…"
+],
+[
+"Відкриваємо профіль…",
+"Opening your profile…"
+],
+[
+"Відкриваємо «Відкриття»…",
+"Opening Explore…"
+],
+[
+"Невідоме фортепіано.",
+"Unknown piano."
+],
+[
+"Не вдалося підготувати бібліотеку фортепіано. Спробуй ще раз.",
+"Could not prepare the piano library. Please try again."
+],
+[
+"Спочатку підготуй потрібні семпли.",
+"Prepare the samples you need first."
+],
+[
+"Потрібний семпл ще не підготовлено.",
+"The sample you need is not prepared yet."
+],
+[
+"Не вдалося завантажити фортепіано. Перевір з’єднання й спробуй ще раз.",
+"Could not load the piano. Check your connection and try again."
+],
+[
+"Не вдалося завантажити семпл фортепіано. Перевір з’єднання й спробуй ще раз.",
+"Could not load a piano sample. Check your connection and try again."
+],
+[
+"Браузер не зміг декодувати фортепіано AAC. Спробуй оновлений Safari або Chrome; старий тембр доступний в Audio Lab.",
+"The browser could not decode the AAC piano. Try an updated Safari or Chrome; the older sound is available in Audio Lab."
+],
+[
+"Нове музичне відкриття",
+"A new musical discovery"
+],
+[
+"Закрити повідомлення",
+"Close the message"
+],
+[
+"${done} із ${total} уроків",
+"{1} of {2} lessons"
+],
+[
+"Почати перший урок",
+"Start the first lesson"
+],
+[
+"Почати урок",
+"Start the lesson"
+],
+[
+"Завершено",
+"Completed"
+],
+[
+"XP навчального досвіду",
+"XP of learning experience"
+],
+[
+"Програму завершено",
+"Programme completed"
+],
+[
+"Усі шість курсів пройдено. Повторюй уроки, тренуйся в тренажері й відкривай нову музику.",
+"All six courses are done. Repeat lessons, practise in the trainer and discover new music."
+],
+[
+"Статистика",
+"Statistics"
+],
+[
+"${TEXT.course} ${course.number}. ${course.title}. ${TEXT.lessons(course.completed, course.total)}.${status ? ' ' + status + '.' : ''}${recommended ? ' Рекомендовано для твоєї мети.' : ''}",
+"{1} {2}. {3}. {4}.{5}{6}"
+],
+[
+"Відкрити курс",
+"Open the course"
+],
+[
+"${n} із ${total} завершено",
+"{1} of {2} completed"
+],
+[
+"Потренувати",
+"Practise"
+],
+[
+"Курс завершено",
+"Course completed"
+],
+[
+"Що ти тепер практикуєш:",
+"What you now practise:"
+],
+[
+"Далі: курс ${n}",
+"Next: course {1}"
+],
+[
+"До всіх курсів",
+"To all courses"
+],
+[
+"Будь-який урок можна пройти ще раз. Глобальні досягнення й XP при цьому зберігаються.",
+"Any lesson can be taken again. Your global achievements and XP are kept."
+],
+[
+"виконано!",
+"done!"
+],
+[
+"${Math.min(m, goal)} / ${goal} хв",
+"{1} / {2} min"
+],
+[
+"Серія: ${d.streak} дн. Один урок або гра — і вона триває.",
+"Streak: {1} d. One lesson or game keeps it going."
+],
+[
+"Чотири завдання",
+"Four tasks"
+],
+[
+"Зіграй ${task.keys.length} звуки по черзі: ${played.length} із ${task.keys.length}.",
+"Play {1} notes in turn: {2} of {3}."
+],
+[
+"Спершу послухай мотив.",
+"Listen to the motif first."
+],
+[
+"Спершу послухай приклад.",
+"Listen to the example first."
+],
+[
+"Так, точно.",
+"Yes, exactly."
+],
+[
+"Мотив був таким: ${task.keys.map(k => NAMES[k]).join(' – ')}.",
+"The motif was: {1}."
+],
+[
+"Правильна відповідь: ${rightLabel}.",
+"The right answer: {1}."
+],
+[
+"Побачити результат",
+"See the result"
+],
+[
+"${text}. Зіграно дій: ${progress.done} із ${progress.total}",
+"{1}. Numbers played: {2} of {3}"
+],
+[
+"Три тижні святкових концертів: від колядницької площі до сцени Карнеґі-холу. Обери, як мандруватимеш:",
+"Three weeks of festive concerts: from the carol square to the stage of Carnegie Hall. Choose how you will travel:"
+],
+[
+"· ${progress.done} із ${progress.total}",
+"· {1} of {2}"
+],
+[
+"У програмі",
+"On the programme"
+],
+[
+"Музиканти налаштовуються…",
+"The musicians are tuning up…"
+],
+[
+"Щоденна святкова репетиція · до 7 січня",
+"Daily festive rehearsal · until 7 January"
+],
+[
+"Святкова скринька дня",
+"Festive box of the day"
+],
+[
+"Швидкі виклики на колядках: вгадай колядку за першими нотами, злови темп дзвіночків, виправ ноту. Щоразу новий.",
+"Quick carol challenges: guess a carol from its first notes, catch the tempo of the bells, fix a note. A new one every time."
+],
+[
+"Сьогоднішню скриньку відкрито ✓",
+"Today's box is open ✓"
+],
+[
+"Сьогодні скринька ще чекає",
+"Today's box is still waiting"
+],
+[
+"Відкрити скриньку",
+"Open the box"
+],
+[
+"Наступний фестиваль з'явиться тут, щойно його оголосять.",
+"The next festival will appear here as soon as it is announced."
+],
+[
+"Режим перегляду (?dev=1): усі три тижні відкриті. У публічній версії другий тиждень відкриється 19 грудня, третій — 25 грудня.",
+"Preview mode (?dev=1): all three weeks are open. In the public version the second week opens on 19 December, the third on 25 December."
+],
+[
+"Різдвяна зірка: засвічено променів ${Math.min(done, total)} із ${total}${crown ? ', вінець засвітився' : ''}",
+"Christmas star: {1} of {2} rays lit{3}"
+],
+[
+"${count} ${ruleWord(count)} відкрито",
+"{1} {2} opened"
+],
+[
+"Віртуальне фортепіано",
+"Virtual piano"
+],
+[
+"Не вдалося зберегти чернетку.",
+"Could not save the draft."
+],
+[
+"У цій мелодії можна створити до 32 звуків.",
+"This melody can hold up to 32 notes."
+],
+[
+"Моя мелодія",
+"My melody"
+],
+[
+"Мелодію збережено.",
+"Melody saved."
+],
+[
+"Не вдалося зберегти мелодію.",
+"Could not save the melody."
+],
+[
+"МУЗИЧНА ЛАБОРАТОРІЯ",
+"MUSIC LABORATORY"
+],
+[
+"Почуй свій задум.",
+"Hear your idea."
+],
+[
+"Вільний простір для звуків, ритмів і власних фраз. Без балів.",
+"A free space for sounds, rhythms and your own phrases. No points."
+],
+[
+"Інструмент лабораторії",
+"Laboratory instrument"
+],
+[
+"Фортепіано · клавіші A–K та W, E, T, Y, U",
+"Piano · keys A–K and W, E, T, Y, U"
+],
+[
+"Утримуй кілька клавіш одночасно, щоб почути співзвуччя.",
+"Hold several keys at once to hear a chord."
+],
+[
+"Долі",
+"Beats"
+],
+[
+"Позицій у долі",
+"Positions in a beat"
+],
+[
+"Темп",
+"Tempo"
+],
+[
+"Доля ${beat+1}, позиція ${part+1}",
+"Beat {1}, position {2}"
+],
+[
+"Пульс-орієнтир",
+"Guide pulse"
+],
+[
+"Цикл",
+"Loop"
+],
+[
+"▶ Слухати ритм",
+"▶ Listen to the rhythm"
+],
+[
+"Зупинити",
+"Stop"
+],
+[
+"Очистити малюнок",
+"Clear the pattern"
+],
+[
+"Додавай звуки клавішами нижче.",
+"Add notes with the keys below."
+],
+[
+"▶ Слухати мелодію",
+"▶ Listen to the melody"
+],
+[
+"Зберегти мелодію",
+"Save the melody"
+],
+[
+"Додавати далі",
+"Keep adding"
+],
+[
+"Нова мелодія",
+"New melody"
+],
+[
+"Мої мелодії",
+"My melodies"
+],
+[
+"Збережені мелодії з’являться тут.",
+"Saved melodies will appear here."
+],
+[
+"Основний тон",
+"Root"
+],
+[
+"Тип акорду",
+"Chord type"
+],
+[
+"Основний вигляд",
+"Root position"
+],
+[
+"Третє обернення",
+"Third inversion"
+],
+[
+"Власне співзвуччя",
+"Your own chord"
+],
+[
+"Ноти акорду",
+"Chord notes"
+],
+[
+"обери хоча б один звук",
+"choose at least one note"
+],
+[
+"У співзвуччі можна обрати до восьми звуків.",
+"A chord can hold up to eight notes."
+],
+[
+"▶ Разом",
+"▶ Together"
+],
+[
+"▶ Арпеджіо",
+"▶ Arpeggio"
+],
+[
+"Повернути акорд",
+"Invert the chord"
+],
+[
+"Натискай клавіші, щоб змінити склад співзвуччя.",
+"Press keys to change the notes of the chord."
+],
+[
+"Мова / Language",
+"Language / Мова"
+],
+[
+"Музичні зустрічі",
+"Musical meetings"
+],
+[
+"Короткі локальні події у твоєму темпі. Без рейтингів та змагання з іншими.",
+"Short local events at your own pace. No rankings, no competing with others."
+],
+[
+"ТИЖНЕВИЙ ВИКЛИК",
+"WEEKLY CHALLENGE"
+],
+[
+"ЩОДЕННА МІСІЯ",
+"DAILY MISSION"
+],
+[
+"ПЕРСОНАЛЬНЕ ПОВТОРЕННЯ",
+"PERSONAL REVIEW"
+],
+[
+"Поступ: ${e.title}",
+"Progress: {1}"
+],
+[
+"✓ Виконано",
+"✓ Done"
+],
+[
+"Наступна сесія",
+"Next session"
+],
+[
+"обидва приклади",
+"both examples"
+],
+[
+"приклад",
+"example"
+],
+[
+"Не вдалося зберегти відповіді.",
+"Could not save the answers."
+],
+[
+"Експрес-діагностика слуху",
+"Express ear check"
+],
+[
+"Радимо почати з уроку «${catalog.getLesson(advice.lessonId)?.title}»",
+"We suggest starting with the lesson “{1}”"
+],
+[
+"Знайомство · ${position} / ${total}",
+"Getting started · {1} / {2}"
+],
+[
+"Чотири живі завдання: інтервал, акорд, лад і мелодична пам’ять на клавішах. Хвилина — і ми підкажемо, з чого почати.",
+"Four live tasks: an interval, a chord, a mode and melodic memory on the keys. One minute, and we will suggest where to begin."
+],
+[
+"Почати діагностику",
+"Start the check"
+],
+[
+"Клавіатура з назвами нот",
+"Keyboard with note names"
+],
+[
+"СЛУХОВА ЛАБОРАТОРІЯ · ВІЛЬНА ПРАКТИКА",
+"EAR LABORATORY · FREE PRACTICE"
+],
+[
+"Тренуй те, що хочеш чути.",
+"Train what you want to hear."
+],
+[
+"Обирай навичку й складність незалежно від проходження курсу.",
+"Choose a skill and a difficulty, independent of your course progress."
+],
+[
+"Категорія тренування",
+"Training category"
+],
+[
+"Ім’я та образ",
+"Name and image"
+],
+[
+"Перевір відповіді профілю.",
+"Check the profile answers."
+],
+[
+"Зміни збережено.",
+"Changes saved."
+],
+[
+"Резервну копію підготовлено до завантаження.",
+"The backup is ready to download."
+],
+[
+"Файл перевищує 8 МБ.",
+"The file is larger than 8 MB."
+],
+[
+"Перевір копію та підтвердь заміну, якщо готово.",
+"Check the backup and confirm the replacement when ready."
+],
+[
+"Аватар: ${AVATAR_LABELS[kind]}",
+"Avatar: {1}"
+],
+[
+"Резервна копія та скидання",
+"Backup and reset"
+],
+[
+"Перевір перед заміною",
+"Check before replacing"
+],
+[
+"Обраних творів: ${x.favourites}; мотивів: ${x.motifs}; фестивальних вечорів: ${x.festivalEvenings}${x.gift?'; є подарунок':''}.",
+"Favourite works: {1}; motifs: {2}; festival evenings: {3}{4}."
+],
+[
+"Розумію: поточні дані на цьому пристрої буде замінено цією копією.",
+"I understand: the current data on this device will be replaced with this backup."
+],
+[
+"Підтвердити заміну даних",
+"Confirm replacing the data"
+],
+[
+"Поступ досягнення: ${a.title}",
+"Achievement progress: {1}"
+],
+[
+"✓ Відкрито",
+"✓ Unlocked"
+],
+[
+"${a.value} із ${a.target}",
+"{1} of {2}"
+],
+[
+"До♯",
+"C♯"
+],
+[
+"Мі♭",
+"E♭"
+],
+[
+"Фа♯",
+"F♯"
+],
+[
+"Ля♭",
+"A♭"
+],
+[
+"Сі♭",
+"B♭"
+],
+[
+"Видалити",
+"Delete"
+],
+[
+"Так, видалити: ${label}",
+"Yes, delete: {1}"
+],
+[
+"Так, видалити",
+"Yes, delete"
+],
+[
+"Мелодії з уроків і фестиваль",
+"Melodies from lessons and the festival"
+],
+[
+"Мелодії, складені в уроках, і фестивальний подарунок. Усе зберігається лише на цьому пристрої.",
+"Melodies you composed in lessons, and the festival gift. Everything is stored only on this device."
+],
+[
+"Мелодії з уроків звучать у фінальних історіях курсу 6, тому тут їх лише слухають. Переписати мелодію можна, пройшовши урок ще раз.",
+"Melodies from lessons sound in the final stories of course 6, so here you only listen to them. To rewrite a melody, take the lesson again."
+],
+[
+"Перевіряємо, що збережено на пристрої…",
+"Checking what is saved on the device…"
+],
+[
+"Облікового запису немає. Прогрес, налаштування, роботи й обране зберігаються лише в цьому браузері на цьому пристрої. Застосунок не використовує мікрофон, рекламу чи аналітику. Дані можна експортувати або видалити тут, у налаштуваннях. Якщо ти надсилаєш пропозицію твору, її назву й автора отримує авторка проєкту через сервіс Formspree.",
+"There is no account. Progress, settings, works and favourites are stored only in this browser on this device. The app uses no microphone, no ads and no analytics. You can export or delete the data here, in the settings. If you send a suggestion for a work, its title and author reach the project's author through the Formspree service."
+],
+[
+"Підтвердження скидання",
+"Confirm the reset"
+],
+[
+"Буде видалено:",
+"Will be deleted:"
+],
+[
+"проходження всіх уроків і незавершені спроби, XP, досягнення, скарбничку, історію практики й результати тренажера.",
+"progress in all lessons and unfinished attempts, XP, achievements, the knowledge chest, practice history and trainer results."
+],
+[
+"Залишиться:",
+"Will stay:"
+],
+[
+"ім’я, налаштування, мелодії з уроків, обране, роботи з «Експериментів», рекорди ігор і поступ фестивалю.",
+"your name, settings, melodies from lessons, favourites, works from Experiments, game records and festival progress."
+],
+[
+"Розумію, що прогрес не можна буде повернути без резервної копії.",
+"I understand that progress cannot be restored without a backup."
+],
+[
+"Висота, інтервали, лад",
+"Pitch, intervals, mode"
+],
+[
+"Пульс і тривалості",
+"Pulse and durations"
+],
+[
+"Акорди й співзвуччя",
+"Chords and harmony"
+],
+[
+"Змінити ім’я та образ",
+"Change name and image"
+],
+[
+"${Math.min(daily.goalMinutes, Math.floor(daily.seconds / 60))} / ${daily.goalMinutes} хв",
+"{1} / {2} min"
+],
+[
+"Отримано",
+"Received"
+],
+[
+"Ще закрито: ${a.value} із ${a.target}",
+"Still locked: {1} of {2}"
+],
+[
+"Мета дня й нагадування",
+"Daily goal and reminders"
+],
+[
+"Напиши назву твору.",
+"Write the title of the work."
+],
+[
+"Не вдалося зберегти пропозицію на цьому пристрої.",
+"Could not save the suggestion on this device."
+],
+[
+"Запропонувати твір",
+"Suggest a work"
+],
+[
+"Напиши, яку музику хочеш знайти в бібліотеці. Пропозицію отримає авторка проєкту.",
+"Tell us which music you would like to find in the library. The project's author will receive your suggestion."
+],
+[
+"Назва твору",
+"Title of the work"
+],
+[
+"Автор / виконавець",
+"Composer / performer"
+],
+[
+"Надсилаємо…",
+"Sending…"
+],
+[
+"Надіслати",
+"Send"
+],
+[
+"Дякуємо!",
+"Thank you!"
+],
+[
+"Вашу пропозицію надіслано авторці проєкту.",
+"Your suggestion has been sent to the project's author."
+],
+[
+"Зараз немає зв’язку з інтернетом. Пропозицію збережено на цьому пристрої, її буде надіслано авторці, щойно з’явиться зв’язок.",
+"There is no internet connection right now. Your suggestion is saved on this device and will be sent to the author as soon as you are online."
+],
+[
+"Добре",
+"OK"
+],
+[
+"Готово",
+"Done"
+],
+[
+"до",
+"C"
+],
+[
+"ре",
+"D"
+],
+[
+"мі",
+"E"
+],
+[
+"фа",
+"F"
+],
+[
+"соль",
+"G"
+],
+[
+"ля",
+"A"
+],
+[
+"сі",
+"B"
+],
+[
+"«Добрий вечір тобі»",
+"“Good evening to you”"
+],
+[
+"Вступ точно на сильну долю — і ансамбль доспівав строфу до кінця разом із тобою.",
+"An entry right on the strong beat, and the ensemble sang the verse to the end with you."
+],
+[
+"Три перегуки — і колядники прийняли тебе до гурту.",
+"Three call-and-responses, and the carollers took you into their group."
+],
+[
+"«Нова радість стала»",
+"“A new joy has come”"
+],
+[
+"Зірка пройшла площею під твій ритм: усі удари на місці, без зайвих.",
+"The star crossed the square to your rhythm: every strike in place, none extra."
+],
+[
+"Пропущено ударів: ${result.missed}.",
+"Missed strikes: {1}."
+],
+[
+"Зайвих ударів: ${result.extras}.",
+"Extra strikes: {1}."
+],
+[
+"Свічки розгоряються й пригасають разом із ладом — ти чуєш це на слух.",
+"The candles flare and dim with the mode: you hear it by ear."
+],
+[
+"${o.why} Послухай інші завершення.",
+"{1} Listen to the other endings."
+],
+[
+"Три фортепіанні розмови — і щоразу завершення поверталося додому, до тоніки.",
+"Three piano conversations, and each time the ending came back home, to the tonic."
+],
+[
+"Супровід і бас",
+"Accompaniment and bass"
+],
+[
+"Баркарола Лисенка",
+"Lysenko's Barcarolle"
+],
+[
+"Усі свічки горять: ти розрізняєш мелодію, супровід і бас Баркароли.",
+"All the candles are burning: you can tell the melody, the accompaniment and the bass of the Barcarolle apart."
+],
+[
+"Спершу звучать усі голоси. Запам'ятай, як це звучить…",
+"First all the voices sound. Remember how it sounds…"
+],
+[
+"«Щедрик»",
+"“Shchedryk”"
+],
+[
+"Спіймано вступів: ${caught.length} із ${ex.entries.length - 1}. З одного мотиву народилася поліфонія Леонтовича — і кожен вступ було почуто.",
+"Entries caught: {1} of {2}. Leontovych's polyphony grew from a single motif, and every entry was heard."
+],
+[
+"Голос ${i + 1}",
+"Voice {1}"
+],
+[
+"Партія виправлена: хор знову співає так, як записав Леонтович. Прем'єра готова!",
+"The part is fixed: the choir sings again as Leontovych wrote it. The premiere is ready!"
+],
+[
+"Звук ${i + 1}",
+"Note {1}"
+],
+[
+"▶ Почати Святковий Джем",
+"▶ Start the Festive Jam"
+],
+[
+"Святковий Джем: грай скільки хочеш.",
+"Festive Jam: play as long as you like."
+],
+[
+"Імпровізуй! Ще ${left} ${left === 1 ? 'коло' : 'кола'} супроводу.",
+"Improvise! {1} more {2} of the accompaniment."
+],
+[
+"Колядковий наспів, написаний для застосунку: у цій версії він звучить замість фондового запису.",
+"A carol tune written for the app: in this version it sounds instead of the fund recording."
+],
+[
+"Етап",
+"Stage"
+],
+[
+"Куди летить зірка",
+"Where the star flies"
+],
+[
+"Вузький крок чи широкий стрибок",
+"A narrow step or a wide leap"
+],
+[
+"Тонше: близькі й далекі кроки",
+"Finer: near and far steps"
+],
+[
+"Напрям і ширина разом",
+"Direction and width together"
+],
+[
+"Шлях зірки з трьох звуків",
+"The star's path over three notes"
+],
+[
+"Порівняй другий звук із першим: він вищий, і зірка злітає, чи нижчий, і вона опускається?",
+"Compare the second note with the first: is it higher, so the star rises, or lower, so it sinks?"
+],
+[
+"Вузький крок звучить як сусідні звуки пісні. Широкий стрибок перелітає через кілька сходинок, як дзвін.",
+"A narrow step sounds like neighbouring notes of a song. A wide leap jumps over several steps, like a bell."
+],
+[
+"Спершу почуй напрям, потім ширину кроку.",
+"First hear the direction, then the width of the step."
+],
+[
+"Слухай два кроки зірки по черзі: куди вона рушає й наскільки далеко.",
+"Listen to the star's two steps in turn: where it moves and how far."
+],
+[
+"угору вузько",
+"up, narrow"
+],
+[
+"угору широко",
+"up, wide"
+],
+[
+"униз вузько",
+"down, narrow"
+],
+[
+"униз широко",
+"down, wide"
+],
+[
+"Нічне місто: зірка рухається за висотою звуку",
+"Night town: the star moves with the pitch"
+],
+[
+"Зірка пройшла всі п'ять етапів над містом. З першої спроби: ${firstTry} із ${total}.",
+"The star has passed all five stages over the town. First try: {1} of {2}."
+],
+[
+"Етап «${STAR_STAGE_TITLES[pos.stage]}» пройдено! Зірка піднімається вище.",
+"Stage “{1}” passed! The star rises higher."
+],
+[
+"Так! Зірка летить далі.",
+"Yes! The star flies on."
+],
+[
+"▶ Етап ${pos.stage + 1}",
+"▶ Stage {1}"
+],
+[
+"▶ Зірка рушає",
+"▶ The star sets off"
+],
+[
+"Слухай, куди рушає зірка…",
+"Listen to where the star moves…"
+],
+[
+", потім",
+", then"
+],
+[
+"↺ Ще раз",
+"↺ Again"
+],
+[
+"Освітлене вікно хати й колядники зі зіркою",
+"A lit cottage window and carollers with a star"
+],
+[
+"П'ять перегуків, і кожна фраза довша за попередню. Колядники прийняли тебе до гурту.",
+"Five call-and-responses, each phrase longer than the one before. The carollers took you into their group."
+],
+[
+"Майже! Колядники заспівають фразу ще раз: послухай і відповідай.",
+"Almost! The carollers will sing the phrase again: listen and answer."
+],
+[
+"Чудова відповідь! Колядники співають далі, а наступна фраза буде довшою.",
+"A fine answer! The carollers sing on, and the next phrase will be longer."
+],
+[
+"Остання, найдовша фраза! Колядники співають далі.",
+"The last and longest phrase! The carollers sing on."
+],
+[
+"Твоя черга: заграй ту саму фразу на клавішах.",
+"Your turn: play the same phrase on the keys."
+],
+[
+"Диригентський вступ",
+"The conductor's entry"
+],
+[
+"Дзвони відбивають такт. Махни паличкою точно на сильну долю, і весь вертеп вступить із наступного такту.",
+"The bells beat the bar. Wave the baton right on the strong beat, and the whole nativity procession enters from the next bar."
+],
+[
+"Бубон разом з ліхтарями",
+"Tambourine with the lanterns"
+],
+[
+"Вертеп іде площею. Відбивай кожну долю на бубні: ліхтарі підказують крок.",
+"The nativity procession crosses the square. Beat every beat on the tambourine: the lanterns show the step."
+],
+[
+"Бубон без підказок",
+"Tambourine without hints"
+],
+[
+"Ліхтарі згасли. Тримай рівний крок на слух, разом із музикою.",
+"The lanterns went out. Keep an even step by ear, together with the music."
+],
+[
+"Хода в тиші",
+"A procession in silence"
+],
+[
+"На середині фрази музика затихне. Продовжуй рівний крок, ніби хода йде далі.",
+"Halfway through the phrase the music falls silent. Keep the even step, as if the procession walks on."
+],
+[
+"Вертеп іде засніженою площею з ліхтарями",
+"The nativity procession crosses the snowy square with lanterns"
+],
+[
+"пропущено ударів: ${result.missed}",
+"missed strikes: {1}"
+],
+[
+"зайвих ударів: ${result.extras}",
+"extra strikes: {1}"
+],
+[
+"крок поспішав",
+"the step was rushing"
+],
+[
+"крок сповільнювався",
+"the step was slowing down"
+],
+[
+"крок був нерівний",
+"the step was uneven"
+],
+[
+"Хода збилася: ${why}. Один удар на кожну долю, рівно, як кроки. Спробуймо ще раз.",
+"The procession lost its step: {1}. One strike for every beat, evenly, like footsteps. Let's try again."
+],
+[
+"Влучно! Вертеп вступив разом із тобою.",
+"Spot on! The procession entered with you."
+],
+[
+"Рівний крок! Вертеп іде далі.",
+"An even step! The procession walks on."
+],
+[
+"Трішки зарано. Найбільший ліхтар — сильна доля: махни разом із ним.",
+"A little early. The biggest lantern is the strong beat: wave together with it."
+],
+[
+"Трішки запізно. Дочекайся наступного великого ліхтаря.",
+"A little late. Wait for the next big lantern."
+],
+[
+"Сильна доля! Вертеп вступає з наступного такту.",
+"Strong beat! The procession enters from the next bar."
+],
+[
+"Вертеп пройшов усю площу: вступ на сильну долю і рівний крок навіть у тиші.",
+"The procession crossed the whole square: an entry on the strong beat and an even step even in silence."
+],
+[
+"▶ Дзвони відбивають такт",
+"▶ The bells beat the bar"
+],
+[
+"Вступ!",
+"Enter!"
+],
+[
+"Святковий бубон: удар",
+"Festive tambourine: strike"
+],
+[
+"Рахунок: вступай з першою долею музики.",
+"Count-in: enter with the first beat of the music."
+],
+[
+"Дзвіниця з трьома дзвонами",
+"A belfry with three bells"
+],
+[
+"Прислухайся до середнього дзвона: у світлому мажорі він вищий, у таємничому мінорі — на пів тону нижчий.",
+"Listen to the middle bell: in bright major it is higher, in mysterious minor it is a semitone lower."
+],
+[
+"Так, світлий мажор.",
+"Yes, bright major."
+],
+[
+"Так, таємничий мінор.",
+"Yes, mysterious minor."
+],
+[
+"Чотири передзвони вгадано! Тепер збудуй власний.",
+"Four chimes guessed! Now build your own."
+],
+[
+"Цей дзвін не дає ${build.mode === 'major' ? 'світлого мажору' : 'таємничого мінору'}. Послухай варіанти разом із нижнім дзвоном.",
+"This bell does not give {1}. Listen to the options together with the low bell."
+],
+[
+"Верхній дзвін звучить напружено. Шукай той, що зливається з нижнім у спокійну квінту.",
+"The top bell sounds tense. Look for the one that blends with the low bell into a calm fifth."
+],
+[
+"Середній дзвін на місці. Тепер верхній.",
+"The middle bell is in place. Now the top one."
+],
+[
+"Твій ${build.mode === 'major' ? 'мажорний' : 'мінорний'} передзвін звучить над площею!",
+"Your {1} chime rings over the square!"
+],
+[
+"Ти розрізняєш світлий мажор і таємничий мінор і сам будуєш святковий тризвук із трьох дзвонів.",
+"You tell bright major from mysterious minor and build a festive triad of three bells yourself."
+],
+[
+"▶ Дзвони дзвонять",
+"▶ The bells ring"
+],
+[
+"Світлий · мажор",
+"Bright · major"
+],
+[
+"Таємничий · мінор",
+"Mysterious · minor"
+],
+[
+"світлий мажорний",
+"bright major"
+],
+[
+"таємничий мінорний",
+"mysterious minor"
+],
+[
+"Верхній",
+"Top"
+],
+[
+"Зимовий ліс: слід луни на небі показує висоту звуків",
+"Winter forest: the echo's trail in the sky shows the pitch of the notes"
+],
+[
+"Луна заблукала між ялинами. Послухай мотив ще раз.",
+"The echo got lost among the fir trees. Listen to the motif again."
+],
+[
+"Ліс відповів луною! Наступний мотив: ${motifs[round + 1].midis.length} звуків.",
+"The forest echoed back! Next motif: {1} notes."
+],
+[
+"П'ять мотивів дзвонів, від чотирьох до шести звуків, і луна повернула кожен.",
+"Five bell motifs, from four to six notes, and the echo brought back every one."
+],
+[
+"Мотив",
+"Motif"
+],
+[
+"▶ Дзвони в лісі",
+"▶ Bells in the forest"
+],
+[
+"Слухай і запам'ятовуй слід луни…",
+"Listen and remember the echo's trail…"
+],
+[
+"Поверни луну: заграй мотив на клавішах.",
+"Bring the echo back: play the motif on the keys."
+],
+[
+"↺ Послухати мотив ще раз",
+"↺ Listen to the motif again"
+],
+[
+"Громада співає двома голосами: верхній ряд і нижній ряд",
+"The community sings in two voices: the upper row and the lower row"
+],
+[
+"Верхній голос · мелодія",
+"Upper voice · melody"
+],
+[
+"Нижній голос · опора",
+"Lower voice · support"
+],
+[
+"Почуто ${right} із ${changes.length} змін. Мелодія — вгорі, ясна й рухлива; опора — нижче, спокійніша. Спробуймо ще раз.",
+"Heard {1} of {2} changes. The melody is above, clear and moving; the support is below, calmer. Let's try again."
+],
+[
+"Так: ${c.voice === 'upper' ? 'верхній голос' : 'нижній голос'} ${c.on ? 'вступив знову' : 'замовк'}.",
+"Yes: {1} {2}."
+],
+[
+"Цього разу ${c.on ? 'вступив' : 'замовк'} ${c.voice === 'upper' ? 'верхній голос, мелодія' : 'нижній голос, опора'}.",
+"This time {2} {1}."
+],
+[
+"Ти стежиш за обома голосами громади одночасно й чуєш, хто вступає, а хто замовкає.",
+"You follow both voices of the community at once and hear who comes in and who falls silent."
+],
+[
+"Зміна",
+"Change"
+],
+[
+"Заспівати ще раз",
+"Sing again"
+],
+[
+"▶ Громада співає",
+"▶ The community sings"
+],
+[
+"Щось змінилося! Який голос?",
+"Something changed! Which voice?"
+],
+[
+"Слухай обидва голоси й чекай на зміну…",
+"Listen to both voices and wait for a change…"
+],
+[
+"Верхній голос",
+"Upper voice"
+],
+[
+"Нижній голос",
+"Lower voice"
+],
+[
+"Цей звук співає правильно. Послухай партію ще раз і стеж за стрічкою.",
+"This note sings correctly. Listen to the part again and follow the strip."
+],
+[
+"Знайдено! Тепер постав правильну ноту.",
+"Found! Now put the right note in."
+],
+[
+"Ще не та нота: послухай варіанти разом із фразою.",
+"Not the right note yet: listen to the options together with the phrase."
+],
+[
+"Виправлено! Ансамбль звучить чисто. Наступна фраза…",
+"Fixed! The ensemble sounds clean. Next phrase…"
+],
+[
+"Три фрази виправлено: ансамбль готовий до вечірнього концерту.",
+"Three phrases fixed: the ensemble is ready for the evening concert."
+],
+[
+"Фраза",
+"Phrase"
+],
+[
+"Стрічка мелодії: торкнися звука, що сфальшивив",
+"Melody strip: touch the note that went wrong"
+],
+[
+"▶ Ансамбль репетирує",
+"▶ The ensemble rehearses"
+],
+[
+"Клавіші налаштовані на лад колядки (ре мінорна пентатоніка): кожен звук пасує до супроводу, тож помилитися неможливо.",
+"The keys are tuned to the mode of the carol (D minor pentatonic): every note fits the accompaniment, so you cannot go wrong."
+],
+[
+"▶ Площа просить БІС!",
+"▶ The square calls for an encore!"
+],
+[
+"коло",
+"round"
+],
+[
+"кола",
+"rounds"
+],
+[
+"Звучить твоя мелодія разом із площею…",
+"Your melody sounds together with the square…"
+],
+[
+"Оплески площі! Твою мелодію з ${saved.notes.length} звуків збережено.",
+"Applause from the square! Your melody of {1} notes is saved."
+],
+[
+"Оплески площі! Наступного разу спробуй зіграти кілька звуків.",
+"Applause from the square! Next time try playing a few notes."
+],
+[
+"▶ Послухати свою мелодію",
+"▶ Listen to your melody"
+],
+[
+"Зіграти ще раз",
+"Play again"
+],
+[
+"Не ця. Послухай ще раз, як рухається мелодія на початку.",
+"Not this one. Listen again to how the melody moves at the start."
+],
+[
+"Так, це ${options.find(o => o.id === id).label}!",
+"Yes, it is {1}!"
+],
+[
+"Точно в темпі дзвіночків!",
+"Right in the bells' tempo!"
+],
+[
+"Пропущено дотиків: ${r.missed}. Продовжуй крок, щойно дзвіночки замовкнуть.",
+"Missed touches: {1}. Keep the step going as soon as the bells fall silent."
+],
+[
+"Зайвих дотиків: ${r.extras}. Один дотик на кожен крок.",
+"Extra touches: {1}. One touch for every step."
+],
+[
+"Крок поспішав. Дзвіночки йшли спокійніше.",
+"The step was rushing. The bells walked more calmly."
+],
+[
+"Крок сповільнювався. Тримай темп дзвіночків.",
+"The step was slowing down. Keep the bells' tempo."
+],
+[
+"Крок був нерівний. Спробуй ще раз.",
+"The step was uneven. Try again."
+],
+[
+"▶ Дзвіночки",
+"▶ Little bells"
+],
+[
+"Дзвіночок: дотик",
+"Little bell: touch"
+],
+[
+"Слухай темп…",
+"Listen to the tempo…"
+],
+[
+"Продовжуй сам: 6 дотиків.",
+"Carry on alone: 6 touches."
+],
+[
+"Стрічка мелодії",
+"Melody strip"
+],
+[
+"Цей звук правильний. Послухай ще раз.",
+"This note is right. Listen again."
+],
+[
+"▶ Мелодія з помилкою",
+"▶ Melody with a mistake"
+],
+[
+"Мелодія знову звучить правильно!",
+"The melody sounds right again!"
+],
+[
+"Ще не та нота. Порівняй варіанти.",
+"Not the right note yet. Compare the options."
+],
+[
+"· відкрито сьогодні: ${wins}",
+"· opened today: {1}"
+],
+[
+"Відкрити наступний виклик",
+"Open the next challenge"
+],
+[
+"Інший виклик",
+"Another challenge"
+],
+[
+"● — опорний звук. Послухай його, вибери другий звук на шкалі й порівняй свою пару.",
+"● is the reference note. Listen to it, choose a second note on the scale and compare your pair."
+],
+[
+"Утримай перший звук цього переходу в пам’яті. Послухай наступний і порівняй висоту. Можна спершу почути лише ці два звуки, а потім повернутися до цілого мотиву.",
+"Hold the first note of this step in memory. Listen to the next one and compare the pitch. You can first hear only these two notes and then go back to the whole motif."
+],
+[
+"Тихо наспівай перший звук, потім другий. Чи змінюється висота голосу? Порівнюй висоту, а не гучність.",
+"Hum the first note quietly, then the second. Does the pitch of your voice change? Compare pitch, not loudness."
+],
+[
+"Перехід",
+"Step"
+],
+[
+"Послухати цей перехід",
+"Listen to this step"
+],
+[
+"Показати відповідь",
+"Show the answer"
+],
+[
+"Новий схожий приклад",
+"A new similar example"
+],
+[
+"Усі шість пар розпізнано з першої спроби. Спробуй помічати рух звуків у знайомій мелодії.",
+"All six pairs recognised on the first try. Try noticing how notes move in a familiar melody."
+],
+[
+"УРОК ЗАВЕРШЕНО",
+"LESSON COMPLETED"
+],
+[
+"Рух звуків — досліджено!",
+"The movement of notes: explored!"
+],
+[
+"Розпізнавання напрямку, створення власних пар і рух у короткій мелодії — три способи дослідити висоту звуку.",
+"Recognising direction, making your own pairs and movement in a short melody: three ways to explore pitch."
+],
+[
+"Розпізнавання напрямку",
+"Recognising direction"
+],
+[
+"Правильні відповіді з першої самостійної спроби у слуховій перевірці.",
+"Correct answers from the first independent attempt in the listening check."
+],
+[
+"Створення звукових пар",
+"Making sound pairs"
+],
+[
+"Не завершено",
+"Not completed"
+],
+[
+"Рух у мелодії",
+"Movement in a melody"
+],
+[
+"На головну",
+"To the home screen"
+],
+[
+"Повторити урок",
+"Repeat the lesson"
+],
+[
+"Цей браузер не підтримує звук уроку.",
+"This browser does not support the lesson sound."
+],
+[
+"Звук призупинено. Натисни «Послухати» ще раз.",
+"Sound paused. Press “Listen” again."
+],
+[
+"Некоректний звуковий приклад.",
+"Invalid sound example."
+],
+[
+"Некоректний інструмент.",
+"Invalid instrument."
+],
+[
+"Некоректна нота.",
+"Invalid note."
+],
+[
+"Некоректна затримка запуску.",
+"Invalid start delay."
+],
+[
+"+зміни",
+"+changes"
+],
+[
+"Повільний пульс",
+"Slow pulse"
+],
+[
+"Швидший пульс",
+"Faster pulse"
+],
+[
+"Два малюнки — один пульс",
+"Two patterns, one pulse"
+],
+[
+"Висота звуку",
+"Pitch"
+],
+[
+"Висота звуку залежить від частоти коливань: чим більша частота, тим вищим ми чуємо звук. Щоб порівняти два звуки, послухай, який із них звучить вище або нижче. Висота — не те саме, що гучність.",
+"Pitch depends on the frequency of vibration: the higher the frequency, the higher we hear the note. To compare two notes, listen to which one sounds higher or lower. Pitch is not the same as loudness."
+],
+[
+"Другий звук вищий",
+"The second note is higher"
+],
+[
+"Другий звук нижчий",
+"The second note is lower"
+],
+[
+"Однакова висота",
+"The same pitch"
+],
+[
+"Почуй різницю у висоті, створи власну пару та досліди рух мелодії.",
+"Hear the difference in pitch, make your own pair and explore how a melody moves."
+],
+[
+"Навчання",
+"Learning"
+],
+[
+"Слухова практика",
+"Ear practice"
+],
+[
+"Власні звуки",
+"Your own sounds"
+],
+[
+"Рівні кроки музики",
+"The even steps of music"
+],
+[
+"Самостійне продовження",
+"Carrying on alone"
+],
+[
+"Розпізнай рівномірні удари, відстукуй разом і продовж пульс без звука.",
+"Recognise even beats, tap along and continue the pulse without sound."
+],
+[
+"Знайомство з пульсом",
+"Meeting the pulse"
+],
+[
+"Відчуй рівномірність",
+"Feel the evenness"
+],
+[
+"Відстукуй разом",
+"Tap along"
+],
+[
+"Продовж пульс",
+"Continue the pulse"
+],
+[
+"Створи свій ритм",
+"Create your own rhythm"
+],
+[
+"Звуковий приклад ${i+1}",
+"Sound example {1}"
+],
+[
+"Знайомство",
+"Introduction"
+],
+[
+"Практика",
+"Practice"
+],
+[
+"Самостійно",
+"On your own"
+],
+[
+"Застосування",
+"Application"
+],
+[
+"${stage.title} · ${cp.index+1} із ${stage.count}",
+"{1} · {2} of {3}"
+],
+[
+"Готово до практики",
+"Ready to practise"
+],
+[
+"Початок уроку",
+"Start of the lesson"
+],
+[
+"Продовжити урок",
+"Continue the lesson"
+],
+[
+"Почати навчання",
+"Start learning"
+],
+[
+"Переглянути навчання",
+"Review the learning"
+],
+[
+"Натуральний мінор",
+"Natural minor"
+],
+[
+"Дорійський лад",
+"Dorian mode"
+],
+[
+"Мажорна пентатоніка",
+"Major pentatonic"
+],
+[
+"Міксолідійський лад",
+"Mixolydian mode"
+],
+[
+"Гармонічний мінор",
+"Harmonic minor"
+],
+[
+"Ре♯",
+"D♯"
+],
+[
+"Соль♯",
+"G♯"
+],
+[
+"Ля♯",
+"A♯"
+],
+[
+"Некоректний акорд.",
+"Invalid chord."
+],
+[
+"⅓ долі",
+"⅓ beat"
+],
+[
+"${({'0.25':'¼','0.5':'½','0.75':'¾','1.5':'1½'})[String(value)]||value} ${value===1?'доля':'долі'}",
+"{1} {2}"
+],
+[
+"Вищий",
+"Higher"
+],
+[
+"Такий самий",
+"The same"
+],
+[
+"Нижчий",
+"Lower"
+],
+[
+"Не вдалося створити унікальний набір завдань.",
+"Could not create a unique set of tasks."
+],
+[
+"Немає нового прикладу для закріплення.",
+"There is no new example for reinforcement."
+],
+[
+"Готуємо звук…",
+"Preparing the sound…"
+],
+[
+"Відтворення перервано. Послухай ще раз.",
+"Playback was interrupted. Listen again."
+],
+[
+"Не вдалося зберегти результат.",
+"Could not save the result."
+],
+[
+"Не вдалося прочитати попередній результат. Поточний результат не збережено.",
+"Could not read the previous result. The current result was not saved."
+],
+[
+"Не вдалося зберегти результат. Можна продовжити урок.",
+"Could not save the result. You can continue the lesson."
+],
+[
+"Некоректний ритмічний малюнок.",
+"Invalid rhythm pattern."
+],
+[
+"Некоректне порівняння ритму.",
+"Invalid rhythm comparison."
+],
+[
+"Недопустимий темп",
+"Invalid tempo"
+],
+[
+"Недопустима кількість ударів",
+"Invalid number of strikes"
+],
+[
+"Недопустимий еталон",
+"Invalid reference"
+],
+[
+"Ти добре тримаєш рівномірний пульс.",
+"You keep an even pulse well."
+],
+[
+"Спробуй відстукати щонайменше три удари, щоб ми могли порівняти проміжки.",
+"Try tapping at least three strikes so that we can compare the gaps."
+],
+[
+"Кілька ударів пропущено або додано. Спробуй відстукувати кожен удар пульсу.",
+"Some strikes were missed or added. Try tapping every beat of the pulse."
+],
+[
+"Удари поступово прискорюються. Спробуй не поспішати.",
+"The strikes gradually speed up. Try not to rush."
+],
+[
+"Удари поступово сповільнюються. Спробуй утримувати початковий темп.",
+"The strikes gradually slow down. Try to keep the starting tempo."
+],
+[
+"Спробуй трохи сповільнитися: твій пульс швидший за зразок.",
+"Try slowing down a little: your pulse is faster than the model."
+],
+[
+"Спробуй трохи прискоритися: твій пульс повільніший за зразок.",
+"Try speeding up a little: your pulse is slower than the model."
+],
+[
+"Спробуй зберігати однакові проміжки між ударами.",
+"Try to keep the gaps between strikes equal."
+],
+[
+"Проміжки вже рівні. Спробуй почати саме на наступному ударі почутого пульсу.",
+"The gaps are already even. Try to start exactly on the next beat of the pulse you heard."
+],
+[
+"Некоректна звукова подія.",
+"Invalid sound event."
+],
+[
+"Не вдалося прочитати збережені дані. Попередній запис не буде перезаписано.",
+"Could not read the saved data. The previous record will not be overwritten."
+],
+[
+"Не вдалося зберегти зміни. Залишайся на цій сторінці, щоб не втратити проходження.",
+"Could not save the changes. Stay on this page so you do not lose your progress."
+],
+[
+"Не вдалося замінити дані. Попередній запис збережено.",
+"Could not replace the data. The previous record is kept."
+],
+[
+"Некоректні додаткові дані.",
+"Invalid additional data."
+],
+[
+"Некоректна історія тренувань.",
+"Invalid training history."
+],
+[
+"Некоректні чернетки.",
+"Invalid drafts."
+],
+[
+"Некоректна бібліотека.",
+"Invalid library."
+],
+[
+"Висота, пульс, пам’ять і перші власні малюнки.",
+"Pitch, pulse, memory and your first own patterns."
+],
+[
+"Впізнавай інтервали й поєднуй слух із ритмом.",
+"Recognise intervals and combine hearing with rhythm."
+],
+[
+"Знаходь опору, ступені й характер ладу.",
+"Find the home note, the degrees and the character of a mode."
+],
+[
+"Порівнюй акорди, бас і гармонічний рух.",
+"Compare chords, the bass and harmonic movement."
+],
+[
+"Від мотиву до фрази, диктанту та двоголосся.",
+"From a motif to a phrase, dictation and two voices."
+],
+[
+"Застосовуй навички разом і створюй музику.",
+"Apply your skills together and make music."
+],
+[
+"G2–G5 (дозволений регістр, відповідно до вправи)",
+"G2–G5 (permitted register, depending on the exercise)"
+],
+[
+"Прослухати приклад, створити й прослухати власну мелодію та ритмічний малюнок. Без балів.",
+"Listen to an example, create and listen to your own melody and rhythm pattern. No points."
+],
+[
+"Прослухати демонстрації, виконати підтримувану практику й усі самостійні завдання.",
+"Listen to the demonstrations, do the supported practice and all the independent tasks."
+],
+[
+"Виконати завершальне застосування; власний матеріал прослухати.",
+"Do the final application; listen to your own material."
+],
+[
+"Точність не блокує завершення.",
+"Accuracy does not block completion."
+],
+[
+"Розрізняти вищий, нижчий і однаковий другий звук.",
+"Tell a higher, lower or equal second note apart."
+],
+[
+"Висота — це те, наскільки звук високий або низький.",
+"Pitch is how high or low a sound is."
+],
+[
+"Висота залежить від частоти коливань. Висота — не те саме, що гучність.",
+"Pitch depends on the frequency of vibration. Pitch is not the same as loudness."
+],
+[
+"Розпізнавати рівномірні удари та продовжувати пульс у тиші.",
+"Recognise even beats and continue the pulse in silence."
+],
+[
+"Пульс рівномірний, а ритмічний малюнок розташовує удари й паузи відносно нього.",
+"The pulse is even, and a rhythm pattern places strikes and rests against it."
+],
+[
+"Музичний пульс — рівномірне чергування долей у часі. Темп визначає його швидкість, а ритмічний малюнок розташовує звуки й паузи відносно пульсу.",
+"The musical pulse is an even succession of beats in time. Tempo sets its speed, and a rhythm pattern places notes and rests against the pulse."
+],
+[
+"Порівнювати тривалість двох звуків однакової висоти.",
+"Compare the duration of two notes of the same pitch."
+],
+[
+"Тривалість — це час звучання. Звуки можуть бути однакової висоти й гучності, але один триватиме довше.",
+"Duration is how long a sound lasts. Two notes can have the same pitch and loudness, yet one lasts longer."
+],
+[
+"Тривалість звуку",
+"Duration of a sound"
+],
+[
+"Чути напрям руху короткої мелодії.",
+"Hear the direction of a short melody."
+],
+[
+"Мелодія — послідовність звуків. Її рух може підніматися, опускатися або змінювати напрям.",
+"A melody is a sequence of notes. It can rise, fall or change direction."
+],
+[
+"Рух мелодії",
+"Melodic movement"
+],
+[
+"Повторювати початки ударів із паузами між ними.",
+"Repeat the onsets of strikes with rests between them."
+],
+[
+"Пульс задає рівні долі. У ритмі удари можуть бути на долю, між долями або розділятися паузами.",
+"The pulse sets even beats. In a rhythm, strikes can fall on the beat, between beats, or be separated by rests."
+],
+[
+"Удар і пауза",
+"Strike and rest"
+],
+[
+"Помічати зміну одного звука у короткій послідовності.",
+"Notice a change of one note in a short sequence."
+],
+[
+"Щоб запам’ятати мелодію, утримай її напрям і порядок звуків. Повторення починається з тієї самої опори.",
+"To remember a melody, hold its direction and the order of its notes. The repetition starts from the same reference."
+],
+[
+"Слухова пам’ять",
+"Aural memory"
+],
+[
+"Відрізняти близькі сусідні звуки від більшої відстані.",
+"Tell close neighbouring notes from a larger distance."
+],
+[
+"Рух на секунду — крок. Відстань більша за секунду — стрибок. Тут кроки дорівнюють одному або двом півтонам.",
+"Moving by a second is a step. A distance larger than a second is a leap. Here steps are one or two semitones."
+],
+[
+"Чути повторення акценту в групах по дві, три або чотири долі.",
+"Hear an accent repeating in groups of two, three or four beats."
+],
+[
+"Акцент робить одну долю виразнішою. У цих навчальних зразках найсильніший удар регулярно повертається на початку групи.",
+"An accent makes one beat more prominent. In these study examples the strongest strike regularly returns at the start of a group."
+],
+[
+"Акцент і група долей",
+"Accent and groups of beats"
+],
+[
+"Відтворювати порядок трьох звуків на екранних клавішах.",
+"Reproduce the order of three notes on the on-screen keys."
+],
+[
+"Знайди перший звук як опору. Потім утримуй у пам’яті напрям кожного наступного кроку.",
+"Find the first note as a reference. Then keep in mind the direction of each next step."
+],
+[
+"Чути повернення короткої фрази до почутої опори.",
+"Hear a short phrase return to the reference you heard."
+],
+[
+"Фраза може залишати очікування або завершувати думку. У наших прикладах повернення до першої опори робить закінчення стійкішим.",
+"A phrase can leave an expectation or complete a thought. In our examples, returning to the first reference makes the ending more stable."
+],
+[
+"Опора музичної фрази",
+"The home note of a musical phrase"
+],
+[
+"Створювати й слухати власну мелодію та ритмічний малюнок.",
+"Create and listen to your own melody and rhythm pattern."
+],
+[
+"Змінюй один елемент і порівнюй результат на слух: висоту, місце удару або паузу. Твій задум можна змінювати й повторювати.",
+"Change one element and compare the result by ear: the pitch, the place of a strike or a rest. Your idea can be changed and repeated."
+],
+[
+"Слуховий експеримент",
+"A listening experiment"
+],
+[
+"Поєднувати слухове порівняння, ритм і відтворення мелодії.",
+"Combine listening comparison, rhythm and reproducing a melody."
+],
+[
+"Почуй зразок, утримай його, відтвори та порівняй. Різні музичні навички допомагають одна одній.",
+"Hear a model, hold it, reproduce it and compare. Different musical skills help each other."
+],
+[
+"Порівнювати меншу та більшу відстань між звуками.",
+"Compare a smaller and a larger distance between notes."
+],
+[
+"Інтервал — співвідношення висоти двох звуків. Слухай відстань між ними незалежно від того, з якої висоти починається приклад.",
+"An interval is the relationship between the pitches of two notes. Listen to the distance between them, whatever pitch the example starts from."
+],
+[
+"Що таке інтервал?",
+"What is an interval?"
+],
+[
+"Розрізняти однакову висоту та октавне повторення.",
+"Tell the same pitch from an octave repetition."
+],
+[
+"Прима має нуль півтонів. Октава — дванадцять півтонів; частота верхнього звука вдвічі більша.",
+"A unison has zero semitones. An octave has twelve semitones; the frequency of the upper note is twice as high."
+],
+[
+"Відрізняти малу секунду від великої.",
+"Tell a minor second from a major second."
+],
+[
+"Мала секунда — один півтон, велика — два. Обидва інтервали є кроками, але мала секунда тісніша.",
+"A minor second is one semitone, a major second is two. Both intervals are steps, but the minor second is tighter."
+],
+[
+"Відрізняти малу терцію від великої.",
+"Tell a minor third from a major third."
+],
+[
+"Мала терція має три півтони, велика — чотири. Порівнюй відстань, а не тільки емоційне враження.",
+"A minor third has three semitones, a major third four. Compare the distance, not only the emotional impression."
+],
+[
+"Розпізнавати чисту кварту та чисту квінту.",
+"Recognise the perfect fourth and the perfect fifth."
+],
+[
+"Чиста кварта — п’ять півтонів, чиста квінта — сім. У квінті верхній звук розташований далі від нижнього.",
+"A perfect fourth is five semitones, a perfect fifth seven. In the fifth the upper note lies further from the lower one."
+],
+[
+"Розрізняти великі й малі сексти та септими.",
+"Tell major and minor sixths and sevenths apart."
+],
+[
+"Мала й велика сексти — 8 і 9 півтонів. Мала й велика септими — 10 і 11. Велика септима лише на півтон нижча за октаву.",
+"Minor and major sixths are 8 and 9 semitones. Minor and major sevenths are 10 and 11. The major seventh is only a semitone below the octave."
+],
+[
+"Чути тритон між чистою квартою та квінтою.",
+"Hear the tritone between the perfect fourth and fifth."
+],
+[
+"Тритон охоплює шість півтонів: на півтон ширший за чисту кварту й на півтон тісніший за квінту.",
+"The tritone spans six semitones: a semitone wider than the perfect fourth and a semitone tighter than the fifth."
+],
+[
+"Розпізнавати послідовне й одночасне звучання двох нот.",
+"Recognise two notes sounding one after another and together."
+],
+[
+"У мелодичному інтервалі звуки йдуть послідовно. У гармонічному — одночасно; відстань між висотами зберігається.",
+"In a melodic interval the notes come one after another. In a harmonic one they sound together; the distance between the pitches stays the same."
+],
+[
+"Відновлювати закінчення ритмічного малюнка на слух.",
+"Restore the ending of a rhythm pattern by ear."
+]
+]

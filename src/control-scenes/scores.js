@@ -10,10 +10,11 @@ const cases = [];
 const block = (title, note, height, draw) => cases.push({title, note, height, draw});
 
 function grand(ex, {width = W - 40, space = 13, gap = 110, endAt = null} = {}) {
-  const t = engrave({events: ex.staves.treble, meter: ex.meter, fifths: ex.fifths, pickup: ex.pickup || 0, x: 20, y: 40, width, space, endAt: endAt ?? ex.endAt ?? null, finalBar: false, labels: i => ''});
+  const both = [...ex.staves.treble, ...(ex.staves.bass || [])];
+  const t = engrave({events: ex.staves.treble, spacingEvents: both, meter: ex.meter, fifths: ex.fifths, pickup: ex.pickup || 0, x: 20, y: 40, width, space, endAt: endAt ?? ex.endAt ?? null, finalBar: false, labels: i => ''});
   const bars = t.barStarts.length;
   const parts = [t.svg];
-  if (ex.staves.bass) parts.push(engrave({events: ex.staves.bass, meter: ex.meter, fifths: ex.fifths, pickup: ex.pickup || 0, clef: 'bass', x: 20, y: 40 + gap, width, space, bars, finalBar: false}).svg);
+  if (ex.staves.bass) parts.push(engrave({events: ex.staves.bass, spacingEvents: both, meter: ex.meter, fifths: ex.fifths, pickup: ex.pickup || 0, clef: 'bass', x: 20, y: 40 + gap, width, space, bars, finalBar: false}).svg);
   return {t, svg: parts.join('')};
 }
 
@@ -31,8 +32,8 @@ for (const key of ['shchedryk', 'furElise', 'twinkle', 'lullaby']) {
 
 block('Прелюдія BWV 846 · такти 1 і 5', REPERTOIRE.prelude.status, 300, () => [1, 5].map((n, i) => {
   const bar = preludeBar(n), x = 20 + i * 540;
-  return engrave({events: bar.upper, meter: [4, 4], x, y: 40, width: 500, space: 13, finalBar: false}).svg
-    + engrave({events: bar.lower, meter: [4, 4], clef: 'bass', x, y: 150, width: 500, space: 13, finalBar: false, stemDirection: 'down'}).svg
+  return engrave({events: bar.upper, spacingEvents: [...bar.upper, ...bar.lower], meter: [4, 4], x, y: 40, width: 500, space: 13, finalBar: false}).svg
+    + engrave({events: bar.lower, spacingEvents: [...bar.upper, ...bar.lower], meter: [4, 4], clef: 'bass', x, y: 150, width: 500, space: 13, finalBar: false, stemDirection: 'down'}).svg
     + `<text x="${x + 250}" y="270" text-anchor="middle" font-size="16">Такт ${n}: ${REPERTOIRE.prelude.bars[n].chord}</text>`;
 }).join(''));
 

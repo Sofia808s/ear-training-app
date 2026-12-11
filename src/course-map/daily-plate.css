@@ -52,3 +52,13 @@ html[data-reduced-motion] .daily-plate .daily-flame { animation: none; }
 .language-switch button:focus-visible { outline: 3px solid #8950db; outline-offset: 2px; }
 .language-switch.is-compact button { padding: 0 12px; font-size: 14px; }
 .courses-head-side { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+
+/* Daily goal choice 5 / 10 / 15 min (FINAL V9) */
+.goal-choice { display: grid; gap: 8px; margin-bottom: 12px; }
+.goal-choice > span { font-weight: 700; }
+.goal-choices { display: flex; gap: 8px; flex-wrap: wrap; }
+.goal-choices button { min-height: 44px; min-width: 72px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #d9c6f4; background: #fff; color: #4b2190; font: 700 15px Nunito, sans-serif; cursor: pointer; }
+.goal-choices button[aria-checked="true"] { background: #8950db; border-color: #8950db; color: #fff; }
+.goal-choices button:focus-visible { outline: 3px solid #8950db; outline-offset: 2px; }
+[data-theme="dark"] .goal-choices button { background: #2a2140; color: #e9dcff; border-color: #5b4a80; }
+[data-theme="dark"] .goal-choices button[aria-checked="true"] { background: #b08af7; color: #1d1530; border-color: #b08af7; }

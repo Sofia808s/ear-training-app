@@ -21,8 +21,10 @@ test('season indicator counts days before, during and after the festival', () =>
   assert.equal(seasonState(dates, new Date('2027-01-05T10:00:00')).kind, 'over');
 });
 test('goals map to courses without duplicates', () => { assert.deepEqual(goalCourses(['harmony', 'ear', 'pleasure']), [2, 4]); });
-test('preview channel opens the festival by default with all seven evenings; public build never does', () => {
+test('the festival follows real dates; only the author\'s ?dev=1 opens the preview (never the public build)', () => {
   assert.equal(previewFromLocation('', 'public'), null);
-  assert.equal(previewFromLocation('', 'preview').id, 'christmas');
+  assert.equal(previewFromLocation('?dev=1', 'public'), null);
+  assert.equal(previewFromLocation('?dev=1', 'preview').id, 'christmas');
+  assert.equal(previewFromLocation('?dev=0', 'preview'), null);
   assert.equal(previewFromLocation('?festival-preview=off', 'preview'), null);
 });

@@ -2,10 +2,8 @@
 import {useState} from 'react';
 import {t} from '../i18n/index.js';
 import {preferences} from '../personal/preferences.js';
-import {unlockAll, setUnlockAll} from '../course-map/unlock.js';
 import {ambientEnabled, setAmbientEnabled} from '../audio/ambient.js';
-import {MUSIC_CHANNEL} from '../music/registry.js';
-import {readDaily, setReminder, REMINDER_TIMES} from '../personal/daily.js';
+import {readDaily, setReminder, REMINDER_TIMES, GOAL_CHOICES, setGoalMinutes, goalMinutes} from '../personal/daily.js';
 import '../course-map/daily-plate.css';
 import LanguageSwitch from './LanguageSwitch.jsx';
 
@@ -25,9 +23,16 @@ function ReminderCard() {
       try { setPermission(await Notification.requestPermission()); } catch { setPermission(Notification.permission); }
     }
   }
-  return <fieldset className="settings-card"><legend>Щоденні нагадування</legend>
+  const [goal, setGoal] = useState(() => goalMinutes());
+  return <fieldset className="settings-card"><legend>Мета дня й нагадування</legend>
+    <div className="goal-choice">
+      <span id="goal-choice-label">Мета дня</span>
+      <div className="goal-choices" role="radiogroup" aria-labelledby="goal-choice-label">
+        {GOAL_CHOICES.map(n => <button key={n} type="button" role="radio" aria-checked={goal === n} onClick={() => { setGoalMinutes(n); setGoal(n); }}>{n} хв</button>)}
+      </div>
+    </div>
     <label className="settings-switch"><input type="checkbox" checked={reminder.on} onChange={e => toggle(e.target.checked)}/>
-      <span>Нагадувати про 5 хвилин музики</span></label>
+      <span>Нагадувати про {goal} хвилин музики</span></label>
     {reminder.on && <>
       <div className="reminder-times" role="radiogroup" aria-label="Час нагадування">
         {REMINDER_TIMES.map(r => <button key={r.time} type="button" role="radio" aria-checked={reminder.time === r.time} onClick={() => setState(setReminder({time: r.time, lastShown: null}))}>{r.time} {r.label}</button>)}
@@ -48,7 +53,6 @@ export default function InterfacePreferences({onState, onTour, store}) {
   }
   const [prefs, setPrefs] = useState(preferences.read());
   const [message, setMessage] = useState('');
-  const [unlocked, setUnlocked] = useState(() => unlockAll());
   const [ambient, setAmbient] = useState(() => ambientEnabled());
   const save = fn => { fn(); setPrefs({...preferences.read()}); onState?.(); };
   const THEME_CARDS = [['light', 'Світла', 'Тепла слонова кістка й лаванда'], ['dark', 'Темна', 'Вечірній концертний зал']];
@@ -80,11 +84,6 @@ export default function InterfacePreferences({onState, onTour, store}) {
         <button type="button" className="secondary" onClick={() => { save(() => preferences.resetHints()); setMessage(t('settings.hintsReset')); }}>{t('settings.showHints')}</button>
         {message && <p role="status">{message}</p>}
       </fieldset>
-      {MUSIC_CHANNEL === 'preview' && <fieldset className="settings-card"><legend>Режим перегляду</legend>
-        <label className="settings-switch"><input type="checkbox" checked={unlocked} onChange={e => { setUnlockAll(e.target.checked); setUnlocked(e.target.checked); }}/>
-          <span>Відкрити всі уроки для перегляду</span></label>
-        <p className="note">Лише для перевірки: послідовне відкриття уроків вимикається на цьому пристрої (те саме робить ?unlock-all=1).</p>
-      </fieldset>}
     </div>
   </section>;
 }

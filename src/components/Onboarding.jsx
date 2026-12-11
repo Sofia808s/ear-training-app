@@ -8,7 +8,8 @@ import AmbientToggle from './AmbientToggle.jsx';
 import {startAmbient} from '../audio/ambient.js';
 import {artImage} from '../design/art-v7.js';
 import {EXPERIENCES, GOALS, FIRST_RUN_EXPERIENCES, FIRST_RUN_GOALS} from '../personal/profile.js';
-import {placementItems, placementScore, placementAdvice, UNKNOWN} from '../personal/placement.js';
+import {placementItems, placementScore, placementAdvice, expressAdvice, UNKNOWN} from '../personal/placement.js';
+import ExpressCheck from './ExpressCheck.jsx';
 import {lessonMedallion} from '../design/medallions.js';
 import {COURSE} from '../design/tokens.js';
 import '../theme/onboarding.css';
@@ -109,8 +110,9 @@ export default function Onboarding({store, catalog, audio, onState, navigate}) {
     if (profile.experience === 'new') finish('completed');
     else go(STEP.offer);
   }
+  const expert = profile.experience === 'experienced';
   function orientationDone(skills) {
-    const result = placementAdvice(skills, catalog.lessons);
+    const result = (expert ? expressAdvice : placementAdvice)(skills, catalog.lessons);
     const next = {...profile, placement: {at: new Date().toISOString(), skills, lessonId: result.lessonId}};
     save(next);
     setAdvice(result);
@@ -124,8 +126,8 @@ export default function Onboarding({store, catalog, audio, onState, navigate}) {
     [STEP.welcome]: 'EarTrainingApp',
     [STEP.experience]: 'З чого почнемо?',
     [STEP.goals]: 'Що хочеш розвинути?',
-    [STEP.offer]: 'Хочеш перевірити, з чого зручніше почати?',
-    [STEP.check]: 'Коротка перевірка',
+    [STEP.offer]: expert ? 'Експрес-діагностика слуху' : 'Хочеш перевірити, з чого зручніше почати?',
+    [STEP.check]: expert ? 'Експрес-діагностика слуху' : 'Коротка перевірка',
     [STEP.advice]: advice ? `Радимо почати з уроку «${catalog.getLesson(advice.lessonId)?.title}»` : ''
   };
   const recommended = advice && catalog.getLesson(advice.lessonId);
@@ -176,14 +178,16 @@ export default function Onboarding({store, catalog, audio, onState, navigate}) {
     </>}
 
     {step === STEP.offer && <>
-      <p className="onboarding-lead">Вісім коротких прикладів допоможуть підказати точку входу. Без балів і без XP.</p>
+      <p className="onboarding-lead">{expert ? 'Чотири живі завдання: інтервал, акорд, лад і мелодична пам’ять на клавішах. Хвилина — і ми підкажемо, з чого почати.' : 'Вісім коротких прикладів допоможуть підказати точку входу. Без балів і без XP.'}</p>
       <div className="actions onboarding-actions">
         <button type="button" className="secondary" onClick={() => finish('completed', 1)}>Почати з першого уроку</button>
-        <button type="button" className="primary" onClick={() => setStep(STEP.check)}>Коротка перевірка</button>
+        <button type="button" className="primary" onClick={() => setStep(STEP.check)}>{expert ? 'Почати діагностику' : 'Коротка перевірка'}</button>
       </div>
     </>}
 
-    {step === STEP.check && <Orientation audio={audio} onDone={orientationDone} onSkip={() => finish('completed', 1)}/>}
+    {step === STEP.check && (expert
+      ? <ExpressCheck audio={audio} onDone={orientationDone} onSkip={() => finish('completed', 1)}/>
+      : <Orientation audio={audio} onDone={orientationDone} onSkip={() => finish('completed', 1)}/>)}
 
     {step === STEP.advice && advice && <>
       <p className="onboarding-lead">{advice.reason}</p>

@@ -14,7 +14,7 @@ export function useEnsemble(audio) {
   return mixer;
 }
 /** Current beat of the ensemble on every animation frame (graphics follow the audio clock). */
-function useBeat(mixer, on) {
+export function useBeat(mixer, on) {
   const [beat, setBeat] = useState(-1);
   useEffect(() => {
     if (!on) return undefined;
@@ -26,7 +26,7 @@ function useBeat(mixer, on) {
   return beat;
 }
 /** Runs `fn` once the ensemble reaches `target.beat`. A new target object re-arms it even for the same beat. */
-function useAtBeat(mixer, target, fn) {
+export function useAtBeat(mixer, target, fn) {
   const latest = useRef(fn);
   latest.current = fn;
   useEffect(() => {
@@ -36,7 +36,7 @@ function useAtBeat(mixer, target, fn) {
   }, [mixer, target]);
 }
 
-function Status({tone = 'info', children}) {
+export function Status({tone = 'info', children}) {
   return <p className={`fest-status is-${tone}`} role="status" aria-live="polite">{children}</p>;
 }
 function Missing({work}) {
@@ -44,7 +44,7 @@ function Missing({work}) {
   // the screen speaks about the concert, not about the process.
   return <Status tone="info">{work} прозвучить у цій дії з прем'єрою повної версії концерту. А поки зіграй інші дії сцени.</Status>;
 }
-function Done({text, onNext, onAgain, next = 'Далі'}) {
+export function Done({text, onNext, onAgain, next = 'Далі'}) {
   return <div className="fest-done" role="status">
     <span className="fest-done-star" aria-hidden="true">✦</span>
     <p>{text}</p>
@@ -69,7 +69,7 @@ function PulseLight({beat, bar = 2, hint = false}) {
 }
 
 /** Wood-and-gold keys with note names. Keyboard: digits 1–8. */
-function WoodKeys({keys, onPlay, disabled = false, highlight = null, lit = null}) {
+export function WoodKeys({keys, onPlay, disabled = false, highlight = null, lit = null}) {
   useEffect(() => {
     if (disabled) return undefined;
     const down = e => { const i = Number(e.key) - 1; if (!e.repeat && i >= 0 && i < keys.length && !e.target.closest?.('input,textarea')) onPlay(keys[i]); };

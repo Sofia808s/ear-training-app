@@ -1,7 +1,7 @@
 // «Мета дня: 5 хв музики» and the streak, on the course map and in the profile.
 // Time comes from real music activity (lessons, games, trainer, festival); see use-music-time.js.
 import {useEffect, useState} from 'react';
-import {dailyState, readDaily, GOAL_SECONDS} from '../personal/daily.js';
+import {dailyState, readDaily} from '../personal/daily.js';
 import '../course-map/daily-plate.css';
 
 const SOURCE_NAMES = {lesson: 'Уроки', game: 'Ігри', trainer: 'Тренажер', festival: 'Фестиваль'};
@@ -29,14 +29,14 @@ function Flame({lit}) {
 export default function DailyPlate({now, navigate, variant = 'map'}) {
   const d = useDaily(now);
   const [open, setOpen] = useState(false);
-  const m = minutes(d.seconds), goal = minutes(GOAL_SECONDS);
+  const m = minutes(d.seconds), goal = d.goalMinutes;
   const sources = Object.entries(d.sources ?? {}).filter(([, s]) => s >= 30);
   return <section className={`daily-plate is-${variant}${d.done ? ' is-done' : ''}`} aria-label="Щоденна музика">
     <button type="button" className="daily-plate-main" aria-expanded={open} onClick={() => setOpen(o => !o)}>
       <span className="daily-greeting">{d.greeting}</span>
       <span className="daily-streak"><Flame lit={d.done || d.streak > 0}/><strong>Серія: {d.streak} дн.</strong></span>
       <span className="daily-goal">
-        <span className="daily-goal-label">Мета дня: 5 хв музики <b>{d.done ? 'виконано!' : `${Math.min(m, goal)} / ${goal} хв`}</b></span>
+        <span className="daily-goal-label">Мета дня: {goal} хв музики <b>{d.done ? 'виконано!' : `${Math.min(m, goal)} / ${goal} хв`}</b></span>
         <span className="daily-bar" role="progressbar" aria-valuemin={0} aria-valuemax={goal} aria-valuenow={Math.min(m, goal)} aria-label="Мета дня"><i style={{width: `${Math.round(d.ratio * 100)}%`}}/></span>
       </span>
     </button>
@@ -54,7 +54,7 @@ export function ReminderToast({onStart, onLater}) {
   const d = useDaily();
   return <div className="reminder-toast" role="status" aria-live="polite">
     <Flame lit={d.streak > 0}/>
-    <strong>Час на 5 хвилин музики</strong>
+    <strong>Час на {d.goalMinutes} хвилин музики</strong>
     <p>{d.streak > 0 ? `Серія: ${d.streak} дн. Один урок або гра — і вона триває.` : 'Один урок або гра — і почнеться твоя серія.'}</p>
     <div className="reminder-toast-actions">
       <button type="button" className="quiet" onClick={onLater}>Пізніше</button>

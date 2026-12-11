@@ -93,3 +93,19 @@ export function placementAdvice(skills, lessons) {
   return {lessonId: c1[0]?.id, level: 1, reason: 'Найзручніше почати з першого уроку: він пояснює все з самого початку.', note: 'Вільний тренажер у «Відкритті» доступний завжди.'};
 }
 
+
+/**
+ * Advice after the express check for experienced learners (FINAL V9). It keeps the approved
+ * ceiling of the first-run advice: never beyond the first lesson of course 2.
+ */
+export function expressAdvice(skills, lessons) {
+  const course = n => lessons.filter(l => l.level === n);
+  const c1 = course(1), c2 = course(2);
+  const right = Object.values(skills).reduce((n, s) => n + s.correct, 0);
+  if (right === 4 && c2.length)
+    return {lessonId: c2[0].id, level: 2, reason: 'Усі чотири завдання — точно: інтервал, акорд, лад і мелодична пам’ять.',
+      note: 'Курс 1 лишається відкритим: там вводяться нотний запис і тривалості.'};
+  if (right >= 2 && c1[2])
+    return {lessonId: c1[2].id, level: 1, reason: `Точно ${right} із 4: слух уже тримає основу.`, note: 'Перші два уроки можна відкрити будь-коли.'};
+  return {lessonId: c1[0]?.id, level: 1, reason: 'Найзручніше почати з першого уроку: він швидко пройдеться основою і покаже, як усе влаштовано.', note: 'Вільний тренажер у «Відкритті» доступний завжди.'};
+}

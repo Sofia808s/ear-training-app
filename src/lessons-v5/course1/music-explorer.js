@@ -97,6 +97,7 @@ const Q = {
     return {
       id, kind: 'choice', graded: o.graded, layout: 'positions',
       title: 'Висота: де найвищий звук?',
+      help: 'Слухай лише висоту: після якого звуку мелодія починає спускатися? Тривалість тут не важлива.',
       lead: o.lead ?? 'Питаємо лише про висоту.',
       listen: {label: 'Послухати фразу', build: () => sc},
       options: p.notes.map((_, i) => ({id: i, label: String(i + 1)})), answer: at,
@@ -109,6 +110,7 @@ const Q = {
     return {
       id, kind: 'choice', graded: o.graded, layout: 'positions',
       title: 'Тривалість: де найдовший звук?',
+      help: 'Не зважай на висоту: порахуй про себе, скільки триває кожен звук, і знайди той, що тягнеться найдовше.',
       lead: o.lead ?? 'Питаємо лише про тривалість, не про висоту.',
       listen: {label: 'Послухати фразу', build: () => sc},
       options: p.notes.map((_, i) => ({id: i, label: String(i + 1)})), answer: at,
@@ -123,6 +125,7 @@ const Q = {
     return {
       id, kind: 'choice', graded: o.graded,
       title: 'Ритм: по скільки ударів у групі?',
+      help: 'Знайди сильний, гучніший удар і порахуй удари до наступного сильного: раз-два, раз-два-три чи раз-два-три-чотири.',
       lead: o.lead ?? 'Питаємо про акценти, не про висоту.',
       listen: {label: 'Послухати', build: () => sc},
       options: [2, 3, 4].map(x => ({id: x, label: `По ${x}`})), answer: g,
@@ -135,6 +138,7 @@ const Q = {
     return {
       id, kind: 'choice', graded: o.graded, layout: 'positions',
       title: 'Пам’ять: на якому місці звук змінився?',
+      help: 'Порахуй звуки «Було» на пальцях, потім послухай «Стало» й зупинись на тому, що прозвучав інакше.',
       lead: o.lead ?? 'Порівняй «Було» і «Стало».',
       listen: {label: 'Послухати', build: () => compare([{label: 'Було', score: line(was)}, {label: 'Стало', score: line(now)}]), split: true},
       options: was.map((_, i) => ({id: i, label: String(i + 1)})), answer: p.changed,
@@ -148,6 +152,7 @@ const Q = {
     return {
       id, kind: 'choice', graded: o.graded,
       title: 'Відстань: крок чи стрибок?',
+      help: 'Крок — сусідня нота, як сходинка поруч. Стрибок перескакує щонайменше одну ноту. Напрям не важливий.',
       lead: o.lead ?? 'Питаємо про відстань, не про напрям.',
       listen: {label: 'Послухати', build: () => sc},
       options: [{id: 'step', label: 'Крок'}, {id: 'leap', label: 'Стрибок'}], answer: leap ? 'leap' : 'step',

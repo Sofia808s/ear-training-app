@@ -534,3 +534,25 @@ html[data-reduced-motion] .pulse-orb i, html[data-reduced-motion] .pulse-orb spa
 .game-stage-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
 .game-stage-art::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(180deg, transparent, #fffdf9); }
 @media (max-width: 520px) { .game-stage-art { margin: -10px -10px 10px; aspect-ratio: 16 / 8; border-radius: 21px 21px 0 0; } }
+
+/* «Скарбничка знань» entry (FINAL V8): one expressive card with a glowing counter and a first-visit bubble. */
+.knowledge-entry-wrap { position: relative; margin: 14px 0 22px; }
+.knowledge-entry { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; padding: 16px 22px; min-height: 96px; border-radius: 24px; border: 1px solid #e3b85a; background: linear-gradient(120deg, #fffdf9 0%, #fbf3df 55%, #f7f2ff 100%); box-shadow: 0 10px 30px #8950db1f; text-align: left; color: #2b1d43; cursor: pointer; font: inherit; }
+.knowledge-entry:hover { box-shadow: 0 14px 36px #8950db33; }
+.knowledge-entry:focus-visible { outline: 3px solid #8950db; outline-offset: 3px; }
+.knowledge-entry-chest { width: 76px; height: 62px; filter: drop-shadow(0 6px 10px #4b219033); }
+.knowledge-entry.has-rules .knowledge-entry-chest { filter: drop-shadow(0 0 12px #f1c869aa) drop-shadow(0 6px 10px #4b219033); }
+.knowledge-entry-text { display: grid; gap: 4px; min-width: 0; }
+.knowledge-entry-text strong { font: 800 1.25rem Montserrat, sans-serif; color: #4b2190; }
+.knowledge-entry-text span { color: #4f3f66; }
+.knowledge-entry-count { display: grid; justify-items: center; min-width: 76px; padding: 8px 12px; border-radius: 18px; background: #fffdf9; border: 1px solid #f1c869; }
+.knowledge-entry-count b { font: 800 1.9rem/1 Montserrat, sans-serif; color: #9a6a12; }
+.knowledge-entry.has-rules .knowledge-entry-count { box-shadow: 0 0 0 4px #f1c86933, 0 0 22px #f1c86988; animation: knowledge-count-glow 2.6s ease-in-out infinite; }
+.knowledge-entry-count small { font-size: .8rem; color: #6c5a86; }
+@keyframes knowledge-count-glow { 0%, 100% { box-shadow: 0 0 0 4px #f1c86933, 0 0 14px #f1c86966; } 50% { box-shadow: 0 0 0 6px #f1c86944, 0 0 26px #f1c869aa; } }
+.knowledge-bubble { position: absolute; z-index: 5; top: calc(100% + 12px); left: 24px; max-width: min(420px, calc(100% - 48px)); display: flex; gap: 8px; align-items: flex-start; padding: 12px 14px 12px 16px; border-radius: 16px; background: #4b2190; color: #fff; box-shadow: 0 14px 30px #2b1d4340; font-size: .95rem; line-height: 1.4; animation: knowledge-bubble-in .4s ease-out; }
+.knowledge-bubble::before { content: ''; position: absolute; top: -8px; left: 40px; width: 16px; height: 16px; background: #4b2190; transform: rotate(45deg); }
+.knowledge-bubble button { flex: none; min-width: 44px; min-height: 44px; margin: -10px -8px -10px 0; color: #fff; background: none; border: 0; font-size: 1.4rem; }
+@keyframes knowledge-bubble-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (max-width: 560px) { .knowledge-entry { grid-template-columns: auto 1fr; } .knowledge-entry-count { grid-column: 1 / -1; grid-auto-flow: column; gap: 8px; align-items: baseline; justify-content: start; } .knowledge-entry-chest { width: 56px; height: 46px; } }
+@media (prefers-reduced-motion: reduce) { .knowledge-entry.has-rules .knowledge-entry-count, .knowledge-bubble { animation: none; } }

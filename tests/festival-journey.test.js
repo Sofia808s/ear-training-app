@@ -122,3 +122,16 @@ test('the live ensemble schedules looping tracks on one clock and can mute them'
   const starts = notes.filter(n => n.midi === 74).map(n => n.start);
   assert.ok(Math.abs(starts[1] - starts[0] - 0.5) < 1e-6, 'one bar of 2/4 at 240 bpm is 0.5 s');
 });
+
+test('daily rehearsal: one challenge per day from the open scenes, more on demand, premieres labelled', async () => {
+  const {rehearsalOfDay, rehearsalActs, rehearsalOpen, rehearsalDays, JOURNEY} = await import('../src/festivals/journey.js');
+  const d1 = new Date('2026-12-12T10:00:00+02:00'), d2 = new Date('2026-12-13T10:00:00+02:00');
+  assert.equal(rehearsalActs(d1).length, 3, 'only the first scene is open in the first week');
+  assert.equal(rehearsalActs(d1, {preview: true}).length, 9);
+  assert.notEqual(rehearsalOfDay(d1).key, rehearsalOfDay(d2).key, 'a new day brings a new challenge');
+  assert.notEqual(rehearsalOfDay(d1, 0).key, rehearsalOfDay(d1, 1).key, 'the next challenge of the same day differs');
+  assert.equal(rehearsalOpen(new Date('2027-01-07T20:00:00+02:00')), true);
+  assert.equal(rehearsalOpen(new Date('2027-01-08T10:00:00+02:00')), false);
+  assert.equal(rehearsalDays({rehearsals: {'2026-12-12': true, '2026-12-13': true}}), 2);
+  assert.deepEqual(JOURNEY.scenes.map(s => s.premiere), ['Прем\'єра 1-го тижня', 'Прем\'єра 2-го тижня · 19 грудня', 'Різдвяна прем\'єра · 25 грудня']);
+});

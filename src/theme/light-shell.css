@@ -177,3 +177,16 @@ html[data-light-shell] .panel-body, html[data-light-shell] .panel-body p { color
 @media (max-width: 700px) { .section-banner { aspect-ratio: 16 / 9; border-radius: 22px; } }
 .explore .explore-head.trainer-head { grid-template-columns: 1fr; }
 html[data-theme="dark"] #root .section-banner { filter: url(#ear-dark-undo); }
+
+/* FINAL V8 profile: hero with the streak and the daily goal, open settings, compact awards. */
+.profile-badges li.is-lit svg { filter: drop-shadow(0 0 6px #ffd27a); }
+.profile-hero-goal { position: relative; z-index: 1; display: grid; gap: 6px; margin-top: 14px; font-size: 15px; color: #fff; }
+.profile-hero-goal .daily-bar { background: #ffffff33; }
+.profile-hero-goal .daily-bar i { background: linear-gradient(90deg, #ffe08a, #f6c048); }
+.profile-settings-open { margin: 22px 0; scroll-margin-top: 16px; }
+.profile-settings-open .interface-preferences { padding: 22px; border-radius: 28px; background: #fffdf9; border: 1px solid #e9d9ff; box-shadow: 0 10px 30px #8950db14; }
+.profile-account-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.profile-account-row button { min-height: 44px; }
+.profile-v2 .medal-shelf { grid-auto-flow: column; grid-auto-columns: minmax(96px, 1fr); overflow-x: auto; }
+.profile-about-link { display: flex; justify-content: center; margin: 18px 0 8px; }
+.profile-about-link button { min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }

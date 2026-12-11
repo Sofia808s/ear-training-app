@@ -31,6 +31,13 @@ const PRACTICE = ['lab', 'guided', 'independent', 'mission'];
 /** *word* in a story text becomes the accent word (V5 §2: one key word highlighted, like 1.1). */
 const accent = html => html.replace(/\*([^*]+)\*/g, '<em class="story-accent">$1</em>');
 const TRANSITION_MS = 1250;
+/** The «Твій хід» plate of practice tasks (guided, independent, mission): what the learner does now. */
+const TURN_VERBS = {
+  choice: 'Послухай і обери', listen: 'Послухай уважно', explore: 'Послухай і спробуй', tap: 'Послухай і відтапай',
+  pattern: 'Послухай і повтори', record: 'Послухай і запиши', order: 'Послухай і впорядкуй',
+  compose: 'Створи й послухай', rhythm: 'Послухай і склади ритм', voicing: 'Послухай і збери акорд',
+  echo: 'Послухай і повтори', mark: 'Послухай і познач', sketch: 'Створи й послухай', sort: 'Послухай і розклади', harmonize: 'Послухай і гармонізуй'
+};
 
 export function createLessonEngine({host, live, engine, store, lesson, panels, onExit, onNext, onState, transitionClock, scenario, legacy = null}) {
   const id = lesson.id;
@@ -118,6 +125,7 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
     if (hold) gate.hold(); else gate.clear();
     engine.stop();
     host.querySelectorAll('.is-sounding').forEach(n => n.classList.remove('is-sounding'));
+    host.classList.remove('v4-playing');
   }
 
   /**
@@ -132,6 +140,8 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
     paused = false;
     host.classList.remove('pilot-paused');
     busy = !preview;
+    // While an example sounds, the task card breathes with it (FINAL V8: «активна пульсація звуку»).
+    host.classList.toggle('v4-playing', !preview);
     error = '';
     if (!preview) render();
     const stamps = [];
@@ -173,6 +183,7 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
       }, lead ? {leadSeconds: lead} : preview ? {leadSeconds: 0.005} : undefined);
       if (dead || ticket !== epoch) return;
       busy = false;
+      host.classList.remove('v4-playing');
       tapRun = null;
       if (!ok) { error = PLAYBACK_TEXT.interrupted; render(); return; }
       const heardKey = key() + ':' + name;
@@ -187,6 +198,7 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
     } catch (e) {
       if (dead || ticket !== epoch) return;
       busy = false;
+      host.classList.remove('v4-playing');
       tapRun = null;
       error = e?.message || 'Не вдалося відтворити звук.';
       render();
@@ -365,7 +377,9 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
     const title = typeof st.title === 'function' ? st.title(a) : st.title;
     const done = stepDone();
     const nextLabel = s.phase === 'mission' && s.index === steps().length - 1 ? 'Завершити місію' : s.phase === 'lab' && s.index === steps().length - 1 ? 'Далі →' : 'Далі';
-    return `<section class="pilot-exercise v4-step v4-${st.kind}">
+    const turn = s.phase === 'lab' ? '' : `<p class="v4-turn"><span>Твій хід</span> · ${esc(TURN_VERBS[st.kind] ?? 'Послухай і дій')}</p>`;
+    return `<section class="pilot-exercise v4-step v4-${st.kind}${turn ? ' is-turn' : ''}">
+      ${turn}
       <h1>${esc(title)}</h1>
       ${lead ? `<p class="production-instruction v4-lead">${esc(lead)}</p>` : ''}
       ${kind.graph ? `<div data-production-graph class="production-art v4-graph">${kind.graph(st, a, null)}</div>` : ''}
@@ -437,7 +451,7 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
     } else if (s.phase === 'summary') {
       const xp = lessonAwardDelta(baseline, rewards(store.read(), Catalog), id);
       const nextLesson = Catalog.lessons[Catalog.lessons.findIndex(l => l.id === id) + 1];
-      body = summaryView(scenario, s.result ?? resultOf(scenario, s), {lesson, xp: error ? 0 : xp, nextLesson, error, ending: courseEnding()});
+      body = summaryView(scenario, s.result ?? resultOf(scenario, s), {lesson, xp: error ? 0 : xp, nextLesson, error, ending: courseEnding(), rules: (lesson.ruleIds ?? []).map(r => Catalog.rules?.[r]?.title).filter(Boolean)});
     } else {
       body = progress() + exercise();
     }

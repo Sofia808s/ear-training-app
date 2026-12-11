@@ -7,6 +7,7 @@
 // detail that plays a window of the full score and returns to the whole; sources live on
 // their own page. No XP, no mandatory steps, no permanent mixer.
 
+import KnowledgeEntry from './KnowledgeEntry.jsx';
 import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {t} from '../i18n/index.js';
 import {musicRegistry, filterLibrary, isFavorite, SEGMENTS} from '../music/registry.js';
@@ -55,7 +56,7 @@ function useRegistryCall(call, deps) {
 
 // ------------------------------------------------------------------ library
 
-export function MusicLibrary({explore, changed, go}) {
+export function MusicLibrary({explore, changed, go, known = 0}) {
   const registry = musicRegistry();
   const [memory] = useState(readMemory);
   const [query, setQuery] = useState(memory.query);
@@ -83,10 +84,7 @@ export function MusicLibrary({explore, changed, go}) {
       <h1>{t('explore.library.title')}</h1>
       <p>{t('explore.library.intro')}</p>
     </header>
-    <div className="explore-subentries">
-      <button className="subentry" onClick={() => go('stories')}><strong>{t('explore.hosted.stories')}</strong><span>{t('explore.hosted.storiesShort')}</span></button>
-      <button className="subentry" onClick={() => go('knowledge')}><strong>{t('explore.hosted.knowledge')}</strong><span>{t('explore.hosted.knowledgeShort')}</span></button>
-    </div>
+    <KnowledgeEntry count={known} go={go}/>
     <div className="library-tools">
       <label className="explore-search">
         <span aria-hidden="true">⌕</span>

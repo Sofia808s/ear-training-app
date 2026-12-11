@@ -235,3 +235,39 @@ html[data-reduced-motion] .v4-summary-top > svg, html[data-reduced-motion] .v4-s
 .live-pulse-ribbon { fill: #e5b85c; opacity: .78; filter: drop-shadow(0 0 6px #f3c76a); }
 .live-pulse-onset { fill: #8950db; } .live-pulse-onset.is-sounding { fill: #fff3cf; stroke: #c99a3b; stroke-width: 2; }
 .live-pulse-head { fill: #fff7d6; stroke: #e5b85c; stroke-width: 3; filter: drop-shadow(0 0 8px #f3c76a); }
+
+/* FINAL V8: «Твій хід» plate of practice tasks, the task breathing with the sound,
+   the festive medallion and the new rule flying into «Скарбничка знань». */
+.v4-turn { display: inline-flex; align-items: center; gap: 6px; margin: 0 auto 10px; padding: 6px 16px; border-radius: 999px; background: #f7f2ff; border: 1px solid #b08af7; color: #4b2190; font: 700 15px/1.3 Nunito, sans-serif; box-shadow: 0 0 0 0 #8950db33; }
+.v4-turn span { font-family: Montserrat, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: 13px; color: #8950db; }
+.v4-step.is-turn > .v4-turn { display: flex; width: fit-content; }
+.v4-playing .v4-step.is-turn .v4-turn { animation: v4-turn-pulse 1.1s ease-in-out infinite; background: #e9d9ff; }
+.v4-playing .v4-step .v4-graph { animation: v4-graph-breathe 1.1s ease-in-out infinite; }
+@keyframes v4-turn-pulse { 0%, 100% { box-shadow: 0 0 0 0 #8950db40; } 50% { box-shadow: 0 0 0 10px #8950db00; } }
+@keyframes v4-graph-breathe { 0%, 100% { box-shadow: 0 0 0 0 #b08af700; } 50% { box-shadow: 0 0 0 4px #b08af755, 0 10px 34px #8950db26; } }
+
+.v4-summary-medal { position: absolute; top: 6px; right: calc(50% - clamp(110px, 16vw, 190px)); width: 58px; height: 58px; animation: v4-medal-pop .8s cubic-bezier(.2, 1.4, .4, 1) .4s both; filter: drop-shadow(0 6px 14px #c48a1e55); }
+.v4-summary-medal svg { width: 100%; height: 100%; }
+.v4-knowledge-flight { position: relative; display: grid; grid-template-columns: auto auto; align-items: center; justify-content: center; gap: 4px 16px; margin: 12px auto 4px; min-height: 104px; }
+.v4-knowledge-card { grid-row: 1; grid-column: 1 / -1; justify-self: center; z-index: 2; display: grid; gap: 2px; max-width: 260px; padding: 10px 16px; border-radius: 14px; background: #fffdf9; border: 1px solid #e3b85a; box-shadow: 0 10px 24px #8950db2e; text-align: center; animation: v4-rule-fly 2.6s cubic-bezier(.5, 0, .3, 1) .9s both; }
+.v4-knowledge-card small { font: 800 11px Montserrat, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #9a6a12; }
+.v4-knowledge-card strong { font-size: 16px; color: #2b1d43; }
+.v4-knowledge-chest { grid-row: 1; grid-column: 1 / -1; justify-self: center; width: 96px; height: 78px; z-index: 1; animation: v4-chest-in .6s ease-out 2.4s both; }
+.v4-chest-glow { opacity: 0; animation: v4-chest-glow 1.6s ease-out 3.2s both; }
+.v4-knowledge-badge { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; text-decoration: none; justify-self: center; grid-column: 1 / -1; margin: 4px 0 0; padding: 4px 14px; border-radius: 999px; background: #f1e7fd; color: #4b2190; font-size: 15px; animation: v4-badge-in .5s ease-out 3.4s both; }
+@keyframes v4-rule-fly { 0% { opacity: 0; transform: translateY(-34px) scale(.9); } 18% { opacity: 1; transform: translateY(-34px) scale(1); } 55% { opacity: 1; transform: translateY(-34px) scale(1); } 100% { opacity: 0; transform: translateY(18px) scale(.2); } }
+@keyframes v4-chest-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes v4-chest-glow { 0% { opacity: 0; } 40% { opacity: 1; } 100% { opacity: .55; } }
+@keyframes v4-badge-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .v4-knowledge-card { animation: none; display: none; }
+  .v4-knowledge-chest, .v4-chest-glow, .v4-knowledge-badge, .v4-summary-medal { animation: none; opacity: 1; }
+  .v4-playing .v4-step.is-turn .v4-turn, .v4-playing .v4-step .v4-graph { animation: none; }
+}
+html[data-reduced-motion] .v4-knowledge-card { display: none; }
+@media (max-width: 520px) { .v4-summary-medal { width: 44px; height: 44px; right: 8px; } .v4-turn { font-size: 14px; } }
+
+/* Lesson header: the stage line and the position never clip at the left edge. */
+.v4-lesson .pilot-task-progress { box-sizing: border-box; padding-inline: max(4px, env(safe-area-inset-left)) max(4px, env(safe-area-inset-right)); min-width: 0; }
+.v4-lesson .task-stage, .v4-lesson .task-position strong { overflow-wrap: anywhere; white-space: normal; }
+.v4-lesson .task-position { flex-wrap: wrap; min-width: 0; }

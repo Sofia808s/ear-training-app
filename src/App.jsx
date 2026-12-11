@@ -65,7 +65,9 @@ export default function App(){
   // First run (V5 A02): a brand-new device opens the welcome once; saved data never re-runs it.
   const firstRun=localProfile.onboarding.status==='new'&&!Object.keys(services.store.read().lessons||{}).length;
   useEffect(()=>{if(firstRun&&screen==='home')navigate('onboarding');},[firstRun,screen,navigate]);
-  const tourOpen=localProfile.tour==='pending'&&['home','course','explore','profile','festival'].includes(screen)&&!lesson;
+  // After a first run that ended in Explore or the trainer, the tour waits for the course map.
+  const tourDeferred=(()=>{try{if(screen==='home')sessionStorage.removeItem('ear-tour-deferred');return sessionStorage.getItem('ear-tour-deferred')==='1';}catch{return false;}})();
+  const tourOpen=localProfile.tour==='pending'&&!tourDeferred&&['home','course','explore','profile','festival'].includes(screen)&&!lesson;
   const [wink,setWink]=useState(()=>winkPending());
   useEffect(()=>{if(!tourOpen)setWink(winkPending());},[tourOpen]);
   // Daily goal: real music time per section; reminder at the chosen time (FINAL V7, block 4).

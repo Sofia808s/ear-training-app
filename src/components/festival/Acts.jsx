@@ -40,7 +40,9 @@ function Status({tone = 'info', children}) {
   return <p className={`fest-status is-${tone}`} role="status" aria-live="polite">{children}</p>;
 }
 function Missing({work}) {
-  return <Status tone="info">Музика цієї дії ({work}) ще проходить нотну звірку й з'явиться в публічній версії після приймання. У режимі перегляду вона вже звучить.</Status>;
+  // The public build keeps works whose notation is not yet accepted out of the sound (release gate);
+  // the screen speaks about the concert, not about the process.
+  return <Status tone="info">{work} прозвучить у цій дії з прем'єрою повної версії концерту. А поки зіграй інші дії сцени.</Status>;
 }
 function Done({text, onNext, onAgain, next = 'Далі'}) {
   return <div className="fest-done" role="status">
@@ -372,7 +374,7 @@ export function CandlesAct({audio, timelines, role, seed, onDone}) {
   }
   if (phase === 'done') return <Done text="Усі свічки горять: ти розрізняєш мелодію, супровід і бас Баркароли." onNext={() => onDone({})}/>;
   return <div className="fest-act-body">
-    <p className="fest-note">Микола Лисенко, Баркарола op.15 (фрагмент у редакційній звірці).</p>
+    <p className="fest-note">Микола Лисенко, Баркарола op.15.</p>
     <p className="fest-round">Свічка {round + 1} із {order.length}</p>
     <div className="fest-candles">
       {voices.list.map(v => <button key={v.id} type="button" className={`fest-candle${flicker === v.id ? ' is-flicker' : ''}${phase === 'back' && v.id === order[round] ? ' is-relit' : ''}`} disabled={phase !== 'listen'} onClick={() => pick(v.id)}>

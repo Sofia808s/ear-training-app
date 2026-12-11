@@ -7,7 +7,7 @@ test('each goal points at its own start', () => {
   assert.equal(startTarget(['rhythm']).lesson, 'feel-pulse');
   assert.equal(startTarget(['ear']).lesson, 'pitch-direction');
   assert.equal(startTarget(['memory']).lesson, 'pitch-direction');
-  assert.deepEqual([...startTarget(['harmony']).route], ['explore', 'trainer']);
+  assert.deepEqual([...startTarget(['harmony']).route], ['practice', 'quick-chords']);
   assert.deepEqual([...startTarget(['explore']).route], ['explore', 'music']);
   assert.equal(startTarget(['pleasure']), null);
 });

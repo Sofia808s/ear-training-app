@@ -2,6 +2,7 @@
 // short orientation for those who know the basics, and a recommendation. «Пропустити»
 // is on every step. Nothing here awards XP or marks a lesson as passed. After the last
 // step the short tour of the real interface (Tour.jsx) starts on the Courses screen.
+import {startTarget} from '../personal/start-target.js';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import AmbientToggle from './AmbientToggle.jsx';
 import {startAmbient} from '../audio/ambient.js';
@@ -90,7 +91,16 @@ export default function Onboarding({store, catalog, audio, onState, navigate}) {
   function finish(status, target = null) {
     const next = {...profile, onboarding: {status, step: 0}, tour: 'pending'};
     if (!save(next)) return;
-    if (target) navigate('course', String(target)); else navigate('home');
+    if (target) { navigate('course', String(target)); return; }
+    // The chosen goal decides where the first run ends (FINAL V8): harmony opens the chord trainer,
+    // exploring opens «Відкриття → Музика»; rhythm and ear go to the course map, where the start
+    // lesson (1.2 or 1.1) is open and highlighted.
+    const goal = status === 'completed' ? startTarget(next.goals) : null;
+    if (goal?.kind === 'route') {
+      // The tour waits until the course map is opened, so the chosen space stays on screen.
+      try { sessionStorage.setItem('ear-tour-deferred', '1'); } catch { /* private mode */ }
+      navigate(...goal.route);
+    } else navigate('home');
   }
   function afterExperience() {
     go(STEP.goals);

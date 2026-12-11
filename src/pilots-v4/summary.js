@@ -75,7 +75,29 @@ export function resultOf(scenario, s) {
   };
 }
 
-export function summaryView(scenario, r, {lesson, xp, nextLesson, error, ending = null}) {
+/**
+ * The closing scene of a lesson (FINAL V8): the rule learnt in this lesson appears as a small card
+ * that flies into «Скарбничка знань», beside the festive medallion of the completed lesson.
+ */
+export function knowledgeFlight(rules = []) {
+  if (!rules.length) return '';
+  const n = rules.length;
+  const word = n === 1 ? 'правило' : n < 5 ? 'правила' : 'правил';
+  return `<div class="v4-knowledge-flight" aria-label="+${n} ${word} у Скарбничці знань">
+    <div class="v4-knowledge-card" aria-hidden="true"><small>Нове знання</small><strong>${esc(rules[0])}</strong></div>
+    <svg class="v4-knowledge-chest" viewBox="0 0 120 96" aria-hidden="true">
+      <defs><linearGradient id="v4-chest-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b08af7"/><stop offset="1" stop-color="#6d3cc0"/></linearGradient>
+      <radialGradient id="v4-chest-glow" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#fff3c400"/></radialGradient></defs>
+      <ellipse class="v4-chest-glow" cx="60" cy="36" rx="58" ry="34" fill="url(#v4-chest-glow)"/>
+      <path class="v4-chest-lid" d="M14 40 Q60 6 106 40 Z" fill="url(#v4-chest-wood)" stroke="#4b2190" stroke-width="2"/>
+      <rect x="14" y="40" width="92" height="46" rx="8" fill="url(#v4-chest-wood)" stroke="#4b2190" stroke-width="2"/>
+      <rect x="14" y="52" width="92" height="7" fill="#e3b85a"/><rect x="52" y="48" width="16" height="18" rx="3" fill="#f1c869" stroke="#9a6a12"/>
+    </svg>
+    <a class="v4-knowledge-badge" href="#explore/knowledge"><strong>+${n} ${word}</strong> у Скарбничці знань</a>
+  </div>`;
+}
+
+export function summaryView(scenario, r, {lesson, xp, nextLesson, error, ending = null, rules = []}) {
   const creative = !r.total;
   const advice = scenario.advice?.(r) ?? '';
   const mission = scenario.missionGraded
@@ -92,7 +114,7 @@ export function summaryView(scenario, r, {lesson, xp, nextLesson, error, ending 
     ? `<section class="v4-summary-ending"><h2>Усі шість курсів пройдено</h2><p>Далі — повторення в тренажері й нова музика у «Відкритті».</p><nav class="v4-summary-links"><a href="#profile/achievements">Колекція медальйонів</a><a href="#profile/stats">Статистика</a><a href="#explore/trainer">Тренажер</a></nav></section>`
     : `<section class="v4-summary-ending"><h2>Курс ${ending.level} завершено</h2><ul>${ending.skills.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>`;
   return `<section class="pilot-summary v4-summary">
-    <div class="v4-summary-top">${completionArt()}<span class="summary-completed">Урок завершено</span><h1>${esc(lesson.title)}</h1></div>
+    <div class="v4-summary-top">${completionArt()}<span class="v4-summary-medal" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="34" r="22" fill="#f6d27f" stroke="#c48a1e" stroke-width="3"/><circle cx="32" cy="34" r="15" fill="none" stroke="#fff6d8" stroke-width="2"/><path d="M32 23l3.4 7 7.6 1-5.5 5.3 1.3 7.6L32 40.3 25.2 43.9l1.3-7.6L21 31l7.6-1z" fill="#fffbe9"/><path d="M20 6l8 14M44 6l-8 14" stroke="#8950db" stroke-width="5" stroke-linecap="round"/></svg></span><span class="summary-completed">Урок завершено</span><h1>${esc(lesson.title)}</h1>${knowledgeFlight(rules)}</div>
     <div class="v4-summary-main">
       ${creative ? `<section class="v4-summary-score"><strong>Творчий урок</strong><span>${esc(scenario.creativeNote || 'Без балів за смак: важливо створити й послухати')}</span></section>` : `<section class="v4-summary-score"><strong>${r.correct} із ${r.total}</strong><span>Самостійно, з першої спроби</span></section>`}
       ${mission}

@@ -10,7 +10,8 @@ import {createFestivalStore, FESTIVAL_KEY, FESTIVAL_PREVIEW_KEY} from '../festiv
 import {christmas} from '../festivals/christmas.js';
 import {previewFromLocation} from '../festivals/preview.js';
 import {preloadCarols, carol} from '../festivals/carols.js';
-import {JOURNEY, ROLES, countdownText, sceneOpen, opensLabel, journeyProgress, sceneProgress, jamOpen} from '../festivals/journey.js';
+import {JOURNEY, ROLES, countdownText, sceneOpen, opensLabel, journeyProgress, sceneProgress, jamOpen, rehearsalOfDay, rehearsalOpen, rehearsalDays} from '../festivals/journey.js';
+import {kyivDay} from '../festivals/model.js';
 import {unlockAll} from '../course-map/unlock.js';
 import {artImage} from '../design/art-v7.js';
 import {recordActivity} from '../personal/daily.js';
@@ -55,6 +56,7 @@ function SceneCard({scene, open, progress, onOpen}) {
   return <li className={`fest-scene-card${open ? '' : ' is-locked'}${progress.complete ? ' is-done' : ''}`}>
     <figure><img {...img} alt="" loading="lazy" decoding="async"/>{!open && <figcaption className="fest-lock"><span aria-hidden="true">🔒</span>{opensLabel(scene)}</figcaption>}</figure>
     <div className="fest-scene-text">
+      <span className="fest-premiere">{scene.premiere}</span>
       <span className="fest-eyebrow">Сцена {scene.number}{open ? ` · ${progress.done} із ${progress.total}` : ''}</span>
       <h2>{scene.title}</h2>
       <p>{scene.text}</p>
@@ -97,6 +99,47 @@ function SceneView({scene, journey, role, audio, timelines, onBack, onAct, seed}
   </section>;
 }
 
+/** «Щоденна святкова репетиція»: the challenge of the day on the carols, then more without end. */
+function RehearsalCard({journey, now, preview, onStart}) {
+  if (!rehearsalOpen(now) && !preview) return null;
+  const today = rehearsalOfDay(now, 0, {preview});
+  if (!today) return null;
+  const doneToday = Boolean(journey.rehearsals?.[kyivDay(now)]);
+  const days = rehearsalDays(journey);
+  return <section className="fest-rehearsal" aria-labelledby="fest-rehearsal-title">
+    <span className="fest-rehearsal-bell" aria-hidden="true">🔔</span>
+    <div>
+      <span className="fest-eyebrow">Щодня до 7 січня</span>
+      <h2 id="fest-rehearsal-title">Щоденна святкова репетиція</h2>
+      <p>Виклик дня: <strong>{today.act.title}</strong> · {today.scene.title}. Після нього — нові виклики без кінця.</p>
+      <p className="fest-rehearsal-days">{doneToday ? 'Сьогоднішню репетицію зіграно ✓' : 'Сьогодні ще не репетирувано'} · Днів репетицій: {days}</p>
+    </div>
+    <button type="button" className="primary" onClick={onStart}>{doneToday ? 'Ще один виклик' : 'Почати репетицію'}</button>
+  </section>;
+}
+
+function RehearsalView({journey, now, preview, role, audio, timelines, seed, onDone, onBack}) {
+  const [offset, setOffset] = useState(() => (journey.rehearsals?.[kyivDay(now)] ? 1 : 0));
+  const [finished, setFinished] = useState(0);
+  const item = rehearsalOfDay(now, offset, {preview});
+  if (!item) return null;
+  const Act = ACTS[item.key];
+  return <section className="fest-scene" aria-labelledby="fest-rehearsal-view-title">
+    <div className="fest-scene-head">
+      <button type="button" className="quiet" onClick={onBack}>← До програми фестивалю</button>
+      <span className="fest-eyebrow">Щоденна святкова репетиція · виклик {offset + 1}{finished ? ` · зіграно сьогодні: ${finished}` : ''}</span>
+      <h1 id="fest-rehearsal-view-title">{item.act.title}</h1>
+    </div>
+    <article className="fest-act" key={`${item.key}-${offset}`}>
+      <p className="fest-act-text">{item.act.text}</p>
+      <Act audio={audio} timelines={timelines} role={ROLES[role]} seed={seed + offset * 13 + 5} onDone={() => { setFinished(f => f + 1); onDone(); }}/>
+      <div className="fest-actions fest-rehearsal-next">
+        <button type="button" className="secondary" onClick={() => setOffset(o => o + 1)}>Наступний виклик →</button>
+      </div>
+    </article>
+  </section>;
+}
+
 function Trophy({progress, journey, onJam, canJam, onSaveSolo, soloSaved}) {
   const img = artImage('festival-trophy', '(max-width: 700px) 100vw, 520px');
   return <section className={`fest-trophy${progress.complete ? ' is-won' : ''}`} aria-labelledby="fest-trophy-title">
@@ -125,6 +168,7 @@ export default function FestivalPage({services, now = new Date()}) {
   const [splash, setSplash] = useState(() => !journey.role && !document.querySelector('.tour-layer'));
   const [sceneId, setSceneId] = useState(null);
   const [jam, setJam] = useState(false);
+  const [rehearsal, setRehearsal] = useState(false);
   const [showcase, setShowcase] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [seed] = useState(() => 1 + Math.floor(Math.random() * 100000));
@@ -170,8 +214,16 @@ export default function FestivalPage({services, now = new Date()}) {
       <article className="fest-act"><p className="fest-act-text">Безкінечний супровід «Щедрика»: усі клавіші звучать злагоджено, грай у будь-який момент.</p>
         <EncoreAct jam audio={services?.audio} timelines={timelines} role={ROLES[role]} onDone={r => update(j => ({...j, lastSolo: r.solo}))}/></article>
     </section>}
-    {!jam && scene && <SceneView scene={scene} journey={journey} role={role} audio={services?.audio} timelines={timelines} seed={seed} onAct={onAct} onBack={() => setSceneId(null)}/>}
-    {!jam && !scene && <>
+    {rehearsal && !jam && <RehearsalView journey={journey} now={now} preview={preview} role={role} audio={services?.audio} timelines={timelines} seed={seed}
+      onBack={() => setRehearsal(false)}
+      onDone={() => {
+        const day = kyivDay(now), first = !journey.rehearsals?.[day];
+        update(j => ({...j, rehearsals: {...(j.rehearsals ?? {}), [day]: true}}));
+        recordActivity('festival', {win: true});
+        if (first) setVersion(v => v + 1);
+      }}/>}
+    {!jam && !rehearsal && scene && <SceneView scene={scene} journey={journey} role={role} audio={services?.audio} timelines={timelines} seed={seed} onAct={onAct} onBack={() => setSceneId(null)}/>}
+    {!jam && !rehearsal && !scene && <>
       <header className="fest-hero">
         <img className="fest-hero-art" {...hero} alt="" decoding="async" fetchPriority="high"/>
         <Sparkles/>
@@ -183,6 +235,7 @@ export default function FestivalPage({services, now = new Date()}) {
         </div>
         <div className="fest-hero-star"><FestivalStar done={progress.rays} total={8} size={120} id="fhs"/><small>Променів: {progress.rays} із 8</small></div>
       </header>
+      <RehearsalCard journey={journey} now={now} preview={preview} onStart={() => { setSceneId(null); setRehearsal(true); window.scrollTo(0, 0); }}/>
       <ol className="fest-scenes">
         {JOURNEY.scenes.map(s => <SceneCard key={s.id} scene={s} open={sceneOpenNow(s)} progress={sceneProgress(s, journey)} onOpen={() => setSceneId(s.id)}/>)}
       </ol>

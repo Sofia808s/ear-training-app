@@ -3,6 +3,7 @@
 // rhythm practice) so that nothing useful is lost and there is one way in.
 // Free space, independent of the course: no course XP, no locks.
 
+import KnowledgeEntry, {knownRules} from './KnowledgeEntry.jsx';
 import {lazy, Suspense, useCallback, useMemo, useRef, useState} from 'react';
 import {usePlayer} from '../explore/use-player.js';
 import {t, messages} from '../i18n/index.js';
@@ -45,7 +46,8 @@ export default function Explore({section, navigate, services, store, catalog, op
   const go = useCallback(next => { services.audio.stop(); navigate('explore', next); }, [navigate, services]);
 
   let body;
-  if (area === 'music') body = V6_LIBRARY ? <MusicLibrary explore={explore} changed={changed} go={go}/> : <MusicSpace explore={explore} changed={changed} go={go}/>;
+  const known = knownRules(store.read());
+  if (area === 'music') body = V6_LIBRARY ? <MusicLibrary explore={explore} changed={changed} go={go} known={known}/> : <MusicSpace explore={explore} changed={changed} go={go} known={known}/>;
   else if (area === 'work' && V6_LIBRARY) body = <WorkPage key={id} id={id} explore={explore} changed={changed} services={services} go={go}/>;
   else if (area === 'sources' && V6_LIBRARY) body = <MusicSources/>;
   else if (area === 'audition' && BindingAudition) body = <Suspense fallback={<p>{t('ui.loading')}</p>}><BindingAudition services={services}/></Suspense>;
@@ -85,7 +87,7 @@ function ExploreHub({go}) {
 
 // ------------------------------------------------------------------ Music
 
-function MusicSpace({explore, changed, go}) {
+function MusicSpace({explore, changed, go, known = 0}) {
   const [query, setQuery] = useState('');
   const [collection, setCollection] = useState('all');
   const favorites = explore.read().favorites;
@@ -96,10 +98,7 @@ function MusicSpace({explore, changed, go}) {
       <h1>{t('explore.entries.music.title')}</h1>
       <p>{t('explore.entries.music.text')}</p>
     </header>
-    <div className="explore-subentries">
-      <button className="subentry" onClick={() => go('stories')}><strong>{t('explore.hosted.stories')}</strong><span>{t('explore.hosted.storiesShort')}</span></button>
-      <button className="subentry" onClick={() => go('knowledge')}><strong>{t('explore.hosted.knowledge')}</strong><span>{t('explore.hosted.knowledgeShort')}</span></button>
-    </div>
+    <KnowledgeEntry count={known} go={go}/>
     <h2 className="explore-subtitle">{t('explore.music.pieces')}</h2>
     <label className="explore-search">
       <span aria-hidden="true">⌕</span>

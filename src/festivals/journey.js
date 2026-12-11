@@ -25,7 +25,7 @@ export const JOURNEY = Object.freeze({
   end: '2027-01-07',
   trophy: {title: 'Золота Вифлеємська Зірка', season: 'Сезону 2026–2027'},
   scenes: Object.freeze([
-    {id: 'square', number: 1, opens: '2026-12-11', art: 'festival-scene-1', title: 'Колядницька площа під зорями',
+    {id: 'square', number: 1, opens: '2026-12-11', premiere: 'Прем\'єра 1-го тижня', art: 'festival-scene-1', title: 'Колядницька площа під зорями',
       text: 'Вертеп і колядники з восьмипроменевою зіркою. Звучать «Добрий вечір тобі, пане господарю» та «Нова радість стала».',
       works: ['UA08', 'UA07'],
       acts: [
@@ -33,7 +33,7 @@ export const JOURNEY = Object.freeze({
         {id: 'echo', title: 'Перегук із колядниками', text: 'Колядники співають фразу й лишають тобі місце. Відповідай тією самою фразою на дерев\'яних клавішах.'},
         {id: 'procession', title: 'Хода з різдвяною зіркою', text: 'Тримай ритм «Нова радість стала»: спершу разом із дзвониками, потім самостійно на золотому бубні.'}
       ]},
-    {id: 'salon', number: 2, opens: '2026-12-19', art: 'festival-scene-2', title: 'Зимовий салон при свічках',
+    {id: 'salon', number: 2, opens: '2026-12-19', premiere: 'Прем\'єра 2-го тижня · 19 грудня', art: 'festival-scene-2', title: 'Зимовий салон при свічках',
       text: 'Вечір у домашньому салоні, де грали й слухали Лисенка та Стеценка. Звучить Баркарола Миколи Лисенка.',
       works: ['UA05'],
       acts: [
@@ -41,7 +41,7 @@ export const JOURNEY = Object.freeze({
         {id: 'dialogue', title: 'Фортепіанний діалог', text: 'Піаніст ставить ліричне запитання. Обери на слух мотив, що завершує розмову.'},
         {id: 'candles', title: 'Свічковий ансамбль', text: 'Один голос Баркароли замовк. Почуй, котрий, і поверни його свічкою.'}
       ]},
-    {id: 'carnegie', number: 3, opens: '2026-12-25', art: 'festival-scene-3', title: 'Велика сцена Карнеґі-холу · Тріумф «Щедрика»',
+    {id: 'carnegie', number: 3, opens: '2026-12-25', premiere: 'Різдвяна прем\'єра · 25 грудня', art: 'festival-scene-3', title: 'Велика сцена Карнеґі-холу · Тріумф «Щедрика»',
       text: '5 жовтня 1922 року хор Олександра Кошиця заспівав «Щедрик» Миколи Леонтовича в Карнеґі-холі в Нью-Йорку.',
       works: ['UA01'],
       acts: [
@@ -94,3 +94,26 @@ export function sceneProgress(scene, journey = {}) {
 }
 /** The endless «Святковий Джем» stays open until the last festival day once the trophy is won. */
 export const jamOpen = (journey = {}, now = new Date()) => Boolean(journey.trophyAt) && !journeyDay(now).after;
+
+/**
+ * «Щоденна святкова репетиція» (FINAL V8): every day until 7 January one act of the open scenes is
+ * the challenge of the day; after it, the next ones follow without end. A day counts once.
+ */
+const DAY_MS = 86400000;
+export function rehearsalActs(now = new Date(), {preview = false} = {}) {
+  return JOURNEY.scenes.filter(sc => sceneOpen(sc, now, {preview})).flatMap(sc => sc.acts.map(a => ({scene: sc, act: a, key: `${sc.id}.${a.id}`})));
+}
+export function rehearsalOfDay(now = new Date(), offset = 0, options = {}) {
+  const acts = rehearsalActs(now, options);
+  if (!acts.length) return null;
+  const day = Math.floor((Date.parse(kyivDay(now) + 'T00:00:00Z') - Date.parse(JOURNEY.start + 'T00:00:00Z')) / DAY_MS);
+  // Each new day moves on to the next act; «ще один виклик» (offset) moves on within the day.
+  const n = acts.length;
+  const index = ((day + offset) % n + n) % n;
+  return acts[index];
+}
+export function rehearsalOpen(now = new Date()) {
+  const day = kyivDay(now);
+  return day >= JOURNEY.start && day <= JOURNEY.end;
+}
+export const rehearsalDays = journey => Object.keys(journey?.rehearsals ?? {}).length;

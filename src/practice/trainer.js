@@ -40,7 +40,9 @@ export function parseQuickIntent(intent) {
  * `skills` are statistics().skills ({id, label, correct, total}).
  * Returns {kind: 'general'} until some skill has MIN_ANSWERS answers;
  * {kind: 'weak', skill, category, percent} for the weakest skill below WEAK_BELOW with
- * at least 6 answers; otherwise {kind: 'steady', skill, category} for the least practised one.
+ * at least 6 answers; {kind: 'preliminary'} while no skill has 6 answers (owner decision OC-23:
+ * a small sample is never presented as an assessment); otherwise {kind: 'steady'} for the least
+ * practised skill.
  */
 export function recommendation(skills) {
   const list = Object.values(skills || {}).filter(s => s && s.total >= MIN_ANSWERS);
@@ -50,6 +52,8 @@ export function recommendation(skills) {
     .sort((a, b) => a.correct / a.total - b.correct / b.total)[0];
   if (weak) return {kind: 'weak', skill: weak, category: categoryOf(weak.id), percent: Math.round(weak.correct / weak.total * 100)};
   const least = [...list].sort((a, b) => a.total - b.total)[0];
+  // With fewer than 6 answers in every skill nothing is judged yet: the hint is preliminary.
+  if (!list.some(s => s.total >= 6)) return {kind: 'preliminary', skill: least, category: categoryOf(least.id)};
   return {kind: 'steady', skill: least, category: categoryOf(least.id)};
 }
 

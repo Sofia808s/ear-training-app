@@ -488,7 +488,8 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
         if (n) onNext?.(n.id);
         return;
       }
-      case 'practice': close(); stop(); save(); location.hash = '#explore/trainer'; return;
+      case 'practice': close(); stop(); save(); location.hash = b.dataset.value ? `#practice/quick-${b.dataset.value}` : '#explore/trainer'; return;
+      case 'music': if (/^#explore\/(work|piece):[\w-]+$/.test(b.dataset.value || '')) { close(); stop(); save(); location.hash = b.dataset.value; } return;
       case 'review-story':
         if (!['intro', 'outro'].includes(b.dataset.storyKind) || (b.dataset.storyKind === 'outro' && !outroAvailable())) return;
         close(); player?.pause(); stop(); review = b.dataset.storyKind; paused = false;

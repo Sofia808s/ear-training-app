@@ -58,7 +58,8 @@ export function CollectionPanel({data, audio, navigate, practice = null}) {
   return <section className="profile-collection">
     <WorksList explore={explore} audio={audio} changed={() => refresh(n => n + 1)}
       onEdit={work => navigate('explore', `lab:${work.type}.${work.id}`)}
-      onLegacy={index => navigate('explore', `lab:melody.legacy${index}`)}/>
+      onLegacy={index => navigate('explore', `lab:melody.legacy${index}`)}
+      drafts={data.creations?.drafts} onDraft={type => navigate('explore', `lab:${type}.draft`)}/>
     {(melodies.length > 0 || gift) && <section className="piece-section">
       <h2>Мелодії з уроків і фестиваль</h2>
       <p className="section-note">Мелодії, складені в уроках, і фестивальний подарунок. Усе зберігається лише на цьому пристрої.</p>

@@ -16,7 +16,7 @@ import {
   RHYTHM_STEPS, RHYTHM_TEMPO, newRhythm, resizeRhythm, rhythmScore,
   MELODY_SLOTS, MELODY_KEYS, MELODY_DURATIONS, newMelody, placeNote, removeNote, melodyScore, pairScore, transformFits,
   CHORD_RANGE, CHORD_SIZE, nameChord, toggleChordNote, raiseBass, chordScore,
-  workScore, workSummary, cleanName
+  workScore, workSummary, cleanName, legacyDraft
 } from '../explore/workshops.js';
 
 export const TOOLS = ['piano', 'rhythm', 'melody', 'chord'];
@@ -58,7 +58,7 @@ export function ExperimentsHub({explore, changed, services, go}) {
       </li>)}
     </ul>
     <WorksList explore={explore} audio={services.audio} changed={changed} onEdit={work => go(`lab:${work.type}.${work.id}`)}
-      onLegacy={index => go(`lab:melody.legacy${index}`)}/>
+      onLegacy={index => go(`lab:melody.legacy${index}`)} drafts={services.store?.labState?.().drafts} onDraft={type => go(`lab:${type}.draft`)}/>
   </>;
 }
 
@@ -105,7 +105,9 @@ export function Workshop({tool, param, explore, changed, services, go, onState})
     return () => target?.classList.remove('is-guided');
   }, [guide, tool]);
 
-  const work = param && !param.startsWith('legacy') ? explore.work(param) : null;
+  const draftOf = param === 'draft' ? legacyDraft(tool, services.store?.labState?.().drafts?.[tool]) : null;
+  const work = param && !param.startsWith('legacy') && param !== 'draft' ? explore.work(param)
+    : draftOf?.ok ? {data: draftOf.value, name: draftOf.name || null, draft: true} : null;
   const legacy = param?.startsWith('legacy') ? explore.read().motifs[Number(param.slice(6))] : null;
   const props = {explore, changed, services, work, legacy, go, onState};
 
@@ -135,7 +137,7 @@ export function Workshop({tool, param, explore, changed, services, go, onState})
 
 /** Name field and save buttons; a reopened (or just saved) work can be updated or saved as a new one. */
 function SaveBar({type, data, work, explore, changed, disabled}) {
-  const [current, setCurrent] = useState(work);
+  const [current, setCurrent] = useState(work?.id ? work : null);
   const [name, setName] = useState(work?.name || t(`workshops.${type}.defaultName`));
   const [message, setMessage] = useState('');
   const save = asNew => {
@@ -215,7 +217,14 @@ function PianoLab({services, onState}) {
   useEffect(() => {
     const down = e => {
       if (e.ctrlKey || e.metaKey || e.altKey || ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
-      const offset = KEY_MAP[e.key.toLowerCase()];
+      const lower = e.key.toLowerCase();
+      // Z / X: one octave down / up (the keyboard keeps its key size; OC-22).
+      if ((lower === 'z' || lower === 'x') && !e.repeat) {
+        const next = PIANO_OCTAVES[PIANO_OCTAVES.indexOf(octave) + (lower === 'z' ? -1 : 1)];
+        if (next) { e.preventDefault(); stopAll(); setOctave(next); }
+        return;
+      }
+      const offset = KEY_MAP[lower];
       if (offset === undefined || e.repeat) return;
       e.preventDefault();
       const id = `key:${e.key.toLowerCase()}`;
@@ -227,7 +236,7 @@ function PianoLab({services, onState}) {
     document.addEventListener('keydown', down);
     document.addEventListener('keyup', up);
     return () => { document.removeEventListener('keydown', down); document.removeEventListener('keyup', up); };
-  }, [base, press, release]);
+  }, [base, octave, press, release, stopAll]);
 
   const sounding = [...new Set(voices.values())].sort((a, b) => a - b);
   return <section className="piece-section workshop-panel">
@@ -532,7 +541,10 @@ function ChordLab({services, work, explore, changed, onState}) {
 
   let title, detail;
   if (notes.length < CHORD_SIZE) { title = t('workshops.chord.needThree'); detail = ''; }
-  else if (name.kind === 'triad') {
+  else if (name.kind === 'triad' && name.root === null) {
+    title = t('workshops.chord.augmented');
+    detail = t('workshops.chord.augmentedText', {bass: noteWithOctave(name.bass)});
+  } else if (name.kind === 'triad') {
     title = capital(t('workshops.chord.triad', {type: name.typeName, root: name.rootName}));
     detail = capital(t('workshops.chord.position', {position: name.positionName, bass: noteWithOctave(name.bass)}));
   } else {
@@ -566,7 +578,7 @@ function ChordLab({services, work, explore, changed, onState}) {
 // ---------------------------------------------------------------- My works (EX16)
 
 /** The list of saved works; used in Experiments and in the profile. */
-export function WorksList({explore, audio, changed, onEdit, onLegacy, heading = 'h2'}) {
+export function WorksList({explore, audio, changed, onEdit, onLegacy, drafts = null, onDraft = null, heading = 'h2'}) {
   const {play, stop, playing} = usePlayer(audio);
   const [playingId, setPlayingId] = useState(null);
   const [asking, setAsking] = useState(null);
@@ -619,6 +631,7 @@ export function WorksList({explore, audio, changed, onEdit, onLegacy, heading = 
       })}
     </ul>}
     {message && <p className="explore-message" role="status">{message}</p>}
+    <LegacyDrafts drafts={drafts} onDraft={onDraft}/>
     {legacy.length > 0 && onLegacy && <>
       <h3>{t('workshops.works.legacy')}</h3>
       <p className="section-note">{t('workshops.works.legacyNote')}</p>
@@ -631,4 +644,24 @@ export function WorksList({explore, audio, changed, onEdit, onLegacy, heading = 
       </li>)}</ul>
     </>}
   </section>;
+}
+
+/** Rhythm and melody drafts of the earlier Laboratory: kept, opened when they fit (decision 8). */
+function LegacyDrafts({drafts, onDraft}) {
+  const rows = ['rhythm', 'melody'].filter(type => drafts?.[type]).map(type => ({type, check: legacyDraft(type, drafts[type])}))
+    .filter(row => row.check.reason !== 'empty');
+  if (!rows.length || !onDraft) return null;
+  return <>
+    <h3>{t('workshops.works.drafts')}</h3>
+    <p className="section-note">{t('workshops.works.draftsNote')}</p>
+    <ul className="profile-works">{rows.map(({type, check}) => <li key={type}>
+      <div>
+        <strong>{t(`workshops.works.types.${type}`)}</strong>
+        <small>{check.ok ? t('workshops.works.draftReady') : t(`workshops.works.draftReason.${check.reason}`)}</small>
+      </div>
+      {check.ok && <div className="profile-work-actions">
+        <button type="button" className="secondary" onClick={() => onDraft(type)}>{t('workshops.works.openLegacy')}</button>
+      </div>}
+    </li>)}</ul>
+  </>;
 }

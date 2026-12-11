@@ -126,7 +126,7 @@ const POSITIONS = ['основний вигляд', 'секстакорд', 'к�
  * Names three sounds by their pitch classes. The root is found from the stacked thirds; the bass
  * is the real lowest sound, which gives the position (root position / sixth / six-four chord).
  * Returns {kind: 'triad', type, root, bass, position} or {kind: 'other'} («Співзвуччя»).
- * An augmented triad is symmetric: its root is taken as the bass, the only audible choice.
+ * An augmented triad is symmetric: it is named without a root or position, with its bass.
  */
 export function nameChord(notes) {
   const sorted = [...new Set(notes)].sort((a, b) => a - b);
@@ -139,6 +139,9 @@ export function nameChord(notes) {
     for (const triad of TRIADS) if (triad.steps.every(s => set.has(s))) candidates.push({root, triad});
   }
   if (!candidates.length) return {kind: 'other', bass};
+  // An augmented triad divides the octave into equal thirds: without notated or tonal context
+  // its root cannot be told from the sound, so no root and no inversion are named (owner, OC-24).
+  if (candidates[0].triad.id === 'augmented') return {kind: 'triad', type: 'augmented', typeName: 'збільшений', root: null, rootName: null, bass, bassName: noteName(bass), position: null, positionName: null};
   const chosen = candidates.find(c => c.root === pc(bass)) || candidates[0];
   const third = (chosen.root + chosen.triad.steps[0]) % 12;
   const position = pc(bass) === chosen.root ? 0 : pc(bass) === third ? 1 : 2;
@@ -199,7 +202,35 @@ export function workSummary(work) {
   if (work.type === 'rhythm') return {key: 'rhythm', values: {steps: work.data.steps, bpm: work.data.bpm}};
   if (work.type === 'melody') return {key: 'melody', values: {n: work.data.notes.length, notes: work.data.notes.map(noteWithOctave).join(' · ')}};
   const name = nameChord(work.data.notes);
+  if (name.kind === 'triad' && name.root === null) return {key: 'chordAugmented', values: {bass: noteWithOctave(name.bass)}};
   return name.kind === 'triad'
     ? {key: 'chord', values: {root: name.rootName, type: name.typeName, position: name.positionName}}
     : {key: 'chordOther', values: {notes: work.data.notes.map(noteWithOctave).join(' · ')}};
+}
+
+// ---------------------------------------------------------------- Drafts of the earlier Laboratory
+
+/**
+ * The earlier Laboratory kept one rhythm and one melody draft in the main store
+ * (`creations.drafts`). They are never deleted. A draft opens in the new workshop when it fits
+ * its model; otherwise the reason is returned and the draft stays where it is.
+ *   rhythm: {beats, subdivision, bpm, reference, loop, pattern[]}
+ *   melody: {name, bpm, notes: [{midi, beats}]}
+ */
+export function legacyDraft(type, draft) {
+  if (type === 'rhythm') {
+    if (!draft || !Array.isArray(draft.pattern)) return {ok: false, reason: 'invalid'};
+    if (draft.subdivision !== 2 || ![4, 8].includes(draft.beats)) return {ok: false, reason: 'grid'};
+    const value = {steps: draft.beats * 2, bpm: Math.min(RHYTHM_TEMPO.max, Math.max(RHYTHM_TEMPO.min, Number(draft.bpm) || RHYTHM_TEMPO.initial)), pulse: draft.reference !== false, cells: draft.pattern.map(Boolean)};
+    if (!value.cells.some(Boolean)) return {ok: false, reason: 'empty'};
+    return validRhythm(value) ? {ok: true, value} : {ok: false, reason: 'invalid'};
+  }
+  if (type === 'melody') {
+    const notes = Array.isArray(draft?.notes) ? draft.notes : [];
+    if (!notes.length) return {ok: false, reason: 'empty'};
+    if (notes.length > MELODY_SLOTS) return {ok: false, reason: 'long'};
+    const value = {notes: notes.map(n => n.midi), rhythm: notes.map(n => n.beats), bpm: Number(draft.bpm) || MELODY_BPM};
+    return validMelody(value) ? {ok: true, value, name: typeof draft.name === 'string' ? draft.name : null} : {ok: false, reason: 'invalid'};
+  }
+  return {ok: false, reason: 'invalid'};
 }

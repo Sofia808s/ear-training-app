@@ -52,7 +52,7 @@ test('recommendation comes only from real answers: nothing below 3, weak only wi
   assert.deepEqual(recommendation({}), {kind: 'general'});
   assert.deepEqual(recommendation({intervals: {id: 'intervals', label: 'Інтервали', correct: 0, total: MIN_ANSWERS - 1}}), {kind: 'general'});
   const one = recommendation({intervals: {id: 'intervals', label: 'Інтервали', correct: 1, total: 4}});
-  assert.equal(one.kind, 'steady', 'four answers with errors are not yet a diagnosis');
+  assert.equal(one.kind, 'preliminary', 'four answers with errors are not yet a diagnosis');
   const weak = recommendation({
     intervals: {id: 'intervals', label: 'Інтервали', correct: 4, total: 10},
     harmony: {id: 'harmony', label: 'Гармонія', correct: 9, total: 10}

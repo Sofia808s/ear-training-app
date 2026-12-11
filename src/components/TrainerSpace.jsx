@@ -37,6 +37,7 @@ export default function TrainerSpace({store, catalog, navigate}) {
       <h2>{t('trainer.recommendation')}</h2>
       <p>{advice.kind === 'weak' ? t('trainer.weak', {skill: advice.skill.label, percent: advice.percent, total: advice.skill.total})
         : advice.kind === 'steady' ? t('trainer.steady', {skill: advice.skill.label})
+          : advice.kind === 'preliminary' ? t('trainer.preliminary', {skill: advice.skill.label, total: advice.skill.total})
           : t('trainer.general')}</p>
       <div className="trainer-actions">
         <button className="primary" onClick={() => start(quick)}>

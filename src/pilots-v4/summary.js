@@ -12,6 +12,44 @@
 import {esc} from './html.js';
 import {completionArt} from '../pitch-pilot/learning-ux.js';
 import {VERSION} from './state.js';
+import {MUSIC_CHANNEL} from '../music/registry.js';
+
+/** Lesson skill → trainer preset (src/practice/trainer.js PRESETS); null when there is none. */
+const SKILL_PRESET = {
+  pulse: 'rhythm', rhythm: 'rhythm', meter: 'rhythm', duration: 'rhythm',
+  thirds: 'intervals', intervals: 'intervals', steps: 'pitch', contour: 'pitch',
+  tonic: 'scales', mode: 'scales', degrees: 'scales', tonality: 'scales', cadence: 'scales',
+  inversions: 'chords', chords: 'chords', harmony: 'chords',
+  memory: 'memory', melody: 'memory', echo: 'memory', 'melodic-dictation': 'memory'
+};
+export const practiceCategory = skill => SKILL_PRESET[skill] || null;
+
+/**
+ * The work of the final music story in «Відкриття» (owner decision 11.12.2026), matched by the
+ * story's piece title. V6 pages exist only in the preview channel; the public channel has the
+ * V5 library. Authored teaching pieces and combined titles have no page and get no link.
+ */
+const PIECE_PAGES = {
+  'Щедрик': ['UA01', 'shchedryk'],
+  'Ой ходить сон коло вікон': ['UA06', 'oi-khodyt-son'],
+  'До Елізи': ['W01', 'fur-elise'],
+  'Ода до радості': ['W02', 'ode-to-joy'],
+  'Канон ре мажор': ['W06', 'pachelbel-canon'],
+  'Гімнопедія №1': ['W07', 'satie-gymnopedie-1'],
+  'The Entertainer': ['W08', 'joplin-entertainer'],
+  'Тема варіацій K. 265': ['W05', 'mozart-k265'],
+  'Ah, vous dirai-je, maman': ['W05', 'mozart-k265'],
+  'Ah, vous dirai-je, maman (тема)': ['W05', 'mozart-k265'],
+  'Прелюдія до мажор, такти 1 і 5': ['W04', 'bach-prelude'],
+  'Інвенція №1, BWV 772': [null, 'bach-invention-1'],
+  'Прелюдія до мінор': [null, 'chopin-prelude-20'],
+  'Frère Jacques': [null, 'frere-jacques']
+};
+export function piecePage(title, channel) {
+  const [work, piece] = PIECE_PAGES[title] || [];
+  if (channel === 'preview' && work) return `#explore/work:${work}`;
+  return piece ? `#explore/piece:${piece}` : null;
+}
 
 export function resultOf(scenario, s) {
   const steps = scenario.steps('independent', s.plan);
@@ -38,17 +76,18 @@ export function resultOf(scenario, s) {
 }
 
 export function summaryView(scenario, r, {lesson, xp, nextLesson, error, ending = null}) {
-  const ratio = r.total ? r.correct / r.total : 0;
   const creative = !r.total;
-  const strong = creative || ratio >= 0.8;
   const advice = scenario.advice?.(r) ?? '';
   const mission = scenario.missionGraded
     ? `<section class="v4-summary-mission"><h2>Музична місія</h2><strong>${esc(scenario.missionText ? scenario.missionText(r) : `${r.missionCorrect} із ${r.missionTotal}`)}</strong></section>`
     : `<section class="v4-summary-mission"><h2>Музична місія</h2><strong>${esc(scenario.creativeLabel || 'Створено')}</strong></section>`;
   const parts = (scenario.subResults?.(r) || []).map(p => `<li><span>${esc(p.label)}</span><strong>${esc(p.value)}</strong></li>`).join('');
-  const practice = `<button class="${strong ? 'secondary' : 'primary'}" data-prod="practice" data-value="${esc(scenario.skill)}">Потренувати: ${esc(scenario.practiceLabel)}</button>`;
+  // Owner decision (11.12.2026): continuing the course is the main action; training the skill is an
+  // optional secondary action, shown only when the trainer has a matching preset.
+  const category = practiceCategory(scenario.skill);
+  const practice = category ? `<button class="secondary" data-prod="practice" data-value="${esc(category)}">Потренувати цю навичку${scenario.practiceLabel ? ': ' + esc(scenario.practiceLabel) : ''}</button>` : '';
   const nextLabel = ending && nextLesson ? `Курс ${nextLesson.level}: перший урок` : 'Наступний урок';
-  const nextButton = nextLesson ? `<button class="${strong ? 'primary' : 'secondary'}" data-prod="next-lesson">${esc(nextLabel)}</button>` : '';
+  const nextButton = nextLesson ? `<button class="primary" data-prod="next-lesson">${esc(nextLabel)}</button>` : '';
   const endingBlock = !ending ? '' : ending.programme
     ? `<section class="v4-summary-ending"><h2>Усі шість курсів пройдено</h2><p>Далі — повторення в тренажері й нова музика у «Відкритті».</p><nav class="v4-summary-links"><a href="#profile/achievements">Колекція медальйонів</a><a href="#profile/stats">Статистика</a><a href="#explore/trainer">Тренажер</a></nav></section>`
     : `<section class="v4-summary-ending"><h2>Курс ${ending.level} завершено</h2><ul>${ending.skills.map(t => `<li>${esc(t)}</li>`).join('')}</ul></section>`;
@@ -61,9 +100,9 @@ export function summaryView(scenario, r, {lesson, xp, nextLesson, error, ending 
     ${parts ? `<ul class="v4-summary-parts">${parts}</ul>` : ''}
     ${advice ? `<p class="v4-summary-advice">${esc(advice)}</p>` : ''}
     ${endingBlock}
-    ${scenario.piece ? `<p class="v4-summary-piece"><span>Музика зблизька</span> ${esc(scenario.piece.title)}${scenario.piece.by ? ' · ' + esc(scenario.piece.by) : ''}</p>` : ''}
+    ${scenario.piece ? `<p class="v4-summary-piece"><span>Музика зблизька</span> ${esc(scenario.piece.title)}${scenario.piece.by ? ' · ' + esc(scenario.piece.by) : ''}${piecePage(scenario.piece.title, MUSIC_CHANNEL) ? ` <button class="quiet v4-summary-music" data-prod="music" data-value="${esc(piecePage(scenario.piece.title, MUSIC_CHANNEL))}">Відкрити твір у «Відкритті»</button>` : ''}</p>` : ''}
     <p class="pilot-xp">+${xp} XP <small>за це проходження</small></p>
-    <div class="pilot-summary-actions">${strong ? nextButton + practice : practice + nextButton}<button class="quiet" data-prod="exit">До курсу</button></div>
+    <div class="pilot-summary-actions">${nextButton}${practice}<button class="${nextButton ? 'quiet' : 'primary'}" data-prod="exit">До курсу</button></div>
     ${error ? '<button data-prod="save-result">Спробувати зберегти ще</button>' : ''}
   </section>`;
 }

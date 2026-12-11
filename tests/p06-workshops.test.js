@@ -99,7 +99,12 @@ test('chords: three sounds by toggling, named by root with the real bass, «Сп
   assert.equal(sixFour.position, 2); assert.equal(sixFour.positionName, 'квартсекстакорд');
   assert.equal(nameChord([57, 60, 64]).type, 'minor');
   assert.equal(nameChord([71, 74, 77]).type, 'diminished');
-  assert.equal(nameChord([60, 64, 68]).type, 'augmented');
+  const aug = nameChord([60, 64, 68]);
+  assert.equal(aug.type, 'augmented');
+  assert.equal(aug.root, null, 'no root guessed for the symmetric triad');
+  assert.equal(aug.position, null, 'no inversion name');
+  assert.equal(aug.bassName, 'До');
+  assert.equal(workSummary({type: 'chord', data: {notes: [64, 68, 72]}}).key, 'chordAugmented');
   assert.equal(nameChord([60, 62, 67]).kind, 'other');
   assert.equal(nameChord([60, 64, 72]).kind, 'other', 'two До are not a triad');
   assert.deepEqual(raiseBass([60, 64, 67]), [64, 67, 72]);
@@ -170,4 +175,19 @@ test('routes and profile: Experiments hub, lab:<tool>.<work>, old studio link, w
   const code = source.replace(/\/\/.*$/gm, '');
   assert.doesNotMatch(code, /addXp|saveResult|completeLesson/, 'experiments complete no lessons and add no XP rule');
   assert.equal(code.match(/recordCreativeSession/g).length, 1, 'only the existing creative activity of the earlier Laboratory is kept');
+});
+
+test('drafts of the earlier Laboratory: opened when they fit, never deleted, reason otherwise', async () => {
+  const {legacyDraft} = await import('../src/explore/workshops.js');
+  const rhythm = {beats: 4, subdivision: 2, bpm: 84, reference: true, loop: false, pattern: [true, false, true, false, true, true, true, false]};
+  const r = legacyDraft('rhythm', rhythm);
+  assert.ok(r.ok);
+  assert.equal(r.value.steps, 8);
+  assert.equal(legacyDraft('rhythm', {...rhythm, beats: 8, pattern: Array(16).fill(true)}).value.steps, 16);
+  assert.equal(legacyDraft('rhythm', {...rhythm, subdivision: 3, pattern: Array(12).fill(true)}).reason, 'grid');
+  assert.equal(legacyDraft('rhythm', {...rhythm, beats: 16, pattern: Array(32).fill(true)}).reason, 'grid');
+  const melody = {name: 'Моя мелодія', bpm: 84, notes: [{midi: 60, beats: 1}, {midi: 64, beats: .5}]};
+  assert.deepEqual(legacyDraft('melody', melody).value.notes, [60, 64]);
+  assert.equal(legacyDraft('melody', {...melody, notes: Array(9).fill({midi: 60, beats: 1})}).reason, 'long');
+  assert.equal(legacyDraft('melody', {...melody, notes: []}).reason, 'empty');
 });

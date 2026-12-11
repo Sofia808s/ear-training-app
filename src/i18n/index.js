@@ -1,7 +1,15 @@
 import {uk} from './uk.js';
 export const locale='uk-UA';
 export const messages=uk;
-export function t(path,values={}){const value=path.split('.').reduce((o,k)=>o?.[k],uk);if(typeof value!=='string')throw Error(`Missing translation: ${path}`);return value.replace(/\{(\w+)\}/g,(_,key)=>String(values[key]??`{${key}}`));}
+// English (FINAL CLOSURE §3): imported packages (tools/i18n/import.mjs → src/i18n/en/*.json) are
+// registered by main.jsx. They are used only when the language is English, which is possible
+// only in the preview channel until the owner accepts the localisation (the public switch stays hidden).
+const english=new Map();
+let language='uk';
+export function registerEnglish(packages){for(const p of packages)for(const e of Object.values(p?.entries||{}))if(e.key&&typeof e.en==='string')english.set(e.key,e.en);}
+export function setLanguage(next,{allowed=false}={}){language=next==='en'&&allowed?'en':'uk';if(globalThis.document)document.documentElement.lang=language;return language;}
+export const currentLanguage=()=>language;
+export function t(path,values={}){const value=(language==='en'&&english.get(path))||path.split('.').reduce((o,k)=>o?.[k],uk);if(typeof value!=='string')throw Error(`Missing translation: ${path}`);return value.replace(/\{(\w+)\}/g,(_,key)=>String(values[key]??`{${key}}`));}
 export const formatDate=(date,options={})=>new Intl.DateTimeFormat(locale,options).format(new Date(date));
 export const formatNumber=value=>new Intl.NumberFormat(locale).format(value);
 const notes=['до','до♯','ре','мі♭','мі','фа','фа♯','соль','ля♭','ля','сі♭','сі'];

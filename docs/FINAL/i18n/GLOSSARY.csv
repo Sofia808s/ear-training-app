@@ -1,0 +1,51 @@
+uk,en,note
+висота звуку,pitch,"не «height»"
+пульс,pulse,"рівні долі, які відчуваються"
+доля,beat,"одиниця пульсу; «сильна доля» — downbeat / strong beat"
+ритм,rhythm,"тривалості й акценти, не пульс"
+розмір,meter,"2/4 — two-four time; time signature — позначка розміру"
+темп,tempo,
+такт,bar,"US: measure; вживати bar послідовно"
+тривалість,duration / note value,"note value — про запис"
+тоніка,tonic,"не «root»"
+основний тон (акорду),root,"лише для акорду"
+бас,bass note,"найнижчий звук співзвуччя; не плутати з root"
+обернення акорду,chord inversion,"root position / first inversion / second inversion"
+тризвук,triad,"major / minor / augmented / diminished triad"
+збільшений тризвук,augmented triad,"без основного тону й обернення без контексту (OC-24)"
+септакорд,seventh chord,
+лад,mode,"мажор — major, мінор — minor"
+ступінь,scale degree,
+стійкий / нестійкий,stable / unstable,
+каданс,cadence,
+інтервал,interval,"прима — unison, секунда — second, терція — third, кварта — fourth, квінта — fifth, секста — sixth, септима — seventh, октава — octave, тритон — tritone"
+велика / мала терція,major / minor third,
+півтон,semitone,"US: half step; вживати semitone"
+тон (відстань),whole tone,
+крок / стрибок,step / leap,
+контур мелодії,melodic contour,
+фактура,texture,
+мотив,motif,
+фраза,phrase,
+речення / період,phrase / period,"узгодити з авторкою"
+синкопа,syncopation,
+тріоль,triplet,
+пунктирний ритм,dotted rhythm,
+остинато,ostinato,
+диктант,dictation,"melodic dictation"
+нотний стан,staff,"UK: stave; вживати staff"
+ключ (скрипковий / басовий),clef (treble / bass),
+До4,C4,"наукова нотація; До–Сі → C–B"
+до мажор,C major,
+Щедрик,Shchedryk,"не «Carol of the Bells» у назві твору"
+Микола Леонтович,Mykola Leontovych,"транслітерація КМУ 2010"
+Микола Лисенко,Mykola Lysenko,
+Відкриття,Explore,"робоча назва розділу"
+Курси,Courses,
+Тренажер,Trainer,
+Експерименти,Experiments,
+Музична місія,Musical mission,
+Музика зблизька,Music up close,
+Разом досліджуємо,Let's explore together,
+Самостійна практика,Independent practice,
+Потрібна допомога?,Need a hint?,

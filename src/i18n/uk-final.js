@@ -1,0 +1,27 @@
+// FINAL CLOSURE: texts of the owner's listening page (preview channel only).
+export const auditionText = {
+  title: 'Прослуховування кандидатів V6',
+  intro: 'Шістдесят шість пар «урок — твір» по черзі. Послухай вікно, порівняй із метою уроку й познач рішення. Уроки не змінюються, доки прив’язку не погоджено.',
+  progress: 'Позначено: {done} із {total}',
+  navLabel: 'Перехід між кандидатами',
+  prev: '← Попередній',
+  next: 'Наступний →',
+  pick: 'Обрати кандидата',
+  lesson: 'Урок {number}',
+  goal: 'Мета уроку',
+  v5: 'Чинний приклад V5',
+  openV5: 'відкрити у «Відкритті»',
+  v6: 'Кандидат V6',
+  phenomenon: 'Музичне явище',
+  rights: 'Права',
+  play: 'Вікно {id}: долі {start}–{end} ({seconds} с)',
+  playOld: 'Старі межі {id}: долі {start}–{end} ({seconds} с)',
+  playNew: 'Нові межі: долі 0–{end} ({seconds} с)',
+  stop: '■ Зупинити',
+  verdict: 'Рішення',
+  verdicts: {fits: 'Підходить', notFits: 'Не підходить', otherBounds: 'Потрібні інші межі'},
+  note: 'Примітка (необов’язково)',
+  export: 'Експортувати рішення (JSON)',
+  loadError: 'Не вдалося завантажити партитуру.',
+  saveError: 'Рішення не збереглося на цьому пристрої.'
+};

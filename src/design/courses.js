@@ -4,12 +4,17 @@
 import {COURSE} from './tokens.js';
 
 const CORNERS = '/art/course-corners/';
-const corner = n => ({src: `${CORNERS}course-${n}.webp`, kind: 'corner', width: 640, height: 480});
+// R11–R16: the author's approved course corners (transparent PNG, one set, one scale),
+// imported by tools/art/import-incoming.mjs (docs/FINAL/ART_INTAKE.json). The earlier crops
+// (course-<n>.webp) stay in public/ untouched as a fallback reference.
+const ISLAND = {1: 'r11', 2: 'r12', 3: 'r13', 4: 'r14', 5: 'r15', 6: 'r16'};
+const corner = n => ISLAND[n]
+  ? {src: `${CORNERS}${ISLAND[n]}-course-${n}.webp`, kind: 'island', id: ISLAND[n].toUpperCase(), width: 800, height: 695}
+  : {src: `${CORNERS}course-${n}.webp`, kind: 'corner', width: 640, height: 480};
 
 // Six musical corners of one study room, cropped from the author's own concepts 31–35
 // (approved as a production base on 7.12.2026). They replace the island illustrations,
 // which V5 retires («без фантазійних островів»); the island files stay in public/ untouched.
-// R11–R16 (one instrument per course) are still missing; see docs/HANDOVER/V5_DECISIONS.md.
 export const COURSE_IDENTITY = Object.freeze({
   1: {skill: 'Висота, пульс, тривалість і перша мелодія', art: corner(1)},
   2: {skill: 'Інтервали: від секунди до тритона', art: corner(2)},

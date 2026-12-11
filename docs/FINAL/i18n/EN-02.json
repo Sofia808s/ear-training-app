@@ -1,0 +1,6743 @@
+{
+ "schema": "eartraining.i18n.package.v1",
+ "package": "EN-02",
+ "title": "Music і 24 дослідження",
+ "sourceLanguage": "uk",
+ "targetLanguage": "en",
+ "glossary": "docs/FINAL/i18n/GLOSSARY.csv",
+ "entries": [
+  {
+   "id": "k:explore.title",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.title",
+   "uk": "Відкриття",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.eyebrow",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.eyebrow",
+   "uk": "Вільний простір",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.intro",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.intro",
+   "uk": "Слухай справжню музику, грай, тренуйся й експериментуй — у будь-якому порядку, незалежно від курсу.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.hosted.knowledge",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.hosted.knowledge",
+   "uk": "Скарбничка знань",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.hosted.knowledgeText",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.hosted.knowledgeText",
+   "uk": "Правила й поняття, які ти вже відкрив(-ла) в уроках, з прикладами для прослуховування.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.hosted.knowledgeShort",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.hosted.knowledgeShort",
+   "uk": "Поняття з уроків із прикладами",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.hosted.stories",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.hosted.stories",
+   "uk": "Музичні історії",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.hosted.storiesText",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.hosted.storiesText",
+   "uk": "Коротка музична розповідь: послухай, як одна думка змінюється.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.hosted.storiesShort",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.hosted.storiesShort",
+   "uk": "Послухати, як змінюється музична думка",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.hosted.studio",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.hosted.studio",
+   "uk": "Творча студія",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.hosted.studioText",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.hosted.studioText",
+   "uk": "Ритм, мелодія й акорди: склади, послухай, зміни.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.hint",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.hint",
+   "uk": "Тут немає оцінок за курс і нічого не блокується: обирай будь-який напрям.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.back",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.back",
+   "uk": "До «Відкриття»",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.entries.music.title",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.entries.music.title",
+   "uk": "Музика",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.entries.music.text",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.entries.music.text",
+   "uk": "Справжні твори зблизька: послухати, роздивитися ноти, розібрати на голоси.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.entries.games.title",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.entries.games.title",
+   "uk": "Ігри",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.entries.games.text",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.entries.games.text",
+   "uk": "Чотири короткі ігри для слуху й відчуття пульсу. Без життів і без поспіху.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.entries.trainer.title",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.entries.trainer.title",
+   "uk": "Тренажер",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.entries.trainer.text",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.entries.trainer.text",
+   "uk": "Швидке тренування навички: десять завдань з автоматичною складністю.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.entries.experiments.title",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.entries.experiments.title",
+   "uk": "Експерименти",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.entries.experiments.text",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.entries.experiments.text",
+   "uk": "Створи мотив, перетвори його або продовж музичне запитання.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.pieces",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.pieces",
+   "uk": "Твори",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.search",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.search",
+   "uk": "Пошук твору або автора",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.all",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.all",
+   "uk": "Усі",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.favorites",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.favorites",
+   "uk": "Обране",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.empty",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.empty",
+   "uk": "Нічого не знайдено.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.noFavorites",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.noFavorites",
+   "uk": "В обраному поки порожньо.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.preparing",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.preparing",
+   "uk": "У підготовці",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.ready",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.ready",
+   "uk": "Можна послухати",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.favorite",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.favorite",
+   "uk": "До обраного",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.unfavorite",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.unfavorite",
+   "uk": "Прибрати з обраного",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.listen",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.listen",
+   "uk": "Послухати фрагмент",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.stop",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.stop",
+   "uk": "Зупинити",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.listenFor",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.listenFor",
+   "uk": "Що послухати",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.microscope",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.microscope",
+   "uk": "Музичний мікроскоп",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.microscopeText",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.microscopeText",
+   "uk": "Нотний запис фрагмента; підсвічено звуки, які звучать зараз.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.layers",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.layers",
+   "uk": "Шари",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.layersText",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.layersText",
+   "uk": "Вимкни один шар, щоб почути інший окремо. Шари — це справжні партії запису, а не автоматичне розділення.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.oneLayer",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.oneLayer",
+   "uk": "Цей фрагмент має один голос.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.source",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.source",
+   "uk": "Джерело запису",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.status",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.status",
+   "uk": "Стан фрагмента",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.rights",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.rights",
+   "uk": "Права",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.inLesson",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.inLesson",
+   "uk": "Зустрічається в уроці",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.openLesson",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.openLesson",
+   "uk": "Відкрити урок",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.preparingText",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.preparingText",
+   "uk": "Ноти цього твору ще не звірено з першоджерелом, тому слухання й мікроскоп поки недоступні. Ми не показуємо неперевірених нот.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.discovered",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.discovered",
+   "uk": "Відкрито: {list}",
+   "placeholders": [
+    "{list}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.about",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.about",
+   "uk": "Про твір",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.questions",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.questions",
+   "uk": "Послухай і відповідай",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.questionsText",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.questionsText",
+   "uk": "Відповідай після слухання. Перша відповідь залишається, а пояснення з’являється одразу. Балів тут немає.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.right",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.right",
+   "uk": "Так.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.listenAgain",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.listenAgain",
+   "uk": "Послухай ще раз.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.feature.listen",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.feature.listen",
+   "uk": "слухання",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.feature.microscope",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.feature.microscope",
+   "uk": "мікроскоп",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.feature.layers",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.feature.layers",
+   "uk": "шари",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.music.feature.questions",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.music.feature.questions",
+   "uk": "запитання",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.title",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.title",
+   "uk": "Музична бібліотека",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.intro",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.intro",
+   "uk": "Двадцять чотири твори: послухай уривок, стеж за звуковим контуром, повертайся до улюбленого.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.search",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.search",
+   "uk": "Твір, автор або навичка",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.segments.all",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.segments.all",
+   "uk": "Усі",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.segments.ua",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.segments.ua",
+   "uk": "Українські",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.segments.world",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.segments.world",
+   "uk": "Світові",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.segments.folk",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.segments.folk",
+   "uk": "Народні",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.segments.favorites",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.segments.favorites",
+   "uk": "Обране",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.count",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.count",
+   "uk": "Творів: {n}",
+   "placeholders": [
+    "{n}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.empty",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.empty",
+   "uk": "Нічого не знайдено",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.clear",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.clear",
+   "uk": "Очистити пошук",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.noFavorites",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.noFavorites",
+   "uk": "В обраному поки порожньо. Познач твір сердечком.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.loading",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.loading",
+   "uk": "Відкриваємо бібліотеку…",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.loadError",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.loadError",
+   "uk": "Не вдалося відкрити музичну бібліотеку.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.retry",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.retry",
+   "uk": "Спробувати знову",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.favorite",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.favorite",
+   "uk": "Додати до обраного: {title}",
+   "placeholders": [
+    "{title}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.unfavorite",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.unfavorite",
+   "uk": "Прибрати з обраного: {title}",
+   "placeholders": [
+    "{title}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.open",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.open",
+   "uk": "Відкрити твір: {title}",
+   "placeholders": [
+    "{title}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.sources",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.sources",
+   "uk": "Джерела та авторські права",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.library.preview",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.library.preview",
+   "uk": "Внутрішній перегляд: ці твори ще не пройшли правове й слухове приймання і не входять до публічної збірки.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.loading",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.loading",
+   "uk": "Відкриваємо запис…",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.error",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.error",
+   "uk": "Не вдалося відкрити запис",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.retry",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.retry",
+   "uk": "Спробувати знову",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.missing",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.missing",
+   "uk": "Нотний матеріал ще не прийнято",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.play",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.play",
+   "uk": "Слухати",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.pause",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.pause",
+   "uk": "Пауза",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.replay",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.replay",
+   "uk": "Спочатку",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.preparing",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.preparing",
+   "uk": "Готуємо звук…",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.progress",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.progress",
+   "uk": "Позиція в уривку",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.time",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.time",
+   "uk": "{current} з {total}",
+   "placeholders": [
+    "{current}",
+    "{total}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.tempo",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.tempo",
+   "uk": "Темп",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.speedLabel",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.speedLabel",
+   "uk": "Темп відтворення: {value}",
+   "placeholders": [
+    "{value}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.moreSpeeds",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.moreSpeeds",
+   "uk": "Інший темп",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.measure",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.measure",
+   "uk": "Такт {n}",
+   "placeholders": [
+    "{n}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.contour",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.contour",
+   "uk": "Звуковий контур",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.contourNote",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.contourNote",
+   "uk": "Висота й тривалість кожного звуку уривка. Це не нотний запис.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.adaptation",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.adaptation",
+   "uk": "Фортепіанна адаптація",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.adaptationText",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.adaptationText",
+   "uk": "Хорові або ансамблеві партії звучать на фортепіано застосунку.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.favorite",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.favorite",
+   "uk": "До обраного",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.unfavorite",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.unfavorite",
+   "uk": "В обраному",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.voices",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.voices",
+   "uk": "Голоси",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.voicesText",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.voicesText",
+   "uk": "Вимкни голос або залиш один, щоб почути його окремо. Позиція відтворення не змінюється.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.voiceOn",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.voiceOn",
+   "uk": "Звучить",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.voiceOff",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.voiceOff",
+   "uk": "Вимкнено",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.solo",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.solo",
+   "uk": "Лише цей",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.allVoices",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.allVoices",
+   "uk": "Усі голоси",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.detail",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.detail",
+   "uk": "Послухати зблизька",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.detailCandidate",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.detailCandidate",
+   "uk": "Межі фрагмента ще звіряються з нотами.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.detailPlaying",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.detailPlaying",
+   "uk": "Звучить фрагмент повної партитури",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.backToWhole",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.backToWhole",
+   "uk": "Повернутися до цілого",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.ended",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.ended",
+   "uk": "Уривок завершився.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.keyboard",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.keyboard",
+   "uk": "Пробіл — слухати або пауза; стрілки — назад або вперед на 5 секунд.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.olderAnalysis",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.olderAnalysis",
+   "uk": "Нотний розбір короткого фрагмента",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.sources",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.sources",
+   "uk": "Джерела та авторські права",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.work.about",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.work.about",
+   "uk": "Про твір",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.tag",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.tag",
+   "uk": "Дослідження",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.step",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.step",
+   "uk": "Крок {n} з {total}",
+   "placeholders": [
+    "{n}",
+    "{total}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.stepShort",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.stepShort",
+   "uk": "Крок {n}/{total}",
+   "placeholders": [
+    "{n}",
+    "{total}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.stepNav",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.stepNav",
+   "uk": "Кроки дослідження",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.stepState.completed",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.stepState.completed",
+   "uk": "почуто",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.stepState.skipped",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.stepState.skipped",
+   "uk": "пропущено",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.stepState.pending",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.stepState.pending",
+   "uk": "ще попереду",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.stepState.current",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.stepState.current",
+   "uk": "зараз",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.lanes",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.lanes",
+   "uk": "Звукові лінії",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.lanesShort",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.lanesShort",
+   "uk": ": кожна смуга — окремий голос.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.lanesInfo",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.lanesInfo",
+   "uk": "Що показують звукові лінії",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.lanesNote",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.lanesNote",
+   "uk": "Кожна смуга — окремий голос. Довжина смуги — тривалість звуку, штрих на початку — новий удар. Висоту показано окремо в межах кожного голосу, тому відстань між смугами не означає інтервалу. Це схема звучання, а не нотний запис.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.entry",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.entry",
+   "uk": "вступ",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.cycle",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.cycle",
+   "uk": "коло {n}",
+   "placeholders": [
+    "{n}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.roles",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.roles",
+   "uk": "Музичні ролі",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.rolesShort",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.rolesShort",
+   "uk": ": кожна смуга — окрема роль.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.rolesInfo",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.rolesInfo",
+   "uk": "Що показують музичні ролі",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.rolesNote",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.rolesNote",
+   "uk": "Кожна смуга — окрема музична роль. Довжина смуги — тривалість звуку, штрих — новий удар, обведена смуга — звук, про який ідеться в кроці. Висоту показано окремо в межах кожної ролі, тому відстань між смугами не означає інтервалу. Це схема звучання, а не нотний запис.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.sceneInfo",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.sceneInfo",
+   "uk": "Докладніше про цей матеріал",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.pitchClassesLabel",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.pitchClassesLabel",
+   "uk": "Звуки такту: {notes}",
+   "placeholders": [
+    "{notes}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.rolesTitle",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.rolesTitle",
+   "uk": "Ролі",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.soloRole",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.soloRole",
+   "uk": "Слухати лише роль «{voice}»",
+   "placeholders": [
+    "{voice}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.allRoles",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.allRoles",
+   "uk": "Усі ролі",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.lastRole",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.lastRole",
+   "uk": "Хоча б одна роль має звучати. Спершу увімкни іншу.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.measures",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.measures",
+   "uk": "такти {from}–{to}",
+   "placeholders": [
+    "{from}",
+    "{to}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.measure",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.measure",
+   "uk": "такт {n}",
+   "placeholders": [
+    "{n}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.fragmentPlay",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.fragmentPlay",
+   "uk": "Слухати фрагмент «{label}»",
+   "placeholders": [
+    "{label}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.fragmentPause",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.fragmentPause",
+   "uk": "Пауза у фрагменті «{label}»",
+   "placeholders": [
+    "{label}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.voicesTitle",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.voicesTitle",
+   "uk": "Голоси",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.voiceSounds",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.voiceSounds",
+   "uk": "звучить",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.voiceQuiet",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.voiceQuiet",
+   "uk": "вимкнено",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.voiceOn",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.voiceOn",
+   "uk": "увімкнено",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.voiceToggle",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.voiceToggle",
+   "uk": "{voice}: {state}. Натисни, щоб {action}",
+   "placeholders": [
+    "{voice}",
+    "{state}",
+    "{action}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.actionMute",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.actionMute",
+   "uk": "вимкнути",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.actionUnmute",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.actionUnmute",
+   "uk": "увімкнути",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.solo",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.solo",
+   "uk": "Лише",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.soloLabel",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.soloLabel",
+   "uk": "Слухати лише голос {voice}",
+   "placeholders": [
+    "{voice}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.allVoices",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.allVoices",
+   "uk": "Усі голоси",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.lastVoice",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.lastVoice",
+   "uk": "Хоча б один голос має звучати. Спершу увімкни інший голос.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.startFirst",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.startFirst",
+   "uk": "Спершу натисни «{start}», а тоді — «{action}» під час звучання.",
+   "placeholders": [
+    "{start}",
+    "{action}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.pause",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.pause",
+   "uk": "Пауза",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.again",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.again",
+   "uk": "Ще раз",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.preparing",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.preparing",
+   "uk": "Готуємо звук…",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.time",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.time",
+   "uk": "{current} з {total}",
+   "placeholders": [
+    "{current}",
+    "{total}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.position",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.position",
+   "uk": "Позиція у фрагменті",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.repeat",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.repeat",
+   "uk": "Повторювати",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.combinedHint",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.combinedHint",
+   "uk": "Слухай разом…",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.startGroup",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.startGroup",
+   "uk": "Почути: {voices}",
+   "placeholders": [
+    "{voices}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.finishLoop",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.finishLoop",
+   "uk": "Зупинити повтор",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.next",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.next",
+   "uk": "Далі",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.back",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.back",
+   "uk": "Назад",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.skip",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.skip",
+   "uk": "Пропустити",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.finish",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.finish",
+   "uk": "Завершити дослідження",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.exit",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.exit",
+   "uk": "Повернутися до твору",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.exitShort",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.exitShort",
+   "uk": "До твору",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.discoveryTitle",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.discoveryTitle",
+   "uk": "Що ми почули",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.heardAgain",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.heardAgain",
+   "uk": "Послухати ще раз",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.freeTitle",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.freeTitle",
+   "uk": "Вільне дослідження",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.completedTitle",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.completedTitle",
+   "uk": "Дослідження завершено",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.completedText",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.completedText",
+   "uk": "Можна повертатися до будь-якого кроку або просто слухати твір.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.restart",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.restart",
+   "uk": "Пройти ще раз",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.error",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.error",
+   "uk": "Не вдалося відкрити дослідження.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.loading",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.loading",
+   "uk": "Готуємо дослідження…",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.exploration.notation",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.exploration.notation",
+   "uk": "Нотний запис цього фрагмента ще готується.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.title",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.title",
+   "uk": "Карта цього уривка",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.kind.intro",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.kind.intro",
+   "uk": "вступ",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.kind.theme",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.kind.theme",
+   "uk": "тема",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.kind.return",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.kind.return",
+   "uk": "повернення",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.kind.variant",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.kind.variant",
+   "uk": "варіант",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.kind.related",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.kind.related",
+   "uk": "споріднена фраза",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.kind.ending",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.kind.ending",
+   "uk": "завершення",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.kind.contrast",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.kind.contrast",
+   "uk": "контраст",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.gapMeasure",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.gapMeasure",
+   "uk": "такт {n} пропущено",
+   "placeholders": [
+    "{n}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.gapMeasures",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.gapMeasures",
+   "uk": "такти {from}–{to} пропущено",
+   "placeholders": [
+    "{from}",
+    "{to}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.gapBeats",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.gapBeats",
+   "uk": "пропущено долей: {n}",
+   "placeholders": [
+    "{n}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.gapSeconds",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.gapSeconds",
+   "uk": "пропущено {time} звучання",
+   "placeholders": [
+    "{time}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.whole",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.whole",
+   "uk": "Увесь уривок",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.pickHint",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.pickHint",
+   "uk": "Обери блок карти: звук почнеться лише після «Слухати».",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.lower",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.lower",
+   "uk": "нижче",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.higher",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.higher",
+   "uk": "вище",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.relation.exact",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.relation.exact",
+   "uk": "Точний повтор ({voices}): {notes} звуків збігаються за висотою, тривалістю й місцем у фрагменті.",
+   "placeholders": [
+    "{voices}",
+    "{notes}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.relation.transposed",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.relation.transposed",
+   "uk": "Виділені звуки ({notes}) повторено з тим самим ритмом на октаву {direction}. Решта звучання не тотожна.",
+   "placeholders": [
+    "{notes}",
+    "{direction}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.relation.same-rhythm-contour",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.relation.same-rhythm-contour",
+   "uk": "Той самий ритм і напрямок руху ({notes} звуків), але інші висоти: це не точний повтор.",
+   "placeholders": [
+    "{notes}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.relation.shared-start",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.relation.shared-start",
+   "uk": "Перші {notes} звуків партії «{voice}» збігаються, далі фрагменти розходяться.",
+   "placeholders": [
+    "{notes}",
+    "{voice}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.relation.partial",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.relation.partial",
+   "uk": "Перші {count} атак збігаються за висотою й місцем, далі рисунок змінюється.",
+   "placeholders": [
+    "{count}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.relation.contrast",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.relation.contrast",
+   "uk": "У другому фрагменті більше атак верхньої партії: {b} проти {a}. Мелодії не тотожні.",
+   "placeholders": [
+    "{b}",
+    "{a}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.form.relation.different",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.form.relation.different",
+   "uk": "Фрагменти різні: тут ідеться про зміну, а не про повтор.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.pictureTitle",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.pictureTitle",
+   "uk": "Ритм голосів, рівний пульс і твої натискання",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.pulseRow",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.pulseRow",
+   "uk": "Пульс",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.studyGrid",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.studyGrid",
+   "uk": "Навчальна сітка",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.tapRow",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.tapRow",
+   "uk": "Твої натискання",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.gridAfter",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.gridAfter",
+   "uk": "Пульсову сітку буде показано після прослуховування",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.caption",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.caption",
+   "uk": "Ритм і пульс",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.captionShort",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.captionShort",
+   "uk": ": атаки голосів окремо, рівний пульс окремо.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.info",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.info",
+   "uk": "Що показує ця схема",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.note",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.note",
+   "uk": "Верхні рядки — справжні атаки голосів (одночасні звуки одного голосу — одна позначка), тонка смуга — тривалість. Рядок «Пульс» — рівні долі; сильна доля більша й позначена 1. Метр — {bar}. Твої натискання позначено окремо й не оцінюються.",
+   "placeholders": [
+    "{bar}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.noteStudy",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.noteStudy",
+   "uk": "Верхні рядки — справжні атаки голосів. Рядок «Навчальна сітка» — рівні долі для відчуття пульсу; метру в джерелі немає, тож це не авторське позначення. Твої натискання позначено окремо й не оцінюються.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.bar.simple2",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.bar.simple2",
+   "uk": "дві долі в такті",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.bar.simple3",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.bar.simple3",
+   "uk": "три долі в такті",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.bar.simple4",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.bar.simple4",
+   "uk": "чотири долі в такті",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.bar.compound2",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.bar.compound2",
+   "uk": "дві великі долі, кожна ділиться на три восьмі",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.focusNote",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.focusNote",
+   "uk": " Атаки, що починаються між долями пульсу, обведено темним контуром.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.tap",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.tap",
+   "uk": "Відстукуй пульс",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.tapHint",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.tapHint",
+   "uk": "Натискай тут або клавішу пробіл, поки звучить музика. Натискання не оцінюються.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.tapCount",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.tapCount",
+   "uk": "натискань: {n}",
+   "placeholders": [
+    "{n}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.countIn",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.countIn",
+   "uk": "Відлік: {n} з {total}",
+   "placeholders": [
+    "{n}",
+    "{total}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.metronomeOn",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.metronomeOn",
+   "uk": "Клік на долях: так",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.metronomeOff",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.metronomeOff",
+   "uk": "Клік на долях: ні",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.heard",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.heard",
+   "uk": "Прослухано",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.tappedDone",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.tappedDone",
+   "uk": "Відстукано",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.stateHeard",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.stateHeard",
+   "uk": "прослухано",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.pulse.stateTapped",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.pulse.stateTapped",
+   "uk": "відстукано",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.sources.title",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.sources.title",
+   "uk": "Джерела та авторські права",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.sources.intro",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.sources.intro",
+   "uk": "Звідки походять ноти кожного твору і на яких умовах їх використано. Усі записи звучать на фортепіано застосунку: Salamander Grand Piano та VCSL.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.sources.library",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.sources.library",
+   "uk": "Твори бібліотеки",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.sources.training",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.sources.training",
+   "uk": "Навчальні матеріали уроків",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.sources.edition",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.sources.edition",
+   "uk": "Редакція",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.sources.editor",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.sources.editor",
+   "uk": "Цифрова редакція",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.sources.license",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.sources.license",
+   "uk": "Ліцензія",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.sources.status",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.sources.status",
+   "uk": "Стан прав",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.sources.conditions",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.sources.conditions",
+   "uk": "Умови",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.sources.source",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.sources.source",
+   "uk": "Першоджерело",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.sources.hold",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.sources.hold",
+   "uk": "Публікацію затримано до правової перевірки",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.sources.notBefore",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.sources.notBefore",
+   "uk": "Публічний реліз не раніше {date}",
+   "placeholders": [
+    "{date}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.sources.samples",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.sources.samples",
+   "uk": "Звук фортепіано: окремий перелік ліцензій семплів",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.sources.unknown",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.sources.unknown",
+   "uk": "не вказано",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.howTo",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.howTo",
+   "uk": "Як грати",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.playDemo",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.playDemo",
+   "uk": "Показати приклад",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.stopDemo",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.stopDemo",
+   "uk": "Зупинити приклад",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.intro",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.intro",
+   "uk": "Коротка сесія, особистий рекорд, жодних покарань. Курсовий XP ігри не дають і уроки не зараховують.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.level",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.level",
+   "uk": "Рівень",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.open",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.open",
+   "uk": "Відкрити",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.start",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.start",
+   "uk": "Почати",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.resume",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.resume",
+   "uk": "Продовжити",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.newGame",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.newGame",
+   "uk": "Нова гра",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.again",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.again",
+   "uk": "Зіграти ще",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.toGames",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.toGames",
+   "uk": "До ігор",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.noRecord",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.noRecord",
+   "uk": "Рекорду ще немає",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.legacyRecord",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.legacyRecord",
+   "uk": "Є рекорд за попередніми правилами гри",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.newRecord",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.newRecord",
+   "uk": "Новий особистий рекорд на цьому рівні.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.firstRecord",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.firstRecord",
+   "uk": "Перший результат на цьому рівні — тепер це твій рекорд.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.round",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.round",
+   "uk": "Раунд {n} із {total}",
+   "placeholders": [
+    "{n}",
+    "{total}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.listen",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.listen",
+   "uk": "▶ Послухати",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.listenAgain",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.listenAgain",
+   "uk": "▶ Ще раз",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.next",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.next",
+   "uk": "Далі",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.result",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.result",
+   "uk": "Результат",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.how",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.how",
+   "uk": "Приклад: До, Мі, Мі, Ре. Від До до Мі мелодія йде вгору, далі Мі повторюється — на місці, потім Ре — униз. У грі такі стрілки ставиш ти.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.title",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.title",
+   "uk": "Звуковий маршрут",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.text",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.text",
+   "uk": "Послухай фразу й прокладай її маршрут: кожен перехід між сусідніми звуками — угору, униз чи на місці.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.rules",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.rules",
+   "uk": "{rounds} фраз, у кожній {n} переходів. Слухати можна скільки завгодно, стрілки можна виправляти до перевірки.",
+   "placeholders": [
+    "{rounds}",
+    "{n}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.slots",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.slots",
+   "uk": "Переходи маршруту",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.slot",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.slot",
+   "uk": "Перехід {n}: {value}. Натисни, щоб змінити",
+   "placeholders": [
+    "{n}",
+    "{value}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.empty",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.empty",
+   "uk": "порожньо",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.dir.0",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.dir.0",
+   "uk": "на місці",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.dir.1",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.dir.1",
+   "uk": "угору",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.dir.-1",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.dir.-1",
+   "uk": "униз",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.up",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.up",
+   "uk": "Угору",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.down",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.down",
+   "uk": "Униз",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.same",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.same",
+   "uk": "На місці",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.clear",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.clear",
+   "uk": "Стерти останню",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.checkRoute",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.checkRoute",
+   "uk": "Перевірити маршрут",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.routeLabel",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.routeLabel",
+   "uk": "Маршрут фрази: кожен звук — точка на своїй висоті; хибні переходи позначено пунктиром",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.wrongSteps",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.wrongSteps",
+   "uk": "Перевір переходи: {steps}. Пунктир показує, куди насправді рухалася мелодія.",
+   "placeholders": [
+    "{steps}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.allRight",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.allRight",
+   "uk": "Увесь маршрут прокладено правильно.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.hearStep",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.hearStep",
+   "uk": "Перехід {n}",
+   "placeholders": [
+    "{n}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.summary",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.summary",
+   "uk": "Правильних переходів: {transitions} із {total}. Цілих маршрутів без помилки: {routes} із {rounds}.",
+   "placeholders": [
+    "{transitions}",
+    "{total}",
+    "{routes}",
+    "{rounds}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.advice.up",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.advice.up",
+   "uk": "Найчастіше губився рух угору. Спробуй наступного разу перед відповіддю тихо проспівати фразу.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.advice.down",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.advice.down",
+   "uk": "Найчастіше губився рух униз. Корисно рівень повторити: низхідні кроки звучать м’якше, їх легко пропустити.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.advice.same",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.advice.same",
+   "uk": "Повтори звука іноді звучали як крок. Слухай, чи змінюється висота взагалі, перш ніж обирати напрям.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.advice.clean",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.advice.clean",
+   "uk": "Жодної помилки напряму. Спробуй рівень складніше — там довші фрази й менші кроки.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.trail.recordValue",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.trail.recordValue",
+   "uk": "маршрутів без помилок: {routes}",
+   "placeholders": [
+    "{routes}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.how",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.how",
+   "uk": "Чотири удари відліку, чотири — разом із метрономом, а далі метроном замовкає, і ти тримаєш той самий крок дотиками.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.title",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.title",
+   "uk": "Не загуби пульс",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.text",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.text",
+   "uk": "Відлік, чотири долі разом із метрономом — і вісім доль самостійно. Пульс — це рівні кроки, а не ритм мелодії.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.rules",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.rules",
+   "uk": "{rounds} раунди, темп від {from} до {to} ударів на хвилину. У самостійній частині: {support}. Рахуються лише вісім самостійних доль.",
+   "placeholders": [
+    "{rounds}",
+    "{from}",
+    "{to}",
+    "{support}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.support.beats",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.support.beats",
+   "uk": "тихі акорди на першій і третій долі",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.support.offbeat",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.support.offbeat",
+   "uk": "супровід між долями — він не підказує долю",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.support.none",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.support.none",
+   "uk": "тиша",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.tempo",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.tempo",
+   "uk": "Темп: {bpm} уд./хв",
+   "placeholders": [
+    "{bpm}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.startRound",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.startRound",
+   "uk": "Почати раунд",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.restart",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.restart",
+   "uk": "Почати раунд спочатку",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.tap",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.tap",
+   "uk": "Тап",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.taps",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.taps",
+   "uk": "натискань: {n}",
+   "placeholders": [
+    "{n}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.phase.idle",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.phase.idle",
+   "uk": "Почни раунд, коли зручно. Натискати можна кнопку «Тап», пробіл або Enter.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.phase.count",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.phase.count",
+   "uk": "Відлік — просто слухай.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.phase.along",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.phase.along",
+   "uk": "Натискай разом із метрономом.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.phase.alone",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.phase.alone",
+   "uk": "Метроном замовк — тримай пульс самостійно.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.phase.done",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.phase.done",
+   "uk": "Раунд завершено.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.lanesLabel",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.lanesLabel",
+   "uk": "Долі й твої натискання на одній часовій осі; лавандова смуга — зона влучання ±0,2 долі",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.roundSummary",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.roundSummary",
+   "uk": "Влучання: {matched} із {of}. Пропущено: {missed}. Зайвих натискань: {extra}.",
+   "placeholders": [
+    "{matched}",
+    "{of}",
+    "{missed}",
+    "{extra}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.verdict.steady",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.verdict.steady",
+   "uk": "Пульс рівний.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.verdict.slow",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.verdict.slow",
+   "uk": "Пульс поступово сповільнювався.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.verdict.fast",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.verdict.fast",
+   "uk": "Пульс поступово пришвидшувався.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.verdict.uneven",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.verdict.uneven",
+   "uk": "Проміжки між натисканнями були нерівні.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.verdict.count",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.verdict.count",
+   "uk": "Частину доль пропущено або додано зайві натискання — рахуються лише влучання в долю.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.summary",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.summary",
+   "uk": "Влучання в долю: {matched} із {of}. Пропущено: {missed}. Зайвих натискань: {extra}.",
+   "placeholders": [
+    "{matched}",
+    "{of}",
+    "{missed}",
+    "{extra}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.detail",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.detail",
+   "uk": "Точно в долю: {onTime}, трохи раніше: {early}, трохи пізніше: {late}. Рівних раундів: {steadyRounds} із {rounds}.",
+   "placeholders": [
+    "{onTime}",
+    "{early}",
+    "{late}",
+    "{steadyRounds}",
+    "{rounds}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.advice.extra",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.advice.extra",
+   "uk": "Зайві натискання знижують результат. Натискай лише раз на кожну долю, навіть якщо супровід звучить частіше.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.advice.missed",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.advice.missed",
+   "uk": "Кілька доль пропущено. Спробуй рахувати подумки «раз-два-три-чотири» і натискати на кожен рахунок.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.advice.slow",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.advice.slow",
+   "uk": "Без метронома пульс сповільнювався. Тримай перший темп так, ніби метроном досі звучить.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.advice.fast",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.advice.fast",
+   "uk": "Без метронома пульс пришвидшувався. Не поспішай: наступна доля приходить рівно через той самий проміжок.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.advice.early",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.advice.early",
+   "uk": "Натискання частіше випереджали долю. Чекай на долю, не намагайся її передбачити.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.advice.late",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.advice.late",
+   "uk": "Натискання частіше запізнювалися. Готуй рух трохи раніше, щоб дотик збігався з долею.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.advice.steady",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.advice.steady",
+   "uk": "Пульс рівний. Спробуй вищий рівень — там швидший темп або менше опори.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.device",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.device",
+   "uk": "Час натискань вимірює пристрій. Сенсорні екрани й бездротові навушники можуть додавати затримку, тому результат — орієнтир, а не лабораторне вимірювання.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.pulse.recordValue",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.pulse.recordValue",
+   "uk": "{points} із {of}",
+   "placeholders": [
+    "{points}",
+    "{of}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.memory.how",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.memory.how",
+   "uk": "Кожна картка звучить своїм мотивом. Відкрий одну, потім іншу: якщо мотиви однакові, картки залишаються відкритими — це пара.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.memory.title",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.memory.title",
+   "uk": "Звукове меморі",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.memory.text",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.memory.text",
+   "uk": "Відкривай картки й шукай пари однакових мотивів. Картки лише звучать — зображень-підказок немає.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.memory.rules",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.memory.rules",
+   "uk": "{pairs} пар карток. Відкрита картка звучить ще раз, якщо натиснути її знову, — це не новий хід.",
+   "placeholders": [
+    "{pairs}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.memory.card",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.memory.card",
+   "uk": "Картка {n}",
+   "placeholders": [
+    "{n}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.memory.found",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.memory.found",
+   "uk": "пару знайдено",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.memory.openCard",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.memory.openCard",
+   "uk": "відкрита, натисни, щоб почути ще раз",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.memory.pair",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.memory.pair",
+   "uk": "пара!",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.memory.miss",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.memory.miss",
+   "uk": "різні мотиви",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.memory.moves",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.memory.moves",
+   "uk": "Ходів: {moves} · пар знайдено: {found} із {pairs}",
+   "placeholders": [
+    "{moves}",
+    "{found}",
+    "{pairs}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.memory.summary",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.memory.summary",
+   "uk": "Усі {pairs} пар знайдено за {moves} ходів. Найменше можливе — {pairs}.",
+   "placeholders": [
+    "{pairs}",
+    "{moves}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.memory.advice.sharp",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.memory.advice.sharp",
+   "uk": "Майже без зайвих ходів — слухова пам’ять працює точно. Спробуй рівень із більшою кількістю пар.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.memory.advice.more",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.memory.advice.more",
+   "uk": "Спробуй запам’ятовувати не номер картки, а сам мотив: куди він рухається і який у нього ритм.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.memory.recordValue",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.memory.recordValue",
+   "uk": "ходів: {moves}",
+   "placeholders": [
+    "{moves}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.how",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.how",
+   "uk": "Мелодія A звучить за кнопкою A, мелодія B — за кнопкою B. У B змінено один звук — у прикладі третій: Соль став Ля. Перший звук ніколи не змінюється.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.title",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.title",
+   "uk": "Музичний детектив",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.text",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.text",
+   "uk": "Дві мелодії, A і B, звучать окремо за власними кнопками. У B змінено рівно один звук. Знайди, який.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.rules",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.rules",
+   "uk": "{rounds} раундів, у мелодії {n} звуків. Зміна — на {from}–{to} півтони; ритм, тембр і гучність однакові.",
+   "placeholders": [
+    "{rounds}",
+    "{n}",
+    "{from}",
+    "{to}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.ab",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.ab",
+   "uk": "Мелодії для порівняння",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.listenBoth",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.listenBoth",
+   "uk": "Послухай обидві мелодії, A і B, — тоді можна обирати.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.question",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.question",
+   "uk": "Який звук змінився в B?",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.positions",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.positions",
+   "uk": "Позиція зміненого звука",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.anchor",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.anchor",
+   "uk": "1 · опора",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.position",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.position",
+   "uk": "Звук {n}",
+   "placeholders": [
+    "{n}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.right",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.right",
+   "uk": "Так.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.wrong",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.wrong",
+   "uk": "Не цей.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.explain",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.explain",
+   "uk": "Змінився {n}-й звук: {from} → {to}.",
+   "placeholders": [
+    "{n}",
+    "{from}",
+    "{to}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.hearChange",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.hearChange",
+   "uk": "Звук {n} в A і в B",
+   "placeholders": [
+    "{n}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.staffA",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.staffA",
+   "uk": "Мелодія A нотами, змінений звук позначено",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.staffB",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.staffB",
+   "uk": "Мелодія B нотами, змінений звук позначено",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.summary",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.summary",
+   "uk": "Знайдено змін: {found} із {rounds}.",
+   "placeholders": [
+    "{found}",
+    "{rounds}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.advice.all",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.advice.all",
+   "uk": "Усі зміни знайдено. На вищому рівні мелодія довша, а зміна менша.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.advice.most",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.advice.most",
+   "uk": "Майже всі. Коли сумніваєшся, слухай B, тихо проспівуючи A.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.advice.few",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.advice.few",
+   "uk": "Спробуй слухати не всю мелодію одразу, а стежити за кожним звуком по черзі: A, потім B.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.games.detective.recordValue",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.games.detective.recordValue",
+   "uk": "{found} із {rounds}",
+   "placeholders": [
+    "{found}",
+    "{rounds}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.trainer.title",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.trainer.title",
+   "uk": "Тренажер",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.trainer.recommendation",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.trainer.recommendation",
+   "uk": "Рекомендація",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.trainer.basedOnErrors",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.trainer.basedOnErrors",
+   "uk": "За твоїми самостійними відповідями найбільше варто потренувати: {skill} ({percent}% правильних).",
+   "placeholders": [
+    "{skill}",
+    "{percent}"
+   ],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.trainer.general",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.trainer.general",
+   "uk": "Поки замало самостійних відповідей для особистої рекомендації. Почни зі змішаного тренування — воно покаже, що вдається найкраще.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.trainer.quick",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.trainer.quick",
+   "uk": "Почати 10 завдань",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.trainer.change",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.trainer.change",
+   "uk": "Змінити параметри",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.trainer.skills",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.trainer.skills",
+   "uk": "Навички",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.trainer.exercises",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.trainer.exercises",
+   "uk": "Вправи",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.trainer.echo",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.trainer.echo",
+   "uk": "Мелодичне відлуння",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.trainer.echoText",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.trainer.echoText",
+   "uk": "Почуй коротку фразу й віднови її клавішами.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.trainer.rhythm",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.trainer.rhythm",
+   "uk": "Ритмічний виклик",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.trainer.rhythmText",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.trainer.rhythmText",
+   "uk": "Утримай ритмічний малюнок у пам'яті й повтори після відліку.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.trainer.resume",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.trainer.resume",
+   "uk": "Можна продовжити",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.motif",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.motif",
+   "uk": "Мій мотив",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.motifText",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.motifText",
+   "uk": "Натискай клавіші — до восьми звуків. Потім спробуй перетворення.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.play",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.play",
+   "uk": "▶ Зіграти",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.clear",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.clear",
+   "uk": "Почати знову",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.undo",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.undo",
+   "uk": "Скасувати звук",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.save",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.save",
+   "uk": "Зберегти",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.saved",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.saved",
+   "uk": "Збережені мотиви",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.remove",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.remove",
+   "uk": "Видалити",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.load",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.load",
+   "uk": "Відкрити",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.transforms",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.transforms",
+   "uk": "Перетворення",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.original",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.original",
+   "uk": "Оригінал",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.result",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.result",
+   "uk": "Перетворений мотив",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.playBoth",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.playBoth",
+   "uk": "▶ Мій мотив і перетворення",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.dialogue",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.dialogue",
+   "uk": "Музичний діалог",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.dialogueText",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.dialogueText",
+   "uk": "Послухай запитання й відповідай своєю фразою на клавішах. Правильної відповіді немає.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.question",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.question",
+   "uk": "▶ Запитання",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.answer",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.answer",
+   "uk": "▶ Запитання й моя відповідь",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.hint",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.hint",
+   "uk": "Порада: закінчи на До — так відповідь звучатиме завершено.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.nextQuestion",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.nextQuestion",
+   "uk": "Інше запитання",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.studio",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.studio",
+   "uk": "Велика студія",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.studioText",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.studioText",
+   "uk": "Поліфонічна клавіатура, ритмічна студія, конструктор акордів — у музичній лабораторії.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.openStudio",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.openStudio",
+   "uk": "Відкрити студію",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "k:explore.experiments.needNotes",
+   "package": "EN-02",
+   "kind": "dict",
+   "key": "explore.experiments.needNotes",
+   "uk": "Додай хоча б два звуки.",
+   "placeholders": [],
+   "context": "dictionary explore",
+   "en": ""
+  },
+  {
+   "id": "i:d1c111a839ee",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/components/VoiceExploration.jsx",
+   "line": 238,
+   "uk": "до",
+   "placeholders": [],
+   "context": "const NATURALS = {0: 'до', 2: 'ре', 4: 'мі', 5: 'фа', 7: 'соль', 9: 'ля', 11: 'сі'};",
+   "en": ""
+  },
+  {
+   "id": "i:4a88f99cea3a",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/components/VoiceExploration.jsx",
+   "line": 238,
+   "uk": "ре",
+   "placeholders": [],
+   "context": "const NATURALS = {0: 'до', 2: 'ре', 4: 'мі', 5: 'фа', 7: 'соль', 9: 'ля', 11: 'сі'};",
+   "en": ""
+  },
+  {
+   "id": "i:de2709b3c091",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/components/VoiceExploration.jsx",
+   "line": 238,
+   "uk": "мі",
+   "placeholders": [],
+   "context": "const NATURALS = {0: 'до', 2: 'ре', 4: 'мі', 5: 'фа', 7: 'соль', 9: 'ля', 11: 'сі'};",
+   "en": ""
+  },
+  {
+   "id": "i:509c05472b06",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/components/VoiceExploration.jsx",
+   "line": 238,
+   "uk": "фа",
+   "placeholders": [],
+   "context": "const NATURALS = {0: 'до', 2: 'ре', 4: 'мі', 5: 'фа', 7: 'соль', 9: 'ля', 11: 'сі'};",
+   "en": ""
+  },
+  {
+   "id": "i:a259a997d3bd",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/components/VoiceExploration.jsx",
+   "line": 238,
+   "uk": "соль",
+   "placeholders": [],
+   "context": "const NATURALS = {0: 'до', 2: 'ре', 4: 'мі', 5: 'фа', 7: 'соль', 9: 'ля', 11: 'сі'};",
+   "en": ""
+  },
+  {
+   "id": "i:f6f59a451c65",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/components/VoiceExploration.jsx",
+   "line": 238,
+   "uk": "ля",
+   "placeholders": [],
+   "context": "const NATURALS = {0: 'до', 2: 'ре', 4: 'мі', 5: 'фа', 7: 'соль', 9: 'ля', 11: 'сі'};",
+   "en": ""
+  },
+  {
+   "id": "i:f6c386441883",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/components/VoiceExploration.jsx",
+   "line": 238,
+   "uk": "сі",
+   "placeholders": [],
+   "context": "const NATURALS = {0: 'до', 2: 'ре', 4: 'мі', 5: 'фа', 7: 'соль', 9: 'ля', 11: 'сі'};",
+   "en": ""
+  },
+  {
+   "id": "i:29e1d4e43cc7",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/components/VoiceExploration.jsx",
+   "line": 246,
+   "uk": " і ",
+   "placeholders": [],
+   "context": "return t('explore.exploration.startGroup', {voices: names.join(' і ')});",
+   "en": ""
+  },
+  {
+   "id": "i:c54499386777",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 14,
+   "uk": "Музика України",
+   "placeholders": [],
+   "context": "{id: 'ukraine', title: 'Музика України', text: 'Народні пісні й твори українських композиторів.'},",
+   "en": ""
+  },
+  {
+   "id": "i:2468a7e3932e",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 14,
+   "uk": "Народні пісні й твори українських композиторів.",
+   "placeholders": [],
+   "context": "{id: 'ukraine', title: 'Музика України', text: 'Народні пісні й твори українських композиторів.'},",
+   "en": ""
+  },
+  {
+   "id": "i:6fe5a7f23ad2",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 15,
+   "uk": "Світова класика",
+   "placeholders": [],
+   "context": "{id: 'classics', title: 'Світова класика', text: 'Твори, на яких виросла європейська музика.'},",
+   "en": ""
+  },
+  {
+   "id": "i:f5fa34e414da",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 15,
+   "uk": "Твори, на яких виросла європейська музика.",
+   "placeholders": [],
+   "context": "{id: 'classics', title: 'Світова класика', text: 'Твори, на яких виросла європейська музика.'},",
+   "en": ""
+  },
+  {
+   "id": "i:d3c771b8a007",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 16,
+   "uk": "Музика в русі",
+   "placeholders": [],
+   "context": "{id: 'motion', title: 'Музика в русі', text: 'Танці, марші й п\\'єси, де головне — рух і пульс.'},",
+   "en": ""
+  },
+  {
+   "id": "i:361aaf563c7d",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 16,
+   "uk": "Танці, марші й п'єси, де головне — рух і пульс.",
+   "placeholders": [],
+   "context": "{id: 'motion', title: 'Музика в русі', text: 'Танці, марші й п\\'єси, де головне — рух і пульс.'},",
+   "en": ""
+  },
+  {
+   "id": "i:4cb8afadd2da",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 17,
+   "uk": "Мелодії світу",
+   "placeholders": [],
+   "context": "{id: 'world', title: 'Мелодії світу', text: 'Народні мелодії різних країн.'}",
+   "en": ""
+  },
+  {
+   "id": "i:117799f9d71b",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 17,
+   "uk": "Народні мелодії різних країн.",
+   "placeholders": [],
+   "context": "{id: 'world', title: 'Мелодії світу', text: 'Народні мелодії різних країн.'}",
+   "en": ""
+  },
+  {
+   "id": "i:144a07a696d6",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 22,
+   "uk": "Композиція у суспільному надбанні; потрібен власний запис нот за першоджерелом.",
+   "placeholders": [],
+   "context": "pd: 'Композиція у суспільному надбанні; потрібен власний запис нот за першоджерелом.',",
+   "en": ""
+  },
+  {
+   "id": "i:0cf549bf9a91",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 23,
+   "uk": "Народна мелодія; потрібне звіряння варіанта з опублікованим першоджерелом.",
+   "placeholders": [],
+   "context": "folk: 'Народна мелодія; потрібне звіряння варіанта з опублікованим першоджерелом.',",
+   "en": ""
+  },
+  {
+   "id": "i:e6dfc9334eb1",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 24,
+   "uk": "Атрибуцію або назву треба звірити до публікації.",
+   "placeholders": [],
+   "context": "check: 'Атрибуцію або назву треба звірити до публікації.'",
+   "en": ""
+  },
+  {
+   "id": "i:d72de6faecb9",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 31,
+   "uk": "Щедрик",
+   "placeholders": [],
+   "context": "piece('shchedryk', 'Щедрик', 'Микола Леонтович', ['ukraine', 'motion'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:739eea722f51",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 31,
+   "uk": "Микола Леонтович",
+   "placeholders": [],
+   "context": "piece('shchedryk', 'Щедрик', 'Микола Леонтович', ['ukraine', 'motion'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:28f27f6a7cc4",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 32,
+   "uk": "Чотиризвучний мотив повторюється, а пульс тримає його рівним.",
+   "placeholders": [],
+   "context": "{excerpt: 'shchedryk', lessons: ['feel-pulse', 'living-melody', 'repeat-rhythm', 'minor-mode', 'music-explorer'], listenFor: 'Чотиризвучний мотив повторюється, ",
+   "en": ""
+  },
+  {
+   "id": "i:5129e34fdab1",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 33,
+   "uk": "Дударик",
+   "placeholders": [],
+   "context": "piece('dudaryk', 'Дударик', 'українська народна пісня (обробка — звірити)', ['ukraine'], 'check'),",
+   "en": ""
+  },
+  {
+   "id": "i:59a89a4a43d8",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 33,
+   "uk": "українська народна пісня (обробка — звірити)",
+   "placeholders": [],
+   "context": "piece('dudaryk', 'Дударик', 'українська народна пісня (обробка — звірити)', ['ukraine'], 'check'),",
+   "en": ""
+  },
+  {
+   "id": "i:51c5467ca544",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 34,
+   "uk": "Ой ходить сон коло вікон",
+   "placeholders": [],
+   "context": "piece('oi-khodyt-son', 'Ой ходить сон коло вікон', 'українська народна колискова', ['ukraine'], 'folk',",
+   "en": ""
+  },
+  {
+   "id": "i:77850931453c",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 34,
+   "uk": "українська народна колискова",
+   "placeholders": [],
+   "context": "piece('oi-khodyt-son', 'Ой ходить сон коло вікон', 'українська народна колискова', ['ukraine'], 'folk',",
+   "en": ""
+  },
+  {
+   "id": "i:fd29d3ed77f7",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 35,
+   "uk": "Мелодія тримається поруч і лише раз піднімається вище — угору й назад.",
+   "placeholders": [],
+   "context": "{excerpt: 'lullaby', lessons: ['melodic-dictation', 'melody-mastery'], listenFor: 'Мелодія тримається поруч і лише раз піднімається вище — угору й назад.',",
+   "en": ""
+  },
+  {
+   "id": "i:024f8eea9e75",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 36,
+   "uk": "Варіант потребує звіряння авторкою з першоджерелом.",
+   "placeholders": [],
+   "context": "warning: 'Варіант потребує звіряння авторкою з першоджерелом.'}),",
+   "en": ""
+  },
+  {
+   "id": "i:b3eea8945ed8",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 37,
+   "uk": "Нова радість стала",
+   "placeholders": [],
+   "context": "piece('nova-radist', 'Нова радість стала', 'українська колядка', ['ukraine'], 'folk'),",
+   "en": ""
+  },
+  {
+   "id": "i:0dafe51ce4fa",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 37,
+   "uk": "українська колядка",
+   "placeholders": [],
+   "context": "piece('nova-radist', 'Нова радість стала', 'українська колядка', ['ukraine'], 'folk'),",
+   "en": ""
+  },
+  {
+   "id": "i:d925ef6155af",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 38,
+   "uk": "Ой у вишневому саду",
+   "placeholders": [],
+   "context": "piece('vyshnevyi-sad', 'Ой у вишневому саду', 'українська народна пісня', ['ukraine'], 'folk'),",
+   "en": ""
+  },
+  {
+   "id": "i:50eaa2d2584d",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 38,
+   "uk": "українська народна пісня",
+   "placeholders": [],
+   "context": "piece('vyshnevyi-sad', 'Ой у вишневому саду', 'українська народна пісня', ['ukraine'], 'folk'),",
+   "en": ""
+  },
+  {
+   "id": "i:d4c8ac69ec35",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 39,
+   "uk": "Елегія",
+   "placeholders": [],
+   "context": "piece('lysenko-elegy', 'Елегія', 'Микола Лисенко (номер опусу — звірити)', ['ukraine'], 'check'),",
+   "en": ""
+  },
+  {
+   "id": "i:f9080c48bfbd",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 39,
+   "uk": "Микола Лисенко (номер опусу — звірити)",
+   "placeholders": [],
+   "context": "piece('lysenko-elegy', 'Елегія', 'Микола Лисенко (номер опусу — звірити)', ['ukraine'], 'check'),",
+   "en": ""
+  },
+  {
+   "id": "i:49bbd74010e3",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 40,
+   "uk": "Дощик",
+   "placeholders": [],
+   "context": "piece('kosenko-doshchyk', 'Дощик', 'Віктор Косенко (назву й збірку — звірити)', ['ukraine'], 'check'),",
+   "en": ""
+  },
+  {
+   "id": "i:04c0fcf5e382",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 40,
+   "uk": "Віктор Косенко (назву й збірку — звірити)",
+   "placeholders": [],
+   "context": "piece('kosenko-doshchyk', 'Дощик', 'Віктор Косенко (назву й збірку — звірити)', ['ukraine'], 'check'),",
+   "en": ""
+  },
+  {
+   "id": "i:fc38fa1be3c3",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 41,
+   "uk": "Гуцулка",
+   "placeholders": [],
+   "context": "piece('kosenko-hutsulka', 'Гуцулка', 'Віктор Косенко (назву й збірку — звірити)', ['ukraine', 'motion'], 'check'),",
+   "en": ""
+  },
+  {
+   "id": "i:7b11ea42cbf0",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 41,
+   "uk": "Віктор Косенко (назву й збірку — звірити)",
+   "placeholders": [],
+   "context": "piece('kosenko-hutsulka', 'Гуцулка', 'Віктор Косенко (назву й збірку — звірити)', ['ukraine', 'motion'], 'check'),",
+   "en": ""
+  },
+  {
+   "id": "i:fe29738fc5ae",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 42,
+   "uk": "До Елізи",
+   "placeholders": [],
+   "context": "piece('fur-elise', 'До Елізи', 'Людвіг ван Бетховен, WoO 59', ['classics'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:00bee5e7fb8d",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 42,
+   "uk": "Людвіг ван Бетховен, WoO 59",
+   "placeholders": [],
+   "context": "piece('fur-elise', 'До Елізи', 'Людвіг ван Бетховен, WoO 59', ['classics'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:3162e89bbd41",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 43,
+   "uk": "Коливання двох сусідніх звуків, потім розклад акорду в лівій руці.",
+   "placeholders": [],
+   "context": "{excerpt: 'furElise', lessons: ['thirds', 'seconds', 'distance-mission', 'mode-recognition', 'final-mission'], listenFor: 'Коливання двох сусідніх звуків, потім",
+   "en": ""
+  },
+  {
+   "id": "i:27a7fb2dee46",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 44,
+   "uk": "Прелюдія до мажор",
+   "placeholders": [],
+   "context": "piece('bach-prelude', 'Прелюдія до мажор', 'Йоганн Себастьян Бах, BWV 846', ['classics'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:5a986855ac5f",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 44,
+   "uk": "Йоганн Себастьян Бах, BWV 846",
+   "placeholders": [],
+   "context": "piece('bach-prelude', 'Прелюдія до мажор', 'Йоганн Себастьян Бах, BWV 846', ['classics'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:e4927a230f92",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 45,
+   "uk": "Кожен такт — один акорд, розкладений однаковою фігурою.",
+   "placeholders": [],
+   "context": "{excerpt: 'prelude', lessons: ['chord-inversions'], listenFor: 'Кожен такт — один акорд, розкладений однаковою фігурою.'}),",
+   "en": ""
+  },
+  {
+   "id": "i:a6889583a426",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 46,
+   "uk": "Ah, vous dirai-je, maman (тема)",
+   "placeholders": [],
+   "context": "piece('mozart-k265', 'Ah, vous dirai-je, maman (тема)', 'Вольфганг Амадей Моцарт, K. 265', ['classics'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:bcd68af4606e",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 46,
+   "uk": "Вольфганг Амадей Моцарт, K. 265",
+   "placeholders": [],
+   "context": "piece('mozart-k265', 'Ah, vous dirai-je, maman (тема)', 'Вольфганг Амадей Моцарт, K. 265', ['classics'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:3a195ef39f82",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 47,
+   "uk": "Друге речення спускається сходинками й повертається до тоніки.",
+   "placeholders": [],
+   "context": "{excerpt: 'twinkle', lessons: ['tonic', 'sound-memory', 'fourth-fifth', 'mode-recognition', 'melody-development', 'musician-intervals'], listenFor: 'Друге речен",
+   "en": ""
+  },
+  {
+   "id": "i:f901b7895f14",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 48,
+   "uk": "Ода до радості",
+   "placeholders": [],
+   "context": "piece('ode-to-joy', 'Ода до радості', 'Людвіг ван Бетховен, Симфонія №9', ['classics'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:ef027e7b403d",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 48,
+   "uk": "Людвіг ван Бетховен, Симфонія №9",
+   "placeholders": [],
+   "context": "piece('ode-to-joy', 'Ода до радості', 'Людвіг ван Бетховен, Симфонія №9', ['classics'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:8a30415b20f7",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 49,
+   "uk": "Тема ступає сусідніми звуками; два речення починаються однаково, а закінчуються по-різному.",
+   "placeholders": [],
+   "context": "{lessons: ['sound-memory', 'step-or-leap', 'music-explorer', 'seconds', 'stable-unstable', 'major-mode', 'degrees-one-three', 'meter-four'], excerpt: 'odeToJoy'",
+   "en": ""
+  },
+  {
+   "id": "i:1baed8c64fa6",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 50,
+   "uk": "Ранок",
+   "placeholders": [],
+   "context": "piece('grieg-morning', 'Ранок', 'Едвард Гріг, «Пер Гюнт»', ['classics'], 'pd'),",
+   "en": ""
+  },
+  {
+   "id": "i:7b536d8134de",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 50,
+   "uk": "Едвард Гріг, «Пер Гюнт»",
+   "placeholders": [],
+   "context": "piece('grieg-morning', 'Ранок', 'Едвард Гріг, «Пер Гюнт»', ['classics'], 'pd'),",
+   "en": ""
+  },
+  {
+   "id": "i:980c94fafea3",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 51,
+   "uk": "Сміливий вершник",
+   "placeholders": [],
+   "context": "piece('schumann-rider', 'Сміливий вершник', 'Роберт Шуман, op. 68 №8', ['classics', 'motion'], 'pd'),",
+   "en": ""
+  },
+  {
+   "id": "i:14534e378d59",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 51,
+   "uk": "Роберт Шуман, op. 68 №8",
+   "placeholders": [],
+   "context": "piece('schumann-rider', 'Сміливий вершник', 'Роберт Шуман, op. 68 №8', ['classics', 'motion'], 'pd'),",
+   "en": ""
+  },
+  {
+   "id": "i:05748c7afb60",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 52,
+   "uk": "Канон ре мажор",
+   "placeholders": [],
+   "context": "piece('pachelbel-canon', 'Канон ре мажор', 'Йоганн Пахельбель', ['classics'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:dfb8d01bef3a",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 52,
+   "uk": "Йоганн Пахельбель",
+   "placeholders": [],
+   "context": "piece('pachelbel-canon', 'Канон ре мажор', 'Йоганн Пахельбель', ['classics'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:f82f36261b84",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 53,
+   "uk": "Бас із восьми звуків повторюється без змін, а над ним вступає скрипка.",
+   "placeholders": [],
+   "context": "{lessons: ['hear-bass', 'harmony-mission'], excerpt: 'pachelbelCanon', listenFor: 'Бас із восьми звуків повторюється без змін, а над ним вступає скрипка.'}),",
+   "en": ""
+  },
+  {
+   "id": "i:f7c5832ad662",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 54,
+   "uk": "Вальс ля мінор, B. 150",
+   "placeholders": [],
+   "context": "piece('chopin-waltz', 'Вальс ля мінор, B. 150', 'Фридерик Шопен', ['classics', 'motion'], 'pd'),",
+   "en": ""
+  },
+  {
+   "id": "i:f8c47d249f9f",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 54,
+   "uk": "Фридерик Шопен",
+   "placeholders": [],
+   "context": "piece('chopin-waltz', 'Вальс ля мінор, B. 150', 'Фридерик Шопен', ['classics', 'motion'], 'pd'),",
+   "en": ""
+  },
+  {
+   "id": "i:1b88f947ec04",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 55,
+   "uk": "Інвенція №1 до мажор",
+   "placeholders": [],
+   "context": "piece('bach-invention-1', 'Інвенція №1 до мажор', 'Йоганн Себастьян Бах, BWV 772', ['classics'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:5572056247fd",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 55,
+   "uk": "Йоганн Себастьян Бах, BWV 772",
+   "placeholders": [],
+   "context": "piece('bach-invention-1', 'Інвенція №1 до мажор', 'Йоганн Себастьян Бах, BWV 772', ['classics'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:c87361dc0104",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 56,
+   "uk": "Короткий мотив переходить із верхнього голосу в нижній.",
+   "placeholders": [],
+   "context": "{excerpt: 'inventionOne', lessons: ['interval-texture', 'final-mission'], listenFor: 'Короткий мотив переходить із верхнього голосу в нижній.'}),",
+   "en": ""
+  },
+  {
+   "id": "i:d241cabd57eb",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 57,
+   "uk": "Скотт Джоплін",
+   "placeholders": [],
+   "context": "piece('joplin-entertainer', 'The Entertainer', 'Скотт Джоплін', ['world', 'motion'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:e85343d1e6a3",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 58,
+   "uk": "Той самий малюнок вступу звучить двічі: вдруге на октаву нижче.",
+   "placeholders": [],
+   "context": "{excerpt: 'entertainer', lessons: ['rhythm-combinations'], listenFor: 'Той самий малюнок вступу звучить двічі: вдруге на октаву нижче.'}),",
+   "en": ""
+  },
+  {
+   "id": "i:7b9ef6ee2ed0",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 59,
+   "uk": "Прелюдія до мінор, op. 28 №20",
+   "placeholders": [],
+   "context": "piece('chopin-prelude-20', 'Прелюдія до мінор, op. 28 №20', 'Фридерик Шопен', ['classics'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:c5eb1641813f",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 59,
+   "uk": "Фридерик Шопен",
+   "placeholders": [],
+   "context": "piece('chopin-prelude-20', 'Прелюдія до мінор, op. 28 №20', 'Фридерик Шопен', ['classics'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:ccb106709af2",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 60,
+   "uk": "Повільні повні акорди, по одному на кожну долю.",
+   "placeholders": [],
+   "context": "{excerpt: 'chopinPrelude20', lessons: ['chord-concept', 'major-minor-chords'], listenFor: 'Повільні повні акорди, по одному на кожну долю.'}),",
+   "en": ""
+  },
+  {
+   "id": "i:ae792ecb47c1",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 61,
+   "uk": "Гімнопедія №1",
+   "placeholders": [],
+   "context": "piece('satie-gymnopedie-1', 'Гімнопедія №1', 'Ерік Саті', ['classics', 'motion'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:e936f52462f9",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 61,
+   "uk": "Ерік Саті",
+   "placeholders": [],
+   "context": "piece('satie-gymnopedie-1', 'Гімнопедія №1', 'Ерік Саті', ['classics', 'motion'], 'pd',",
+   "en": ""
+  },
+  {
+   "id": "i:c4903e8f6ad6",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 62,
+   "uk": "Ліва рука гойдається між двома септакордами, мелодія вступає в п’ятому такті.",
+   "placeholders": [],
+   "context": "{excerpt: 'gymnopedie1', lessons: ['seventh-chords', 'final-mission'], listenFor: 'Ліва рука гойдається між двома септакордами, мелодія вступає в п’ятому такті.",
+   "en": ""
+  },
+  {
+   "id": "i:c568704a358d",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 63,
+   "uk": "французька народна пісня",
+   "placeholders": [],
+   "context": "piece('frere-jacques', 'Frère Jacques', 'французька народна пісня', ['world'], 'folk',",
+   "en": ""
+  },
+  {
+   "id": "i:628453ead9f7",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 64,
+   "uk": "Другий голос співає ту саму мелодію, але вступає на два такти пізніше.",
+   "placeholders": [],
+   "context": "{lessons: ['interval-distance', 'tonality-mission', 'motif-phrase', 'combined-dictation'], excerpt: 'frereJacques', listenFor: 'Другий голос співає ту саму мело",
+   "en": ""
+  },
+  {
+   "id": "i:e331f3b6b0d1",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 65,
+   "uk": "англійська народна мелодія",
+   "placeholders": [],
+   "context": "piece('greensleeves', 'Greensleeves', 'англійська народна мелодія', ['world'], 'folk'),",
+   "en": ""
+  },
+  {
+   "id": "i:1b080f8a47ed",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 66,
+   "uk": "англійська народна балада",
+   "placeholders": [],
+   "context": "piece('scarborough', 'Scarborough Fair', 'англійська народна балада', ['world'], 'folk'),",
+   "en": ""
+  },
+  {
+   "id": "i:f39ceca3cb53",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 67,
+   "uk": "американська народна мелодія",
+   "placeholders": [],
+   "context": "piece('saints', 'When the Saints Go Marching In', 'американська народна мелодія', ['world', 'motion'], 'folk')",
+   "en": ""
+  },
+  {
+   "id": "i:f7a78f982991",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 100,
+   "uk": "т. 1",
+   "placeholders": [],
+   "context": "return {...data, pickup: 0, staves: {treble: [...one.upper, ...shift(five.upper, 4)], bass: [...one.lower, ...shift(five.lower, 4)]}, barLabels: ['т. 1', 'т. 5'",
+   "en": ""
+  },
+  {
+   "id": "i:1f9cc6d1888a",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 100,
+   "uk": "т. 5",
+   "placeholders": [],
+   "context": "return {...data, pickup: 0, staves: {treble: [...one.upper, ...shift(five.upper, 4)], bass: [...one.lower, ...shift(five.lower, 4)]}, barLabels: ['т. 1', 'т. 5'",
+   "en": ""
+  },
+  {
+   "id": "i:cb37ec4046fe",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 105,
+   "uk": "Права рука / мелодія",
+   "placeholders": [],
+   "context": "export const LAYER_NAMES = {treble: 'Права рука / мелодія', bass: 'Ліва рука / бас'};",
+   "en": ""
+  },
+  {
+   "id": "i:34a4b98e26f7",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/catalog.js",
+   "line": 105,
+   "uk": "Ліва рука / бас",
+   "placeholders": [],
+   "context": "export const LAYER_NAMES = {treble: 'Права рука / мелодія', bass: 'Ліва рука / бас'};",
+   "en": ""
+  },
+  {
+   "id": "i:95eb879c44ae",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/explore/score-view.js",
+   "line": 58,
+   "uk": "<svg class=\"lesson-svg microscope\" viewBox=\"0 0 ${width} ${height}\" role=\"img\" aria-label=\"${excerpt.title}: нотний запис фрагмента\">${braces}${labels}${body}</svg>",
+   "placeholders": [
+    "{width}",
+    "{height}",
+    "{braces}",
+    "{labels}",
+    "{body}",
+    "${width}",
+    "${height}",
+    "${excerpt.title}",
+    "${braces}",
+    "${labels}",
+    "${body}"
+   ],
+   "context": "svg: `<svg class=\"lesson-svg microscope\" viewBox=\"0 0 ${width} ${height}\" role=\"img\" aria-label=\"${excerpt.title}: нотний запис фрагмента\">${braces}${labels}${b",
+   "en": ""
+  },
+  {
+   "id": "i:131c814ffda3",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 129,
+   "uk": "крок ${step.id}: цикли ${voice} по ${lengthBeats}",
+   "placeholders": [
+    "{voice}",
+    "{lengthBeats}",
+    "${step.id}",
+    "${voice}",
+    "${lengthBeats}"
+   ],
+   "context": "fail(`крок ${step.id}: цикли ${voice} по ${lengthBeats}`);",
+   "en": ""
+  },
+  {
+   "id": "i:bfacffa8460a",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 135,
+   "uk": "крок ${step.id}: голос ${voice} не повторює цикл",
+   "placeholders": [
+    "{voice}",
+    "${step.id}",
+    "${voice}"
+   ],
+   "context": "if (!shapes[0].length || shapes.some(shape => JSON.stringify(shape) !== JSON.stringify(shapes[0]))) fail(`крок ${step.id}: голос ${voice} не повторює цикл`);",
+   "en": ""
+  },
+  {
+   "id": "i:61cb7c40a204",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 145,
+   "uk": "крок ${step.id}: групи ${voice}",
+   "placeholders": [
+    "{voice}",
+    "${step.id}",
+    "${voice}"
+   ],
+   "context": "if (!layerId || !(unitBeats > 0) || !(size > 0)) fail(`крок ${step.id}: групи ${voice}`);",
+   "en": ""
+  },
+  {
+   "id": "i:6c76638167e7",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 150,
+   "uk": "крок ${step.id}: на долі ${from} ${attacks.length} звуки, а не ${size}",
+   "placeholders": [
+    "{from}",
+    "{size}",
+    "${step.id}",
+    "${from}",
+    "${attacks.length}",
+    "${size}"
+   ],
+   "context": "if (attacks.length !== size) fail(`крок ${step.id}: на долі ${from} ${attacks.length} звуки, а не ${size}`);",
+   "en": ""
+  },
+  {
+   "id": "i:9346abd4d69a",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 159,
+   "uk": "крок ${step.id}: chordLines",
+   "placeholders": [
+    "${step.id}"
+   ],
+   "context": "if (layerIds.length < 2 || layerIds.some(id => !id)) fail(`крок ${step.id}: chordLines`);",
+   "en": ""
+  },
+  {
+   "id": "i:ac084159ee70",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 167,
+   "uk": "крок ${step.id}: спільних ударів немає",
+   "placeholders": [
+    "${step.id}"
+   ],
+   "context": "if (!out.chordBeats.length) fail(`крок ${step.id}: спільних ударів немає`);",
+   "en": ""
+  },
+  {
+   "id": "i:c0a97bb3648a",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 183,
+   "uk": "windowEvidence: вікна ${name} немає",
+   "placeholders": [
+    "{name}",
+    "${name}"
+   ],
+   "context": "if (!range) { fail(`windowEvidence: вікна ${name} немає`); continue; }",
+   "en": ""
+  },
+  {
+   "id": "i:72e86eb0d0ed",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 186,
+   "uk": "windowEvidence ${name}: невідомий голос ${key}",
+   "placeholders": [
+    "{name}",
+    "{key}",
+    "${name}",
+    "${key}"
+   ],
+   "context": "if (!layerId) { fail(`windowEvidence ${name}: невідомий голос ${key}`); continue; }",
+   "en": ""
+  },
+  {
+   "id": "i:171cfe2e48fc",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 188,
+   "uk": "windowEvidence ${name}.${key}: у партитурі ${real.length} нот, у специфікації ${ids.length}",
+   "placeholders": [
+    "{name}",
+    "{key}",
+    "${name}",
+    "${key}",
+    "${real.length}",
+    "${ids.length}"
+   ],
+   "context": "if (!sameSet(real, ids)) fail(`windowEvidence ${name}.${key}: у партитурі ${real.length} нот, у специфікації ${ids.length}`);",
+   "en": ""
+  },
+  {
+   "id": "i:39928be8867e",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 195,
+   "uk": "focusEvidence ${name}: немає нот ${missing.join(', ')}",
+   "placeholders": [
+    "{name}",
+    "${name}",
+    "${missing.join(', ')}"
+   ],
+   "context": "if (!ids?.length || missing.length) fail(`focusEvidence ${name}: немає нот ${missing.join(', ')}`);",
+   "en": ""
+  },
+  {
+   "id": "i:eb6f722abb02",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 202,
+   "uk": "scope: шару ${layerId} немає",
+   "placeholders": [
+    "{layerId}",
+    "${layerId}"
+   ],
+   "context": "if (!timeline.layers.some(layer => layer.id === layerId)) fail(`scope: шару ${layerId} немає`);",
+   "en": ""
+  },
+  {
+   "id": "i:bdab20824792",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 203,
+   "uk": "scope: шар ${layerId} виключено, але він є голосом",
+   "placeholders": [
+    "{layerId}",
+    "${layerId}"
+   ],
+   "context": "if (used.has(layerId)) fail(`scope: шар ${layerId} виключено, але він є голосом`);",
+   "en": ""
+  },
+  {
+   "id": "i:39f68b785a3a",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 205,
+   "uk": "scope: шар ${layerId} звучить у вікні ${range.id}",
+   "placeholders": [
+    "{layerId}",
+    "${layerId}",
+    "${range.id}"
+   ],
+   "context": "if (notesIn(timeline, [layerId], range.startBeat, range.endBeat).length) fail(`scope: шар ${layerId} звучить у вікні ${range.id}`);",
+   "en": ""
+  },
+  {
+   "id": "i:9b8bc2dae9af",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 212,
+   "uk": "harmonyCards: вікна ${card.window} немає",
+   "placeholders": [
+    "${card.window}"
+   ],
+   "context": "if (!range) { fail(`harmonyCards: вікна ${card.window} немає`); return null; }",
+   "en": ""
+  },
+  {
+   "id": "i:49bb0a2f94f9",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 216,
+   "uk": "harmonyCards ${card.window}: ноти не збігаються",
+   "placeholders": [
+    "${card.window}"
+   ],
+   "context": "if (!sameSet(starting.map(e => e.id), card.noteIds || [])) fail(`harmonyCards ${card.window}: ноти не збігаються`);",
+   "en": ""
+  },
+  {
+   "id": "i:c5d1b9c51795",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 217,
+   "uk": "harmonyCards ${card.window}: класи висот ${classes.join(',')}, а не ${declared.join(',')}",
+   "placeholders": [
+    "${card.window}",
+    "${classes.join(',')}",
+    "${declared.join(',')}"
+   ],
+   "context": "if (classes.join() !== declared.join()) fail(`harmonyCards ${card.window}: класи висот ${classes.join(',')}, а не ${declared.join(',')}`);",
+   "en": ""
+  },
+  {
+   "id": "i:77f1b623f202",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 219,
+   "uk": "harmonyCards ${card.window}: альтеровані класи висот не підтримано",
+   "placeholders": [
+    "${card.window}"
+   ],
+   "context": "if (classes.some(pc => ![0, 2, 4, 5, 7, 9, 11].includes(pc))) fail(`harmonyCards ${card.window}: альтеровані класи висот не підтримано`);",
+   "en": ""
+  },
+  {
+   "id": "i:2f75387c20bf",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 231,
+   "uk": "schema: очікується ${EXPLORATION_SCHEMA}",
+   "placeholders": [
+    "{EXPLORATION_SCHEMA}",
+    "${EXPLORATION_SCHEMA}"
+   ],
+   "context": "if (config?.schema !== EXPLORATION_SCHEMA) fail(`schema: очікується ${EXPLORATION_SCHEMA}`);",
+   "en": ""
+  },
+  {
+   "id": "i:29bf563a3935",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 232,
+   "uk": "template: очікується A, B, C або D",
+   "placeholders": [],
+   "context": "if (!['A', 'B', 'C', 'D'].includes(config?.template)) fail('template: очікується A, B, C або D');",
+   "en": ""
+  },
+  {
+   "id": "i:141a7c6cac9e",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 233,
+   "uk": "дослідження не оцінюється й не дає XP",
+   "placeholders": [],
+   "context": "if (config?.graded !== false || config?.xp !== false) fail('дослідження не оцінюється й не дає XP');",
+   "en": ""
+  },
+  {
+   "id": "i:e690376a0619",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 234,
+   "uk": "немає партитури",
+   "placeholders": [],
+   "context": "if (!timeline?.events?.length) fail('немає партитури');",
+   "en": ""
+  },
+  {
+   "id": "i:1adcb9c62f8b",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 237,
+   "uk": "timelineKind ${config.timelineKind}, а завантажено ${timeline.kind}",
+   "placeholders": [
+    "${config.timelineKind}",
+    "${timeline.kind}"
+   ],
+   "context": "if (timeline.kind !== config.timelineKind) fail(`timelineKind ${config.timelineKind}, а завантажено ${timeline.kind}`);",
+   "en": ""
+  },
+  {
+   "id": "i:022f498f3339",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 238,
+   "uk": "твір ${timeline.id}, а конфіг для ${config.workId}",
+   "placeholders": [
+    "${timeline.id}",
+    "${config.workId}"
+   ],
+   "context": "if (timeline.id !== config.workId) fail(`твір ${timeline.id}, а конфіг для ${config.workId}`);",
+   "en": ""
+  },
+  {
+   "id": "i:ea1c11ba01db",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 241,
+   "uk": "редакція ${edition || '—'}, а конфіг для ${config.edition}",
+   "placeholders": [
+    "${edition || '—'}",
+    "${config.edition}"
+   ],
+   "context": "if (edition !== firstWord(config.edition)) fail(`редакція ${edition || '—'}, а конфіг для ${config.edition}`);",
+   "en": ""
+  },
+  {
+   "id": "i:e0b84166564b",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 249,
+   "uk": "голос ${key} не описано",
+   "placeholders": [
+    "{key}",
+    "${key}"
+   ],
+   "context": "if (!voice) fail(`голос ${key} не описано`);",
+   "en": ""
+  },
+  {
+   "id": "i:f578dcda90e2",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 250,
+   "uk": "голос ${key}: шару ${voice.layer} немає в партитурі",
+   "placeholders": [
+    "{key}",
+    "${key}",
+    "${voice.layer}"
+   ],
+   "context": "else if (!layer) fail(`голос ${key}: шару ${voice.layer} немає в партитурі`);",
+   "en": ""
+  },
+  {
+   "id": "i:ca0add669420",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 251,
+   "uk": "голос ${key}: у партитурі «${layer.label}», а не «${voice.label}»",
+   "placeholders": [
+    "{key}",
+    "${key}",
+    "${layer.label}",
+    "${voice.label}"
+   ],
+   "context": "else if (voice.label && layer.label !== voice.label) fail(`голос ${key}: у партитурі «${layer.label}», а не «${voice.label}»`);",
+   "en": ""
+  },
+  {
+   "id": "i:b07d57d84a25",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 253,
+   "uk": "голос ${key}: колір",
+   "placeholders": [
+    "{key}",
+    "${key}"
+   ],
+   "context": "if (!/^#[0-9a-f]{6}$/i.test(color || '')) fail(`голос ${key}: колір`);",
+   "en": ""
+  },
+  {
+   "id": "i:1af89d9a447b",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 261,
+   "uk": "група ${name} порожня",
+   "placeholders": [
+    "{name}",
+    "${name}"
+   ],
+   "context": "if (!Array.isArray(members) || !members.length) fail(`група ${name} порожня`);",
+   "en": ""
+  },
+  {
+   "id": "i:c08ce51a8be6",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 262,
+   "uk": "група ${name}: невідомий голос ${key}",
+   "placeholders": [
+    "{name}",
+    "{key}",
+    "${name}",
+    "${key}"
+   ],
+   "context": "for (const key of members || []) if (!layerOf.has(key)) fail(`група ${name}: невідомий голос ${key}`);",
+   "en": ""
+  },
+  {
+   "id": "i:99718d1faa1f",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 270,
+   "uk": "вікно ${name}: межі ${startBeat}–${endBeat}",
+   "placeholders": [
+    "{name}",
+    "{startBeat}",
+    "{endBeat}",
+    "${name}",
+    "${startBeat}",
+    "${endBeat}"
+   ],
+   "context": "fail(`вікно ${name}: межі ${startBeat}–${endBeat}`);",
+   "en": ""
+  },
+  {
+   "id": "i:91d49c85b87f",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 287,
+   "uk": "крок ${step.id}: вікна ${step.window} немає",
+   "placeholders": [
+    "${step.id}",
+    "${step.window}"
+   ],
+   "context": "if (!window) fail(`крок ${step.id}: вікна ${step.window} немає`);",
+   "en": ""
+  },
+  {
+   "id": "i:358619ce2ae4",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 289,
+   "uk": "крок ${step.id}: групи ${g} немає",
+   "placeholders": [
+    "{g}",
+    "${step.id}",
+    "${g}"
+   ],
+   "context": "if (!groups[g]) fail(`крок ${step.id}: групи ${g} немає`);",
+   "en": ""
+  },
+  {
+   "id": "i:62622b1ac043",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 292,
+   "uk": "крок ${step.id}: жоден голос не звучить",
+   "placeholders": [
+    "${step.id}"
+   ],
+   "context": "if (!audibleKeys.length) fail(`крок ${step.id}: жоден голос не звучить`);",
+   "en": ""
+  },
+  {
+   "id": "i:a05312a98200",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 293,
+   "uk": "крок ${step.id}: playbackMode",
+   "placeholders": [
+    "${step.id}"
+   ],
+   "context": "if (!['once', 'loop'].includes(step.playbackMode)) fail(`крок ${step.id}: playbackMode`);",
+   "en": ""
+  },
+  {
+   "id": "i:7992da71f148",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 294,
+   "uk": "крок ${step.id}: actionGroup",
+   "placeholders": [
+    "${step.id}"
+   ],
+   "context": "if (step.action === 'enable-voice-group' && !groups[step.actionGroup]) fail(`крок ${step.id}: actionGroup`);",
+   "en": ""
+  },
+  {
+   "id": "i:ea279fc44436",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 296,
+   "uk": "крок ${step.id}: pulse-tap лише в шаблоні C",
+   "placeholders": [
+    "${step.id}"
+   ],
+   "context": "if (config.template !== 'C' || !config.rhythm) fail(`крок ${step.id}: pulse-tap лише в шаблоні C`);",
+   "en": ""
+  },
+  {
+   "id": "i:bb91ab0a215a",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 297,
+   "uk": "крок ${step.id}: pulseMode",
+   "placeholders": [
+    "${step.id}"
+   ],
+   "context": "if (!['guided', 'independent'].includes(step.pulseMode)) fail(`крок ${step.id}: pulseMode`);",
+   "en": ""
+  },
+  {
+   "id": "i:dda9bcd27612",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 298,
+   "uk": "крок ${step.id}: completion pulse-listened",
+   "placeholders": [
+    "${step.id}"
+   ],
+   "context": "if (step.completion !== 'pulse-listened') fail(`крок ${step.id}: completion pulse-listened`);",
+   "en": ""
+  },
+  {
+   "id": "i:0649ef9f03fc",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 300,
+   "uk": "крок ${step.id}: немає пульсу для вікна ${step.window}",
+   "placeholders": [
+    "${step.id}",
+    "${step.window}"
+   ],
+   "context": "if (config.template === 'C' && !config.rhythm?.pulsePositionsByWindow?.[step.window]) fail(`крок ${step.id}: немає пульсу для вікна ${step.window}`);",
+   "en": ""
+  },
+  {
+   "id": "i:9de6c17fe996",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 304,
+   "uk": "крок ${step.id}: голос ${key} мовчить у вікні ${step.window}",
+   "placeholders": [
+    "{key}",
+    "${step.id}",
+    "${key}",
+    "${step.window}"
+   ],
+   "context": "if (window) for (const key of silentIn(window, audibleKeys)) fail(`крок ${step.id}: голос ${key} мовчить у вікні ${step.window}`);",
+   "en": ""
+  },
+  {
+   "id": "i:e22681025904",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 306,
+   "uk": "крок ${step.id}: голос ${key} мовчить у вікні ${step.window}",
+   "placeholders": [
+    "{key}",
+    "${step.id}",
+    "${key}",
+    "${step.window}"
+   ],
+   "context": "for (const key of silentIn(window, groups[step.actionGroup] || [])) fail(`крок ${step.id}: голос ${key} мовчить у вікні ${step.window}`);",
+   "en": ""
+  },
+  {
+   "id": "i:8ae0e0b7f551",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 322,
+   "uk": "крок ${step.id}: вступи ${declared.join(', ')}, а в партитурі ${real.join(', ') || '—'}",
+   "placeholders": [
+    "${step.id}",
+    "${declared.join(', ')}",
+    "${real.join(', ') || '—'}"
+   ],
+   "context": "fail(`крок ${step.id}: вступи ${declared.join(', ')}, а в партитурі ${real.join(', ') || '—'}`);",
+   "en": ""
+  },
+  {
+   "id": "i:36894fdb4cd6",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 333,
+   "uk": "крок ${step.id}: для порівняння потрібні два вікна",
+   "placeholders": [
+    "${step.id}"
+   ],
+   "context": "if (ids.length < 2) fail(`крок ${step.id}: для порівняння потрібні два вікна`);",
+   "en": ""
+  },
+  {
+   "id": "i:3075ac916b87",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 336,
+   "uk": "крок ${step.id}: вікна ${id} немає",
+   "placeholders": [
+    "{id}",
+    "${step.id}",
+    "${id}"
+   ],
+   "context": "if (!range) { fail(`крок ${step.id}: вікна ${id} немає`); return null; }",
+   "en": ""
+  },
+  {
+   "id": "i:e23240291d95",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 337,
+   "uk": "крок ${step.id}: голос ${key} мовчить у вікні ${id}",
+   "placeholders": [
+    "{key}",
+    "{id}",
+    "${step.id}",
+    "${key}",
+    "${id}"
+   ],
+   "context": "for (const key of silentIn(range, audibleKeys)) fail(`крок ${step.id}: голос ${key} мовчить у вікні ${id}`);",
+   "en": ""
+  },
+  {
+   "id": "i:573f7b1f206d",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 340,
+   "uk": "крок ${step.id}: completion compare-heard",
+   "placeholders": [
+    "${step.id}"
+   ],
+   "context": "if (step.completion !== 'compare-heard') fail(`крок ${step.id}: completion compare-heard`);",
+   "en": ""
+  },
+  {
+   "id": "i:d9a7f77dd644",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 348,
+   "uk": "крок ${step.id}: вікна контексту ${step.context.window} немає",
+   "placeholders": [
+    "${step.id}",
+    "${step.context.window}"
+   ],
+   "context": "if (!range) fail(`крок ${step.id}: вікна контексту ${step.context.window} немає`);",
+   "en": ""
+  },
+  {
+   "id": "i:c264ccbe1ef5",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 349,
+   "uk": "крок ${step.id}: контекст без голосів",
+   "placeholders": [
+    "${step.id}"
+   ],
+   "context": "else if (!keys.length) fail(`крок ${step.id}: контекст без голосів`);",
+   "en": ""
+  },
+  {
+   "id": "i:ff4a8fba551b",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 351,
+   "uk": "крок ${step.id}: голос ${key} мовчить у контексті",
+   "placeholders": [
+    "{key}",
+    "${step.id}",
+    "${key}"
+   ],
+   "context": "for (const key of silentIn(range, keys)) fail(`крок ${step.id}: голос ${key} мовчить у контексті`);",
+   "en": ""
+  },
+  {
+   "id": "i:6a5b7989686b",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 369,
+   "uk": "немає кроків",
+   "placeholders": [],
+   "context": "if (!steps.length) fail('немає кроків');",
+   "en": ""
+  },
+  {
+   "id": "i:9f9fdcb1770f",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 378,
+   "uk": "порівняння: невідомий голос ${key}",
+   "placeholders": [
+    "{key}",
+    "${key}"
+   ],
+   "context": "keys.forEach((key, i) => { if (!layerIds[i]) fail(`порівняння: невідомий голос ${key}`); });",
+   "en": ""
+  },
+  {
+   "id": "i:e444cdb7a091",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 379,
+   "uk": "порівняння: невідомий спосіб ${match}",
+   "placeholders": [
+    "{match}",
+    "${match}"
+   ],
+   "context": "if (match !== 'relative-start-pitch-duration') fail(`порівняння: невідомий спосіб ${match}`);",
+   "en": ""
+  },
+  {
+   "id": "i:5a69e16230eb",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 380,
+   "uk": "порівняння: вікна ${id} немає",
+   "placeholders": [
+    "{id}",
+    "${id}"
+   ],
+   "context": "const shapes = ids.map((id, i) => windows[id] && layerIds[i] ? melodicShape(timeline, layerIds[i], windows[id]) : (windows[id] || fail(`порівняння: вікна ${id} ",
+   "en": ""
+  },
+  {
+   "id": "i:073ee9150ffa",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 382,
+   "uk": "порівняння: у вікні немає нот",
+   "placeholders": [],
+   "context": "if (!shapes[0].length) fail('порівняння: у вікні немає нот');",
+   "en": ""
+  },
+  {
+   "id": "i:349cb60fa9ff",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 383,
+   "uk": "порівняння: неповні дані нот",
+   "placeholders": [],
+   "context": "else if (shapes.some(shape => shape.flat().some(value => !Number.isFinite(value)))) fail('порівняння: неповні дані нот');",
+   "en": ""
+  },
+  {
+   "id": "i:2e3d918c461d",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 384,
+   "uk": "порівняння: ${keys.join('/')} у вікнах ${ids.join(' і ')} не збігається",
+   "placeholders": [
+    "${keys.join('/')}",
+    "${ids.join(' і ')}"
+   ],
+   "context": "else if (!shapes.every(shape => JSON.stringify(shape) === JSON.stringify(shapes[0]))) fail(`порівняння: ${keys.join('/')} у вікнах ${ids.join(' і ')} не збігаєт",
+   "en": ""
+  },
+  {
+   "id": "i:70e195a3cdd2",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/exploration.js",
+   "line": 391,
+   "uk": "шаблон C без rhythm",
+   "placeholders": [],
+   "context": "if (config.template === 'C' && !rhythm) fail('шаблон C без rhythm');",
+   "en": ""
+  },
+  {
+   "id": "i:3ceb25d0c9ec",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/explorations/index.js",
+   "line": 17,
+   "uk": "Для цього твору дослідження ще немає.",
+   "placeholders": [],
+   "context": "if (!load) throw Error('Для цього твору дослідження ще немає.');",
+   "en": ""
+  },
+  {
+   "id": "i:4cddee7578b3",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/explorations/index.js",
+   "line": 24,
+   "uk": "Навчальної побудови немає.",
+   "placeholders": [],
+   "context": "if (!load) throw Error('Навчальної побудови немає.');",
+   "en": ""
+  },
+  {
+   "id": "i:8411a14a0658",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/form.js",
+   "line": 46,
+   "uk": "${name}: вікна або голос",
+   "placeholders": [
+    "{name}",
+    "${name}"
+   ],
+   "context": "if (pair.length !== 2 || pair.some(w => !w) || !layerId) return fail(`${name}: вікна або голос`);",
+   "en": ""
+  },
+  {
+   "id": "i:f0ce8e5d66f1",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/form.js",
+   "line": 51,
+   "uk": "${name}: ритм або контур у ${item.windows.join('/')} не збігається",
+   "placeholders": [
+    "{name}",
+    "${name}",
+    "${item.windows.join('/')}"
+   ],
+   "context": "if (!rhythm || !contour) return fail(`${name}: ритм або контур у ${item.windows.join('/')} не збігається`);",
+   "en": ""
+  },
+  {
+   "id": "i:7fe28e148982",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/form.js",
+   "line": 52,
+   "uk": "${name}: висоти теж однакові — це точний повтор",
+   "placeholders": [
+    "{name}",
+    "${name}"
+   ],
+   "context": "if (samePitches) return fail(`${name}: висоти теж однакові — це точний повтор`);",
+   "en": ""
+  },
+  {
+   "id": "i:c725f0597398",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/form.js",
+   "line": 56,
+   "uk": "${name}: вікна або голос",
+   "placeholders": [
+    "{name}",
+    "${name}"
+   ],
+   "context": "if (pair.length !== 2 || pair.some(w => !w) || !layerId) return fail(`${name}: вікна або голос`);",
+   "en": ""
+  },
+  {
+   "id": "i:605f02681bd4",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/form.js",
+   "line": 58,
+   "uk": "${name}: у другому вікні ${b} атак, у першому ${a}",
+   "placeholders": [
+    "{name}",
+    "{b}",
+    "{a}",
+    "${name}",
+    "${b}",
+    "${a}"
+   ],
+   "context": "if (!(b > a)) return fail(`${name}: у другому вікні ${b} атак, у першому ${a}`);",
+   "en": ""
+  },
+  {
+   "id": "i:7d4adc4d81bd",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/form.js",
+   "line": 62,
+   "uk": "${name}: вікна, голос або кількість",
+   "placeholders": [
+    "{name}",
+    "${name}"
+   ],
+   "context": "if (pair.length !== 2 || pair.some(w => !w) || !layerId || !(item.count > 0)) return fail(`${name}: вікна, голос або кількість`);",
+   "en": ""
+  },
+  {
+   "id": "i:58d78f4fe2dd",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/form.js",
+   "line": 66,
+   "uk": "${name}: перші ${item.count} атак не збігаються",
+   "placeholders": [
+    "{name}",
+    "${name}",
+    "${item.count}"
+   ],
+   "context": "if (!matching) return fail(`${name}: перші ${item.count} атак не збігаються`);",
+   "en": ""
+  },
+  {
+   "id": "i:519d232aa660",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/form.js",
+   "line": 67,
+   "uk": "${name}: збігається більше, ніж ${item.count} атак",
+   "placeholders": [
+    "{name}",
+    "${name}",
+    "${item.count}"
+   ],
+   "context": "if (same(item.count)) return fail(`${name}: збігається більше, ніж ${item.count} атак`);",
+   "en": ""
+  },
+  {
+   "id": "i:638497333842",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/form.js",
+   "line": 73,
+   "uk": "${name}: списки нот",
+   "placeholders": [
+    "{name}",
+    "${name}"
+   ],
+   "context": "if (!first || !second || first.length !== second.length) return fail(`${name}: списки нот`);",
+   "en": ""
+  },
+  {
+   "id": "i:d99bba8f1464",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/form.js",
+   "line": 74,
+   "uk": "${name}: на сторінці описано лише перенесення на октаву",
+   "placeholders": [
+    "{name}",
+    "${name}"
+   ],
+   "context": "if (Math.abs(item.semitones) !== 12) return fail(`${name}: на сторінці описано лише перенесення на октаву`);",
+   "en": ""
+  },
+  {
+   "id": "i:caced284407b",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/form.js",
+   "line": 80,
+   "uk": "${name}: ноти не перенесено на ${item.semitones} півтонів з тим самим ритмом",
+   "placeholders": [
+    "{name}",
+    "${name}",
+    "${item.semitones}"
+   ],
+   "context": "if (!ok) return fail(`${name}: ноти не перенесено на ${item.semitones} півтонів з тим самим ритмом`);",
+   "en": ""
+  },
+  {
+   "id": "i:affb1c3b84c7",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/form.js",
+   "line": 84,
+   "uk": "${name}: невідомий тип",
+   "placeholders": [
+    "{name}",
+    "${name}"
+   ],
+   "context": "return fail(`${name}: невідомий тип`);",
+   "en": ""
+  },
+  {
+   "id": "i:4337d66a69d1",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/form.js",
+   "line": 92,
+   "uk": "form: вікна ${block.window} немає",
+   "placeholders": [
+    "${block.window}"
+   ],
+   "context": "if (!range) { fail(`form: вікна ${block.window} немає`); return null; }",
+   "en": ""
+  },
+  {
+   "id": "i:2a8cc800c544",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/form.js",
+   "line": 93,
+   "uk": "form ${block.window}: невідомий тип ${block.kind}",
+   "placeholders": [
+    "${block.window}",
+    "${block.kind}"
+   ],
+   "context": "if (!BLOCK_KINDS.includes(block.kind)) fail(`form ${block.window}: невідомий тип ${block.kind}`);",
+   "en": ""
+  },
+  {
+   "id": "i:8e00764e8fe3",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/form.js",
+   "line": 94,
+   "uk": "form ${block.window}: без назви",
+   "placeholders": [
+    "${block.window}"
+   ],
+   "context": "if (!String(block.label || '').trim()) fail(`form ${block.window}: без назви`);",
+   "en": ""
+  },
+  {
+   "id": "i:f8f458d83dd4",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/form.js",
+   "line": 98,
+   "uk": "шаблон D без form.blocks",
+   "placeholders": [],
+   "context": "if (!blocks.length) fail('шаблон D без form.blocks');",
+   "en": ""
+  },
+  {
+   "id": "i:0232614573c7",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/form.js",
+   "line": 109,
+   "uk": "freeWindows: вікна ${id} немає",
+   "placeholders": [
+    "{id}",
+    "${id}"
+   ],
+   "context": "if (!windows[id]) { fail(`freeWindows: вікна ${id} немає`); return null; }",
+   "en": ""
+  },
+  {
+   "id": "i:36cbb5a99d2a",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/pulse.js",
+   "line": 35,
+   "uk": "rhythm: такт ${barBeat} ≠ ${grouping} × ${pulseBeat}",
+   "placeholders": [
+    "{barBeat}",
+    "{grouping}",
+    "{pulseBeat}",
+    "${barBeat}",
+    "${grouping}",
+    "${pulseBeat}"
+   ],
+   "context": "if (!near(barBeat, pulseBeat * grouping)) fail(`rhythm: такт ${barBeat} ≠ ${grouping} × ${pulseBeat}`);",
+   "en": ""
+  },
+  {
+   "id": "i:1bf33ff1c9f4",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/pulse.js",
+   "line": 36,
+   "uk": "rhythm: subdivisionBeat не ділить долю",
+   "placeholders": [],
+   "context": "if (!(subdivisionBeat > 0) || !isWhole(pulseBeat / subdivisionBeat)) fail('rhythm: subdivisionBeat не ділить долю');",
+   "en": ""
+  },
+  {
+   "id": "i:e305776c3f3b",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/pulse.js",
+   "line": 37,
+   "uk": "rhythm: відлік ${countInPulses}, а в такті ${grouping} долі",
+   "placeholders": [
+    "{countInPulses}",
+    "{grouping}",
+    "${countInPulses}",
+    "${grouping}"
+   ],
+   "context": "if (countInPulses !== grouping) fail(`rhythm: відлік ${countInPulses}, а в такті ${grouping} долі`);",
+   "en": ""
+  },
+  {
+   "id": "i:968aa6ddbfc1",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/pulse.js",
+   "line": 42,
+   "uk": "rhythm: вікна ${id} немає",
+   "placeholders": [
+    "{id}",
+    "${id}"
+   ],
+   "context": "if (!range) { fail(`rhythm: вікна ${id} немає`); continue; }",
+   "en": ""
+  },
+  {
+   "id": "i:7471ecf87ed6",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/pulse.js",
+   "line": 49,
+   "uk": "rhythm: пульс у вікні ${id} нерівний, не у фазі або не покриває вікно",
+   "placeholders": [
+    "{id}",
+    "${id}"
+   ],
+   "context": "if (!even || !inPhase || !covers) fail(`rhythm: пульс у вікні ${id} нерівний, не у фазі або не покриває вікно`);",
+   "en": ""
+  },
+  {
+   "id": "i:f61aa304c73b",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/pulse.js",
+   "line": 61,
+   "uk": "rhythm: у партитурі ${meter.numerator}/${meter.denominator}, а сітка має такт ${barBeat}",
+   "placeholders": [
+    "{barBeat}",
+    "${meter.numerator}",
+    "${meter.denominator}",
+    "${barBeat}"
+   ],
+   "context": "if (!near(bar, barBeat)) fail(`rhythm: у партитурі ${meter.numerator}/${meter.denominator}, а сітка має такт ${barBeat}`);",
+   "en": ""
+  },
+  {
+   "id": "i:ff16163387a5",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/pulse.js",
+   "line": 64,
+   "uk": "rhythm: сильна доля ${beat} не на початку такту",
+   "placeholders": [
+    "{beat}",
+    "${beat}"
+   ],
+   "context": "if (timeline.map.measureAt(beat - 0.01) === timeline.map.measureAt(beat)) fail(`rhythm: сильна доля ${beat} не на початку такту`);",
+   "en": ""
+  },
+  {
+   "id": "i:ee3ce5a7eec2",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/registry.js",
+   "line": 20,
+   "uk": "Не вдалося відкрити музичну бібліотеку.",
+   "placeholders": [],
+   "context": "index: 'Не вдалося відкрити музичну бібліотеку.',",
+   "en": ""
+  },
+  {
+   "id": "i:874d921f0406",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/registry.js",
+   "line": 21,
+   "uk": "Не вдалося відкрити запис.",
+   "placeholders": [],
+   "context": "timeline: 'Не вдалося відкрити запис.',",
+   "en": ""
+  },
+  {
+   "id": "i:5fb86418e123",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/registry.js",
+   "line": 22,
+   "uk": "Нотний матеріал ще не прийнято.",
+   "placeholders": [],
+   "context": "missing: 'Нотний матеріал ще не прийнято.'",
+   "en": ""
+  },
+  {
+   "id": "i:ee128f9e1564",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/release-gate.js",
+   "line": 24,
+   "uk": "releaseReady не встановлено людиною",
+   "placeholders": [],
+   "context": "if (work?.release?.releaseReady !== true) reasons.push('releaseReady не встановлено людиною');",
+   "en": ""
+  },
+  {
+   "id": "i:fa120554cc8c",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/release-gate.js",
+   "line": 25,
+   "uk": "права для публічного релізу не підтверджено",
+   "placeholders": [],
+   "context": "if (work?.release?.rightsClearedForPublicRelease !== true) reasons.push('права для публічного релізу не підтверджено');",
+   "en": ""
+  },
+  {
+   "id": "i:8679cf2cafb5",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/release-gate.js",
+   "line": 26,
+   "uk": "правовий статус HOLD",
+   "placeholders": [],
+   "context": "if (work?.rights?.hold) reasons.push('правовий статус HOLD');",
+   "en": ""
+  },
+  {
+   "id": "i:30f2592ef5c9",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/release-gate.js",
+   "line": 28,
+   "uk": "не раніше ${notBefore}",
+   "placeholders": [
+    "{notBefore}",
+    "${notBefore}"
+   ],
+   "context": "if (notBefore && today < notBefore) reasons.push(`не раніше ${notBefore}`);",
+   "en": ""
+  },
+  {
+   "id": "i:2b94b79dbcbd",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/release-gate.js",
+   "line": 40,
+   "uk": "Невідомий канал музики: ${channel}",
+   "placeholders": [
+    "{channel}",
+    "${channel}"
+   ],
+   "context": "if (!CHANNELS.includes(channel)) throw Error(`Невідомий канал музики: ${channel}`);",
+   "en": ""
+  },
+  {
+   "id": "i:bb18dd0bd478",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/study-timeline.js",
+   "line": 35,
+   "uk": "похідна партитура: очікується kind educational-derived",
+   "placeholders": [],
+   "context": "if (spec?.kind !== 'educational-derived') problems.push('похідна партитура: очікується kind educational-derived');",
+   "en": ""
+  },
+  {
+   "id": "i:090e6651a01b",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/study-timeline.js",
+   "line": 36,
+   "uk": "похідна партитура: джерело ${spec?.sourceWorkId}, а завантажено ${canonical?.id}",
+   "placeholders": [
+    "${spec?.sourceWorkId}",
+    "${canonical?.id}"
+   ],
+   "context": "if (canonical?.id !== spec?.sourceWorkId) problems.push(`похідна партитура: джерело ${spec?.sourceWorkId}, а завантажено ${canonical?.id}`);",
+   "en": ""
+  },
+  {
+   "id": "i:2bfe5626f67d",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/study-timeline.js",
+   "line": 42,
+   "uk": "похідна партитура: ${layers.length} голоси, а зміщень ${offsets.length}",
+   "placeholders": [
+    "${layers.length}",
+    "${offsets.length}"
+   ],
+   "context": "if (layers.length !== offsets.length) problems.push(`похідна партитура: ${layers.length} голоси, а зміщень ${offsets.length}`);",
+   "en": ""
+  },
+  {
+   "id": "i:bb72191746d9",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/study-timeline.js",
+   "line": 52,
+   "uk": "голос ${layer}: ${notes.length} нот, а в мелодії ${source.length}",
+   "placeholders": [
+    "{layer}",
+    "${layer}",
+    "${notes.length}",
+    "${source.length}"
+   ],
+   "context": "problems.push(`голос ${layer}: ${notes.length} нот, а в мелодії ${source.length}`);",
+   "en": ""
+  },
+  {
+   "id": "i:dcc8fe19eb48",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/study-timeline.js",
+   "line": 62,
+   "uk": "голос ${layer}: нота ${note.id} не збігається з ${original.id} + ${offset}",
+   "placeholders": [
+    "{layer}",
+    "{offset}",
+    "${layer}",
+    "${note.id}",
+    "${original.id}",
+    "${offset}"
+   ],
+   "context": "if (!ok) problems.push(`голос ${layer}: нота ${note.id} не збігається з ${original.id} + ${offset}`);",
+   "en": ""
+  },
+  {
+   "id": "i:772021fcdbd6",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/study-timeline.js",
+   "line": 65,
+   "uk": "нота ${note.id}: невідоме джерело ${note.sourceNoteId}",
+   "placeholders": [
+    "${note.id}",
+    "${note.sourceNoteId}"
+   ],
+   "context": "for (const note of raw.notes) if (!sourceIds.has(note.sourceNoteId)) problems.push(`нота ${note.id}: невідоме джерело ${note.sourceNoteId}`);",
+   "en": ""
+  },
+  {
+   "id": "i:ffc2da63ef52",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/study-timeline.js",
+   "line": 86,
+   "uk": "проєкція: вікно ${start}–${end}",
+   "placeholders": [
+    "{start}",
+    "{end}",
+    "${start}",
+    "${end}"
+   ],
+   "context": "problems.push(`проєкція: вікно ${start}–${end}`);",
+   "en": ""
+  },
+  {
+   "id": "i:4609db445a83",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/study-timeline.js",
+   "line": 90,
+   "uk": "проєкція: невідома роль ${key}",
+   "placeholders": [
+    "{key}",
+    "${key}"
+   ],
+   "context": "for (const key of Object.keys(byRole)) if (!roleKeys.includes(key)) problems.push(`проєкція: невідома роль ${key}`);",
+   "en": ""
+  },
+  {
+   "id": "i:f644408bbb97",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/study-timeline.js",
+   "line": 97,
+   "uk": "роль ${key} порожня",
+   "placeholders": [
+    "{key}",
+    "${key}"
+   ],
+   "context": "if (!ids.length) problems.push(`роль ${key} порожня`);",
+   "en": ""
+  },
+  {
+   "id": "i:5ddfe3de0424",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/study-timeline.js",
+   "line": 100,
+   "uk": "роль ${key}: ноти ${id} немає в партитурі",
+   "placeholders": [
+    "{key}",
+    "{id}",
+    "${key}",
+    "${id}"
+   ],
+   "context": "if (!event) problems.push(`роль ${key}: ноти ${id} немає в партитурі`);",
+   "en": ""
+  },
+  {
+   "id": "i:ebf2c0bcdc57",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/study-timeline.js",
+   "line": 101,
+   "uk": "нота ${id} одночасно в ролях ${owner.get(id)} і ${key}",
+   "placeholders": [
+    "{id}",
+    "{key}",
+    "${id}",
+    "${owner.get(id)}",
+    "${key}"
+   ],
+   "context": "else if (owner.has(id)) problems.push(`нота ${id} одночасно в ролях ${owner.get(id)} і ${key}`);",
+   "en": ""
+  },
+  {
+   "id": "i:15247e6a24dc",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/study-timeline.js",
+   "line": 102,
+   "uk": "нота ${id}: шар ${event.layer} поза проєкцією",
+   "placeholders": [
+    "{id}",
+    "${id}",
+    "${event.layer}"
+   ],
+   "context": "else if (sourceLayers.size && !sourceLayers.has(event.layer)) problems.push(`нота ${id}: шар ${event.layer} поза проєкцією`);",
+   "en": ""
+  },
+  {
+   "id": "i:ba8e16b62d1b",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/study-timeline.js",
+   "line": 103,
+   "uk": "нота ${id} починається поза вікном",
+   "placeholders": [
+    "{id}",
+    "${id}"
+   ],
+   "context": "else if (!(event.startBeat >= start - EPSILON && event.startBeat < end - EPSILON)) problems.push(`нота ${id} починається поза вікном`);",
+   "en": ""
+  },
+  {
+   "id": "i:8a6f6eac77c2",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/study-timeline.js",
+   "line": 109,
+   "uk": "нота ${e.id} у вікні без ролі",
+   "placeholders": [
+    "${e.id}"
+   ],
+   "context": "for (const e of starting) if (!owner.has(e.id)) problems.push(`нота ${e.id} у вікні без ролі`);",
+   "en": ""
+  },
+  {
+   "id": "i:8687cfc15ab7",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/study-timeline.js",
+   "line": 154,
+   "uk": "Навчальна побудова недоступна в цьому каналі.",
+   "placeholders": [],
+   "context": "if (!isAllowed || !(await isAllowed(spec.sourceWorkId))) throw Error('Навчальна побудова недоступна в цьому каналі.');",
+   "en": ""
+  },
+  {
+   "id": "i:12a5f82ec102",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/study-timeline.js",
+   "line": 155,
+   "uk": "Навчальна побудова недоступна.",
+   "placeholders": [],
+   "context": "if (!loadDerived) throw Error('Навчальна побудова недоступна.');",
+   "en": ""
+  },
+  {
+   "id": "i:8c33157d0040",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/tempo-map.js",
+   "line": 20,
+   "uk": "Некоректний темп у партитурі.",
+   "placeholders": [],
+   "context": "throw Error('Некоректний темп у партитурі.');",
+   "en": ""
+  },
+  {
+   "id": "i:050229e1bd72",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/tempo-map.js",
+   "line": 24,
+   "uk": "У партитурі немає темпу.",
+   "placeholders": [],
+   "context": "if (!byBeat.size) throw Error('У партитурі немає темпу.');",
+   "en": ""
+  },
+  {
+   "id": "i:582432a1bca2",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/timeline.js",
+   "line": 16,
+   "uk": "Партитура ${id || '?'}: ${message}",
+   "placeholders": [
+    "{message}",
+    "${id || '?'}",
+    "${message}"
+   ],
+   "context": "throw Error(`Партитура ${id || '?'}: ${message}`);",
+   "en": ""
+  },
+  {
+   "id": "i:bda44febe8b2",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/timeline.js",
+   "line": 31,
+   "uk": "невідома схема.",
+   "placeholders": [],
+   "context": "if (!known) fail(id, 'невідома схема.');",
+   "en": ""
+  },
+  {
+   "id": "i:14d0dc986cf9",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/timeline.js",
+   "line": 32,
+   "uk": "немає нот.",
+   "placeholders": [],
+   "context": "if (!Array.isArray(timeline.notes) || !timeline.notes.length) fail(id, 'немає нот.');",
+   "en": ""
+  },
+  {
+   "id": "i:8633776d3810",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/timeline.js",
+   "line": 33,
+   "uk": "немає тривалості.",
+   "placeholders": [],
+   "context": "if (!Number.isFinite(timeline.durationBeat) || timeline.durationBeat <= 0) fail(id, 'немає тривалості.');",
+   "en": ""
+  },
+  {
+   "id": "i:b12122e10660",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/timeline.js",
+   "line": 34,
+   "uk": "немає голосів.",
+   "placeholders": [],
+   "context": "if (!Array.isArray(timeline.layers) || !timeline.layers.length) fail(id, 'немає голосів.');",
+   "en": ""
+  },
+  {
+   "id": "i:1ba4c9cf2885",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/timeline.js",
+   "line": 38,
+   "uk": "нота без ідентифікатора.",
+   "placeholders": [],
+   "context": "if (typeof note.id !== 'string' || !note.id) fail(id, 'нота без ідентифікатора.');",
+   "en": ""
+  },
+  {
+   "id": "i:b2819e668254",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/timeline.js",
+   "line": 39,
+   "uk": "повторений ідентифікатор ${note.id}.",
+   "placeholders": [
+    "${note.id}"
+   ],
+   "context": "if (ids.has(note.id)) fail(id, `повторений ідентифікатор ${note.id}.`);",
+   "en": ""
+  },
+  {
+   "id": "i:889353bc837a",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/timeline.js",
+   "line": 41,
+   "uk": "висота поза фортепіано в ${note.id}.",
+   "placeholders": [
+    "${note.id}"
+   ],
+   "context": "if (!Number.isInteger(note.pitch) || note.pitch < MIN_MIDI || note.pitch > MAX_MIDI) fail(id, `висота поза фортепіано в ${note.id}.`);",
+   "en": ""
+  },
+  {
+   "id": "i:cd256cb914c8",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/timeline.js",
+   "line": 42,
+   "uk": "некоректний початок ${note.id}.",
+   "placeholders": [
+    "${note.id}"
+   ],
+   "context": "if (!Number.isFinite(note.startBeat) || note.startBeat < 0) fail(id, `некоректний початок ${note.id}.`);",
+   "en": ""
+  },
+  {
+   "id": "i:5c66fc55cfda",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/timeline.js",
+   "line": 43,
+   "uk": "некоректна тривалість ${note.id}.",
+   "placeholders": [
+    "${note.id}"
+   ],
+   "context": "if (!Number.isFinite(note.durationBeat) || note.durationBeat <= 0) fail(id, `некоректна тривалість ${note.id}.`);",
+   "en": ""
+  },
+  {
+   "id": "i:15a2a61a05ac",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/timeline.js",
+   "line": 44,
+   "uk": "нота ${note.id} виходить за кінець.",
+   "placeholders": [
+    "${note.id}"
+   ],
+   "context": "if (note.startBeat + note.durationBeat > timeline.durationBeat + 1e-6) fail(id, `нота ${note.id} виходить за кінець.`);",
+   "en": ""
+  },
+  {
+   "id": "i:064001a3434a",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/timeline.js",
+   "line": 45,
+   "uk": "некоректна динаміка ${note.id}.",
+   "placeholders": [
+    "${note.id}"
+   ],
+   "context": "if (!Number.isFinite(note.velocity) || note.velocity < 0 || note.velocity > 127) fail(id, `некоректна динаміка ${note.id}.`);",
+   "en": ""
+  },
+  {
+   "id": "i:c864452040c4",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/timeline.js",
+   "line": 46,
+   "uk": "нота ${note.id} у невідомому голосі.",
+   "placeholders": [
+    "${note.id}"
+   ],
+   "context": "if (!layers.has(String(note.layer))) fail(id, `нота ${note.id} у невідомому голосі.`);",
+   "en": ""
+  },
+  {
+   "id": "i:0135ab821f40",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/timeline.js",
+   "line": 50,
+   "uk": "вікно ${window.id} має некоректні межі.",
+   "placeholders": [
+    "${window.id}"
+   ],
+   "context": "fail(id, `вікно ${window.id} має некоректні межі.`);",
+   "en": ""
+  },
+  {
+   "id": "i:559c041b51fb",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/timeline.js",
+   "line": 52,
+   "uk": "вікно ${window.id} посилається на невідому ноту ${noteId}.",
+   "placeholders": [
+    "{noteId}",
+    "${window.id}",
+    "${noteId}"
+   ],
+   "context": "for (const noteId of window.noteIds || []) if (!ids.has(noteId)) fail(id, `вікно ${window.id} посилається на невідому ноту ${noteId}.`);",
+   "en": ""
+  },
+  {
+   "id": "i:76a22adc01ad",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/transport.js",
+   "line": 456,
+   "uk": "Плеєр уже закрито.",
+   "placeholders": [],
+   "context": "if (disposed) throw Error('Плеєр уже закрито.');",
+   "en": ""
+  },
+  {
+   "id": "i:eb889a0bb282",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/transport.js",
+   "line": 457,
+   "uk": "Некоректна партитура.",
+   "placeholders": [],
+   "context": "if (!prepared?.events?.length) throw Error('Некоректна партитура.');",
+   "en": ""
+  },
+  {
+   "id": "i:1271770614d6",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/transport.js",
+   "line": 499,
+   "uk": "Не вдалося відтворити запис.",
+   "placeholders": [],
+   "context": "setStatus('error', failure?.message || 'Не вдалося відтворити запис.');",
+   "en": ""
+  },
+  {
+   "id": "i:768e7ded4352",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/transport.js",
+   "line": 565,
+   "uk": "Некоректна швидкість.",
+   "placeholders": [],
+   "context": "if (!SPEEDS.includes(value)) throw Error('Некоректна швидкість.');",
+   "en": ""
+  },
+  {
+   "id": "i:e53ed5dbdfcd",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/transport.js",
+   "line": 593,
+   "uk": "Некоректний фрагмент повтору.",
+   "placeholders": [],
+   "context": "if (!(end - start >= 0.05)) throw Error('Некоректний фрагмент повтору.');",
+   "en": ""
+  },
+  {
+   "id": "i:e473a8248b41",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/transport.js",
+   "line": 641,
+   "uk": "Такого навчального вікна немає.",
+   "placeholders": [],
+   "context": "if (!window) throw Error('Такого навчального вікна немає.');",
+   "en": ""
+  },
+  {
+   "id": "i:7b34db4f7619",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/transport.js",
+   "line": 698,
+   "uk": "Такого голосу немає.",
+   "placeholders": [],
+   "context": "if (!v) throw Error('Такого голосу немає.');",
+   "en": ""
+  },
+  {
+   "id": "i:f1fa681ace90",
+   "package": "EN-02",
+   "kind": "inline",
+   "file": "src/music/transport.js",
+   "line": 706,
+   "uk": "Такого голосу немає.",
+   "placeholders": [],
+   "context": "if (!v) throw Error('Такого голосу немає.');",
+   "en": ""
+  }
+ ]
+}

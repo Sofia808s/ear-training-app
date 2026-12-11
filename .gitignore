@@ -15,3 +15,6 @@ dist-preview
 
 # V6 control WAV renders: local QA material only, never served or bundled
 /music/v6-qa/
+
+# Owner art handover (originals; imported copies live in public/art, see docs/FINAL/ART_INTAKE.json)
+incoming_art/

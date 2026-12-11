@@ -1,0 +1,194 @@
+{
+ "updatedAt": "2026-12-11",
+ "source": "incoming_art/ (originals untouched)",
+ "files": [
+  {
+   "file": "414f7e11-c461-4213-8b02-61e4c8f7bf66.png",
+   "sha256": "91f119cd7e8b6ad6cd596a1f714749916d72b828d71e382f043c09b87fabd098",
+   "width": 800,
+   "height": 1169,
+   "alpha": true,
+   "transparentShare": 0.484,
+   "whiteHaloPixels": 206,
+   "bbox": {
+    "x0": 0.025,
+    "y0": 0.032,
+    "x1": 0.965,
+    "y1": 0.934
+   },
+   "id": "R16",
+   "course": 6,
+   "out": "/art/course-corners/r16-course-6.webp",
+   "outWidth": 800,
+   "outHeight": 695,
+   "outSha256": "06e3a3d8104b81767e95bd3bb55e3ce3f1ea2f399b2a634b71a4aa4ffe399c2b",
+   "outBytes": 104086
+  },
+  {
+   "file": "5c747a5a-74f2-4727-b2e1-a5a552735f9d.png",
+   "sha256": "466b27571203d39b039ab4f1b3ba3205d9831323023495d0268c11085079c148",
+   "width": 1672,
+   "height": 941,
+   "alpha": false,
+   "transparentShare": 0,
+   "whiteHaloPixels": 0,
+   "bbox": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 0.999,
+    "y1": 0.999
+   },
+   "id": "unidentified"
+  },
+  {
+   "file": "6efad761-b01f-47e4-87fc-8c3e9c6a1f6b.png",
+   "sha256": "fa866b20e650c167b2e8bd5a1383e89491e9d3b5059a47642efd7aa982f5f61d",
+   "width": 800,
+   "height": 1169,
+   "alpha": true,
+   "transparentShare": 0.62,
+   "whiteHaloPixels": 82,
+   "bbox": {
+    "x0": 0.025,
+    "y0": 0.194,
+    "x1": 0.978,
+    "y1": 0.938
+   },
+   "id": "R15",
+   "course": 5,
+   "out": "/art/course-corners/r15-course-5.webp",
+   "outWidth": 800,
+   "outHeight": 695,
+   "outSha256": "80c6f8f969d1a85d0384a59a93cad8594185e32d125535eb18170e24c39315a1",
+   "outBytes": 63400
+  },
+  {
+   "file": "7f89b467-1fc2-4667-9b2f-1939a62c26a1.png",
+   "sha256": "19f3837bc8f880ed8befffba74f40afd24b821dca76b25faca727af2adc7116c",
+   "width": 1086,
+   "height": 1448,
+   "alpha": true,
+   "transparentShare": 0.481,
+   "whiteHaloPixels": 0,
+   "bbox": {
+    "x0": 0.095,
+    "y0": 0.019,
+    "x1": 0.943,
+    "y1": 0.98
+   },
+   "id": "R6",
+   "layer": "body+pendulum (one layer)",
+   "note": "not imported: the pendulum is not a separate layer; 1.2 keeps the coded metronome"
+  },
+  {
+   "file": "9737a1f6-25c5-42bd-b296-b00c53c5ab48.png",
+   "sha256": "31aa7d85e74122b2d36aa9da03e045e3ea756fb26cf0aa8b7ed0cc5964217aa7",
+   "width": 800,
+   "height": 1169,
+   "alpha": true,
+   "transparentShare": 0.593,
+   "whiteHaloPixels": 68,
+   "bbox": {
+    "x0": 0.025,
+    "y0": 0.163,
+    "x1": 0.964,
+    "y1": 0.932
+   },
+   "id": "R14",
+   "course": 4,
+   "out": "/art/course-corners/r14-course-4.webp",
+   "outWidth": 800,
+   "outHeight": 695,
+   "outSha256": "76e85eb9a35fe5862d7f40a0435701b4c8994fb03c845bc6e8c52a72bf32939f",
+   "outBytes": 118848
+  },
+  {
+   "file": "cadd8670-3ec4-43ce-b1ba-cf1971f967c1.png",
+   "sha256": "cd77823d0725610e086ca142b384fddf97b229ebcf881f3d2d473767cc2ab865",
+   "width": 800,
+   "height": 1169,
+   "alpha": true,
+   "transparentShare": 0.573,
+   "whiteHaloPixels": 127,
+   "bbox": {
+    "x0": 0.033,
+    "y0": 0.055,
+    "x1": 0.962,
+    "y1": 0.934
+   },
+   "id": "R13",
+   "course": 3,
+   "out": "/art/course-corners/r13-course-3.webp",
+   "outWidth": 800,
+   "outHeight": 695,
+   "outSha256": "14e622f84827dd70463e2c743415d8503eb5f9fbb08c26f857a8aa191e28da6d",
+   "outBytes": 83108
+  },
+  {
+   "file": "cdbd9e16-981e-425a-b905-47e3b7af569a.png",
+   "sha256": "92a3e4bb6c8a0c0d0f43f6b3742a9a8a86498708f6130a8428427373ea1d6299",
+   "width": 800,
+   "height": 1169,
+   "alpha": true,
+   "transparentShare": 0.59,
+   "whiteHaloPixels": 390,
+   "bbox": {
+    "x0": 0.026,
+    "y0": 0.072,
+    "x1": 0.972,
+    "y1": 0.944
+   },
+   "id": "R12",
+   "course": 2,
+   "out": "/art/course-corners/r12-course-2.webp",
+   "outWidth": 800,
+   "outHeight": 695,
+   "outSha256": "0ff22f953f87c3ed9dce56aa29ceb2d8b1f3f619fc93ef60033c44d12b24128c",
+   "outBytes": 133260
+  },
+  {
+   "file": "d95195e3-cdb6-4a2b-a8ff-294d4ff95529.png",
+   "sha256": "1d0218973442a8f7bf999452db397f2da44a21defac175258f71e19fc2b2b733",
+   "width": 800,
+   "height": 1169,
+   "alpha": true,
+   "transparentShare": 0.583,
+   "whiteHaloPixels": 64,
+   "bbox": {
+    "x0": 0.036,
+    "y0": 0.217,
+    "x1": 0.972,
+    "y1": 0.933
+   },
+   "id": "R11",
+   "course": 1,
+   "out": "/art/course-corners/r11-course-1.webp",
+   "outWidth": 800,
+   "outHeight": 695,
+   "outSha256": "c731af28e2271136a4eb2d30bd0304d7fdeda01d6b764964452c73383592650f",
+   "outBytes": 82428
+  },
+  {
+   "file": "eb4660b9-22e9-4497-b41f-b1dbd153cdc4.png",
+   "sha256": "c571cd1f7a27a61fbc4f446ce234a911e89a2bd06fae4d8cb7d1daea05c6880f",
+   "width": 500,
+   "height": 1536,
+   "alpha": true,
+   "transparentShare": 0.782,
+   "whiteHaloPixels": 145,
+   "bbox": {
+    "x0": 0.187,
+    "y0": 0.061,
+    "x1": 0.814,
+    "y1": 0.951
+   },
+   "id": "R18",
+   "layer": "body+tines (one layer)",
+   "out": "/art/objects/r18-tuning-fork-static.webp",
+   "outWidth": 500,
+   "outHeight": 750,
+   "outSha256": "7156c6904e67368df58709325dca0e49d39a9b2b08a91ea6815752d78ff74f7a",
+   "outBytes": 43514
+  }
+ ]
+}

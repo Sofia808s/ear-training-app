@@ -1,7 +1,11 @@
 {
   "updatedAt": "2026-12-11",
-  "package": "PACKAGE 07–09 FINAL",
-  "music": {"interactives": "24/24", "fund": "35/35", "status": "technically accepted 11.12.2026; listening open"},
+  "package": "PACKAGE 07–09 FINAL + FINAL CLOSURE",
+  "music": {
+    "interactives": "24/24",
+    "fund": "35/35",
+    "status": "technically accepted 11.12.2026; listening open"
+  },
   "games": "4/4",
   "trainer": "done; recommendation preliminary below 6 answers (OC-23)",
   "experiments": "4/4 workshops + «Мої роботи» + old Laboratory drafts",
@@ -10,20 +14,34 @@
     "structural": "60/60 (tools/final/course-audit.mjs: every lesson has an engine, phases, seeded plans, balanced answers, task-specific help)",
     "functional": "60/60 by automated tests (tests/v5-lessons.test.js, v4-pilots); browser: thirds story pause/seek/resume",
     "pedagogical": "owner acceptance pending; 1.1 accepted regression reference",
-    "art": "R1–R20 rasters missing; vector/programmatic layer in place",
+    "art": "course map: R11–R16 integrated (approved PNG → WebP); lesson rooms R1–R5 missing; R6 delivered as one layer (pendulum not separate) → not used in 1.2; R18 static in the trainer hero (tines not separate)",
     "listening": "owner, pending (OC-01, OC-04)"
   },
-  "musicBindings": "66/66 technical pass; semanticVerified=false; lessons keep V5 examples",
-  "festival": "7/7 evenings, preview only (?festival-preview=christmas)",
+  "musicBindings": "66/66 technical pass; register docs/FINAL/MUSIC_BINDINGS_REGISTER.csv; listening page #explore/audition (preview); semanticVerified=false; integration after owner approval",
+  "festival": "7/7 evenings, preview channel only (?festival-preview=christmas); public build ignores the parameter; dev banner only on the dev server",
   "profile": "real data only; course and trainer statistics separated within each skill",
   "onboarding": "8-task orientation + tour (4–5 steps, festival step when present), reopen from Profile → Налаштування → «Як користуватися»",
   "ukrainian": "primary, complete",
-  "english": "not ready: infrastructure exists, texts not extracted from lessons; switch hidden (RELEASE_BLOCKERS english)",
-  "branding": "EarTrainingApp everywhere visible; same mark recoloured to the palette; favicon + PWA icons 192/512 + maskable",
+  "english": "not ready: export EN-01…EN-10 (docs/FINAL/i18n, ~10 080 entries), glossary, import tool with checks, runtime fallback; 0 entries translated; public switch hidden",
+  "branding": "EarTrainingApp everywhere; icon recoloured to palette in b4b6baf (previous shown in docs/FINAL/branding); «e♪» in-app mark unchanged; owner art approval pending",
   "patreon": "block ready, hidden: no confirmed URL (src/core/support.js)",
-  "pwa": "manifest complete; app-sw.js versioned shell cache with cleanup, /music/ never cached, no forced reload",
+  "pwa": {
+    "manifest": "complete",
+    "serviceWorker": "versioned shell cache, cleanup, /music/ not cached, no forced reload",
+    "desktopChrome": "verified (worker active, shell cache present)",
+    "iPhone": "not tested on a physical device",
+    "android": "not tested on a physical device"
+  },
   "publicBuild": "npm run build → dist (channel public: V6 registry empty, festival hidden)",
   "videoPreviewBuild": "npm run build:preview → dist-preview (channel preview: V6 music, festival via ?festival-preview)",
   "ownerAcceptance": false,
-  "releaseReady": false
+  "releaseReady": false,
+  "rights": "docs/FINAL/RIGHTS_REGISTER.csv: 35 V6 (12 hold=true in registry), 66 bindings, 12 V5 (OC-03); nothing unblocked",
+  "art": {
+    "R11-R16": "integrated (course map)",
+    "R6": "needs-layers: pendulum baked in; coded metronome kept in 1.2",
+    "R18": "static-preview: no tines layer; used in trainer hero only",
+    "unidentified": "5c747a5a…png 1672×941 without alpha (room wall/table) — owner to name it (set 2?)",
+    "R1-R5,R7-R10,R17,R19,R20": "missing"
+  }
 }

@@ -68,7 +68,7 @@ function CourseCorner({course, index, navigate}) {
       aria-current={course.current ? 'step' : undefined}
       aria-label={`${TEXT.course} ${course.number}. ${course.title}. ${TEXT.lessons(course.completed, course.total)}.${status ? ' ' + status + '.' : ''}`}
       onClick={() => navigate('course', String(course.number))}>
-      <span className="course-corner-art" aria-hidden="true">
+      <span className="course-corner-art" data-art={identity.art.kind} aria-hidden="true">
         <img src={identity.art.src} alt="" width={identity.art.width} height={identity.art.height} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" draggable="false"/>
         {status && <span className="course-corner-status">{course.done ? '✓ ' : ''}{status}</span>}
       </span>

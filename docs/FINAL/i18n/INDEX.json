@@ -1,0 +1,78 @@
+{
+ "schema": "eartraining.i18n.index.v1",
+ "generatedAt": "2026-12-11",
+ "total": 9057,
+ "chars": 369870,
+ "packages": {
+  "EN-01": {
+   "title": "Оболонка, навігація, профіль, налаштування",
+   "entries": 836,
+   "dict": 162,
+   "inline": 674,
+   "chars": 28184
+  },
+  "EN-02": {
+   "title": "Music і 24 дослідження",
+   "entries": 600,
+   "dict": 387,
+   "inline": 213,
+   "chars": 20815
+  },
+  "EN-03": {
+   "title": "Ігри, тренажер, експерименти",
+   "entries": 321,
+   "dict": 191,
+   "inline": 130,
+   "chars": 9509
+  },
+  "EN-04": {
+   "title": "Онбординг і фестиваль",
+   "entries": 210,
+   "dict": 34,
+   "inline": 176,
+   "chars": 8337
+  },
+  "EN-05": {
+   "title": "Курс 1 + спільний рушій уроків",
+   "entries": 3405,
+   "dict": 73,
+   "inline": 3332,
+   "chars": 175536
+  },
+  "EN-06": {
+   "title": "Курс 2",
+   "entries": 709,
+   "dict": 0,
+   "inline": 709,
+   "chars": 24270
+  },
+  "EN-07": {
+   "title": "Курс 3",
+   "entries": 759,
+   "dict": 0,
+   "inline": 759,
+   "chars": 25975
+  },
+  "EN-08": {
+   "title": "Курс 4",
+   "entries": 831,
+   "dict": 0,
+   "inline": 831,
+   "chars": 27657
+  },
+  "EN-09": {
+   "title": "Курс 5",
+   "entries": 667,
+   "dict": 0,
+   "inline": 667,
+   "chars": 24400
+  },
+  "EN-10": {
+   "title": "Курс 6",
+   "entries": 719,
+   "dict": 0,
+   "inline": 719,
+   "chars": 25187
+  }
+ }
+}

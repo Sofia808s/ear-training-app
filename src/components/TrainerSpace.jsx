@@ -6,7 +6,6 @@
 import {useMemo, useState} from 'react';
 import {t} from '../i18n/index.js';
 import {statistics} from '../personal/statistics.js';
-import {exploreVignette} from '../design/vignettes.js';
 import {PRESETS, DIFFICULTIES, recommendation, quickIntent, nextTraining} from '../practice/trainer.js';
 import {PRACTICE_CATEGORIES} from '../practice/settings.js';
 
@@ -29,8 +28,11 @@ export default function TrainerSpace({store, catalog, navigate}) {
         <h1>{t('trainer.title')}</h1>
         <p>{t('trainer.intro')}</p>
       </div>
-      {/* R18 (tuning fork) is not delivered yet: the coded metronome vignette stands in. */}
-      <span className="trainer-hero" role="img" aria-label={t('trainer.heroLabel')} dangerouslySetInnerHTML={{__html: exploreVignette('trainer')}}/>
+      {/* R18 tuning fork, static: the delivered file has no separate tines layer, so nothing
+          vibrates (docs/FINAL/ART_INTAKE.json). Decorative here; no learning mechanic depends on it. */}
+      <span className="trainer-hero trainer-hero-art" role="img" aria-label={t('trainer.heroLabel')}>
+        <img src="/art/objects/r18-tuning-fork-static.webp" alt="" width="500" height="750" decoding="async"/>
+      </span>
     </header>
 
     <section className="piece-section trainer-card">

@@ -1,0 +1,3436 @@
+{
+ "schema": "eartraining.i18n.package.v1",
+ "package": "EN-03",
+ "title": "Ігри, тренажер, експерименти",
+ "sourceLanguage": "uk",
+ "targetLanguage": "en",
+ "glossary": "docs/FINAL/i18n/GLOSSARY.csv",
+ "entries": [
+  {
+   "id": "k:trainer.eyebrow",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.eyebrow",
+   "uk": "Відкриття · Тренажер",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.title",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.title",
+   "uk": "Тренажер",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.intro",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.intro",
+   "uk": "Цільове тренування окремої навички поза послідовністю курсів. Результати зберігаються окремо й не зараховують уроки.",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.heroLabel",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.heroLabel",
+   "uk": "Камертон на дерев’яній підставці",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.recommendation",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.recommendation",
+   "uk": "Рекомендація",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.general",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.general",
+   "uk": "Самостійних відповідей поки замало для особистої рекомендації. Почни зі змішаного тренування — воно покаже, що вдається найкраще.",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.weak",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.weak",
+   "uk": "За твоїми самостійними відповідями варто потренувати: {skill} ({percent}% правильних із перших спроб, {total} відповідей).",
+   "placeholders": [
+    "{skill}",
+    "{percent}",
+    "{total}"
+   ],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.preliminary",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.preliminary",
+   "uk": "Попередня підказка за {total} відповідями: можна потренувати навичку «{skill}». Це ще не оцінка — висновок з’явиться від 6 відповідей у навичці.",
+   "placeholders": [
+    "{total}",
+    "{skill}"
+   ],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.steady",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.steady",
+   "uk": "Помітно слабкої навички немає. Найменше відповідей поки в навичці «{skill}» — її можна потренувати.",
+   "placeholders": [
+    "{skill}"
+   ],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.quick",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.quick",
+   "uk": "Почати 10 завдань",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.quickFor",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.quickFor",
+   "uk": "Почати 10 завдань: {skill}",
+   "placeholders": [
+    "{skill}"
+   ],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.configure",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.configure",
+   "uk": "Налаштувати тренування",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.presets",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.presets",
+   "uk": "Навички",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.presetsNote",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.presetsNote",
+   "uk": "Обери навичку й рівень — тренування з 10 нових завдань почнеться одразу.",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.level",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.level",
+   "uk": "Рівень",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.levels.beginner",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.levels.beginner",
+   "uk": "Початковий",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.levels.intermediate",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.levels.intermediate",
+   "uk": "Середній",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.levels.advanced",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.levels.advanced",
+   "uk": "Складніший",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.startPreset",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.startPreset",
+   "uk": "Почати",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.lastTitle",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.lastTitle",
+   "uk": "Останнє тренування",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.last",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.last",
+   "uk": "{title}: {correct} із {total} перших відповідей ({percent}%).",
+   "placeholders": [
+    "{title}",
+    "{correct}",
+    "{total}",
+    "{percent}"
+   ],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.lastConfusion",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.lastConfusion",
+   "uk": "Найчастіше: «{right}» плутався з «{chosen}».",
+   "placeholders": [
+    "{right}",
+    "{chosen}"
+   ],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.nextTitle",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.nextTitle",
+   "uk": "Наступне тренування",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.startNext",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.startNext",
+   "uk": "Почати наступне",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.historyTitle",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.historyTitle",
+   "uk": "Історія тренувань",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.historyCount",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.historyCount",
+   "uk": "Завершених тренувань: {n}.",
+   "placeholders": [
+    "{n}"
+   ],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.skills",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.skills",
+   "uk": "Самостійні відповіді за навичками",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.skillsNote",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.skillsNote",
+   "uk": "Сюди входять перші самостійні відповіді в уроках і тренуваннях. Допомога й повтори не рахуються.",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.exercises",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.exercises",
+   "uk": "Вправи на відтворення",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.echo",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.echo",
+   "uk": "Мелодичне відлуння",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.echoText",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.echoText",
+   "uk": "Почуй коротку фразу й віднови її клавішами.",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.rhythm",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.rhythm",
+   "uk": "Ритмічний виклик",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.rhythmText",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.rhythmText",
+   "uk": "Утримай ритмічний малюнок у пам’яті й повтори після відліку.",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.resume",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.resume",
+   "uk": "Можна продовжити",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.back",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.back",
+   "uk": "Тренажер",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.reset",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.reset",
+   "uk": "Скинути налаштування",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.summary.title",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.summary.title",
+   "uk": "Що показало тренування",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.summary.confusion",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.summary.confusion",
+   "uk": "Найчастіша плутанина: «{right}» сприймався як «{chosen}» ({count}).",
+   "placeholders": [
+    "{right}",
+    "{chosen}",
+    "{count}"
+   ],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.summary.noConfusion",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.summary.noConfusion",
+   "uk": "Помилок одного типу, що повторюються, у цій сесії немає.",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.summary.next.confusion",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.summary.next.confusion",
+   "uk": "Далі: повтори цю навичку з новими прикладами й порівнюй саме «{right}» і «{chosen}».",
+   "placeholders": [
+    "{right}",
+    "{chosen}"
+   ],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.summary.next.harder",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.summary.next.harder",
+   "uk": "Далі: спробуй ту саму навичку на складнішому рівні.",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.summary.next.keep",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.summary.next.keep",
+   "uk": "Далі: тримай цей рівень і змінюй навички.",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.summary.next.repeat",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.summary.next.repeat",
+   "uk": "Далі: повтори тренування з новими прикладами на цьому ж рівні.",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.summary.repeat",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.summary.repeat",
+   "uk": "Повторити з новими прикладами",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:trainer.summary.change",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "trainer.summary.change",
+   "uk": "Змінити параметри",
+   "placeholders": [],
+   "context": "dictionary trainer",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.eyebrow",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.eyebrow",
+   "uk": "Відкриття · Експерименти",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.title",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.title",
+   "uk": "Експерименти",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.intro",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.intro",
+   "uk": "Чотири майстерні для власних звукових спроб. Тут немає правильних і неправильних відповідей, оцінок і XP — лише звук, нотний запис і збережені роботи.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.open",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.open",
+   "uk": "Відкрити",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.back",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.back",
+   "uk": "Експерименти",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.tools.piano.title",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.tools.piano.title",
+   "uk": "Піаніно",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.tools.piano.text",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.tools.piano.text",
+   "uk": "Одна октава з білими й чорними клавішами, вибір октави, кілька звуків одночасно.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.tools.rhythm.title",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.tools.rhythm.title",
+   "uk": "Ритмічна студія",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.tools.rhythm.text",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.tools.rhythm.text",
+   "uk": "Сітка з 8 або 16 вісімок, темп 60–120, пульс і повторення по колу.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.tools.melody.title",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.tools.melody.title",
+   "uk": "Мелодична майстерня",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.tools.melody.text",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.tools.melody.text",
+   "uk": "Вісім звуків на нотному стані, перетворення мотиву й музичний діалог.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.tools.chord.title",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.tools.chord.title",
+   "uk": "Конструктор акордів",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.tools.chord.text",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.tools.chord.text",
+   "uk": "Обери три звуки на двох октавах, послухай разом і по черзі, дізнайся назву.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.guide.open",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.guide.open",
+   "uk": "Як це працює",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.guide.next",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.guide.next",
+   "uk": "Далі",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.guide.done",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.guide.done",
+   "uk": "Зрозуміло",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.guide.skip",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.guide.skip",
+   "uk": "Пропустити",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.guide.step",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.guide.step",
+   "uk": "Крок {n} із {total}",
+   "placeholders": [
+    "{n}",
+    "{total}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.guide.piano.0",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.guide.piano.0",
+   "uk": "Натискай клавіші — пальцем, мишею або клавіатурою комп’ютера (A, W, S, E, D…). Можна тримати кілька звуків разом.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.guide.piano.1",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.guide.piano.1",
+   "uk": "Перемикай октаву: 3, 4 або 5. Назви клавіш змінюються разом зі звуком.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.guide.piano.2",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.guide.piano.2",
+   "uk": "Якщо перейти в іншу вкладку чи вікно, усі звуки зупиняться самі.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.guide.rhythm.0",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.guide.rhythm.0",
+   "uk": "Кожна клітинка — вісімка. Натисни клітинку, щоб звук у ній з’явився або зник.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.guide.rhythm.1",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.guide.rhythm.1",
+   "uk": "Задай темп і кількість тактів. Пульс підказує долі; його можна вимкнути.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.guide.rhythm.2",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.guide.rhythm.2",
+   "uk": "Програвай, повторюй по колу, а вдалий ритм збережи з власною назвою.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.guide.melody.0",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.guide.melody.0",
+   "uk": "Натискай клавіші До4–До5: звуки стають у вісім комірок і одразу з’являються на нотному стані.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.guide.melody.1",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.guide.melody.1",
+   "uk": "Обери комірку, щоб замінити чи видалити звук. Тривалість задає наступний звук або змінює вибраний.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.guide.melody.2",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.guide.melody.2",
+   "uk": "Перетворення показують новий варіант мотиву. Спершу послухай, потім застосуй або скасуй.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.guide.chord.0",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.guide.chord.0",
+   "uk": "Натискай клавіші, щоб обрати три звуки. Повторне натискання знімає звук.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.guide.chord.1",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.guide.chord.1",
+   "uk": "Послухай акорд разом або розкладено — звук за звуком знизу вгору.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.guide.chord.2",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.guide.chord.2",
+   "uk": "Назва залежить від основного тону, а положення — від нижнього звуку. Перенеси нижній звук на октаву й послухай, що змінилося.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.play",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.play",
+   "uk": "▶ Послухати",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.stop",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.stop",
+   "uk": "◼ Зупинити",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.undo",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.undo",
+   "uk": "Скасувати дію",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.clear",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.clear",
+   "uk": "Очистити",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.restore",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.restore",
+   "uk": "Повернути",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.save",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.save",
+   "uk": "Зберегти",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.saveChanges",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.saveChanges",
+   "uk": "Зберегти зміни",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.saveAsNew",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.saveAsNew",
+   "uk": "Зберегти як нову",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.name",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.name",
+   "uk": "Назва",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.saved",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.saved",
+   "uk": "Збережено: «{name}». Робота є в «Моїх роботах» тут і в профілі.",
+   "placeholders": [
+    "{name}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.saveFailed",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.saveFailed",
+   "uk": "Не вдалося зберегти. Можливо, сховище браузера заповнене або збережено вже 60 робіт.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.editing",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.editing",
+   "uk": "Редагування: «{name}»",
+   "placeholders": [
+    "{name}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.newWork",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.newWork",
+   "uk": "Нова робота",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.piano.octave",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.piano.octave",
+   "uk": "Октава",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.piano.octaveValue",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.piano.octaveValue",
+   "uk": "{n}-та",
+   "placeholders": [
+    "{n}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.piano.keysHint",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.piano.keysHint",
+   "uk": "Клавіатура комп’ютера: A S D F G H J K — білі клавіші, W E T Y U — чорні, Z і X — октава нижче й вище.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.piano.sounding",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.piano.sounding",
+   "uk": "Звучить: {notes}",
+   "placeholders": [
+    "{notes}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.piano.silent",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.piano.silent",
+   "uk": "Зараз нічого не звучить.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.rhythm.defaultName",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.rhythm.defaultName",
+   "uk": "Мій ритм",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.rhythm.grid",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.rhythm.grid",
+   "uk": "Ритмічна сітка",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.rhythm.cell",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.rhythm.cell",
+   "uk": "Вісімка {n}, доля {beat}{half}",
+   "placeholders": [
+    "{n}",
+    "{beat}",
+    "{half}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.rhythm.half",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.rhythm.half",
+   "uk": ", друга половина",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.rhythm.on",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.rhythm.on",
+   "uk": "звук",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.rhythm.off",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.rhythm.off",
+   "uk": "тиша",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.rhythm.bars",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.rhythm.bars",
+   "uk": "Довжина",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.rhythm.bars8",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.rhythm.bars8",
+   "uk": "1 такт (8 вісімок)",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.rhythm.bars16",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.rhythm.bars16",
+   "uk": "2 такти (16 вісімок)",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.rhythm.tempo",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.rhythm.tempo",
+   "uk": "Темп: {bpm} уд./хв",
+   "placeholders": [
+    "{bpm}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.rhythm.pulse",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.rhythm.pulse",
+   "uk": "Пульс (клацання на долях)",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.rhythm.loop",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.rhythm.loop",
+   "uk": "Повторювати по колу",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.rhythm.stoppedForEdit",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.rhythm.stoppedForEdit",
+   "uk": "Звук зупинено, щоб змінити ритм.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.rhythm.empty",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.rhythm.empty",
+   "uk": "У сітці немає жодного звуку — увімкни хоча б одну клітинку.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.defaultName",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.defaultName",
+   "uk": "Моя мелодія",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.tabMelody",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.tabMelody",
+   "uk": "Мелодія",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.tabDialogue",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.tabDialogue",
+   "uk": "Діалог",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.slots",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.slots",
+   "uk": "Комірки мелодії",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.slot",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.slot",
+   "uk": "Комірка {n}: {note}, {duration}",
+   "placeholders": [
+    "{n}",
+    "{note}",
+    "{duration}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.slotEmpty",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.slotEmpty",
+   "uk": "Комірка {n}: порожня",
+   "placeholders": [
+    "{n}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.selectHint",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.selectHint",
+   "uk": "Обрано комірку {n}: нова клавіша замінить цей звук.",
+   "placeholders": [
+    "{n}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.appendHint",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.appendHint",
+   "uk": "Нова клавіша додасться в кінець.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.full",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.full",
+   "uk": "Усі вісім комірок заповнено. Обери комірку, щоб замінити звук.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.keys",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.keys",
+   "uk": "Клавіші До4–До5",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.duration",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.duration",
+   "uk": "Тривалість",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.durations.sixteenth",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.durations.sixteenth",
+   "uk": "Шістнадцята",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.durations.eighth",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.durations.eighth",
+   "uk": "Восьма",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.durations.quarter",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.durations.quarter",
+   "uk": "Четвертна",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.durations.half",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.durations.half",
+   "uk": "Половинна",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.durations.whole",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.durations.whole",
+   "uk": "Ціла",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.remove",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.remove",
+   "uk": "Видалити звук",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.deselect",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.deselect",
+   "uk": "Зняти вибір",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.staffLabel",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.staffLabel",
+   "uk": "Нотний запис мелодії: {notes}",
+   "placeholders": [
+    "{notes}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.staffEmpty",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.staffEmpty",
+   "uk": "Порожній такт: тут з’явиться мелодія",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.needNotes",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.needNotes",
+   "uk": "Додай хоча б два звуки.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.transforms",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.transforms",
+   "uk": "Перетворення мотиву",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.transformsNote",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.transformsNote",
+   "uk": "Обери перетворення, послухай оригінал і новий варіант, потім застосуй або скасуй.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.preview",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.preview",
+   "uk": "Новий варіант",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.compare",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.compare",
+   "uk": "▶ Оригінал, потім варіант",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.apply",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.apply",
+   "uk": "Застосувати",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.cancel",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.cancel",
+   "uk": "Скасувати",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.applied",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.applied",
+   "uk": "Перетворення застосовано. «Скасувати дію» поверне попередній варіант.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.unfit",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.unfit",
+   "uk": "Цей варіант вийшов би за межі зручного діапазону чи тривалостей, тому його не можна застосувати.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.dialogueText",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.dialogueText",
+   "uk": "Музичне запитання й відповідь. Послухай запитання й склади відповідь на клавішах — тією ж кількістю звуків або іншою.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.question",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.question",
+   "uk": "▶ Запитання",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.questionAnswer",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.questionAnswer",
+   "uk": "▶ Запитання й відповідь",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.nextQuestion",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.nextQuestion",
+   "uk": "Інше запитання",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.answerStaff",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.answerStaff",
+   "uk": "Твоя відповідь",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.questionStaff",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.questionStaff",
+   "uk": "Запитання",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.dialogueHint",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.dialogueHint",
+   "uk": "Відповідь часто завершується на До — так фраза звучить завершено.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.melody.useAnswer",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.melody.useAnswer",
+   "uk": "Перенести відповідь у мелодію",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.defaultName",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.defaultName",
+   "uk": "Мій акорд",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.keyboard",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.keyboard",
+   "uk": "Клавіатура До4–До6: обери три звуки",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.scrollHint",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.scrollHint",
+   "uk": "На вузькому екрані клавіатуру можна гортати вбік: рух пальцем убік не вмикає звук.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.chosen",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.chosen",
+   "uk": "Обрано: {notes}",
+   "placeholders": [
+    "{notes}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.none",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.none",
+   "uk": "Звуків ще не обрано.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.tooMany",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.tooMany",
+   "uk": "Обрано вже три звуки. Зніми один, щоб обрати інший.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.together",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.together",
+   "uk": "▶ Послухати акорд",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.arpeggio",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.arpeggio",
+   "uk": "▶ Розкласти",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.raise",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.raise",
+   "uk": "Перенести нижній звук на октаву вгору",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.raiseNo",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.raiseNo",
+   "uk": "Нижній звук не можна перенести: він вийде за межі клавіатури або повторить обраний звук.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.clear",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.clear",
+   "uk": "Зняти всі",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.triad",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.triad",
+   "uk": "{type} тризвук від {root}",
+   "placeholders": [
+    "{type}",
+    "{root}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.position",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.position",
+   "uk": "{position}, у басі {bass}",
+   "placeholders": [
+    "{position}",
+    "{bass}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.augmented",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.augmented",
+   "uk": "Збільшений тризвук",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.augmentedText",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.augmentedText",
+   "uk": "Він ділить октаву на рівні великі терції, тому без нотного чи тонального контексту його основний тон не визначити на слух. У басі {bass}.",
+   "placeholders": [
+    "{bass}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.other",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.other",
+   "uk": "Співзвуччя",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.otherText",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.otherText",
+   "uk": "Ці звуки не складаються в тризвук із терцій. Це теж звучання — послухай його.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.needThree",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.needThree",
+   "uk": "Обери три різні звуки, щоб дізнатися назву.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.chord.sameClass",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.chord.sameClass",
+   "uk": "Два обрані звуки мають однакову назву в різних октавах — для тризвуку потрібні три різні звуки.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.title",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.title",
+   "uk": "Мої роботи",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.note",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.note",
+   "uk": "Ритми, мелодії й акорди з майстерень. Усе зберігається лише на цьому пристрої.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.empty",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.empty",
+   "uk": "Збережених робіт поки немає. Склади ритм, мелодію чи акорд і натисни «Зберегти».",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.types.rhythm",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.types.rhythm",
+   "uk": "Ритм",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.types.melody",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.types.melody",
+   "uk": "Мелодія",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.types.chord",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.types.chord",
+   "uk": "Акорд",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.rhythm",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.rhythm",
+   "uk": "{steps} вісімок · {bpm} уд./хв",
+   "placeholders": [
+    "{steps}",
+    "{bpm}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.melody",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.melody",
+   "uk": "{n} зв. · {notes}",
+   "placeholders": [
+    "{n}",
+    "{notes}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.chord",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.chord",
+   "uk": "{type} тризвук від {root} · {position}",
+   "placeholders": [
+    "{type}",
+    "{root}",
+    "{position}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.chordOther",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.chordOther",
+   "uk": "Співзвуччя · {notes}",
+   "placeholders": [
+    "{notes}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.chordAugmented",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.chordAugmented",
+   "uk": "Збільшений тризвук · у басі {bass}",
+   "placeholders": [
+    "{bass}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.edit",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.edit",
+   "uk": "Редагувати",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.duplicate",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.duplicate",
+   "uk": "Дублювати",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.copySuffix",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.copySuffix",
+   "uk": "(копія)",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.remove",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.remove",
+   "uk": "Видалити",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.confirm",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.confirm",
+   "uk": "Так, видалити",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.cancel",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.cancel",
+   "uk": "Скасувати",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.legacy",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.legacy",
+   "uk": "Мотиви з попередньої версії",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.legacyNote",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.legacyNote",
+   "uk": "Збережені раніше мотиви. Їх можна відкрити в мелодичній майстерні.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.openLegacy",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.openLegacy",
+   "uk": "Відкрити в майстерні",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.drafts",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.drafts",
+   "uk": "Чернетки попередньої лабораторії",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.draftsNote",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.draftsNote",
+   "uk": "Незбережені спроби зі старої версії «Експериментів». Вони не видаляються; відкрита в майстерні чернетка стає роботою лише після «Зберегти».",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.draftReady",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.draftReady",
+   "uk": "Можна відкрити в новій майстерні.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.draftReason.grid",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.draftReason.grid",
+   "uk": "Сітка цієї чернетки (тріолі, шістнадцяті або інша кількість долей) не має відповідника в новій студії; чернетка збережена без змін.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.draftReason.long",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.draftReason.long",
+   "uk": "У чернетці понад вісім звуків — нова майстерня вміщує вісім; чернетка збережена без змін.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.draftReason.invalid",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.draftReason.invalid",
+   "uk": "Цю чернетку не вдалося прочитати; вона збережена без змін.",
+   "placeholders": [],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.duplicated",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.duplicated",
+   "uk": "Створено копію: «{name}».",
+   "placeholders": [
+    "{name}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "k:workshops.works.removed",
+   "package": "EN-03",
+   "kind": "dict",
+   "key": "workshops.works.removed",
+   "uk": "Роботу «{name}» видалено.",
+   "placeholders": [
+    "{name}"
+   ],
+   "context": "dictionary workshops",
+   "en": ""
+  },
+  {
+   "id": "i:6a95f5c54baf",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 7,
+   "uk": "Віртуальне фортепіано",
+   "placeholders": [],
+   "context": "const TOOLS=[['piano','Віртуальне фортепіано'],['rhythm','Ритмічна студія'],['melody','Мелодична майстерня'],['chord','Конструктор акордів']];",
+   "en": ""
+  },
+  {
+   "id": "i:8a4d4c5bc87b",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 7,
+   "uk": "Ритмічна студія",
+   "placeholders": [],
+   "context": "const TOOLS=[['piano','Віртуальне фортепіано'],['rhythm','Ритмічна студія'],['melody','Мелодична майстерня'],['chord','Конструктор акордів']];",
+   "en": ""
+  },
+  {
+   "id": "i:7f509fb11ddf",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 7,
+   "uk": "Мелодична майстерня",
+   "placeholders": [],
+   "context": "const TOOLS=[['piano','Віртуальне фортепіано'],['rhythm','Ритмічна студія'],['melody','Мелодична майстерня'],['chord','Конструктор акордів']];",
+   "en": ""
+  },
+  {
+   "id": "i:d47a65a8a201",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 7,
+   "uk": "Конструктор акордів",
+   "placeholders": [],
+   "context": "const TOOLS=[['piano','Віртуальне фортепіано'],['rhythm','Ритмічна студія'],['melody','Мелодична майстерня'],['chord','Конструктор акордів']];",
+   "en": ""
+  },
+  {
+   "id": "i:6c8831721893",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 18,
+   "uk": "Не вдалося зберегти чернетку.",
+   "placeholders": [],
+   "context": "function saveDraft(key,value){const ok=store.saveLabDraft(key,value);if(!ok)setMessage(store.error()||'Не вдалося зберегти чернетку.');onState();}",
+   "en": ""
+  },
+  {
+   "id": "i:f4e87965d659",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 22,
+   "uk": "У цій мелодії можна створити до 32 звуків.",
+   "placeholders": [],
+   "context": "function addNote(midi){if(melody.notes.length>=32&&selectedNote===null){setMessage('У цій мелодії можна створити до 32 звуків.');return;}const notes=melody.note",
+   "en": ""
+  },
+  {
+   "id": "i:ac52ffaf002d",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 23,
+   "uk": "Моя мелодія",
+   "placeholders": [],
+   "context": "function saveMelody(){const value={...melody,id:melody.id||`melody-${Date.now()}-${Math.random().toString(16).slice(2,8)}`,name:melody.name.trim()||'Моя мелодія",
+   "en": ""
+  },
+  {
+   "id": "i:4df05e847c60",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 23,
+   "uk": "Мелодію збережено.",
+   "placeholders": [],
+   "context": "function saveMelody(){const value={...melody,id:melody.id||`melody-${Date.now()}-${Math.random().toString(16).slice(2,8)}`,name:melody.name.trim()||'Моя мелодія",
+   "en": ""
+  },
+  {
+   "id": "i:10eef3d45d4e",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 23,
+   "uk": "Не вдалося зберегти мелодію.",
+   "placeholders": [],
+   "context": "function saveMelody(){const value={...melody,id:melody.id||`melody-${Date.now()}-${Math.random().toString(16).slice(2,8)}`,name:melody.name.trim()||'Моя мелодія",
+   "en": ""
+  },
+  {
+   "id": "i:00d502007ef0",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 25,
+   "uk": "МУЗИЧНА ЛАБОРАТОРІЯ",
+   "placeholders": [],
+   "context": "return <section className={`laboratory-screen tool-${tool}`}><span className=\"eyebrow\">МУЗИЧНА ЛАБОРАТОРІЯ</span><h1>Почуй свій задум.</h1><p>Вільний простір дл",
+   "en": ""
+  },
+  {
+   "id": "i:7c61b9b08e76",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 25,
+   "uk": "Почуй свій задум.",
+   "placeholders": [],
+   "context": "return <section className={`laboratory-screen tool-${tool}`}><span className=\"eyebrow\">МУЗИЧНА ЛАБОРАТОРІЯ</span><h1>Почуй свій задум.</h1><p>Вільний простір дл",
+   "en": ""
+  },
+  {
+   "id": "i:4fc9a24c7986",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 25,
+   "uk": "Вільний простір для звуків, ритмів і власних фраз. Без балів.",
+   "placeholders": [],
+   "context": "return <section className={`laboratory-screen tool-${tool}`}><span className=\"eyebrow\">МУЗИЧНА ЛАБОРАТОРІЯ</span><h1>Почуй свій задум.</h1><p>Вільний простір дл",
+   "en": ""
+  },
+  {
+   "id": "i:29800ee42ed2",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 25,
+   "uk": "Інструмент лабораторії",
+   "placeholders": [],
+   "context": "return <section className={`laboratory-screen tool-${tool}`}><span className=\"eyebrow\">МУЗИЧНА ЛАБОРАТОРІЯ</span><h1>Почуй свій задум.</h1><p>Вільний простір дл",
+   "en": ""
+  },
+  {
+   "id": "i:a3a753c1c965",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 26,
+   "uk": "Октава",
+   "placeholders": [],
+   "context": "{tool==='piano'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Октава<select value={octave} onChange={e=>{stop();setOctave(Number(e.targ",
+   "en": ""
+  },
+  {
+   "id": "i:ffce1e1be6f4",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 26,
+   "uk": "Фортепіано · клавіші A–K та W, E, T, Y, U",
+   "placeholders": [],
+   "context": "{tool==='piano'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Октава<select value={octave} onChange={e=>{stop();setOctave(Number(e.targ",
+   "en": ""
+  },
+  {
+   "id": "i:ece19ff4766c",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 26,
+   "uk": "Утримуй кілька клавіш одночасно, щоб почути співзвуччя.",
+   "placeholders": [],
+   "context": "{tool==='piano'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Октава<select value={octave} onChange={e=>{stop();setOctave(Number(e.targ",
+   "en": ""
+  },
+  {
+   "id": "i:207895b65635",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 27,
+   "uk": "Долі",
+   "placeholders": [],
+   "context": "{tool==='rhythm'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Долі<select value={rhythm.beats} onChange={e=>updateRhythm({beats:Number",
+   "en": ""
+  },
+  {
+   "id": "i:3ebfc9c2a456",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 27,
+   "uk": "Позицій у долі",
+   "placeholders": [],
+   "context": "{tool==='rhythm'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Долі<select value={rhythm.beats} onChange={e=>updateRhythm({beats:Number",
+   "en": ""
+  },
+  {
+   "id": "i:7b820ba42ce1",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 27,
+   "uk": "Темп",
+   "placeholders": [],
+   "context": "{tool==='rhythm'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Долі<select value={rhythm.beats} onChange={e=>updateRhythm({beats:Number",
+   "en": ""
+  },
+  {
+   "id": "i:35332cabaac3",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 27,
+   "uk": "Доля ${beat+1}, позиція ${part+1}",
+   "placeholders": [
+    "${beat+1}",
+    "${part+1}"
+   ],
+   "context": "{tool==='rhythm'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Долі<select value={rhythm.beats} onChange={e=>updateRhythm({beats:Number",
+   "en": ""
+  },
+  {
+   "id": "i:4cb2d309c9a9",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 27,
+   "uk": "Пульс-орієнтир",
+   "placeholders": [],
+   "context": "{tool==='rhythm'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Долі<select value={rhythm.beats} onChange={e=>updateRhythm({beats:Number",
+   "en": ""
+  },
+  {
+   "id": "i:33278725fddf",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 27,
+   "uk": "Цикл",
+   "placeholders": [],
+   "context": "{tool==='rhythm'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Долі<select value={rhythm.beats} onChange={e=>updateRhythm({beats:Number",
+   "en": ""
+  },
+  {
+   "id": "i:fbf80a7b61ed",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 27,
+   "uk": "play(studioRhythmScore(rhythm),rhythm.loop)}>▶ Слухати ритм",
+   "placeholders": [],
+   "context": "{tool==='rhythm'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Долі<select value={rhythm.beats} onChange={e=>updateRhythm({beats:Number",
+   "en": ""
+  },
+  {
+   "id": "i:7fef7b8d036d",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 27,
+   "uk": "Зупинити",
+   "placeholders": [],
+   "context": "{tool==='rhythm'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Долі<select value={rhythm.beats} onChange={e=>updateRhythm({beats:Number",
+   "en": ""
+  },
+  {
+   "id": "i:23c23d651099",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 27,
+   "uk": "false)})}>Очистити малюнок",
+   "placeholders": [],
+   "context": "{tool==='rhythm'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Долі<select value={rhythm.beats} onChange={e=>updateRhythm({beats:Number",
+   "en": ""
+  },
+  {
+   "id": "i:995d9a7e6428",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 28,
+   "uk": "Назва",
+   "placeholders": [],
+   "context": "{tool==='melody'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Назва<input maxLength=\"100\" value={melody.name} onChange={e=>updateMelod",
+   "en": ""
+  },
+  {
+   "id": "i:ce90c7aa0ef1",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 28,
+   "uk": "Темп",
+   "placeholders": [],
+   "context": "{tool==='melody'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Назва<input maxLength=\"100\" value={melody.name} onChange={e=>updateMelod",
+   "en": ""
+  },
+  {
+   "id": "i:9b2f5dbad5cc",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 28,
+   "uk": "Тривалість",
+   "placeholders": [],
+   "context": "{tool==='melody'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Назва<input maxLength=\"100\" value={melody.name} onChange={e=>updateMelod",
+   "en": ""
+  },
+  {
+   "id": "i:25279e2d4551",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 28,
+   "uk": "Додавай звуки клавішами нижче.",
+   "placeholders": [],
+   "context": "{tool==='melody'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Назва<input maxLength=\"100\" value={melody.name} onChange={e=>updateMelod",
+   "en": ""
+  },
+  {
+   "id": "i:9355b4425edf",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 28,
+   "uk": "play(melodyDraftScore(melody))}>▶ Слухати мелодію",
+   "placeholders": [],
+   "context": "{tool==='melody'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Назва<input maxLength=\"100\" value={melody.name} onChange={e=>updateMelod",
+   "en": ""
+  },
+  {
+   "id": "i:00b913071334",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 28,
+   "uk": "Зупинити",
+   "placeholders": [],
+   "context": "{tool==='melody'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Назва<input maxLength=\"100\" value={melody.name} onChange={e=>updateMelod",
+   "en": ""
+  },
+  {
+   "id": "i:ac5553d32195",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 28,
+   "uk": "Зберегти мелодію",
+   "placeholders": [],
+   "context": "{tool==='melody'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Назва<input maxLength=\"100\" value={melody.name} onChange={e=>updateMelod",
+   "en": ""
+  },
+  {
+   "id": "i:00298f0292ed",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 28,
+   "uk": "Видалити звук",
+   "placeholders": [],
+   "context": "{tool==='melody'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Назва<input maxLength=\"100\" value={melody.name} onChange={e=>updateMelod",
+   "en": ""
+  },
+  {
+   "id": "i:0b24ae3e9bb9",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 28,
+   "uk": "setSelectedNote(null)}>Додавати далі",
+   "placeholders": [],
+   "context": "{tool==='melody'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Назва<input maxLength=\"100\" value={melody.name} onChange={e=>updateMelod",
+   "en": ""
+  },
+  {
+   "id": "i:4ffa2695003a",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 28,
+   "uk": "Нова мелодія",
+   "placeholders": [],
+   "context": "{tool==='melody'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Назва<input maxLength=\"100\" value={melody.name} onChange={e=>updateMelod",
+   "en": ""
+  },
+  {
+   "id": "i:19b59d496d53",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 28,
+   "uk": "Мої мелодії",
+   "placeholders": [],
+   "context": "{tool==='melody'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Назва<input maxLength=\"100\" value={melody.name} onChange={e=>updateMelod",
+   "en": ""
+  },
+  {
+   "id": "i:2bfad67be158",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 28,
+   "uk": "Збережені мелодії з’являться тут.",
+   "placeholders": [],
+   "context": "{tool==='melody'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Назва<input maxLength=\"100\" value={melody.name} onChange={e=>updateMelod",
+   "en": ""
+  },
+  {
+   "id": "i:f4a0f036bc50",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 29,
+   "uk": "Основний тон",
+   "placeholders": [],
+   "context": "{tool==='chord'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Основний тон<select value={root} onChange={e=>{stop();setRoot(Number(e.ta",
+   "en": ""
+  },
+  {
+   "id": "i:06fb24882b76",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 29,
+   "uk": "Тип акорду",
+   "placeholders": [],
+   "context": "{tool==='chord'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Основний тон<select value={root} onChange={e=>{stop();setRoot(Number(e.ta",
+   "en": ""
+  },
+  {
+   "id": "i:101e1fc01919",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 29,
+   "uk": "Обернення",
+   "placeholders": [],
+   "context": "{tool==='chord'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Основний тон<select value={root} onChange={e=>{stop();setRoot(Number(e.ta",
+   "en": ""
+  },
+  {
+   "id": "i:b3dc9cc6b4bf",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 29,
+   "uk": "Основний вигляд",
+   "placeholders": [],
+   "context": "{tool==='chord'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Основний тон<select value={root} onChange={e=>{stop();setRoot(Number(e.ta",
+   "en": ""
+  },
+  {
+   "id": "i:e0eec583ea3d",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 29,
+   "uk": "Перше обернення",
+   "placeholders": [],
+   "context": "{tool==='chord'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Основний тон<select value={root} onChange={e=>{stop();setRoot(Number(e.ta",
+   "en": ""
+  },
+  {
+   "id": "i:ab71741950a2",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 29,
+   "uk": "Друге обернення",
+   "placeholders": [],
+   "context": "{tool==='chord'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Основний тон<select value={root} onChange={e=>{stop();setRoot(Number(e.ta",
+   "en": ""
+  },
+  {
+   "id": "i:c02f8a896887",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 29,
+   "uk": "Третє обернення",
+   "placeholders": [],
+   "context": "{tool==='chord'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Основний тон<select value={root} onChange={e=>{stop();setRoot(Number(e.ta",
+   "en": ""
+  },
+  {
+   "id": "i:3b2cec271e93",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 29,
+   "uk": "Власне співзвуччя",
+   "placeholders": [],
+   "context": "{tool==='chord'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Основний тон<select value={root} onChange={e=>{stop();setRoot(Number(e.ta",
+   "en": ""
+  },
+  {
+   "id": "i:916afeff0d6c",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 29,
+   "uk": "Ноти акорду",
+   "placeholders": [],
+   "context": "{tool==='chord'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Основний тон<select value={root} onChange={e=>{stop();setRoot(Number(e.ta",
+   "en": ""
+  },
+  {
+   "id": "i:c6fbab45fc54",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 29,
+   "uk": "обери хоча б один звук",
+   "placeholders": [],
+   "context": "{tool==='chord'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Основний тон<select value={root} onChange={e=>{stop();setRoot(Number(e.ta",
+   "en": ""
+  },
+  {
+   "id": "i:5e39a15835b0",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 29,
+   "uk": "У співзвуччі можна обрати до восьми звуків.",
+   "placeholders": [],
+   "context": "{tool==='chord'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Основний тон<select value={root} onChange={e=>{stop();setRoot(Number(e.ta",
+   "en": ""
+  },
+  {
+   "id": "i:108f9fef9ad2",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 29,
+   "uk": "play(customChordScore(chord))}>▶ Разом",
+   "placeholders": [],
+   "context": "{tool==='chord'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Основний тон<select value={root} onChange={e=>{stop();setRoot(Number(e.ta",
+   "en": ""
+  },
+  {
+   "id": "i:d929c0324543",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 29,
+   "uk": "play(customChordScore(chord,true))}>▶ Арпеджіо",
+   "placeholders": [],
+   "context": "{tool==='chord'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Основний тон<select value={root} onChange={e=>{stop();setRoot(Number(e.ta",
+   "en": ""
+  },
+  {
+   "id": "i:e107258c07d2",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 29,
+   "uk": "Повернути акорд",
+   "placeholders": [],
+   "context": "{tool==='chord'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Основний тон<select value={root} onChange={e=>{stop();setRoot(Number(e.ta",
+   "en": ""
+  },
+  {
+   "id": "i:65628c24f904",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 29,
+   "uk": "Зупинити",
+   "placeholders": [],
+   "context": "{tool==='chord'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Основний тон<select value={root} onChange={e=>{stop();setRoot(Number(e.ta",
+   "en": ""
+  },
+  {
+   "id": "i:55f9f47c5611",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Laboratory.jsx",
+   "line": 29,
+   "uk": "Натискай клавіші, щоб змінити склад співзвуччя.",
+   "placeholders": [],
+   "context": "{tool==='chord'&&<div className=\"studio-panel\"><div className=\"studio-controls\"><label>Основний тон<select value={root} onChange={e=>{stop();setRoot(Number(e.ta",
+   "en": ""
+  },
+  {
+   "id": "i:9b786749b58a",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 18,
+   "uk": "Не вдалося прочитати збережені тренування. Дані курсу не змінено.",
+   "placeholders": [],
+   "context": "function start(value,resume=false){if(!validPracticeSettings(value))return;if(store.practiceState().invalid){setMessage('Не вдалося прочитати збережені тренуван",
+   "en": ""
+  },
+  {
+   "id": "i:3c91b6228025",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 20,
+   "uk": "Що тренуємо",
+   "placeholders": [],
+   "context": "function pool(key,items){return <fieldset className=\"practice-pool\"><legend>Що тренуємо</legend>{Object.entries(items).map(([id,value])=><label key={id}><input ",
+   "en": ""
+  },
+  {
+   "id": "i:30fc81db5136",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 23,
+   "uk": "СЛУХОВА ЛАБОРАТОРІЯ · ВІЛЬНА ПРАКТИКА",
+   "placeholders": [],
+   "context": "return <main id=\"main\" className=\"app-screen\" ref={pageRef} tabIndex={-1}><section className=\"practice-screen\"><button type=\"button\" className=\"quiet explore-ba",
+   "en": ""
+  },
+  {
+   "id": "i:dbbea434fe9f",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 23,
+   "uk": "Тренуй те, що хочеш чути.",
+   "placeholders": [],
+   "context": "return <main id=\"main\" className=\"app-screen\" ref={pageRef} tabIndex={-1}><section className=\"practice-screen\"><button type=\"button\" className=\"quiet explore-ba",
+   "en": ""
+  },
+  {
+   "id": "i:d1b78b2d130d",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 23,
+   "uk": "Обирай навичку й складність незалежно від проходження курсу.",
+   "placeholders": [],
+   "context": "return <main id=\"main\" className=\"app-screen\" ref={pageRef} tabIndex={-1}><section className=\"practice-screen\"><button type=\"button\" className=\"quiet explore-ba",
+   "en": ""
+  },
+  {
+   "id": "i:4aa7609fbd01",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 24,
+   "uk": "Є незавершене тренування.",
+   "placeholders": [],
+   "context": "{canResume&&<div className=\"resume-practice\"><p>Є незавершене тренування.</p><button className=\"secondary\" onClick={()=>start(saved.settings,true)}>Продовжити т",
+   "en": ""
+  },
+  {
+   "id": "i:cfd6dd63086a",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 24,
+   "uk": "start(saved.settings,true)}>Продовжити тренування",
+   "placeholders": [],
+   "context": "{canResume&&<div className=\"resume-practice\"><p>Є незавершене тренування.</p><button className=\"secondary\" onClick={()=>start(saved.settings,true)}>Продовжити т",
+   "en": ""
+  },
+  {
+   "id": "i:0eaf795b9f12",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 25,
+   "uk": "Категорія тренування",
+   "placeholders": [],
+   "context": "<div className=\"practice-categories\" role=\"group\" aria-label=\"Категорія тренування\">{PRACTICE_CATEGORIES.map(c=><button key={c.id} aria-pressed={settings.catego",
+   "en": ""
+  },
+  {
+   "id": "i:1c874b0835b4",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 26,
+   "uk": "Складність",
+   "placeholders": [],
+   "context": "<form className=\"practice-settings\" onSubmit={e=>{e.preventDefault();start(settings);}}><div className=\"settings-row\"><label>Складність<select value={settings.d",
+   "en": ""
+  },
+  {
+   "id": "i:5ad6aff54304",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 26,
+   "uk": "Початкова",
+   "placeholders": [],
+   "context": "<form className=\"practice-settings\" onSubmit={e=>{e.preventDefault();start(settings);}}><div className=\"settings-row\"><label>Складність<select value={settings.d",
+   "en": ""
+  },
+  {
+   "id": "i:64af05991ec1",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 26,
+   "uk": "Середня",
+   "placeholders": [],
+   "context": "<form className=\"practice-settings\" onSubmit={e=>{e.preventDefault();start(settings);}}><div className=\"settings-row\"><label>Складність<select value={settings.d",
+   "en": ""
+  },
+  {
+   "id": "i:df6109dce585",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 26,
+   "uk": "Складніша",
+   "placeholders": [],
+   "context": "<form className=\"practice-settings\" onSubmit={e=>{e.preventDefault();start(settings);}}><div className=\"settings-row\"><label>Складність<select value={settings.d",
+   "en": ""
+  },
+  {
+   "id": "i:aa79629495f2",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 26,
+   "uk": "Кількість завдань",
+   "placeholders": [],
+   "context": "<form className=\"practice-settings\" onSubmit={e=>{e.preventDefault();start(settings);}}><div className=\"settings-row\"><label>Складність<select value={settings.d",
+   "en": ""
+  },
+  {
+   "id": "i:bfc6b7dec4b5",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 28,
+   "uk": "Спосіб відтворення",
+   "placeholders": [],
+   "context": "{['intervals','scales','mixed'].includes(settings.category)&&<label>Спосіб відтворення<select value={settings.direction} onChange={e=>change({direction:e.target",
+   "en": ""
+  },
+  {
+   "id": "i:7750aa34301a",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 28,
+   "uk": "Висхідне",
+   "placeholders": [],
+   "context": "{['intervals','scales','mixed'].includes(settings.category)&&<label>Спосіб відтворення<select value={settings.direction} onChange={e=>change({direction:e.target",
+   "en": ""
+  },
+  {
+   "id": "i:d55d86865d40",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 28,
+   "uk": "Низхідне",
+   "placeholders": [],
+   "context": "{['intervals','scales','mixed'].includes(settings.category)&&<label>Спосіб відтворення<select value={settings.direction} onChange={e=>change({direction:e.target",
+   "en": ""
+  },
+  {
+   "id": "i:f1cf0f5990ef",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 28,
+   "uk": "Одночасне — для інтервалів",
+   "placeholders": [],
+   "context": "{['intervals','scales','mixed'].includes(settings.category)&&<label>Спосіб відтворення<select value={settings.direction} onChange={e=>change({direction:e.target",
+   "en": ""
+  },
+  {
+   "id": "i:b987305d69a4",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 28,
+   "uk": "Змінювати напрям",
+   "placeholders": [],
+   "context": "{['intervals','scales','mixed'].includes(settings.category)&&<label>Спосіб відтворення<select value={settings.direction} onChange={e=>change({direction:e.target",
+   "en": ""
+  },
+  {
+   "id": "i:f34819e70604",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 29,
+   "uk": "Звучання акордів",
+   "placeholders": [],
+   "context": "{['chords','mixed'].includes(settings.category)&&<label>Звучання акордів<select value={settings.playback} onChange={e=>change({playback:e.target.value})}><optio",
+   "en": ""
+  },
+  {
+   "id": "i:8905facd86ec",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 29,
+   "uk": "Разом",
+   "placeholders": [],
+   "context": "{['chords','mixed'].includes(settings.category)&&<label>Звучання акордів<select value={settings.playback} onChange={e=>change({playback:e.target.value})}><optio",
+   "en": ""
+  },
+  {
+   "id": "i:c7bbef0d4395",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 29,
+   "uk": "Арпеджіо",
+   "placeholders": [],
+   "context": "{['chords','mixed'].includes(settings.category)&&<label>Звучання акордів<select value={settings.playback} onChange={e=>change({playback:e.target.value})}><optio",
+   "en": ""
+  },
+  {
+   "id": "i:265075a2761d",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 29,
+   "uk": "Разом, потім арпеджіо",
+   "placeholders": [],
+   "context": "{['chords','mixed'].includes(settings.category)&&<label>Звучання акордів<select value={settings.playback} onChange={e=>change({playback:e.target.value})}><optio",
+   "en": ""
+  },
+  {
+   "id": "i:0b6e1b9e8a69",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 30,
+   "uk": "Ритмічна дія",
+   "placeholders": [],
+   "context": "{['rhythm','mixed'].includes(settings.category)&&<label>Ритмічна дія<select value={settings.rhythmMode} onChange={e=>change({rhythmMode:e.target.value})}><optio",
+   "en": ""
+  },
+  {
+   "id": "i:6ce1896dfe67",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 30,
+   "uk": "Відстукувати",
+   "placeholders": [],
+   "context": "{['rhythm','mixed'].includes(settings.category)&&<label>Ритмічна дія<select value={settings.rhythmMode} onChange={e=>change({rhythmMode:e.target.value})}><optio",
+   "en": ""
+  },
+  {
+   "id": "i:a42a5c1d583e",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 30,
+   "uk": "Записувати клітинками",
+   "placeholders": [],
+   "context": "{['rhythm','mixed'].includes(settings.category)&&<label>Ритмічна дія<select value={settings.rhythmMode} onChange={e=>change({rhythmMode:e.target.value})}><optio",
+   "en": ""
+  },
+  {
+   "id": "i:56cdbefdb899",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 31,
+   "uk": "Мелодична дія",
+   "placeholders": [],
+   "context": "{['memory','mixed'].includes(settings.category)&&<label>Мелодична дія<select value={settings.memoryMode} onChange={e=>change({memoryMode:e.target.value})}><opti",
+   "en": ""
+  },
+  {
+   "id": "i:ca4eb5ffcf9b",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 31,
+   "uk": "Відтворювати клавішами",
+   "placeholders": [],
+   "context": "{['memory','mixed'].includes(settings.category)&&<label>Мелодична дія<select value={settings.memoryMode} onChange={e=>change({memoryMode:e.target.value})}><opti",
+   "en": ""
+  },
+  {
+   "id": "i:d634c935f0a5",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 31,
+   "uk": "Порівнювати два приклади",
+   "placeholders": [],
+   "context": "{['memory','mixed'].includes(settings.category)&&<label>Мелодична дія<select value={settings.memoryMode} onChange={e=>change({memoryMode:e.target.value})}><opti",
+   "en": ""
+  },
+  {
+   "id": "i:68558d97875b",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 32,
+   "uk": "Обери принаймні один елемент у кожній групі.",
+   "placeholders": [],
+   "context": "{!validPracticeSettings(settings)&&<p role=\"alert\">Обери принаймні один елемент у кожній групі.</p>}<div className=\"practice-submit\"><button type=\"submit\" class",
+   "en": ""
+  },
+  {
+   "id": "i:0061477ee08b",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 32,
+   "uk": "Почати нове тренування",
+   "placeholders": [],
+   "context": "{!validPracticeSettings(settings)&&<p role=\"alert\">Обери принаймні один елемент у кожній групі.</p>}<div className=\"practice-submit\"><button type=\"submit\" class",
+   "en": ""
+  },
+  {
+   "id": "i:84a4d1771e5a",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 32,
+   "uk": "Почати тренування",
+   "placeholders": [],
+   "context": "{!validPracticeSettings(settings)&&<p role=\"alert\">Обери принаймні один елемент у кожній групі.</p>}<div className=\"practice-submit\"><button type=\"submit\" class",
+   "en": ""
+  },
+  {
+   "id": "i:ad7fe04c1236",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/components/Practice.jsx",
+   "line": 33,
+   "uk": "Остання сесія",
+   "placeholders": [],
+   "context": "{last&&<section className=\"practice-history\"><h2>Остання сесія</h2><p>{last.correct} із {last.total} перших відповідей · {Math.round(last.correct/last.total*100",
+   "en": ""
+  },
+  {
+   "id": "i:5ff4a76f803a",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 14,
+   "uk": "До",
+   "placeholders": [],
+   "context": "const NOTE_NAMES = ['До', 'До♯', 'Ре', 'Мі♭', 'Мі', 'Фа', 'Фа♯', 'Соль', 'Ля♭', 'Ля', 'Сі♭', 'Сі'];",
+   "en": ""
+  },
+  {
+   "id": "i:6ec14e781936",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 14,
+   "uk": "До♯",
+   "placeholders": [],
+   "context": "const NOTE_NAMES = ['До', 'До♯', 'Ре', 'Мі♭', 'Мі', 'Фа', 'Фа♯', 'Соль', 'Ля♭', 'Ля', 'Сі♭', 'Сі'];",
+   "en": ""
+  },
+  {
+   "id": "i:e39a06e80c17",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 14,
+   "uk": "Ре",
+   "placeholders": [],
+   "context": "const NOTE_NAMES = ['До', 'До♯', 'Ре', 'Мі♭', 'Мі', 'Фа', 'Фа♯', 'Соль', 'Ля♭', 'Ля', 'Сі♭', 'Сі'];",
+   "en": ""
+  },
+  {
+   "id": "i:423ee08c962c",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 14,
+   "uk": "Мі♭",
+   "placeholders": [],
+   "context": "const NOTE_NAMES = ['До', 'До♯', 'Ре', 'Мі♭', 'Мі', 'Фа', 'Фа♯', 'Соль', 'Ля♭', 'Ля', 'Сі♭', 'Сі'];",
+   "en": ""
+  },
+  {
+   "id": "i:eb0d8709d9ae",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 14,
+   "uk": "Мі",
+   "placeholders": [],
+   "context": "const NOTE_NAMES = ['До', 'До♯', 'Ре', 'Мі♭', 'Мі', 'Фа', 'Фа♯', 'Соль', 'Ля♭', 'Ля', 'Сі♭', 'Сі'];",
+   "en": ""
+  },
+  {
+   "id": "i:53073d86fc88",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 14,
+   "uk": "Фа",
+   "placeholders": [],
+   "context": "const NOTE_NAMES = ['До', 'До♯', 'Ре', 'Мі♭', 'Мі', 'Фа', 'Фа♯', 'Соль', 'Ля♭', 'Ля', 'Сі♭', 'Сі'];",
+   "en": ""
+  },
+  {
+   "id": "i:0248be6053e6",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 14,
+   "uk": "Фа♯",
+   "placeholders": [],
+   "context": "const NOTE_NAMES = ['До', 'До♯', 'Ре', 'Мі♭', 'Мі', 'Фа', 'Фа♯', 'Соль', 'Ля♭', 'Ля', 'Сі♭', 'Сі'];",
+   "en": ""
+  },
+  {
+   "id": "i:0397f1ab56b0",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 14,
+   "uk": "Соль",
+   "placeholders": [],
+   "context": "const NOTE_NAMES = ['До', 'До♯', 'Ре', 'Мі♭', 'Мі', 'Фа', 'Фа♯', 'Соль', 'Ля♭', 'Ля', 'Сі♭', 'Сі'];",
+   "en": ""
+  },
+  {
+   "id": "i:c8f47db4fa5e",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 14,
+   "uk": "Ля♭",
+   "placeholders": [],
+   "context": "const NOTE_NAMES = ['До', 'До♯', 'Ре', 'Мі♭', 'Мі', 'Фа', 'Фа♯', 'Соль', 'Ля♭', 'Ля', 'Сі♭', 'Сі'];",
+   "en": ""
+  },
+  {
+   "id": "i:6cee8b2f0892",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 14,
+   "uk": "Ля",
+   "placeholders": [],
+   "context": "const NOTE_NAMES = ['До', 'До♯', 'Ре', 'Мі♭', 'Мі', 'Фа', 'Фа♯', 'Соль', 'Ля♭', 'Ля', 'Сі♭', 'Сі'];",
+   "en": ""
+  },
+  {
+   "id": "i:3b094c960d9f",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 14,
+   "uk": "Сі♭",
+   "placeholders": [],
+   "context": "const NOTE_NAMES = ['До', 'До♯', 'Ре', 'Мі♭', 'Мі', 'Фа', 'Фа♯', 'Соль', 'Ля♭', 'Ля', 'Сі♭', 'Сі'];",
+   "en": ""
+  },
+  {
+   "id": "i:92e45a37cd83",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 14,
+   "uk": "Сі",
+   "placeholders": [],
+   "context": "const NOTE_NAMES = ['До', 'До♯', 'Ре', 'Мі♭', 'Мі', 'Фа', 'Фа♯', 'Соль', 'Ля♭', 'Ля', 'Сі♭', 'Сі'];",
+   "en": ""
+  },
+  {
+   "id": "i:854cfe71da54",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 51,
+   "uk": "Некоректний ритм.",
+   "placeholders": [],
+   "context": "if (!validRhythm(v)) throw Error('Некоректний ритм.');",
+   "en": ""
+  },
+  {
+   "id": "i:d5bd1ba0e32e",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 118,
+   "uk": "мажорний",
+   "placeholders": [],
+   "context": "{id: 'major', name: 'мажорний', steps: [4, 7]},",
+   "en": ""
+  },
+  {
+   "id": "i:d309f774cc77",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 119,
+   "uk": "мінорний",
+   "placeholders": [],
+   "context": "{id: 'minor', name: 'мінорний', steps: [3, 7]},",
+   "en": ""
+  },
+  {
+   "id": "i:f47327c743f2",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 120,
+   "uk": "зменшений",
+   "placeholders": [],
+   "context": "{id: 'diminished', name: 'зменшений', steps: [3, 6]},",
+   "en": ""
+  },
+  {
+   "id": "i:04bb7020461b",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 121,
+   "uk": "збільшений",
+   "placeholders": [],
+   "context": "{id: 'augmented', name: 'збільшений', steps: [4, 8]}",
+   "en": ""
+  },
+  {
+   "id": "i:2eafb098e785",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 123,
+   "uk": "основний вигляд",
+   "placeholders": [],
+   "context": "const POSITIONS = ['основний вигляд', 'секстакорд', 'квартсекстакорд'];",
+   "en": ""
+  },
+  {
+   "id": "i:a139962e440a",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 123,
+   "uk": "секстакорд",
+   "placeholders": [],
+   "context": "const POSITIONS = ['основний вигляд', 'секстакорд', 'квартсекстакорд'];",
+   "en": ""
+  },
+  {
+   "id": "i:5108541eda9b",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 123,
+   "uk": "квартсекстакорд",
+   "placeholders": [],
+   "context": "const POSITIONS = ['основний вигляд', 'секстакорд', 'квартсекстакорд'];",
+   "en": ""
+  },
+  {
+   "id": "i:5ae584017834",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/explore/workshops.js",
+   "line": 144,
+   "uk": "збільшений",
+   "placeholders": [],
+   "context": "if (candidates[0].triad.id === 'augmented') return {kind: 'triad', type: 'augmented', typeName: 'збільшений', root: null, rootName: null, bass, bassName: noteNa",
+   "en": ""
+  },
+  {
+   "id": "i:99a49b6932f1",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 5,
+   "uk": "Інтервали",
+   "placeholders": [],
+   "context": "export const PRACTICE_CATEGORIES=[{id:'intervals',title:'Інтервали',description:'Відстані між звуками в різних регістрах.'},{id:'chords',title:'Акорди',descript",
+   "en": ""
+  },
+  {
+   "id": "i:14b249e87851",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 5,
+   "uk": "Відстані між звуками в різних регістрах.",
+   "placeholders": [],
+   "context": "export const PRACTICE_CATEGORIES=[{id:'intervals',title:'Інтервали',description:'Відстані між звуками в різних регістрах.'},{id:'chords',title:'Акорди',descript",
+   "en": ""
+  },
+  {
+   "id": "i:b596f8b8d043",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 5,
+   "uk": "Акорди",
+   "placeholders": [],
+   "context": "export const PRACTICE_CATEGORIES=[{id:'intervals',title:'Інтервали',description:'Відстані між звуками в різних регістрах.'},{id:'chords',title:'Акорди',descript",
+   "en": ""
+  },
+  {
+   "id": "i:3a6a6cf776bf",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 5,
+   "uk": "Якість співзвуч та окремі звуки арпеджіо.",
+   "placeholders": [],
+   "context": "export const PRACTICE_CATEGORIES=[{id:'intervals',title:'Інтервали',description:'Відстані між звуками в різних регістрах.'},{id:'chords',title:'Акорди',descript",
+   "en": ""
+  },
+  {
+   "id": "i:dcd525bbb6a1",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 5,
+   "uk": "Лади й гами",
+   "placeholders": [],
+   "context": "export const PRACTICE_CATEGORIES=[{id:'intervals',title:'Інтервали',description:'Відстані між звуками в різних регістрах.'},{id:'chords',title:'Акорди',descript",
+   "en": ""
+  },
+  {
+   "id": "i:7d67b508fedf",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 5,
+   "uk": "Впізнавай лад за співвідношенням ступенів.",
+   "placeholders": [],
+   "context": "export const PRACTICE_CATEGORIES=[{id:'intervals',title:'Інтервали',description:'Відстані між звуками в різних регістрах.'},{id:'chords',title:'Акорди',descript",
+   "en": ""
+  },
+  {
+   "id": "i:bde74a242897",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 5,
+   "uk": "Ритм",
+   "placeholders": [],
+   "context": "export const PRACTICE_CATEGORIES=[{id:'intervals',title:'Інтервали',description:'Відстані між звуками в різних регістрах.'},{id:'chords',title:'Акорди',descript",
+   "en": ""
+  },
+  {
+   "id": "i:f7dcd67df5a4",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 5,
+   "uk": "Відстукуй або записуй удари й паузи.",
+   "placeholders": [],
+   "context": "export const PRACTICE_CATEGORIES=[{id:'intervals',title:'Інтервали',description:'Відстані між звуками в різних регістрах.'},{id:'chords',title:'Акорди',descript",
+   "en": ""
+  },
+  {
+   "id": "i:4f74f3114560",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 5,
+   "uk": "Мелодична пам’ять",
+   "placeholders": [],
+   "context": "export const PRACTICE_CATEGORIES=[{id:'intervals',title:'Інтервали',description:'Відстані між звуками в різних регістрах.'},{id:'chords',title:'Акорди',descript",
+   "en": ""
+  },
+  {
+   "id": "i:ac455d5177fa",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 5,
+   "uk": "Утримуй і відтворюй послідовність звуків.",
+   "placeholders": [],
+   "context": "export const PRACTICE_CATEGORIES=[{id:'intervals',title:'Інтервали',description:'Відстані між звуками в різних регістрах.'},{id:'chords',title:'Акорди',descript",
+   "en": ""
+  },
+  {
+   "id": "i:e7ce9e88eec9",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 5,
+   "uk": "Висота звуку",
+   "placeholders": [],
+   "context": "export const PRACTICE_CATEGORIES=[{id:'intervals',title:'Інтервали',description:'Відстані між звуками в різних регістрах.'},{id:'chords',title:'Акорди',descript",
+   "en": ""
+  },
+  {
+   "id": "i:ef08fcab7fc7",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 5,
+   "uk": "Порівнюй звуки — це відносний слух, не абсолютна висота.",
+   "placeholders": [],
+   "context": "export const PRACTICE_CATEGORIES=[{id:'intervals',title:'Інтервали',description:'Відстані між звуками в різних регістрах.'},{id:'chords',title:'Акорди',descript",
+   "en": ""
+  },
+  {
+   "id": "i:29c223a248f6",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 5,
+   "uk": "Коротке змішане тренування",
+   "placeholders": [],
+   "context": "export const PRACTICE_CATEGORIES=[{id:'intervals',title:'Інтервали',description:'Відстані між звуками в різних регістрах.'},{id:'chords',title:'Акорди',descript",
+   "en": ""
+  },
+  {
+   "id": "i:16e685824315",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 5,
+   "uk": "Кілька навичок в одній незалежній сесії.",
+   "placeholders": [],
+   "context": "export const PRACTICE_CATEGORIES=[{id:'intervals',title:'Інтервали',description:'Відстані між звуками в різних регістрах.'},{id:'chords',title:'Акорди',descript",
+   "en": ""
+  },
+  {
+   "id": "i:15cc27538015",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 6,
+   "uk": "Поділ навпіл",
+   "placeholders": [],
+   "context": "export const RHYTHM_ELEMENTS={eighths:'Поділ навпіл',syncopation:'Синкопа',dotted:'Пунктирний ритм',triplets:'Тріолі'};",
+   "en": ""
+  },
+  {
+   "id": "i:989fba4db89f",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 6,
+   "uk": "Синкопа",
+   "placeholders": [],
+   "context": "export const RHYTHM_ELEMENTS={eighths:'Поділ навпіл',syncopation:'Синкопа',dotted:'Пунктирний ритм',triplets:'Тріолі'};",
+   "en": ""
+  },
+  {
+   "id": "i:e2e1e72de81d",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 6,
+   "uk": "Пунктирний ритм",
+   "placeholders": [],
+   "context": "export const RHYTHM_ELEMENTS={eighths:'Поділ навпіл',syncopation:'Синкопа',dotted:'Пунктирний ритм',triplets:'Тріолі'};",
+   "en": ""
+  },
+  {
+   "id": "i:7af6a5c5a8cb",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 6,
+   "uk": "Тріолі",
+   "placeholders": [],
+   "context": "export const RHYTHM_ELEMENTS={eighths:'Поділ навпіл',syncopation:'Синкопа',dotted:'Пунктирний ритм',triplets:'Тріолі'};",
+   "en": ""
+  },
+  {
+   "id": "i:4495ed2464e1",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 22,
+   "uk": "Перевір налаштування тренування.",
+   "placeholders": [],
+   "context": "export function createPracticeDefinition(settings){if(!validPracticeSettings(settings))throw Error('Перевір налаштування тренування.');const configs=practiceCon",
+   "en": ""
+  },
+  {
+   "id": "i:0d93932cf35a",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 22,
+   "uk": "Коротке слухове орієнтування",
+   "placeholders": [],
+   "context": "export function createPracticeDefinition(settings){if(!validPracticeSettings(settings))throw Error('Перевір налаштування тренування.');const configs=practiceCon",
+   "en": ""
+  },
+  {
+   "id": "i:f2e90db33293",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 22,
+   "uk": "Щоденна місія",
+   "placeholders": [],
+   "context": "export function createPracticeDefinition(settings){if(!validPracticeSettings(settings))throw Error('Перевір налаштування тренування.');const configs=practiceCon",
+   "en": ""
+  },
+  {
+   "id": "i:b2bbc95b7884",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 22,
+   "uk": "Персональне повторення",
+   "placeholders": [],
+   "context": "export function createPracticeDefinition(settings){if(!validPracticeSettings(settings))throw Error('Перевір налаштування тренування.');const configs=practiceCon",
+   "en": ""
+  },
+  {
+   "id": "i:cead4a2b3076",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 22,
+   "uk": "Тижневий виклик",
+   "placeholders": [],
+   "context": "export function createPracticeDefinition(settings){if(!validPracticeSettings(settings))throw Error('Перевір налаштування тренування.');const configs=practiceCon",
+   "en": ""
+  },
+  {
+   "id": "i:527feab5d26d",
+   "package": "EN-03",
+   "kind": "inline",
+   "file": "src/practice/settings.js",
+   "line": 22,
+   "uk": "Самостійна практика у твоєму темпі.",
+   "placeholders": [],
+   "context": "export function createPracticeDefinition(settings){if(!validPracticeSettings(settings))throw Error('Перевір налаштування тренування.');const configs=practiceCon",
+   "en": ""
+  }
+ ]
+}

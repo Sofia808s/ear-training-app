@@ -135,6 +135,12 @@
   background: #fcfaf7f2;
   border: 1px solid #8950db33;
 }
+/* R11–R16: transparent still lifes on one shared light, same scale in every card (bottom-anchored). */
+.course-corner-art[data-art="island"] {
+  background: radial-gradient(120% 90% at 50% 100%, color-mix(in srgb, var(--course-main, #8950db) 16%, #fcfaf7), #f7f2ff 70%);
+}
+.course-corner-art[data-art="island"] img { object-fit: contain; object-position: 50% 100%; padding: 10px 12px 2px; box-sizing: border-box; }
+.course-corner-art[data-art="island"]::after { display: none; }
 .course-corner.is-done .course-corner-status { color: #2f5b39; border-color: #4f8a5c55; }
 .course-corner-copy { display: grid; gap: 4px; padding: 6px 20px 18px; }
 .course-corner-number { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--course-main, #8950db); filter: saturate(.9) brightness(.8); }
@@ -179,3 +185,6 @@
 }
 html[data-reduced-motion] .course-corner { transition: none; }
 html[data-reduced-motion] .course-corner:hover { transform: none; }
+@media (max-width: 599.98px) {
+  .course-corner-art[data-art="island"] img { padding: 6px 4px; object-position: 50% 50%; }
+}

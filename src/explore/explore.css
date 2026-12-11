@@ -303,6 +303,8 @@
 .explore .explore-head.trainer-head { display: grid; grid-template-columns: 1fr minmax(180px, 300px); gap: 20px; align-items: center; }
 .trainer-hero { display: block; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 32px rgba(36, 22, 59, .10); }
 .trainer-hero svg { display: block; width: 100%; height: auto; }
+.trainer-hero-art { display: grid; place-items: center; min-height: 220px; background: radial-gradient(90% 80% at 50% 90%, #e9d9ff, #f7f2ff 70%); }
+.trainer-hero-art img { display: block; height: 240px; width: auto; max-width: 100%; object-fit: contain; }
 .trainer-presets { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
 .trainer-preset { display: grid; gap: 8px; align-content: start; padding: 16px; border-radius: 18px; border: 1px solid #e3d5f3; background: #fffdf9; }
 .trainer-preset span { color: #4f3f66; font-size: 15px; }
@@ -401,3 +403,21 @@
   .rhythm-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .rhythm-cell.is-bar { box-shadow: inset 0 3px 0 #b08af7; }
 }
+
+/* FINAL CLOSURE · owner's listening of V6 candidates (preview only) */
+.audition { display: grid; gap: 16px; max-width: 880px; }
+.audition-progress { font-weight: 700; color: #5f4c78; }
+.audition-nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.audition-nav label { flex: 1 1 220px; }
+.audition-nav select { width: 100%; min-height: 44px; border-radius: 12px; border: 1px solid #c8b6dc; background: #fff; padding: 0 10px; font: inherit; color: #24163b; }
+.audition-card { display: grid; gap: 12px; padding: 20px; border-radius: 20px; border: 1px solid #e3d5f3; background: #fffdf9; }
+.audition-card h2 { margin: 0; }
+.audition-card dl { display: grid; grid-template-columns: minmax(120px, max-content) 1fr; gap: 6px 14px; margin: 0; }
+.audition-card dt { font-weight: 700; color: #4f3f66; }
+.audition-card dd { margin: 0; color: #24163b; overflow-wrap: anywhere; }
+.audition-windows, .audition-verdict { display: flex; flex-wrap: wrap; gap: 10px; }
+.audition-verdict { border: 0; padding: 0; margin: 0; }
+.audition-verdict legend { font-weight: 700; margin-bottom: 6px; }
+.audition-note { display: grid; gap: 4px; }
+.audition-note textarea { font: inherit; border-radius: 12px; border: 1px solid #c8b6dc; padding: 10px; }
+@media (max-width: 560px) { .audition-card dl { grid-template-columns: 1fr; } }

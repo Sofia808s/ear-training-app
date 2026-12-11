@@ -3,7 +3,7 @@
 // rhythm practice) so that nothing useful is lost and there is one way in.
 // Free space, independent of the course: no course XP, no locks.
 
-import {useCallback, useMemo, useRef, useState} from 'react';
+import {lazy, Suspense, useCallback, useMemo, useRef, useState} from 'react';
 import {usePlayer} from '../explore/use-player.js';
 import {t, messages} from '../i18n/index.js';
 import {COLLECTIONS, RIGHTS, LAYER_NAMES, ABOUT, QUESTIONS as PIECE_QUESTIONS, searchPieces, pieceById, excerptOf} from '../explore/catalog.js';
@@ -20,9 +20,13 @@ import {OneTimeHint} from './Settings.jsx';
 import '../explore/explore.css';
 
 // Where the back button of each inner page leads.
-const PARENT = {piece: 'music', work: 'music', sources: 'music', knowledge: 'music', stories: 'music', game: 'games', lab: 'experiments'};
+const PARENT = {audition: 'music', piece: 'music', work: 'music', sources: 'music', knowledge: 'music', stories: 'music', game: 'games', lab: 'experiments'};
 // V6.1: the 24-work library is an internal preview; the public build keeps the V5 library.
 const V6_LIBRARY = MUSIC_CHANNEL === 'preview';
+// Owner's listening of V6 candidates: preview channel only; the public build drops the chunk.
+/* global __MUSIC_CHANNEL__ */
+// A literal check, so the public build folds it to false and emits no audition chunk.
+const BindingAudition = typeof __MUSIC_CHANNEL__ !== 'undefined' && __MUSIC_CHANNEL__ === 'preview' ? lazy(() => import('./BindingAudition.jsx')) : null;
 
 function HostedSpace({title, text, children}) {
   return <div className="hosted-space">
@@ -44,6 +48,7 @@ export default function Explore({section, navigate, services, store, catalog, op
   if (area === 'music') body = V6_LIBRARY ? <MusicLibrary explore={explore} changed={changed} go={go}/> : <MusicSpace explore={explore} changed={changed} go={go}/>;
   else if (area === 'work' && V6_LIBRARY) body = <WorkPage key={id} id={id} explore={explore} changed={changed} services={services} go={go}/>;
   else if (area === 'sources' && V6_LIBRARY) body = <MusicSources/>;
+  else if (area === 'audition' && BindingAudition) body = <Suspense fallback={<p>{t('ui.loading')}</p>}><BindingAudition services={services}/></Suspense>;
   else if (area === 'piece') body = <PiecePage catalog={catalog} piece={pieceById(id)} explore={explore} changed={changed} services={services} navigate={navigate} go={go}/>;
   else if (area === 'games' || area === 'game') body = <ExploreGames game={area === 'game' ? id : null} explore={explore} changed={changed} services={services} go={go}/>;
   else if (area === 'trainer') body = <TrainerSpace store={store} catalog={catalog} navigate={navigate}/>;

@@ -79,3 +79,19 @@ html[data-reduced-motion] .tour-card { transition: none; }
 .about-sources { margin: 14px 0; padding: 4px 16px; border-radius: 18px; background: #f7f2ff; border: 1px solid #e3d5f3; }
 .about-sources > summary { min-height: 48px; display: flex; align-items: center; font-weight: 700; color: #4b2190; cursor: pointer; }
 .about-sources .music-sources .explore-head { display: none; }
+
+/* Welcome scene: the logo with sound rings and drifting notes. */
+.welcome-stage { position: relative; }
+.welcome-logo { position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -60px 0 0 -60px; display: grid; place-items: center; }
+.welcome-mark { position: relative; z-index: 1; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: #fffdf9ee; box-shadow: 0 10px 30px #3a1f5c55; font: 700 44px 'Montserrat', 'Nunito', sans-serif; color: #8950db; }
+.welcome-mark i { position: absolute; right: 12px; top: 6px; font-size: 22px; font-style: normal; color: #c99a3b; }
+.welcome-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid #fffdf9; opacity: 0; animation: welcome-ring 3.6s ease-out infinite; }
+.welcome-ring.r2 { animation-delay: 1.2s; } .welcome-ring.r3 { animation-delay: 2.4s; }
+.welcome-note { position: absolute; bottom: 12%; font-size: 28px; color: #fffdf9; opacity: 0; animation: welcome-note 6s ease-in infinite; }
+.welcome-note.n1 { left: 22%; } .welcome-note.n2 { left: 70%; animation-delay: 2s; } .welcome-note.n3 { left: 46%; animation-delay: 4s; }
+.welcome-chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 16px 0 0; padding: 0; }
+.welcome-chips li { padding: 8px 18px; border-radius: 999px; background: #f3ebff; color: #4b2190; font-weight: 700; }
+@keyframes welcome-ring { 0% { transform: scale(.7); opacity: .8; } 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes welcome-note { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-120px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .welcome-ring, .welcome-note { animation: none; } }
+html[data-reduced-motion] .welcome-ring, html[data-reduced-motion] .welcome-note { animation: none; }

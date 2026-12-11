@@ -62,17 +62,18 @@ function ProgrammeBand({navigate}) {
   </section>;
 }
 
-function CourseCorner({course, index, navigate}) {
+function CourseCorner({course, index, navigate, recommended}) {
   const identity = courseIdentity(course.number);
   const status = course.done ? TEXT.done : course.current ? TEXT.current : '';
   return <li>
-    <button className={`course-corner${course.current ? ' is-current' : ''}${course.done ? ' is-done' : ''}`}
+    <button className={`course-corner${recommended ? ' is-recommended' : ''}${course.current ? ' is-current' : ''}${course.done ? ' is-done' : ''}`}
       style={{'--course-main': identity.colors.main, '--course-second': identity.colors.accent}}
       aria-current={course.current ? 'step' : undefined}
-      aria-label={`${TEXT.course} ${course.number}. ${course.title}. ${TEXT.lessons(course.completed, course.total)}.${status ? ' ' + status + '.' : ''}`}
+      aria-label={`${TEXT.course} ${course.number}. ${course.title}. ${TEXT.lessons(course.completed, course.total)}.${status ? ' ' + status + '.' : ''}${recommended ? ' Рекомендовано для твоєї мети.' : ''}`}
       onClick={() => navigate('course', String(course.number))}>
       <span className="course-corner-art" data-art={identity.art.kind} aria-hidden="true">
         <img src={identity.art.src} alt="" width={identity.art.width} height={identity.art.height} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" draggable="false"/>
+        {recommended && <span className="course-corner-recommended">★ Рекомендовано для твоєї мети</span>}
         {status && <span className="course-corner-status">{course.done ? '✓ ' : ''}{status}</span>}
       </span>
       <span className="course-corner-copy" aria-hidden="true">
@@ -102,6 +103,8 @@ export default function CourseHome({store, catalog, start, navigate, now}) {
   const wanted = goalCourses(profile.goals).find(n => view.courses.find(c => c.number === n && !c.done));
   const wantedOpen = wanted && (() => { const first = catalog.lessons.find(l => l.level === wanted); return Boolean(first && open.has(first.id)); })();
   const goalCourse = wanted;
+  // The card to highlight: the first goal course that is already open to start (profile goals only).
+  const recommendedCourse = profile.onboarding?.status === 'completed' ? goalCourses(profile.goals).find(n => { const first = catalog.lessons.find(l => l.level === n); return first && open.has(first.id) && view.courses.find(c => c.number === n && !c.done); }) : null;
   const goalTitle = wanted && view.courses.find(c => c.number === wanted)?.title;
   const onlyExplore = profile.goals.length === 1 && profile.goals[0] === 'explore';
   const goalName = profile.goals.filter(g => GOALS[g]).map(g => GOALS[g].toLowerCase()).join(', ');
@@ -111,7 +114,6 @@ export default function CourseHome({store, catalog, start, navigate, now}) {
         <h1 id="courses-title">{TEXT.title}</h1>
         <p>{TEXT.subtitle}</p>
       </div>
-      <button type="button" className="quiet courses-settings" onClick={() => navigate('profile', 'settings')}><span aria-hidden="true">⚙</span> Налаштування</button>
       {xp > 0 && <span className="courses-xp"><strong>{formatNumber(xp)}</strong> <small>{TEXT.xp}</small></span>}
     </header>
     <FestivalCard navigate={navigate} now={now}/>
@@ -122,7 +124,7 @@ export default function CourseHome({store, catalog, start, navigate, now}) {
       ? <>Ти хочеш розвинути: {goalName}. Їм пасує курс {goalCourse} «{goalTitle}». <button type="button" className="quiet" onClick={() => navigate('course', String(goalCourse))}>Відкрити курс</button></>
       : <>Ти хочеш розвинути: {goalName}. Вони ведуть до курсу {goalCourse} «{goalTitle}». Туди ти дійдеш по порядку, а починати варто з поточного курсу.</>}</p>}
     <ol className="course-corners" aria-label={TEXT.title}>
-      {view.courses.map((c, i) => <CourseCorner key={c.number} course={c} index={i} navigate={navigate}/>)}
+      {view.courses.map((c, i) => <CourseCorner key={c.number} course={c} index={i} navigate={navigate} recommended={recommendedCourse === c.number}/>)}
     </ol>
   </section>;
 }

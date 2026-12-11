@@ -29,6 +29,10 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<filter id="ear-dark" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feComponentTransfer><feFuncR type="table" tableValues="1 0"/><feFuncG type="table" tableValues="1 0"/><feFuncB type="table" tableValues="1 0"/></feComponentTransfer><feColorMatrix type="hueRotate" values="180"/><feColorMatrix type="matrix" values="0.90779 0 0 0 0.11383  0 0.97178 0 0 0.08059  0 0 0.78526 0 0.21474  0 0 0 1 0"/></filter>
+<filter id="ear-dark-undo" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values="1.10158 0 0 0 -0.12539  0 1.02904 0 0 -0.08293  0 0 1.27347 0 -0.27347  0 0 0 1 0"/><feColorMatrix type="hueRotate" values="180"/><feComponentTransfer><feFuncR type="table" tableValues="1 0"/><feFuncG type="table" tableValues="1 0"/><feFuncB type="table" tableValues="1 0"/></feComponentTransfer></filter>
+</defs></svg>
 <div id="root"><div class="boot" id="boot" role="status"><div class="boot-mark" aria-hidden="true"><span>e</span><i>♪</i></div><div class="boot-name">EarTrainingApp</div><p class="boot-wait" id="boot-wait">Завантажуємо застосунок…</p><button class="boot-retry" type="button" onclick="location.reload()">Спробувати ще раз</button></div></div>
 <script>
   // A01: a real failure (the app script could not load) offers a retry instead of an endless wait.

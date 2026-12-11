@@ -12,7 +12,7 @@ const ALL_STEPS = [
     hint: 'Уроки відкриваються по черзі: пройди урок — відкриється наступний. Закриті уроки можна розглянути, але почати їх ще не можна.'},
   {target: 'explore', title: 'Відкриття', text: 'Тут музика, ігри, тренажер і експерименти. Відкриття доступне завжди, ще до проходження курсів.',
     hint: 'Нічого не треба відкривати: заходь, коли захочеш послухати чи пограти.'},
-  {target: 'profile', title: 'Профіль і налаштування', text: 'Тут твій прогрес і налаштування: гучність і музика, резервна копія та перезапуск цього туру («Як користуватися»).'},
+  {target: 'profile', route: ['profile', 'settings'], title: 'Профіль і налаштування', text: 'Ось налаштування: тут перемикається тема, звук і мова, а ще можна пройти цей тур знову.'},
   {target: 'festival', title: 'Фестиваль', text: 'Сезонна музична пригода: «Різдвяна мандрівка» з семи вечорів. Картка фестивалю також угорі мапи курсів.'},
   {target: null, title: 'Урок', text: 'Можеш зупинити урок і продовжити з того самого місця.'}
 ];
@@ -33,7 +33,7 @@ function LessonDemo() {
 // The festival step is shown only when the festival is actually in the navigation.
 const hasTarget = target => !target || target !== 'festival' || Boolean(document.querySelector('.app-nav-item[data-nav-id="festival"]'));
 
-export default function Tour({onClose, audio}) {
+export default function Tour({onClose, audio, navigate}) {
   // The navigation is in the DOM only after the first paint, so the festival step is decided then.
   const [STEPS, setSteps] = useState(ALL_STEPS.filter(step => step.target !== 'festival'));
   useLayoutEffect(() => { setSteps(ALL_STEPS.filter(step => hasTarget(step.target))); }, []);
@@ -56,6 +56,8 @@ export default function Tour({onClose, audio}) {
   }, [step]);
   // Quiet chords while the tour is open; the toggle below mutes them.
   useEffect(() => { startAmbient(audio); return () => stopAmbient(audio); }, [audio]);
+  // A step may show a real screen behind the spotlight (the profile step opens Settings).
+  useEffect(() => { if (navigate) { if (step.route) navigate(...step.route); else navigate('home'); } }, [step, navigate]);
   useEffect(() => { card.current?.querySelector('h2')?.focus({preventScroll: true}); }, [index]);
   useEffect(() => {
     const key = e => { if (e.key === 'Escape') onClose(); };

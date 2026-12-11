@@ -123,13 +123,21 @@ export default function Onboarding({store, catalog, audio, onState, navigate}) {
       <span className="eyebrow">{step === STEP.welcome ? 'Вітаємо' : `Знайомство · ${position} / ${total}`}</span>
       {skip}
     </div>
-    {step === STEP.welcome && <img className="onboarding-room" src="/art/course-corners/welcome.webp" alt="" width="1280" height="720" decoding="async"/>}
+    {step === STEP.welcome && <div className="welcome-stage">
+      <img className="onboarding-room" src="/art/course-corners/welcome.webp" alt="" width="1280" height="720" decoding="async"/>
+      <div className="welcome-logo" aria-hidden="true">
+        <span className="welcome-ring r1"/><span className="welcome-ring r2"/><span className="welcome-ring r3"/>
+        <span className="welcome-mark"><b>e</b><i>♪</i></span>
+      </div>
+      <span className="welcome-note n1" aria-hidden="true">♪</span><span className="welcome-note n2" aria-hidden="true">♫</span><span className="welcome-note n3" aria-hidden="true">♩</span>
+    </div>}
     {step !== STEP.check && step !== STEP.welcome && <div className="onboarding-art onboarding-emblem" aria-hidden="true" dangerouslySetInnerHTML={{__html: emblem(step)}}/>}
     <h1 id="onboarding-title" ref={heading} tabIndex={-1}>{titles[step]}</h1>
 
     {step === STEP.welcome && <>
-      <p className="onboarding-lead">Навчися чути музику уважніше.</p>
-      <p className="onboarding-sub">Слухай, відкривай, створюй.</p>
+      <p className="onboarding-lead">Ласкаво просимо у світ живого музичного слуху.</p>
+      <p className="onboarding-sub">Шість курсів, музика з нот, ігри й власна майстерня — усе, щоб слухати уважніше й чути більше.</p>
+      <ul className="welcome-chips" aria-label="Можливості"><li>Слухай</li><li>Відкривай</li><li>Створюй</li></ul>
       <div className="actions onboarding-actions">
         <button type="button" className="primary" onClick={() => { startAmbient(audio); go(STEP.experience); }}>Почати</button>
         <button type="button" className="secondary" onClick={() => { if (save({...profile, onboarding: {status: 'skipped', step: 0}})) navigate('profile', 'settings'); }}>Відновити з резервної копії</button>

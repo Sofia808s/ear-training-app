@@ -433,11 +433,16 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
     // A new screen replaces the old one; a state change of the same screen morphs it.
     if (moved) { host.innerHTML = shell(body); resetPatch(host); } else patchHTML(host, shell(body));
     revealFeedback(moved);
+    // Completion: the medallion shines (CSS) and a short major chord rings once, started by the last tap.
+    if (moved && s.phase === 'summary' && !review && !error && !offerLegacy) celebrate();
     if (offerLegacy) return;
     if (s.transition && !review) gate.request('stage:' + s.phase, TRANSITION_MS);
     save();
     if (moved) host.querySelector('.pilot-body')?.focus({preventScroll: true});
   }
+
+  const VICTORY = {duration: 3, events: [[0, [60, 64, 67], .4], [.18, [72], .36], [.36, [76], .32], [.54, [79], .3]].map(([at, notes, velocity]) => ({at, duration: 2.3 - at, notes, velocity}))};
+  function celebrate() { try { Promise.resolve(engine.playScore({...VICTORY, events: VICTORY.events.map(e => ({...e}))})).catch(() => {}); } catch { /* sound is optional */ } }
 
   function mountStoryPhase(root) {
     const kind = review || s.phase;

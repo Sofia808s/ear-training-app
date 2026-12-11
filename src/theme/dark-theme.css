@@ -1,19 +1,17 @@
 /* Velvet dark theme: «вечірній концертний зал».
    Target palette: background #181126, cards #231938, warm gold #E5B85C, text #F3ECFF.
    The app's light styles use many fixed colours, so the dark theme re-colours the rendered page
-   (invert + hue-rotate keeps hues, flips lightness) and then puts pictures, notation art and
-   the piano back to their true colours. The page backdrop itself uses the exact palette. */
+   with an exact colour map (index.html, filter #ear-dark): invert → hue-rotate 180° → per-channel
+   affine fitted so that ivory #FCFAF7 becomes the card colour #231938 and the ink #24163B becomes
+   the text colour #F3ECFF. Pictures, notation art and the piano are put back with the exact inverse
+   (#ear-dark-undo). The page backdrop is the palette colour #181126. */
 html[data-theme="dark"] { color-scheme: dark; background: #181126; }
 html[data-theme="dark"] body { background: #181126; }
 /* The filter goes on the page blocks, not on #root: a filter makes its element the containing block
    of fixed descendants, and overlays (tour, dialogs, festival intro) must stay tied to the viewport. */
-html[data-theme="dark"] #root .app > .error,
-html[data-theme="dark"] #root .app > .app-screen,
-html[data-theme="dark"] #root .app > .app-nav,
-html[data-theme="dark"] #root .app > .app-footer,
-html[data-theme="dark"] #root .app > .audio-preparing,
+html[data-theme="dark"] #root .app > *,
 html[data-theme="dark"] #root .tour-card,
-html[data-theme="dark"] #root > dialog { filter: invert(.92) hue-rotate(180deg) brightness(1.08) contrast(.96); }
+html[data-theme="dark"] #root > dialog { filter: url(#ear-dark); }
 /* true colours for pictures and graphics (the same filter again, which undoes the parent) */
 html[data-theme="dark"] #root img,
 html[data-theme="dark"] #root video,
@@ -21,6 +19,18 @@ html[data-theme="dark"] #root canvas,
 html[data-theme="dark"] #root .course-corner-art,
 html[data-theme="dark"] #root .piano,
 html[data-theme="dark"] #root svg.lesson-svg,
-html[data-theme="dark"] #root .theme-swatch,
 html[data-theme="dark"] #root .festival-star,
-html[data-theme="dark"] #root .festival-scene { filter: invert(1) hue-rotate(180deg) contrast(1.04) brightness(.93); }
+html[data-theme="dark"] #root .festival-scene { filter: url(#ear-dark-undo); }
+
+/* Warm gold for the main action: colours below are the pre-images of #E5B85C / #181126 under the map. */
+html[data-theme="dark"] #root .primary { background: #865200; color: #fff; }
+
+/* Theme-card previews show the two real palettes: values are pre-images of the shown colours. */
+html[data-theme="dark"] #root .theme-light .theme-swatch { background: #251738; border-color: #3a2458; }
+html[data-theme="dark"] #root .theme-light .theme-swatch i:nth-child(1) { background: #3a2458; }
+html[data-theme="dark"] #root .theme-light .theme-swatch i:nth-child(2) { background: #8a52ce; }
+html[data-theme="dark"] #root .theme-light .theme-swatch i:nth-child(3) { background: #3a2458; }
+html[data-theme="dark"] #root .theme-dark .theme-swatch { background: #ffffff; }
+html[data-theme="dark"] #root .theme-dark .theme-swatch i:nth-child(1) { background: #fcfaf7; }
+html[data-theme="dark"] #root .theme-dark .theme-swatch i:nth-child(2) { background: #865200; }
+html[data-theme="dark"] #root .theme-dark .theme-swatch i:nth-child(3) { background: #251738; }

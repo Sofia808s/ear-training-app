@@ -463,3 +463,36 @@ html[data-reduced-motion] .flip-card { transition: none; }
 .tool-panel-hint { font-size: 14px; color: #6c5a86 !important; }
 .tool-panel .primary { min-height: 48px; padding: 0 24px; margin-top: 6px; }
 @media (max-width: 640px) { .tool-panel { grid-template-columns: 1fr; } .tool-panel-art { max-width: 220px; } }
+
+/* Games: visual layers (stone path, pulse orb, note ribbon with a lens, festive result). */
+.trail-stones { display: flex; flex-wrap: wrap; gap: 6px 0; list-style: none; padding: 18px 12px 30px; margin: 10px 0; border-radius: 24px; background: linear-gradient(180deg, #f7f2ff, #efe3ff); position: relative; counter-reset: stone; }
+.trail-stones li { position: relative; flex: 0 0 auto; width: 64px; height: 64px; margin-right: 10px; transition: transform .35s ease; }
+.trail-stones li[data-dir="1"] { transform: translateY(-14px); } .trail-stones li[data-dir="-1"] { transform: translateY(14px); }
+.trail-stones li::after { content: ''; position: absolute; left: 100%; top: 50%; width: 10px; border-top: 3px dashed #c9b3ea; }
+.trail-stones li:last-child::after { display: none; }
+.trail-stones li button { width: 100%; height: 100%; border-radius: 50%; border: 3px solid #b08af7; background: radial-gradient(circle at 35% 30%, #fffdf9, #e9d9ff); box-shadow: 0 8px 16px #5b2c8a2e; font-size: 26px; font-weight: 700; color: #4b2190; }
+.trail-stones li.is-right button { border-color: #d9a93f; background: radial-gradient(circle at 35% 30%, #fff8dd, #f3d27a); color: #6b4a0c; }
+.trail-stones li.is-wrong button { border-color: #c4556b; background: radial-gradient(circle at 35% 30%, #fff, #f6d3da); color: #8a2a40; }
+.trail-stones li.is-editing button { box-shadow: 0 0 0 4px #8950db55, 0 8px 16px #5b2c8a2e; }
+.pulse-orb { position: relative; display: grid; place-items: center; width: 150px; height: 150px; margin: 8px auto; }
+.pulse-orb span { position: absolute; inset: 20px; border-radius: 50%; border: 2px solid #b08af7; opacity: 0; }
+.pulse-orb i { position: relative; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; font-style: normal; font-size: 28px; font-weight: 700; color: #fffdf9; background: radial-gradient(circle at 35% 30%, #e5d0ff, #8950db 70%); box-shadow: 0 0 30px #b08af788; }
+.pulse-orb.phase-count i, .pulse-orb.phase-along i, .pulse-orb.phase-alone i { animation: orb-beat var(--beat) ease-in-out infinite; }
+.pulse-orb.phase-count span, .pulse-orb.phase-along span, .pulse-orb.phase-alone span { animation: orb-ring var(--beat) ease-out infinite; }
+.pulse-orb.phase-alone i { background: radial-gradient(circle at 35% 30%, #fff1c7, #d9a93f 70%); box-shadow: 0 0 30px #ffd96baa; }
+.pulse-orb.phase-done i { background: radial-gradient(circle at 35% 30%, #fff1c7, #d9a93f 70%); }
+@keyframes orb-beat { 0%, 100% { transform: scale(.92); } 15% { transform: scale(1.12); } }
+@keyframes orb-ring { 0% { transform: scale(.6); opacity: .8; } 100% { transform: scale(1.5); opacity: 0; } }
+.detective-ribbon { display: flex; align-items: flex-end; gap: 10px; height: 96px; padding: 10px 14px; margin: 6px 0 12px; border-radius: 20px; background: linear-gradient(180deg, #fffdf9, #efe3ff); border: 1px solid #e3d5f3; overflow: hidden; }
+.ribbon-note { position: relative; flex: 1; min-width: 0; height: 100%; }
+.ribbon-note i { position: absolute; left: 50%; bottom: var(--h); width: 18px; height: 18px; margin: 0 0 -9px -9px; border-radius: 50%; background: #8950db; box-shadow: 0 3px 8px #5b2c8a44; }
+.ribbon-note.is-changed i { background: #d9a93f; }
+.ribbon-note.is-guess i { background: #c4556b; }
+.ribbon-lens { position: absolute; left: 50%; bottom: var(--h); margin: 0 0 -14px -4px; font-size: 30px; filter: drop-shadow(0 3px 4px #0004); }
+.game-result-festive { position: relative; overflow: hidden; text-align: center; padding-top: 24px; }
+.game-medal { display: inline-grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; font-size: 44px; color: #7a5410; background: radial-gradient(circle at 35% 30%, #fff8dd, #e5b85c 75%); box-shadow: 0 0 0 6px #fff, 0 0 26px #ffd96b; animation: medal-in .7s cubic-bezier(.2, 1.4, .4, 1) both; }
+.game-confetti i { position: absolute; top: -10px; width: 8px; height: 14px; border-radius: 2px; opacity: 0; animation: confetti 2.4s ease-in 1 both; }
+@keyframes medal-in { from { transform: scale(.3) rotate(-20deg); opacity: 0; } }
+@keyframes confetti { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(360px) rotate(540deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pulse-orb i, .pulse-orb span, .game-medal, .game-confetti i, .trail-stones li { animation: none; transition: none; } }
+html[data-reduced-motion] .pulse-orb i, html[data-reduced-motion] .pulse-orb span, html[data-reduced-motion] .game-medal, html[data-reduced-motion] .game-confetti i { animation: none; }

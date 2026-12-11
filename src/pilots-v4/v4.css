@@ -216,3 +216,13 @@
   .v4-lesson.pilot-screen .pilot-story-graph svg { max-height: 38dvh; }
   .v4-lesson.pilot-screen .pilot-story-content h1 { font-size: 22px; margin-block: 4px 8px; }
 }
+
+/* Lesson finish: the medallion pops, shines and sparkles once. */
+.v4-summary-top > svg, .v4-summary-top .completion-art { position: relative; animation: v4-medal-pop .8s cubic-bezier(.2, 1.4, .4, 1) both, v4-medal-shine 2.8s ease-in-out .8s 2; transform-origin: 50% 50%; }
+.v4-summary-top { position: relative; }
+.v4-summary-top::before { content: ''; position: absolute; left: 50%; top: 0; width: 220px; height: 220px; margin-left: -110px; border-radius: 50%; background: radial-gradient(circle, #ffe9a855 0%, transparent 65%); animation: v4-halo 2.8s ease-in-out 2; pointer-events: none; }
+@keyframes v4-medal-pop { from { transform: scale(.4) rotate(-12deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes v4-medal-shine { 0%, 100% { filter: drop-shadow(0 0 0 #ffd96b00); } 50% { filter: drop-shadow(0 0 22px #ffd96b); } }
+@keyframes v4-halo { 0%, 100% { opacity: .2; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) { .v4-summary-top > svg, .v4-summary-top::before { animation: none; } }
+html[data-reduced-motion] .v4-summary-top > svg, html[data-reduced-motion] .v4-summary-top::before { animation: none; }

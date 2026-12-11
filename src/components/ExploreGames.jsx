@@ -172,7 +172,9 @@ function describe(game, r) {
 
 function GameResult({game, session, again, toGames}) {
   const r = session.result;
-  return <section className="game-result" aria-labelledby="game-result-title">
+  return <section className="game-result game-result-festive" aria-labelledby="game-result-title">
+    <div className="game-confetti" aria-hidden="true">{Array.from({length: 18}, (_, i) => <i key={i} style={{left: `${(i * 29) % 100}%`, animationDelay: `${(i % 6) * .15}s`, background: ['#8950db', '#e5b85c', '#b08af7', '#f3d27a'][i % 4]}}/>)}</div>
+    <span className="game-medal" aria-hidden="true">★</span>
     <h2 id="game-result-title">{t('explore.games.result')} · {LEVELS.find(l => l.id === session.level)?.label}</h2>
     {describe(game, r).map((line, i) => <p key={i} className={i === 0 ? 'game-result-main' : ''}>{line}</p>)}
     {session.isNew && <p className="game-record" role="status">{session.first ? t('explore.games.firstRecord') : t('explore.games.newRecord')}</p>}
@@ -221,10 +223,10 @@ function Trail({session, update, finish, services}) {
   return <div className="game-play">
     <Progress session={session} total={rounds.length}/>
     <button className="primary" onClick={listen} disabled={playing}>{heard ? t('explore.games.listenAgain') : t('explore.games.listen')}</button>
-    <ol className="trail-slots" aria-label={t('explore.games.trail.slots')}>
+    <ol className="trail-slots trail-stones" aria-label={t('explore.games.trail.slots')}>
       {round.answer.map((a, i) => {
         const value = given[i], state = checked ? (value === a ? 'is-right' : 'is-wrong') : cursor === i ? 'is-editing' : '';
-        return <li key={i} className={state}>
+        return <li key={i} className={state} data-dir={value === undefined ? '' : value}>
           <button type="button" disabled={checked || value === undefined} onClick={() => setCursor(i)}
             aria-label={t('explore.games.trail.slot', {n: i + 1, value: value === undefined ? t('explore.games.trail.empty') : t(`explore.games.trail.dir.${value}`)})}>
             <span aria-hidden="true">{value === undefined ? '·' : ARROW[value]}</span>
@@ -317,6 +319,7 @@ function Pulse({session, update, finish, services}) {
     <Progress session={session} total={PULSE.rounds}/>
     <p className="game-tempo">{t('explore.games.pulse.tempo', {bpm: round.bpm})}</p>
     <p className="game-phase" role="status">{t(`explore.games.pulse.phase.${phase}`)}</p>
+    <div className={`pulse-orb phase-${phase}`} style={{'--beat': `${60 / round.bpm}s`}} aria-hidden="true"><span/><span/><i>{count > 0 && phase !== 'idle' ? count : '♪'}</i></div>
     <ol className={`pulse-beats phase-${phase}`} aria-hidden="true">
       {Array.from({length: beatsShown}, (_, i) => <li key={i} className={i < PULSE.countIn ? 'count' : i < PULSE.countIn + PULSE.guided ? 'along' : 'alone'}/>)}
     </ol>
@@ -424,6 +427,10 @@ function Detective({session, update, finish, services}) {
   const info = detectiveExplanation(round);
   return <div className="game-play detective-game">
     <Progress session={session} total={rounds.length}/>
+    <div className="detective-ribbon" aria-hidden="true">
+      {round.b.map((n, i) => <span key={i} className={`ribbon-note${answered && i === round.changed ? ' is-changed' : ''}${answered && i === given && given !== round.changed ? ' is-guess' : ''}`}
+        style={{'--h': `${Number.isFinite(Number(n?.midi ?? n)) ? Math.max(0, Math.min(100, (Number(n?.midi ?? n) - 55) * 6)) : 40}%`}}><i/>{answered && i === round.changed && <b className="ribbon-lens">🔍</b>}</span>)}
+    </div>
     <div className="detective-ab" role="group" aria-label={t('explore.games.detective.ab')}>
       {['a', 'b'].map(k => <button key={k} className={`detective-sample${sounding === k ? ' is-sounding' : ''}`} onClick={() => listen(k)} disabled={playing && sounding !== k}>
         <strong>{k.toUpperCase()}</strong><span>{heard[k] ? t('explore.games.listenAgain') : t('explore.games.listen')}</span>

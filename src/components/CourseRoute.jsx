@@ -31,6 +31,22 @@ function statusOf(entry, recommended, locked) {
 }
 const ICON = {done: '✓', practise: '↻', pending: '▶', next: '●', open: '', locked: '🔒'};
 
+const LANDMARKS = ['note', 'pine', 'star', 'bell', 'key'];
+/** Winding road through the medallion lanes (left lane 11 %, right lane 89 %), one bend per lesson. */
+function roadPath(count) {
+  if (!count) return '';
+  const pts = Array.from({length: count}, (_, i) => [i % 2 ? 89 : 11, (i + .5) / count * 100]);
+  return 'M' + pts[0].join(' ') + pts.slice(1).map((b, i) => { const a = pts[i], mid = (a[1] + b[1]) / 2; return ` C${a[0]} ${mid},${b[0]} ${mid},${b.join(' ')}`; }).join('');
+}
+function landmark(kind) {
+  const f = body => `<svg viewBox="0 0 60 60" width="56" height="56" role="presentation">${body}</svg>`;
+  if (kind === 'pine') return f('<path d="M30 6 L44 30 H36 L48 48 H12 L24 30 H16Z" fill="#6f9a73" stroke="#4b7550" stroke-width="2" stroke-linejoin="round"/><rect x="27" y="48" width="6" height="8" fill="#8a5a2b"/>');
+  if (kind === 'star') return f('<path d="M30 6 L36 23 L54 24 L40 35 L45 53 L30 43 L15 53 L20 35 L6 24 L24 23Z" fill="#f3d27a" stroke="#c99a3b" stroke-width="2" stroke-linejoin="round"/>');
+  if (kind === 'bell') return f('<path d="M30 8 C18 8 16 22 16 32 L10 44 H50 L44 32 C44 22 42 8 30 8Z" fill="#e5b85c" stroke="#a37a22" stroke-width="2" stroke-linejoin="round"/><circle cx="30" cy="48" r="4" fill="#a37a22"/>');
+  if (kind === 'key') return f('<rect x="8" y="14" width="44" height="34" rx="4" fill="#fffdf9" stroke="#b9a3d8" stroke-width="2"/><path d="M19 14V48M30 14V48M41 14V48" stroke="#b9a3d8" stroke-width="2"/><rect x="16" y="14" width="6" height="20" fill="#2f2343"/><rect x="27" y="14" width="6" height="20" fill="#2f2343"/>');
+  return f('<ellipse cx="22" cy="42" rx="9" ry="6.5" transform="rotate(-20 22 42)" fill="#8950db"/><path d="M29 40 V12 C38 14 44 18 44 26" stroke="#8950db" stroke-width="3" fill="none" stroke-linecap="round"/>');
+}
+
 export default function CourseRoute({catalog, store, level, start, navigate}) {
   const data = store.read();
   const list = routeEntries(catalog, data, level.number);
@@ -65,22 +81,29 @@ export default function CourseRoute({catalog, store, level, start, navigate}) {
       </div>
     </section>}
 
-    <ol className="course-lessons course-path">
-      {list.map((entry, i) => {
-        const locked = !open.has(entry.lesson.id);
-        const status = statusOf(entry, entry.lesson.id === recommendedId, locked);
-        return <li key={entry.lesson.id} className={`course-lesson is-${status}`} data-side={i % 2 ? 'right' : 'left'}>
-          <button onClick={() => !locked && start(entry.lesson.id)} aria-disabled={locked || undefined} aria-current={entry.lesson.id === recommendedId ? 'step' : undefined}
-            aria-label={`${level.number}.${i + 1}. ${entry.lesson.title}. ${TEXT.status[status]}.`}>
-            <span className="course-lesson-medal" aria-hidden="true" dangerouslySetInnerHTML={{__html: lessonMedallion(objectFamily(entry.lesson), 'route-' + entry.lesson.id, identity.colors, entry.lesson.id)}}/>
-            <span className="course-lesson-copy" aria-hidden="true">
-              <span className="course-lesson-number">{level.number}.{i + 1}</span>
-              <span className="course-lesson-title">{entry.lesson.title}</span>
-              <span className="course-lesson-status">{ICON[status] && <b>{ICON[status]}</b>} {TEXT.status[status]}</span>
-            </span>
-          </button>
-        </li>;
-      })}
-    </ol>
+    <div className="course-path-wrap">
+      <svg className="course-road" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d={roadPath(list.length)} className="course-road-edge" vectorEffect="non-scaling-stroke"/>
+        <path d={roadPath(list.length)} className="course-road-lane" vectorEffect="non-scaling-stroke"/>
+      </svg>
+      <ol className="course-lessons course-path">
+        {list.map((entry, i) => {
+          const locked = !open.has(entry.lesson.id);
+          const status = statusOf(entry, entry.lesson.id === recommendedId, locked);
+          return <li key={entry.lesson.id} className={`course-lesson is-${status}`} data-side={i % 2 ? 'right' : 'left'}>
+            <button onClick={() => !locked && start(entry.lesson.id)} aria-disabled={locked || undefined} aria-current={entry.lesson.id === recommendedId ? 'step' : undefined}
+              aria-label={`${level.number}.${i + 1}. ${entry.lesson.title}. ${TEXT.status[status]}.`}>
+              <span className="course-lesson-medal" aria-hidden="true" dangerouslySetInnerHTML={{__html: lessonMedallion(objectFamily(entry.lesson), 'route-' + entry.lesson.id, identity.colors, entry.lesson.id)}}/>
+              <span className="course-lesson-copy" aria-hidden="true">
+                <span className="course-lesson-number">{level.number}.{i + 1}</span>
+                <span className="course-lesson-title">{entry.lesson.title}</span>
+                <span className="course-lesson-status">{ICON[status] && <b>{ICON[status]}</b>} {TEXT.status[status]}</span>
+              </span>
+            </button>
+            <span className="route-landmark" data-kind={LANDMARKS[i % LANDMARKS.length]} aria-hidden="true" dangerouslySetInnerHTML={{__html: landmark(LANDMARKS[i % LANDMARKS.length])}}/>
+          </li>;
+        })}
+      </ol>
+    </div>
   </section>;
 }

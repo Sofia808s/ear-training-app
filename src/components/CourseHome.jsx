@@ -103,6 +103,7 @@ export default function CourseHome({store, catalog, start, navigate, now}) {
   const wantedOpen = wanted && (() => { const first = catalog.lessons.find(l => l.level === wanted); return Boolean(first && open.has(first.id)); })();
   const goalCourse = wanted;
   const goalTitle = wanted && view.courses.find(c => c.number === wanted)?.title;
+  const onlyExplore = profile.goals.length === 1 && profile.goals[0] === 'explore';
   const goalName = profile.goals.filter(g => GOALS[g]).map(g => GOALS[g].toLowerCase()).join(', ');
   return <section className="courses-home" aria-labelledby="courses-title">
     <header className="courses-head">
@@ -116,7 +117,8 @@ export default function CourseHome({store, catalog, start, navigate, now}) {
     <FestivalCard navigate={navigate} now={now}/>
     {finished ? <ProgrammeBand navigate={navigate}/> : lesson && course &&
       <ContinueBand course={course} lesson={lesson} resuming={course.resuming && course.recommended === lesson.id} fresh={view.completed === 0} start={start}/>}
-    {goalCourse && goalCourse !== course?.number && <p className="goal-hint">{wantedOpen
+    {onlyExplore && <p className="goal-hint">Твоя мета: вільно досліджувати музику — зазирни у розділ «Відкриття» або почни з першого уроку. <button type="button" className="quiet" onClick={() => navigate('explore')}>До Відкриття</button></p>}
+    {!onlyExplore && goalCourse && goalCourse !== course?.number && <p className="goal-hint">{wantedOpen
       ? <>Ти хочеш розвинути: {goalName}. Їм пасує курс {goalCourse} «{goalTitle}». <button type="button" className="quiet" onClick={() => navigate('course', String(goalCourse))}>Відкрити курс</button></>
       : <>Ти хочеш розвинути: {goalName}. Вони ведуть до курсу {goalCourse} «{goalTitle}». Туди ти дійдеш по порядку, а починати варто з поточного курсу.</>}</p>}
     <ol className="course-corners" aria-label={TEXT.title}>

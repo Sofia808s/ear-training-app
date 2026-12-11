@@ -7,7 +7,8 @@
 // No penalties for missed days: every chapter that has opened stays open (catch-up).
 
 export const APPROVED_DATES = Object.freeze({
-  // christmas: {start: '2026-12-20', end: '2027-01-02'},   ← only after the author's approval
+  // Approved by the author on 2026-12-11: «Різдвяна мандрівка», 11 грудня — 7 січня.
+  christmas: {start: '2026-12-11', end: '2027-01-07'}
 });
 
 const DAY = 86400000;
@@ -31,7 +32,7 @@ const localIso = now => {
 export function validDates({start, end} = {}) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(start || '') || !/^\d{4}-\d{2}-\d{2}$/.test(end || '')) return false;
   const length = dayIndex(end) - dayIndex(start) + 1;
-  return length >= 7 && length <= 14;
+  return length >= 7 && length <= 28;
 }
 
 /**

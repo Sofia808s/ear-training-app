@@ -19,3 +19,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .festival-card-star { animation: none; } }
 html[data-reduced-motion] .festival-card-star { animation: none; }
+.festival-card-star { display: block; width: 110px; height: 110px; }
+.festival-card-star svg { width: 100%; height: 100%; }
+.festival-page-star { margin-top: 8px; }
+@media (max-width: 719.98px) { .festival-card-star { width: 72px; height: 72px; } }

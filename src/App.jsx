@@ -4,6 +4,7 @@ import {isRepresentative} from './stage03/themes.js';
 import {V4_IDS} from './pilots-v4/index.js';
 import CourseRoute from './components/CourseRoute.jsx';
 import CourseHome from './components/CourseHome.jsx';
+import {preferences,resolvedTheme} from './personal/preferences.js';
 import Tour from './components/Tour.jsx';
 import {t} from './i18n/index.js';
 import {MusicWorld,PlaySpace,EventsSpace} from './components/ExperienceSpaces.jsx';
@@ -46,7 +47,7 @@ export default function App(){
   const routeLevel=screen==='course'&&route.id?Catalog.levels.find(l=>String(l.number)===route.id):null,isPitchArt=isRepresentative(lesson?.id)||V4_IDS.includes(lesson?.id);
   const isCourseMap=screen==='home'||screen==='course'&&!routeLevel,isArtShell=isCourseMap||Boolean(routeLevel)||isPitchArt;
   const pitchExit=useCallback(()=>navigate('course',String(lesson?.level||1)),[navigate,lesson?.level]);
-  useLayoutEffect(()=>{document.documentElement.toggleAttribute('data-light-shell',true /* One light lavender system everywhere: lessons, practice, dialogs. A stored dark choice is not applied (hidden theme). */);return()=>document.documentElement.removeAttribute('data-light-shell');},[screen,revision,lesson]);
+  useLayoutEffect(()=>{document.documentElement.toggleAttribute('data-light-shell',true /* One light lavender system everywhere: lessons, practice, dialogs. A stored dark choice is not applied (hidden theme). */);document.documentElement.dataset.theme=resolvedTheme(preferences.read().theme);return()=>document.documentElement.removeAttribute('data-light-shell');},[screen,revision,lesson]);
   useLayoutEffect(()=>{document.documentElement.toggleAttribute('data-course-map',isArtShell);document.documentElement.toggleAttribute('data-pitch-art',isPitchArt);return()=>{document.documentElement.removeAttribute('data-course-map');document.documentElement.removeAttribute('data-pitch-art');};},[isArtShell,isPitchArt]);
   const start=useCallback(id=>{if(['pitch-direction','feel-pulse','thirds','tonic','chord-inversions','melodic-dictation'].includes(id))services.audio.prepare().catch(()=>{});navigate('lesson',id);},[navigate,services]);
   const open=useCallback(id=>{if(panels&&Catalog.rules[id])openKnowledge(Catalog.rules[id],{panels,audio:services.audio,controller:services.controller});},[panels,services]);

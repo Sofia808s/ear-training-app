@@ -339,6 +339,8 @@ function Pulse({session, update, finish, services}) {
 
 // ------------------------------------------------------------------ Звукове меморі
 
+const MEMORY_GLYPHS = ['𝄞', '♫', '♭', '♯', '𝄢', '♩', '𝄽', '♬'];
+
 function Memory({session, update, finish, services}) {
   const deck = memoryDeck(session.seed, session.level);
   const matched = session.answers.matched || [];
@@ -384,7 +386,10 @@ function Memory({session, update, finish, services}) {
           aria-label={isMatched ? `${t('explore.games.memory.card', {n: card.id + 1})}: ${t('explore.games.memory.found')}`
             : isOpen ? `${t('explore.games.memory.card', {n: card.id + 1})}: ${t('explore.games.memory.openCard')}` : t('explore.games.memory.card', {n: card.id + 1})}
           disabled={isMatched} onClick={() => flip(card.id)}>
-          <span aria-hidden="true">{isMatched ? '✓' : isOpen ? '♪' : card.id + 1}</span>
+          <span className="flip-card" aria-hidden="true">
+            <span className="flip-face flip-back"><b>{MEMORY_GLYPHS[card.id % MEMORY_GLYPHS.length]}</b><i>{card.id + 1}</i></span>
+            <span className="flip-face flip-front">{isMatched ? '✓' : '♪'}</span>
+          </span>
         </button>;
       })}
     </div>

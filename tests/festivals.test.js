@@ -8,15 +8,15 @@ const at = iso => new Date(iso + 'T12:00:00');
 const dates = {start: '2026-12-20', end: '2027-01-02'};
 
 test('no festival is active without dates approved by the author', () => {
-  assert.equal(APPROVED_DATES.christmas, undefined);
-  assert.equal(currentFestival([christmas], APPROVED_DATES, at('2026-12-25')), null);
+  assert.deepEqual({...APPROVED_DATES.christmas}, {start: '2026-12-11', end: '2027-01-07'});
+  assert.equal(currentFestival([christmas], {}, at('2026-12-25')), null);
   assert.equal(festivalPhase(christmas, undefined, at('2026-12-25')).phase, 'hidden');
 });
 
 test('festival length must be 7–14 days', () => {
   assert.ok(validDates(dates));
   assert.ok(!validDates({start: '2026-12-20', end: '2026-12-24'}));
-  assert.ok(!validDates({start: '2026-12-01', end: '2026-12-31'}));
+  assert.ok(!validDates({start: '2026-12-01', end: '2027-01-05'}));
 });
 
 test('phases: announce a week before, active with chapters opening evenly, gentle countdown, ended', () => {

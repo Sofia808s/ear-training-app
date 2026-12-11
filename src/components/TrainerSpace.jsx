@@ -9,6 +9,16 @@ import {statistics} from '../personal/statistics.js';
 import {PRESETS, DIFFICULTIES, recommendation, quickIntent, nextTraining} from '../practice/trainer.js';
 import {PRACTICE_CATEGORIES} from '../practice/settings.js';
 
+const wrap = body => `<svg viewBox="0 0 120 72" role="presentation">${body}</svg>`;
+const staff = [0, 1, 2, 3, 4].map(i => `<path d="M8 ${16 + i * 9}H112" stroke="#B9A3D8" stroke-width="1.2"/>`).join('');
+const head = (x, y, fill = '#2F2343') => `<ellipse cx="${x}" cy="${y}" rx="6" ry="4.4" transform="rotate(-20 ${x} ${y})" fill="${fill}"/>`;
+const QUICK_CARDS = [
+  {id: 'intervals', title: 'Інтервали', text: 'Відстань між двома звуками.', art: wrap(staff + head(34, 52) + head(80, 34, '#8950DB') + '<path d="M34 52 L80 34" stroke="#8950DB" stroke-width="1.6" stroke-dasharray="4 4"/>')},
+  {id: 'chords', title: 'Акорди', text: 'Мажор, мінор та інші співзвуччя.', art: wrap(staff + head(60, 52) + head(60, 38, '#8950DB') + head(60, 24) + '<path d="M66 24V52" stroke="#2F2343" stroke-width="1.6"/>')},
+  {id: 'rhythm', title: 'Ритм', text: 'Пульс і довгі та короткі звуки.', art: wrap([0, 1, 2, 3, 4, 5].map(i => `<rect x="${12 + i * 17}" y="${i % 2 ? 30 : 22}" width="12" height="${i % 2 ? 20 : 36}" rx="5" fill="${i % 3 ? '#8950DB' : '#E5B85C'}"/>`).join(''))},
+  {id: 'memory', title: 'Мелодія', text: 'Запам’ятати й упізнати мотив.', art: wrap(staff + head(26, 50) + head(50, 42, '#8950DB') + head(74, 30) + head(98, 38, '#8950DB'))}
+];
+
 export default function TrainerSpace({store, catalog, navigate}) {
   const stats = useMemo(() => { try { return statistics(store.read(), catalog); } catch { return null; } }, [store, catalog]);
   const advice = recommendation(stats?.skills);
@@ -16,7 +26,7 @@ export default function TrainerSpace({store, catalog, navigate}) {
   const sessions = practice.sessions.filter(s => !s.settings?.diagnostic && !s.settings?.eventId);
   const last = sessions.at(-1);
   const skills = stats ? Object.values(stats.skills).filter(s => s.total > 0) : [];
-  const [levels, setLevels] = useState({});
+  const [level, setLevel] = useState('beginner');
 
   const start = intent => navigate('practice', intent);
   const quick = advice.kind === 'general' || !advice.category ? quickIntent() : quickIntent(advice.category);
@@ -52,24 +62,22 @@ export default function TrainerSpace({store, catalog, navigate}) {
     {last && <LastSession last={last} start={start}/>}
 
     <section className="piece-section">
-      <h2>{t('trainer.presets')}</h2>
-      <p className="section-note">{t('trainer.presetsNote')}</p>
-      <ul className="trainer-presets">
-        {PRESETS.map(p => {
-          const level = levels[p.id] || 'beginner';
-          return <li key={p.id} className="trainer-preset">
-            <strong>{p.title}</strong>
-            <span>{p.description}</span>
-            <label>{t('trainer.level')}
-              <select value={level} onChange={e => setLevels({...levels, [p.id]: e.target.value})}>
-                {DIFFICULTIES.map(d => <option key={d} value={d}>{t(`trainer.levels.${d}`)}</option>)}
-              </select>
-            </label>
-            <button className="secondary" onClick={() => start(quickIntent(p.id, level))}
-              aria-label={`${t('trainer.startPreset')}: ${p.title}, ${t(`trainer.levels.${level}`)}`}>{t('trainer.startPreset')}</button>
-          </li>;
+      <h2>Швидкий старт</h2>
+      <div className="trainer-level" role="group" aria-label={t('trainer.level')}>
+        {DIFFICULTIES.map(d => <button key={d} type="button" aria-pressed={level === d} onClick={() => setLevel(d)}>{t(`trainer.levels.${d}`)}</button>)}
+      </div>
+      <ul className="trainer-quick-cards">
+        {QUICK_CARDS.map(card => {
+          const preset = PRESETS.find(p => p.id === card.id);
+          return <li key={card.id}><button type="button" className="trainer-quick-card" data-card={card.id} onClick={() => start(quickIntent(card.id, level))}
+            aria-label={`${t('trainer.startPreset')}: ${card.title}, ${t(`trainer.levels.${level}`)}`}>
+            <span className="trainer-quick-art" aria-hidden="true" dangerouslySetInnerHTML={{__html: card.art}}/>
+            <strong>{card.title}</strong>
+            <span>{preset?.description || card.text}</span>
+          </button></li>;
         })}
       </ul>
+      <button className="quiet trainer-manual" onClick={() => navigate('practice')}>{t('trainer.configure')}</button>
     </section>
 
     <section className="piece-section">

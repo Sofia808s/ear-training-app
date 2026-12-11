@@ -43,3 +43,19 @@ html[data-light-shell] dialog { background: #fffdf9; color: #24163b; border: 1px
 html[data-light-shell] dialog::backdrop { background: #2a1c3d66; backdrop-filter: blur(3px); }
 html[data-light-shell] .panel-heading { border-bottom-color: #e3d5f3; }
 html[data-light-shell] .panel-body, html[data-light-shell] .panel-body p { color: #3a2a52; }
+
+/* Settings: a cosy screen of cards (theme, sound, language, tour). */
+.settings-cozy .settings-lead { margin: 0 0 14px; color: var(--muted); }
+.settings-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.settings-card { margin: 0; padding: 16px 18px 18px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(180deg, #fffdf9, #f7f2ff); box-shadow: 0 8px 24px #5b2c8a12; display: grid; gap: 12px; align-content: start; }
+.settings-card legend { font: 700 17px 'Montserrat', 'Nunito', sans-serif; padding: 0 6px; }
+.theme-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.theme-card { display: grid; gap: 4px; justify-items: start; text-align: left; padding: 10px; min-height: 44px; border-radius: 16px; border: 2px solid var(--line); background: #fffdf9; color: #2a1c3d; font: inherit; cursor: pointer; }
+.theme-card[aria-checked="true"] { border-color: #8950db; box-shadow: 0 0 0 3px #8950db33; }
+.theme-card small { color: #5d4d70; }
+.theme-swatch { display: flex; gap: 4px; padding: 8px; border-radius: 10px; width: 100%; box-sizing: border-box; }
+.theme-swatch i { flex: 1; height: 26px; border-radius: 8px; }
+.theme-light .theme-swatch { background: #fcfaf7; border: 1px solid #e3d5f3; }
+.theme-light .theme-swatch i:nth-child(1) { background: #f7f2ff; } .theme-light .theme-swatch i:nth-child(2) { background: #8950db; } .theme-light .theme-swatch i:nth-child(3) { background: #e9d9ff; }
+.theme-dark .theme-swatch { background: #181126; }
+.theme-dark .theme-swatch i:nth-child(1) { background: #231938; } .theme-dark .theme-swatch i:nth-child(2) { background: #e5b85c; } .theme-dark .theme-swatch i:nth-child(3) { background: #f3ecff; }

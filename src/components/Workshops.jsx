@@ -40,23 +40,39 @@ function useCreative(services, onState) {
 
 // ---------------------------------------------------------------- Hub
 
+/** One switch for the whole «Музична майстерня»: instrument/mode on top, never a page of loose cards. */
+export function ToolSwitch({current, go}) {
+  return <div className="tool-switch" role="group" aria-label={t('workshops.title')}>
+    {TOOLS.map(tool => <button key={tool} type="button" aria-pressed={current === tool} data-tool={tool} onClick={() => current !== tool && go(`lab:${tool}`)}>
+      <span className="tool-switch-icon" aria-hidden="true" dangerouslySetInnerHTML={{__html: toolIcon(tool)}}/>
+      <span>{t(`workshops.tools.${tool}.title`)}</span>
+    </button>)}
+  </div>;
+}
+
 export function ExperimentsHub({explore, changed, services, go}) {
+  const [tool, setTool] = useState('piano');
   return <>
     <header className="explore-head compact">
       <span className="eyebrow">{t('workshops.eyebrow')}</span>
-      <h1>{t('workshops.title')}</h1>
-      <p>{t('workshops.intro')}</p>
+      <h1>Музична майстерня</h1>
+      <p>Обери інструмент або режим і пробуй звуки без оцінок і XP. Ноти й роботи зберігаються.</p>
     </header>
-    <ul className="workshop-cards">
-      {TOOLS.map(tool => <li key={tool}>
-        <button className="workshop-card" data-tool={tool} onClick={() => go(`lab:${tool}`)}>
-          <span className="workshop-card-art" aria-hidden="true" dangerouslySetInnerHTML={{__html: toolIcon(tool)}}/>
-          <strong>{t(`workshops.tools.${tool}.title`)}</strong>
-          <span>{t(`workshops.tools.${tool}.text`)}</span>
-          <span className="workshop-card-open">{t('workshops.open')} →</span>
-        </button>
-      </li>)}
-    </ul>
+    <div className="tool-switch" role="group" aria-label="Інструмент або режим">
+      {TOOLS.map(id => <button key={id} type="button" aria-pressed={tool === id} data-tool={id} onClick={() => setTool(id)}>
+        <span className="tool-switch-icon" aria-hidden="true" dangerouslySetInnerHTML={{__html: toolIcon(id)}}/>
+        <span>{t(`workshops.tools.${id}.title`)}</span>
+      </button>)}
+    </div>
+    <section className="tool-panel" aria-live="polite">
+      <span className="tool-panel-art" aria-hidden="true" dangerouslySetInnerHTML={{__html: toolIcon(tool)}}/>
+      <div>
+        <h2>{t(`workshops.tools.${tool}.title`)}</h2>
+        <p>{t(`workshops.tools.${tool}.text`)}</p>
+        <p className="tool-panel-hint">Що можна дослідити: послухай, зміни, збережи свою роботу — вона з’явиться нижче, у «Моїх роботах».</p>
+        <button className="primary" onClick={() => go(`lab:${tool}`)}>{t('workshops.open')}</button>
+      </div>
+    </section>
     <WorksList explore={explore} audio={services.audio} changed={changed} onEdit={work => go(`lab:${work.type}.${work.id}`)}
       onLegacy={index => go(`lab:melody.legacy${index}`)} drafts={services.store?.labState?.().drafts} onDraft={type => go(`lab:${type}.draft`)}/>
   </>;

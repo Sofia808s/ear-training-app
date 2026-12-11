@@ -1,0 +1,26 @@
+/* Velvet dark theme: «вечірній концертний зал».
+   Target palette: background #181126, cards #231938, warm gold #E5B85C, text #F3ECFF.
+   The app's light styles use many fixed colours, so the dark theme re-colours the rendered page
+   (invert + hue-rotate keeps hues, flips lightness) and then puts pictures, notation art and
+   the piano back to their true colours. The page backdrop itself uses the exact palette. */
+html[data-theme="dark"] { color-scheme: dark; background: #181126; }
+html[data-theme="dark"] body { background: #181126; }
+/* The filter goes on the page blocks, not on #root: a filter makes its element the containing block
+   of fixed descendants, and overlays (tour, dialogs, festival intro) must stay tied to the viewport. */
+html[data-theme="dark"] #root .app > .error,
+html[data-theme="dark"] #root .app > .app-screen,
+html[data-theme="dark"] #root .app > .app-nav,
+html[data-theme="dark"] #root .app > .app-footer,
+html[data-theme="dark"] #root .app > .audio-preparing,
+html[data-theme="dark"] #root .tour-card,
+html[data-theme="dark"] #root > dialog { filter: invert(.92) hue-rotate(180deg) brightness(1.08) contrast(.96); }
+/* true colours for pictures and graphics (the same filter again, which undoes the parent) */
+html[data-theme="dark"] #root img,
+html[data-theme="dark"] #root video,
+html[data-theme="dark"] #root canvas,
+html[data-theme="dark"] #root .course-corner-art,
+html[data-theme="dark"] #root .piano,
+html[data-theme="dark"] #root svg.lesson-svg,
+html[data-theme="dark"] #root .theme-swatch,
+html[data-theme="dark"] #root .festival-star,
+html[data-theme="dark"] #root .festival-scene { filter: invert(1) hue-rotate(180deg) contrast(1.04) brightness(.93); }

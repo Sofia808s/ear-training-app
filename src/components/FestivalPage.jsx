@@ -8,6 +8,10 @@ import FestivalChapter from './FestivalChapter.jsx';
 import {christmas} from '../festivals/christmas.js';
 import {christmasScene} from '../festivals/scene.js';
 import '../explore/explore.css';
+import FestivalStar from './FestivalStar.jsx';
+import FestivalIntro, {introSeen} from './FestivalIntro.jsx';
+import {seasonState} from '../festivals/season.js';
+import {APPROVED_DATES} from '../festivals/model.js';
 import {previewFromLocation} from '../festivals/preview.js';
 
 const FESTIVALS = [christmas];
@@ -21,6 +25,7 @@ export default function FestivalPage({navigate, services, now = new Date()}) {
   const isPreview = Boolean(found?.preview);
   const store = useMemo(() => createFestivalStore(globalThis.localStorage, isPreview ? FESTIVAL_PREVIEW_KEY : FESTIVAL_KEY), [isPreview]);
   const [openId, setOpenId] = useState(null);
+  const [intro, setIntro] = useState(() => found ? !introSeen(found.festival.id) : false);
   const [, setVersion] = useState(0);
   const changed = () => setVersion(v => v + 1);
   if (!found) return <section className="explore festival"><header className="explore-head"><h1>{t('festival.none')}</h1><p>{t('festival.noneText')}</p></header></section>;
@@ -32,9 +37,11 @@ export default function FestivalPage({navigate, services, now = new Date()}) {
       onClose={() => { setOpenId(null); changed(); }} onChanged={changed}
       onNext={opened + 1 < state.openChapters ? () => { setOpenId(f.chapters[opened + 1].id); changed(); } : null}/>;
   return <section className="explore festival">
+    {intro && <FestivalIntro festival={f} audio={services?.audio} onDone={() => setIntro(false)}/>}
     <header className="explore-head">
-      <span className="eyebrow">{preview ? 'Сім вечорів · усі відкрито для перегляду' : state.phase === 'announce' ? t('festival.soon', {days: state.daysToStart}) : state.phase === 'ended' ? t('festival.ended') : state.countdown ? t('festival.countdown', {days: state.daysLeft + 1}) : t('festival.day', {n: state.dayNumber, total: state.length})}</span>
+      <span className="eyebrow">{state.phase === 'active' || preview ? `Фестиваль триває · ${seasonState(preview ? previewFromLocation().dates : APPROVED_DATES[f.id]).range}` : state.phase === 'announce' ? t('festival.soon', {days: state.daysToStart}) : state.phase === 'ended' ? t('festival.ended') : state.countdown ? t('festival.countdown', {days: state.daysLeft + 1}) : t('festival.day', {n: state.dayNumber, total: state.length})}</span>
       <h1>{f.title}</h1>
+      <div className="festival-page-star"><FestivalStar done={progress.done} total={f.chapters.length} size={96} id="fp"/></div>
       <p>{state.phase === 'announce' ? f.teaser : f.subtitle}</p>
     </header>
     <div className="microscope-paper festival-art" dangerouslySetInnerHTML={{__html: christmasScene({openChapters: state.openChapters, total: f.chapters.length, done: progress.done})}}/>

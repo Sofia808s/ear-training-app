@@ -1,0 +1,16 @@
+.festival-intro { position: fixed; inset: 0; z-index: 95; display: grid; place-items: end center; padding: 24px 16px; background: #181126; font-family: 'Nunito', system-ui, sans-serif; }
+.festival-intro-sky { position: absolute; inset: 0; overflow: hidden; background: linear-gradient(#181126 0%, #2c1d4d 55%, #4a3070 100%); }
+.festival-intro-sky > i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff4cf; opacity: .3; animation: fi-twinkle 3s ease-in-out infinite; }
+.festival-intro-star { position: absolute; left: 50%; top: 14%; margin-left: -75px; animation: fi-star 5s ease-out both; filter: drop-shadow(0 0 24px #ffd05a); }
+.festival-intro-hill { position: absolute; left: -10%; right: -10%; bottom: -22%; height: 46%; border-radius: 50% 50% 0 0; background: #efe8fb; box-shadow: 0 -10px 40px #ffe9a833; }
+.festival-intro-snow b { position: absolute; top: -10px; width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: .8; animation: fi-fall linear infinite; }
+.festival-intro-card { position: relative; width: min(520px, 100%); margin-bottom: 4vh; padding: 22px 24px; border-radius: 24px; background: #fcfaf7ee; color: #2e1a4d; box-shadow: 0 20px 60px #0008; }
+.festival-intro-card h2 { margin: 0 0 8px; font: 700 26px/1.15 'Montserrat', 'Nunito', sans-serif; }
+.festival-intro-card p { margin: 0; font-size: 17px; line-height: 1.45; color: #4a3a60; }
+.festival-intro-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 18px; }
+.festival-intro-actions button { min-height: 48px; padding: 0 22px; }
+@keyframes fi-twinkle { 0%, 100% { opacity: .15; } 50% { opacity: .9; } }
+@keyframes fi-fall { to { transform: translateY(110vh); } }
+@keyframes fi-star { from { transform: translateY(-40px) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .festival-intro-sky > i, .festival-intro-snow b, .festival-intro-star { animation: none; } }
+html[data-reduced-motion] .festival-intro-sky > i, html[data-reduced-motion] .festival-intro-snow b, html[data-reduced-motion] .festival-intro-star { animation: none; }

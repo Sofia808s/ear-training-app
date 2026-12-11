@@ -43,3 +43,4 @@ import './lesson-art/lesson-art.css';
 import './stage03/stage03.css';
 import './design/tokens.css';
 import './theme/light-shell.css';
+import './theme/dark-theme.css';

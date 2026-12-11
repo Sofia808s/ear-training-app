@@ -130,9 +130,6 @@ export function MusicLibrary({explore, changed, go}) {
         <p>{segment === 'favorites' && !query ? t('explore.library.noFavorites') : t('explore.library.empty')}</p>
         {query && <button className="secondary" onClick={() => setQuery('')}>{t('explore.library.clear')}</button>}
       </div>}
-      <p className="library-footer">
-        <button className="quiet" onClick={() => go('sources')}>{t('explore.library.sources')}</button>
-      </p>
     </>}
   </div>;
 }

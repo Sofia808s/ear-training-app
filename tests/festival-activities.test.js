@@ -95,7 +95,7 @@ test('progress is saved, resumes with the same seed, first answer is final, fest
   assert.deepEqual(store.record('christmas').gift, [60, 62, 64, 65, 67, 72]);
   assert.equal(JSON.parse(storage.getItem(FESTIVAL_KEY)).version, 1);
   assert.equal(festivalProgress(christmas, store.record('christmas')).done, 2);
-  assert.equal(APPROVED_DATES.christmas, undefined, 'no dates approved: the festival is not active');
+  assert.equal(APPROVED_DATES.christmas.start, '2026-12-11', 'dates approved by the author on 2026-12-11');
   const gift = giftScore([60, 64, 67]);
   assert.equal(gift.events.length, 3);
   assert.ok(gift.events[2].duration > gift.events[1].duration, 'the last note is longer');

@@ -1,5 +1,6 @@
 // Profile parts from V5 app/05: «Мої роботи й обране» (PR05–PR06), «Про застосунок» (S08)
 // and «Скинути прогрес» (S06). Nothing plays by itself; deleting always asks once more.
+import {MusicSources} from './MusicLibrary.jsx';
 import {useEffect, useMemo, useState} from 'react';
 import {createExploreStore} from '../explore/state.js';
 import {createFestivalStore} from '../festivals/store.js';
@@ -96,7 +97,7 @@ export function AboutPanel() {
   const [offline, setOffline] = useState('');
   useEffect(() => { let live = true; offlineStatus().then(s => { if (live) setOffline(offlineText(s)); }); return () => { live = false; }; }, []);
   return <section className="profile-about piece-section">
-    <h2>Про застосунок</h2>
+    <h2>Про застосунок та музичні джерела</h2>
     <p><strong>EarTrainingApp</strong> — застосунок для розвитку музичного слуху: шість курсів, шістдесят уроків, «Відкриття» з музикою, іграми й тренажером. Створено в Україні.</p>
     {supportAvailable() && <section className="profile-support" aria-labelledby="support-title">
       <h3 id="support-title">Підтримати EarTrainingApp</h3>
@@ -109,6 +110,11 @@ export function AboutPanel() {
     <p>Фортепіано: семпли Salamander Grand Piano (Yamaha C5) і VCSL (Steinway B). <a href="/audio-credits.html">Фортепіано · джерела та ліцензії</a></p>
     <h3>Музика</h3>
     <p>Фрагменти творів записано нотами для застосунку за першоджерелами у суспільному надбанні. Народні мелодії подано у звірених варіантах; де варіант ще звіряється, на сторінці твору є примітка. Сучасних захищених редакцій і фонограм немає.</p>
+    <details className="about-sources">
+      <summary>Автори, партитури, видання й ліцензії</summary>
+      <p className="note">Усі відомості про авторів, джерела нот (зокрема IMSLP), видання та ліцензії зібрано тут, в одному місці.</p>
+      <MusicSources/>
+    </details>
     <h3>Приватність</h3>
     <p>Облікового запису немає. Прогрес, налаштування, роботи й обране зберігаються лише в цьому браузері на цьому пристрої. Застосунок не використовує мікрофон, рекламу чи аналітику. Дані можна експортувати або видалити тут, у налаштуваннях.</p>
   </section>;

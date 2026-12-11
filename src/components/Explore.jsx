@@ -15,7 +15,7 @@ import TrainerSpace from './TrainerSpace.jsx';
 import {MusicLibrary, WorkPage, MusicSources} from './MusicLibrary.jsx';
 import {MUSIC_CHANNEL} from '../music/registry.js';
 import {KnowledgeLibrary, MusicStory} from './ExperienceSpaces.jsx';
-import {ExperimentsHub, Workshop, TOOLS} from './Workshops.jsx';
+import {ExperimentsHub, Workshop, ToolSwitch, TOOLS} from './Workshops.jsx';
 import {OneTimeHint} from './Settings.jsx';
 import '../explore/explore.css';
 
@@ -53,7 +53,7 @@ export default function Explore({section, navigate, services, store, catalog, op
   else if (area === 'games' || area === 'game') body = <ExploreGames game={area === 'game' ? id : null} explore={explore} changed={changed} services={services} go={go}/>;
   else if (area === 'trainer') body = <TrainerSpace store={store} catalog={catalog} navigate={navigate}/>;
   else if (area === 'experiments' || area === 'studio') body = <ExperimentsHub explore={explore} changed={changed} services={services} go={go}/>;
-  else if (area === 'lab' && TOOLS.includes(id?.split('.')[0])) body = <Workshop key={id.split('.')[0]} tool={id.split('.')[0]} param={id.split('.')[1] || null} explore={explore} changed={changed} services={services} go={go} onState={onState}/>;
+  else if (area === 'lab' && TOOLS.includes(id?.split('.')[0])) body = <><ToolSwitch current={id.split('.')[0]} go={go}/><Workshop key={id.split('.')[0]} tool={id.split('.')[0]} param={id.split('.')[1] || null} explore={explore} changed={changed} services={services} go={go} onState={onState}/></>;
   else if (area === 'knowledge') body = <HostedSpace title={t('explore.hosted.knowledge')} text={t('explore.hosted.knowledgeText')}><KnowledgeLibrary store={store} catalog={catalog} open={open} start={start}/></HostedSpace>;
   else if (area === 'stories') body = <HostedSpace title={t('explore.hosted.stories')} text={t('explore.hosted.storiesText')}><MusicStory audio={services.audio}/></HostedSpace>;
   else body = <ExploreHub go={go}/>;

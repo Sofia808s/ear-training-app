@@ -75,3 +75,7 @@ html[data-reduced-motion] .tour-demo-progress span { animation: none; transform:
 .settings-switch input { width: 22px; height: 22px; accent-color: #8950db; }
 @media (prefers-reduced-motion: reduce) { .tour-card { transition: none; } }
 html[data-reduced-motion] .tour-card { transition: none; }
+
+.about-sources { margin: 14px 0; padding: 4px 16px; border-radius: 18px; background: #f7f2ff; border: 1px solid #e3d5f3; }
+.about-sources > summary { min-height: 48px; display: flex; align-items: center; font-weight: 700; color: #4b2190; cursor: pointer; }
+.about-sources .music-sources .explore-head { display: none; }

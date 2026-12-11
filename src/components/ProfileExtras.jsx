@@ -7,7 +7,7 @@ import {PUBLISHED} from '../explore/catalog.js';
 import {motifScore} from '../explore/games.js';
 import {giftScore} from '../festivals/activities.js';
 import {usePlayer} from '../explore/use-player.js';
-import {buildLabel} from '../core/build-info.js';
+import {PATREON_URL, supportAvailable} from '../core/support.js';
 import {offlineStatus, offlineText} from '../personal/offline.js';
 import {WorksList} from './Workshops.jsx';
 import {PlayRecords, TrainerHistory} from './ProfileActivity.jsx';
@@ -97,8 +97,12 @@ export function AboutPanel() {
   useEffect(() => { let live = true; offlineStatus().then(s => { if (live) setOffline(offlineText(s)); }); return () => { live = false; }; }, []);
   return <section className="profile-about piece-section">
     <h2>Про застосунок</h2>
-    <p><strong>Ear Training</strong> — застосунок для розвитку музичного слуху: шість курсів, шістдесят уроків, «Відкриття» з музикою, іграми й тренажером. Створено в Україні.</p>
-    <p>Версія: {buildLabel()}</p>
+    <p><strong>EarTrainingApp</strong> — застосунок для розвитку музичного слуху: шість курсів, шістдесят уроків, «Відкриття» з музикою, іграми й тренажером. Створено в Україні.</p>
+    {supportAvailable() && <section className="profile-support" aria-labelledby="support-title">
+      <h3 id="support-title">Підтримати EarTrainingApp</h3>
+      <p>Якщо тобі подобається застосунок, ти можеш добровільно підтримати його розвиток.</p>
+      <a className="secondary" href={PATREON_URL} target="_blank" rel="noopener noreferrer">Patreon</a>
+    </section>}
     <h3>Без інтернету</h3>
     <p>{offline || 'Перевіряємо, що збережено на пристрої…'}</p>
     <h3>Звук</h3>

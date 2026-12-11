@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fcfaf7">
 <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<title>Ear Training</title>
+<title>EarTrainingApp</title>
 <style>
   /* A01: first paint. No artificial delay: React replaces this as soon as the app is ready. */
   html, body { margin: 0; background: #fcfaf7; }
@@ -28,7 +29,7 @@
 </style>
 </head>
 <body>
-<div id="root"><div class="boot" id="boot" role="status"><div class="boot-mark" aria-hidden="true"><span>e</span><i>♪</i></div><div class="boot-name">Ear Training</div><p class="boot-wait" id="boot-wait">Завантажуємо застосунок…</p><button class="boot-retry" type="button" onclick="location.reload()">Спробувати ще раз</button></div></div>
+<div id="root"><div class="boot" id="boot" role="status"><div class="boot-mark" aria-hidden="true"><span>e</span><i>♪</i></div><div class="boot-name">EarTrainingApp</div><p class="boot-wait" id="boot-wait">Завантажуємо застосунок…</p><button class="boot-retry" type="button" onclick="location.reload()">Спробувати ще раз</button></div></div>
 <script>
   // A01: a real failure (the app script could not load) offers a retry instead of an endless wait.
   window.addEventListener('error', function (e) {

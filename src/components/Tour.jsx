@@ -1,14 +1,15 @@
-// Short tour of the real interface (V5, app/01 A08): four steps on the actual navigation,
+// Short tour of the real interface (V5, app/01 A08): four or five steps on the actual navigation,
 // one highlight at a time, «Далі» and «Пропустити» on every step. It starts no assessment
 // and creates no progress. The last step shows how a lesson pauses and resumes, on a
 // silent temporary example. It can be repeated from Profile → Налаштування → «Як користуватися».
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import '../theme/onboarding.css';
 
-const STEPS = [
-  {target: 'courses', title: 'Курси', text: 'Тут ти навчаєшся крок за кроком.'},
-  {target: 'explore', title: 'Відкриття', text: 'Тут музика, ігри, тренажер і студія завжди доступні.'},
-  {target: 'profile', title: 'Профіль', text: 'Тут прогрес і налаштування.'},
+const ALL_STEPS = [
+  {target: 'courses', title: 'Курси', text: 'Тут ти навчаєшся крок за кроком: шість курсів, кожен урок має історію, лабораторію й практику.'},
+  {target: 'explore', title: 'Відкриття', text: 'Музика, ігри, тренажер і експерименти. Відкриття доступне завжди, незалежно від курсів.'},
+  {target: 'festival', title: 'Фестиваль', text: 'Тимчасова святкова подорож вечорами. З’являється лише тоді, коли фестиваль доступний.'},
+  {target: 'profile', title: 'Профіль', text: 'Тут прогрес, рекорди, твої роботи й налаштування.'},
   {target: null, title: 'Урок', text: 'Можеш зупинити й продовжити з того самого місця.'}
 ];
 
@@ -25,7 +26,11 @@ function LessonDemo() {
   </div>;
 }
 
+// The festival step is shown only when the festival is actually in the navigation.
+const hasTarget = target => !target || target !== 'festival' || Boolean(document.querySelector('.app-nav-item[data-nav-id="festival"]'));
+
 export default function Tour({onClose}) {
+  const [STEPS] = useState(() => ALL_STEPS.filter(step => hasTarget(step.target)));
   const [index, setIndex] = useState(0);
   const [box, setBox] = useState(null);
   const card = useRef(null);

@@ -34,3 +34,11 @@ html[data-theme="dark"] #root .theme-dark .theme-swatch { background: #ffffff; }
 html[data-theme="dark"] #root .theme-dark .theme-swatch i:nth-child(1) { background: #fcfaf7; }
 html[data-theme="dark"] #root .theme-dark .theme-swatch i:nth-child(2) { background: #865200; }
 html[data-theme="dark"] #root .theme-dark .theme-swatch i:nth-child(3) { background: #251738; }
+
+/* The page frames themselves are never filtered, so their light backgrounds are replaced by the
+   palette backdrop (course map, course pages, any art shell). Nothing light may sit behind light text. */
+html[data-theme="dark"][data-course-map],
+html[data-theme="dark"][data-course-map] body,
+html[data-theme="dark"] #root .app,
+html[data-theme="dark"] #root .app.course-world-app { background: #181126 !important; color: #2a1c3d; }
+html[data-theme="dark"] #root .app::before, html[data-theme="dark"] #root .app::after { display: none; }

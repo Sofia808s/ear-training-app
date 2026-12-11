@@ -59,3 +59,21 @@ html[data-light-shell] .panel-body, html[data-light-shell] .panel-body p { color
 .theme-light .theme-swatch i:nth-child(1) { background: #f7f2ff; } .theme-light .theme-swatch i:nth-child(2) { background: #8950db; } .theme-light .theme-swatch i:nth-child(3) { background: #e9d9ff; }
 .theme-dark .theme-swatch { background: #181126; }
 .theme-dark .theme-swatch i:nth-child(1) { background: #231938; } .theme-dark .theme-swatch i:nth-child(2) { background: #e5b85c; } .theme-dark .theme-swatch i:nth-child(3) { background: #f3ecff; }
+
+/* Profile: a compact card on top, a medal showcase, details behind cards and tabs. */
+.profile-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 20px 24px; margin-bottom: 18px; border-radius: 28px; border: 1px solid var(--line); background: radial-gradient(90% 140% at 0% 0%, #fff3cf 0%, transparent 55%), linear-gradient(135deg, #fffdf9, #f1e7ff); box-shadow: 0 14px 36px #5b2c8a1a; }
+.profile-hero-id { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.profile-hero h1 { margin: 2px 0; font: 700 clamp(24px, 3vw, 32px)/1.15 'Montserrat', 'Nunito', sans-serif; overflow-wrap: anywhere; }
+.profile-hero p { margin: 0; color: var(--muted); }
+.profile-hero-stats { display: flex; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.profile-hero-stats li { display: grid; justify-items: center; min-width: 88px; padding: 10px 14px; border-radius: 18px; background: #ffffffcc; border: 1px solid var(--line); }
+.profile-hero-stats strong { font: 800 24px 'Montserrat', 'Nunito', sans-serif; color: #4b2190; } .profile-hero-stats small { font-size: 14px; color: #7a5aa8; }
+.profile-hero-stats span { font-size: 13px; color: var(--muted); }
+.profile-showcase { margin: 4px 0 18px; padding: 16px 20px; border-radius: 24px; border: 1px solid var(--line); background: #fffdf9; }
+.profile-showcase h2 { margin: 0 0 10px; font-size: 20px; }
+.profile-cards { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.profile-card { position: relative; display: grid; gap: 4px; width: 100%; min-height: 88px; padding: 14px 44px 14px 18px; text-align: left; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(180deg, #fffdf9, #f7f2ff); color: var(--text); font: inherit; cursor: pointer; }
+.profile-card strong { font: 700 17px 'Montserrat', 'Nunito', sans-serif; } .profile-card span { font-size: 14px; color: var(--muted); }
+.profile-card i { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-style: normal; font-size: 20px; color: #8950db; }
+.profile-card:hover { box-shadow: 0 10px 24px #5b2c8a1f; } .profile-card:focus-visible { outline: 3px solid #8950db; outline-offset: 3px; }
+@media (max-width: 720px) { .profile-hero { grid-template-columns: 1fr; padding: 16px; } .profile-hero-stats li { flex: 1; min-width: 0; } }

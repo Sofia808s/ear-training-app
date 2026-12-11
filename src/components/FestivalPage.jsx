@@ -25,7 +25,7 @@ export default function FestivalPage({navigate, services, now = new Date()}) {
   const isPreview = Boolean(found?.preview);
   const store = useMemo(() => createFestivalStore(globalThis.localStorage, isPreview ? FESTIVAL_PREVIEW_KEY : FESTIVAL_KEY), [isPreview]);
   const [openId, setOpenId] = useState(null);
-  const [intro, setIntro] = useState(() => found ? !introSeen(found.festival.id) : false);
+  const [intro, setIntro] = useState(() => found ? !introSeen(found.festival.id) && !document.querySelector('.tour-layer') : false);
   const [, setVersion] = useState(0);
   const changed = () => setVersion(v => v + 1);
   if (!found) return <section className="explore festival"><header className="explore-head"><h1>{t('festival.none')}</h1><p>{t('festival.noneText')}</p></header></section>;

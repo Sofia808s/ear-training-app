@@ -42,3 +42,20 @@ export async function startAmbient(audio) {
   return true;
 }
 export function stopAmbient(audio) { playing = false; try { audio?.stop(); } catch { /* ignore */ } }
+
+/** Soft fade-out (about 1.4 s) instead of a cut, then the engine volume is restored. */
+export async function fadeOutAmbient(audio, ms = 1400) {
+  if (!audio || !playing) { stopAmbient(audio); return; }
+  const original = audio.config?.volume;
+  if (!Number.isFinite(original) || original <= 0) { stopAmbient(audio); return; }
+  const steps = 7;
+  try {
+    for (let i = 1; i < steps; i++) {
+      const value = original * (1 - i / steps);
+      audio.setVolume(value < .05 ? 0 : value);
+      await new Promise(resolve => setTimeout(resolve, ms / steps));
+    }
+  } catch { /* keep going to the stop below */ }
+  stopAmbient(audio);
+  try { audio.setVolume(original); } catch { /* ignore */ }
+}

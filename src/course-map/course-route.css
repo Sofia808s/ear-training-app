@@ -71,13 +71,24 @@ html[data-reduced-motion] .course-lesson button:hover { transform: none; }
 .course-path .course-lesson.is-locked button:hover { transform: none; box-shadow: none; }
 .course-path .course-lesson.is-locked .course-lesson-medal { filter: grayscale(.85) opacity(.55); }
 .course-path .course-lesson.is-locked .course-lesson-title { color: #6c5a86; }
-.route-landmark { flex: 1; display: grid; place-items: center; min-width: 0; opacity: .9; }
-.route-landmark svg { filter: drop-shadow(0 4px 6px #5b2c8a33); }
 @media (max-width: 599.98px) {
   .course-path-wrap { padding: 16px 8px 20px; border-radius: 24px; }
   .course-path .course-lesson { min-height: 124px; }
   .course-page .course-path .course-lesson > button { width: 88%; grid-template-columns: 72px minmax(0, 1fr); gap: 10px; }
   .course-page .course-path .course-lesson[data-side="right"] > button { grid-template-columns: minmax(0, 1fr) 72px; }
   .course-path .course-lesson-medal { width: 72px; height: 72px; }
-  .route-landmark { display: none; }
 }
+
+/* Quiet, noble road: soft light, faint staff lines and a watermark clef behind the medallions. */
+.course-path-wrap { background:
+  repeating-linear-gradient(180deg, transparent 0 46px, #8950db14 46px 47px, transparent 47px 55px, #8950db14 55px 56px, transparent 56px 64px, #8950db14 64px 65px, transparent 65px 73px, #8950db14 73px 74px, transparent 74px 82px, #8950db14 82px 83px, transparent 83px 150px),
+  radial-gradient(70% 22% at 50% 0%, #fff3cf 0%, transparent 100%), radial-gradient(70% 18% at 50% 100%, #fff3cf 0%, transparent 100%),
+  radial-gradient(40% 30% at 12% 40%, #ffffff88, transparent), radial-gradient(40% 30% at 88% 70%, #ffffff88, transparent),
+  linear-gradient(180deg, #efe3ff 0%, #f8f1ff 50%, #ebdcff 100%); }
+.course-path-wrap::before { content: '𝄞'; position: absolute; right: 6%; top: 2%; font-size: 220px; line-height: 1; color: #8950db; opacity: .06; pointer-events: none; }
+.course-road-edge { stroke: #e3d1f8; stroke-width: 30; filter: drop-shadow(0 6px 10px #5b2c8a22); }
+.course-road-lane { stroke: #ffffff; stroke-width: 2; stroke-dasharray: 2 14; opacity: .95; }
+.course-path .course-lesson-medal { box-shadow: 0 0 0 4px #fff, 0 0 0 7px color-mix(in srgb, var(--course-main, #8950db) 40%, #fff), 0 0 24px color-mix(in srgb, var(--course-main, #8950db) 35%, transparent), 0 12px 22px #5b2c8a40; }
+.course-page .course-path .course-lesson > button { background: linear-gradient(180deg, #ffffff, #fbf7ff); box-shadow: 0 10px 26px #5b2c8a24, inset 0 1px 0 #fff; }
+.course-path .course-lesson-title { font-weight: 800; letter-spacing: -.005em; color: #2e1a4d; }
+.course-path .course-lesson-number { letter-spacing: .06em; font-weight: 800; color: #7a5aa8; }

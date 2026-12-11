@@ -512,3 +512,17 @@ html[data-reduced-motion] .pulse-orb i, html[data-reduced-motion] .pulse-orb spa
 .trainer-quick-card .trainer-quick-art { border-radius: 16px; background: #fffdf9eb; padding: 6px; box-shadow: 0 6px 14px #00000030; }
 .trainer-quick-card strong { color: #fff; font: 800 20px 'Montserrat', 'Nunito', sans-serif; } .trainer-quick-card > span:last-child { color: #ffffffeb; font-weight: 700; }
 @media (max-width: 640px) { .game-cards { grid-template-columns: 1fr; } }
+
+/* ===== Game stages: the play field sits inside a bold, volumetric scene card ===== */
+.game-runner { --c1: #8950db; --c2: #5b2c9e; width: min(780px, 100%); margin: 0 auto; box-sizing: border-box; padding: 18px; border-radius: 34px; border: 7px solid var(--c1);
+  background: radial-gradient(70% 50% at 50% 0%, color-mix(in srgb, var(--c1) 20%, #fff) 0%, transparent 70%), radial-gradient(60% 40% at 50% 100%, color-mix(in srgb, var(--c2) 14%, #fff) 0%, transparent 70%), #fffdf9;
+  box-shadow: 0 0 0 2px var(--c2), 0 26px 50px color-mix(in srgb, var(--c2) 45%, transparent), inset 0 0 70px color-mix(in srgb, var(--c1) 14%, transparent); color: #2a1c3d; }
+.game-runner.game-trail { --c1: #1fb5a6; --c2: #0b6f7a; } .game-runner.game-pulse { --c1: #ff7a66; --c2: #c93c52; } .game-runner.game-memory { --c1: #8950db; --c2: #4f2394; } .game-runner.game-detective { --c1: #f0b53a; --c2: #a8620a; }
+.game-runner h1, .game-runner h2 { font-family: 'Montserrat', system-ui, sans-serif; }
+.game-runner .game-play { padding: 16px 8px; }
+/* Memory: the cards are 40 % bigger */
+.memory-grid { grid-template-columns: repeat(3, minmax(0, 128px)); gap: 16px; justify-content: center; }
+.memory-grid.size-8, .memory-grid.size-12 { grid-template-columns: repeat(4, minmax(0, 128px)); }
+.memory-grid button { min-height: 88px; border-radius: 22px; box-shadow: 0 8px 18px #4f23943d; font-size: 26px; }
+.memory-grid button .flip-card { min-height: 100px; }
+@media (max-width: 520px) { .game-runner { padding: 10px; border-width: 5px; border-radius: 26px; } .memory-grid, .memory-grid.size-8, .memory-grid.size-12 { gap: 8px; } .memory-grid.size-12 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

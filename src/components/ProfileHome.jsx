@@ -1,6 +1,7 @@
 // The two zones of the profile: a hero card and a showcase (medals + skill cards).
 // Everything else (settings, statistics, works) opens as a sheet from here.
-import {Flame, BookOpen, Sparkles, Settings as Gear, ChevronRight} from 'lucide-react';
+import {Flame, BookOpen, Sparkles, Settings as Gear, ChevronRight, Heart} from 'lucide-react';
+import {PATREON_URL, supportAvailable} from '../core/support.js';
 import {Avatar, AchievementArt} from './PersonalArt.jsx';
 
 const RANKS = [[0, 'Новачок слуху'], [1, 'Слухач'], [6, 'Уважний слухач'], [16, 'Знавець інтервалів'], [31, 'Майстер слуху'], [51, 'Маестро']];
@@ -35,10 +36,12 @@ export function ProfileHero({profile, rank, stats, xp, onSettings}) {
 
 export function ProfileShowcase({achievements, stats, onMore}) {
   const earned = achievements.filter(a => a.unlocked).length;
+  // The screen shows earned medals first and the nearest locked ones; the full list with conditions lives in the sheet.
+  const shelf = [...achievements].sort((a, b) => Number(b.unlocked) - Number(a.unlocked) || (b.value / b.target) - (a.value / a.target)).slice(0, 5);
   return <section className="profile-showcase-v2" aria-labelledby="showcase-title">
     <div className="showcase-head"><h2 id="showcase-title">Нагороди</h2><span>{earned} із {achievements.length}</span></div>
     <ul className="medal-shelf">
-      {achievements.map(a => <li key={a.id} className={`medal ${a.unlocked ? 'is-earned' : 'is-locked'}`}>
+      {shelf.map(a => <li key={a.id} className={`medal ${a.unlocked ? 'is-earned' : 'is-locked'}`}>
         <span className="medal-disc"><AchievementArt id={a.id} unlocked={a.unlocked}/></span>
         <span className="medal-name">{a.title}</span>
         <span className="sr-only">{a.unlocked ? 'Отримано' : `Ще закрито: ${a.value} із ${a.target}`}</span>
@@ -60,5 +63,15 @@ export function ProfileShowcase({achievements, stats, onMore}) {
       <button type="button" className="profile-link" onClick={() => onMore('works')}>Роботи й обране<ChevronRight size={18} aria-hidden="true"/></button>
       <button type="button" className="profile-link" onClick={() => onMore('achievements')}>Усі досягнення<ChevronRight size={18} aria-hidden="true"/></button>
     </div>
+  </section>;
+}
+
+/** Voluntary support: one calm card, no paywall and no pop-ups. */
+export function SupportCard() {
+  if (!supportAvailable()) return null;
+  return <section className="support-card" aria-labelledby="support-card-title">
+    <span className="support-card-icon" aria-hidden="true"><Heart size={26}/></span>
+    <div><h2 id="support-card-title">Підтримати EarTrainingApp</h2><p>Застосунок безкоштовний і без реклами. Якщо він тобі корисний, допоможи йому рости.</p></div>
+    <a className="support-card-link" href={PATREON_URL} target="_blank" rel="noopener noreferrer">Patreon<ChevronRight size={18} aria-hidden="true"/></a>
   </section>;
 }

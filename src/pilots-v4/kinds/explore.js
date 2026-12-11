@@ -33,7 +33,7 @@ export default {
     if (!o) return step.prompt ? `<p class="pilot-feedback conclusion">${esc(step.prompt)}</p>` : '';
     if (!(l.tried ?? []).includes(o.id)) return '';
     const left = (step.need ?? step.options.length) - (l.tried ?? []).length;
-    const more = left > 0 && step.moreText !== false ? ` <span class="v5-more">${esc(step.moreText || 'Спробуй й інший варіант.')}</span>` : '';
+    const more = left > 0 && step.moreText !== false ? ` <span class="v5-more">${esc(step.moreText || 'Спробуй інший варіант.')}</span>` : '';
     return `<p class="pilot-feedback conclusion">${esc(typeof o.after === 'function' ? o.after(api) : o.after)}${more}</p>`;
   },
 

@@ -14,6 +14,7 @@ import {useMusicTransport} from '../music/use-music-transport.js';
 import {contourSvg, BEAT_PX, LAYER_COLORS} from '../music/contour.js';
 import {hasExploration, loadExploration} from '../music/explorations/index.js';
 import {VoiceExploration, SpeedChoice} from './VoiceExploration.jsx';
+import SuggestWork from './SuggestWork.jsx';
 import {PUBLISHED as V5_PUBLISHED} from '../explore/catalog.js';
 import '../explore/music-v6.css';
 
@@ -91,6 +92,7 @@ export function MusicLibrary({explore, changed, go}) {
         <span aria-hidden="true">⌕</span>
         <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder={t('explore.library.search')} aria-label={t('explore.library.search')}/>
       </label>
+      <SuggestWork/>
       <div className="explore-tabs" role="group" aria-label={t('explore.library.title')}>
         {SEGMENTS.map(id => <button key={id} aria-pressed={segment === id} onClick={() => setSegment(id)}>{t(`explore.library.segments.${id}`)}</button>)}
       </div>
@@ -389,7 +391,6 @@ function Player({transport, state, work, registry, mode, onDetail, onWhole, comp
         <div className="contour-view" ref={view} dangerouslySetInnerHTML={{__html: picture?.svg || ''}}/>
         <span className="contour-playhead" aria-hidden="true"/>
       </div>
-      <p className="contour-note">{t('explore.work.contourNote')}</p>
 
       <div className="transport-row">
         <button className="play-button" onClick={() => transport.toggle()} aria-pressed={playing} disabled={!timeline}>
@@ -406,7 +407,7 @@ function Player({transport, state, work, registry, mode, onDetail, onWhole, comp
         onPointerDown={() => { dragging.current = true; }}
         onPointerUp={() => { dragging.current = false; }}
         onChange={event => transport.seek(Number(event.target.value))}/>
-      <SpeedChoice speed={state.speed} onPick={value => transport.setSpeed(value)}/>
+      {!compact && <SpeedChoice speed={state.speed} onPick={value => transport.setSpeed(value)}/>}
       {state.status === 'ended' && mode === 'whole' && <p className="music-status" role="status">{t('explore.work.ended')}</p>}
       {state.error && <p className="music-status is-error" role="alert">{state.error}</p>}
     </section>

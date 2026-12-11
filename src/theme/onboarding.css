@@ -125,3 +125,7 @@ html[data-reduced-motion] .welcome-ring, html[data-reduced-motion] .welcome-note
 .app-nav-item.is-winking { animation: nav-wink 1.4s ease-in-out infinite; }
 @keyframes wink-bob { 50% { transform: translateY(-4px); } } @keyframes nav-wink { 0%, 100% { box-shadow: 0 0 0 0 #e5b85c00; } 50% { box-shadow: 0 0 0 6px #e5b85caa; } }
 @media (prefers-reduced-motion: reduce) { .wink-bubble, .app-nav-item.is-winking, .tour-bubble { animation: none; } }
+.tour-bubble.is-right::after { left: -8px; top: 22px; border-radius: 0 0 0 4px; transform: rotate(45deg); }
+.tour-bubble.is-left::after { left: auto; right: -8px; top: 22px; border-radius: 0 4px 0 0; transform: rotate(45deg); }
+/* While the tour talks over the settings sheet, the sheet leaves the upper part of the screen free for the bubble. */
+@media (max-width: 899px) { html[data-tour] .profile-sheet { max-height: 56dvh; } }

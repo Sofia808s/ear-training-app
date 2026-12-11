@@ -34,6 +34,8 @@ export function announceBuild(doc = globalThis.document, env = {}) {
   const label = buildLabel();
   doc.documentElement.dataset.build = label;
   globalThis.console?.info?.('Ear Training build ' + label);
+  // The visible badge is a developer tool: only with ?show-build=1 (the label stays in <html data-build> and the console).
+  if (new URLSearchParams(globalThis.location?.search || '').get('show-build') !== '1') return;
   if (!showsBuildBadge({dev: Boolean(env.dev), search: globalThis.location?.search || '', channel: env.channel})) return;
   const badge = doc.createElement('div');
   badge.className = 'build-badge';

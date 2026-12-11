@@ -191,7 +191,7 @@
 .v4-lesson.pilot-screen .pilot-story-content { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; height: 100%; max-width: 1500px; }
 .v4-lesson.pilot-screen .pilot-story-stage { height: 100%; padding: 8px 0 4px; }
 .v4-lesson.pilot-screen .pilot-story-content .pilot-eyebrow { margin: 0; }
-.v4-lesson.pilot-screen .pilot-story-content h1 { font-size: clamp(24px, 2.6vw, 40px); line-height: 1.18; max-width: 30ch; margin: 2px auto 4px; min-height: 2.4em; display: flex; align-items: center; justify-content: center; text-wrap: balance; }
+.v4-lesson.pilot-screen .pilot-story-content h1 { font-size: clamp(24px, 2.6vw, 40px); line-height: 1.18; max-width: 30ch; margin: 2px auto 4px; min-height: 2.4em; display: block; text-align: center; text-wrap: balance; }
 .v4-lesson.pilot-screen .pilot-story-content h1 em.story-accent { font-style: normal; color: #7a3fd0; }
 .v4-lesson.pilot-screen .pilot-story-content [data-story-detail]:empty { display: none; }
 .v4-lesson.pilot-screen .pilot-story-graph { grid-column: auto; grid-row: auto; order: 3; width: 100%; flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; margin: 0; }

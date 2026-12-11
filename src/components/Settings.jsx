@@ -8,7 +8,13 @@ import {MUSIC_CHANNEL} from '../music/registry.js';
 
 /** Interface preferences shown inside the profile's «Налаштування» tab:
  *  one-time hints (theme and language choices return when complete). Sound, motion and backup stay in the profile form. */
-export default function InterfacePreferences({onState, onTour}) {
+export default function InterfacePreferences({onState, onTour, store}) {
+  const [volume, setVolume] = useState(() => store?.profileState?.().volume ?? .24);
+  function changeVolume(value) {
+    setVolume(value);
+    const p = store?.profileState?.();
+    if (p && store.saveProfile({...p, volume: value})) onState?.();
+  }
   const [prefs, setPrefs] = useState(preferences.read());
   const [message, setMessage] = useState('');
   const [unlocked, setUnlocked] = useState(() => unlockAll());
@@ -30,7 +36,9 @@ export default function InterfacePreferences({onState, onTour}) {
       <fieldset className="settings-card"><legend>Звук</legend>
         <label className="settings-switch"><input type="checkbox" checked={ambient} onChange={e => { setAmbientEnabled(e.target.checked); setAmbient(e.target.checked); }}/>
           <span>Тиха фонова музика у вступі й турі</span></label>
-        <p className="note">Гучність інструмента змінюється нижче, у формі профілю.</p>
+        {store && <label className="settings-volume">Гучність інструмента
+          <input type="range" min=".05" max=".8" step=".01" value={volume} onChange={e => changeVolume(Number(e.target.value))} aria-valuetext={`${Math.round(volume / .8 * 100)}%`}/>
+          <output>{Math.round(volume / .8 * 100)}%</output></label>}
       </fieldset>
       <fieldset className="settings-card"><legend>Мова</legend>
         <div className="settings-choices"><button type="button" aria-pressed="true">Українська</button><button type="button" disabled>English · готується</button></div>

@@ -62,3 +62,9 @@ html[data-theme="dark"] .profile-sheet .theme-dark .theme-swatch i:nth-child(3) 
 
 html[data-theme="dark"] #root .game-cards .game-card,
 html[data-theme="dark"] #root .trainer-quick-card { filter: url(#ear-dark-undo); }
+html[data-theme="dark"] .profile-sheet .personal-metrics article { filter: url(#ear-dark-undo); }
+html[data-theme="dark"] #root .support-card { filter: url(#ear-dark-undo); }
+html[data-theme="dark"] #root .game-runner,
+html[data-theme="dark"] #root .practice-screen .practice-settings .settings-row,
+html[data-theme="dark"] #root .practice-screen .practice-pool { filter: url(#ear-dark-undo); }
+html[data-theme="dark"] #root .practice-categories button { filter: url(#ear-dark-undo); }

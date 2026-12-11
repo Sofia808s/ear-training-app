@@ -3,6 +3,7 @@
 // step the Profile item winks with «Заглянь у свій профіль» until it is clicked (ProfileWink).
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {startAmbient, fadeOutAmbient} from '../audio/ambient.js';
+import {bubbleCandidates, pickSpot} from './tour-placement.js';
 import '../theme/onboarding.css';
 
 const ALL_STEPS = [
@@ -27,6 +28,10 @@ export function bubblePlacement(rect, view, size = {w: 300, h: 150}) {
   return {top, left, arrow, side: below ? 'below' : 'above'};
 }
 
+const controlRects = target => [...document.querySelectorAll('button, a[href], input, select, textarea, summary, [role="radio"], [role="button"]')]
+  .filter(el => !el.closest('.tour-layer') && !el.closest('.wink-bubble') && !(target && (target === el || target.contains(el) || el.contains(target))))
+  .map(el => el.getBoundingClientRect()).filter(r => r.width > 0 && r.height > 0);
+
 export default function Tour({onClose, audio, navigate}) {
   const [steps, setSteps] = useState(ALL_STEPS.filter(s => !s.needsNav));
   useLayoutEffect(() => { setSteps(ALL_STEPS.filter(s => !s.needsNav || document.querySelector(`.app-nav-item[data-nav-id="${s.needsNav}"]`))); }, []);
@@ -35,6 +40,7 @@ export default function Tour({onClose, audio, navigate}) {
   const bubble = useRef(null);
   const step = steps[Math.min(index, steps.length - 1)];
 
+  useEffect(() => { document.documentElement.setAttribute('data-tour', ''); return () => document.documentElement.removeAttribute('data-tour'); }, []);
   useEffect(() => { startAmbient(audio); return () => { fadeOutAmbient(audio); }; }, [audio]);
   useEffect(() => { if (navigate && step.route) navigate(...step.route); }, [step, navigate]);
   useEffect(() => {
@@ -45,7 +51,9 @@ export default function Tour({onClose, audio, navigate}) {
       el.scrollIntoView?.({block: 'center', behavior: 'instant'});
       const r = el.getBoundingClientRect();
       const size = {w: Math.min(300, window.innerWidth - 28), h: bubble.current?.offsetHeight || 150};
-      setPlace({rect: {left: r.left, top: r.top, width: r.width, height: r.height, bottom: r.bottom}, ...bubblePlacement(r, {w: window.innerWidth, h: window.innerHeight}, size), width: size.w});
+      const rect = {left: r.left, top: r.top, width: r.width, height: r.height, bottom: r.bottom, right: r.right};
+      const spot = pickSpot(bubbleCandidates(rect, {w: window.innerWidth, h: window.innerHeight}, size), size, controlRects(el)) ?? bubblePlacement(r, {w: window.innerWidth, h: window.innerHeight}, size);
+      setPlace({rect, ...spot, width: size.w});
     }
     setPlace(null); measure();
     const again = () => { tries = 0; measure(); };

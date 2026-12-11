@@ -23,7 +23,8 @@ function Orientation({audio, onDone, onSkip}) {
   const [heard, setHeard] = useState([]);
   const ticket = useRef(0);
   const item = items[index];
-  useEffect(() => () => { ticket.current++; audio?.stop(); }, [audio]);
+  // Leaving the short check silences its own sounds, then the one groove carries on.
+  useEffect(() => () => { ticket.current++; audio?.stop(); startAmbient(audio); }, [audio]);
   async function listen(example) {
     const mine = ++ticket.current;
     audio?.stop();

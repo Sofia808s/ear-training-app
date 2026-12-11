@@ -25,6 +25,12 @@ export default function FestivalIntro({festival, audio, onDone}) {
     <div className="festival-intro-sky" aria-hidden="true">
       {Array.from({length: 28}, (_, i) => <i key={i} style={{left: `${(i * 37) % 100}%`, top: `${(i * 23) % 70}%`, animationDelay: `${(i % 7) * .4}s`}}/>)}
       <div className="festival-intro-snow">{Array.from({length: 18}, (_, i) => <b key={i} style={{left: `${(i * 53) % 100}%`, animationDelay: `${(i % 6) * .9}s`, animationDuration: `${7 + i % 4}s`}}/>)}</div>
+      <svg className="festival-intro-constellations" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        {[[[20, 120], [70, 80], [120, 95], [160, 50]], [[250, 40], [300, 70], [340, 40], [370, 90]], [[210, 130], [255, 115], [290, 150]]].map((c, k) => <g key={k}>
+          <polyline points={c.map(p => p.join(',')).join(' ')} className="constellation-line" style={{animationDelay: `${k * .8}s`}}/>
+          {c.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i % 2 ? 2.4 : 3.2} className="constellation-dot" style={{animationDelay: `${(k + i) * .3}s`}}/>)}
+        </g>)}
+      </svg>
       <div className="festival-intro-star"><FestivalStar done={7} size={150} id="fi"/></div>
       <div className="festival-intro-hill"/>
     </div>

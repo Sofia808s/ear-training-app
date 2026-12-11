@@ -25,7 +25,7 @@ export function shuffledPairs(random=Math.random,previous=[]){
 }
 export const STORY_DURATIONS={intro:49,outro:47};
 const introParts=[
- {start:0,end:6,text:'Мелодія змінюється. Як саме?',image:'studio-neutral',layout:'opening',notes:[60,64,62,62,67],sound:1},
+ {start:0,end:6,text:'Мелодія змінюється. Як саме?',image:'studio-neutral',live:['wave'],layout:'opening',notes:[60,64,62,62,67],sound:1},
  {start:6,end:12.5,text:'Другий звук вищий за перший.',detail:'Почуй рух угору.',layout:'rise',concept:'Вище',notes:[60,67],sound:7.1},
  {start:12.5,end:19,text:'Другий звук нижчий за перший.',detail:'Тепер рух змінюється.',layout:'fall',concept:'Нижче',notes:[67,60],sound:13.6},
  {start:19,end:25.5,text:'Два звуки — однакова висота.',detail:'Новий звук, той самий рівень.',layout:'level',concept:'Однакова висота',notes:[64,64],sound:20.1},
@@ -34,7 +34,7 @@ const introParts=[
  {start:44.5,end:49,text:'Тепер досліди три напрями самостійно.',layout:'model',groups:[{notes:[60,67],silent:true,concept:'Вище'},{notes:[67,60],silent:true,concept:'Нижче'},{notes:[64,64],silent:true,concept:'Однакова висота'}]}
 ];
 const outroParts=[
- {start:0,end:12,text:'Бетховен. «Ода до радості».',detail:'Тема з Дев’ятої симфонії. Спершу просто послухай.',image:'ode-editorial',layout:'opening',notes:ODE,sound:1,beats:ODE_BEATS,conceal:true},
+ {start:0,end:12,text:'Бетховен. «Ода до радості».',detail:'Тема з Дев’ятої симфонії. Спершу просто послухай.',image:'ode-editorial',live:['staff','keys'],layout:'opening',notes:ODE,sound:1,beats:ODE_BEATS,conceal:true},
  {start:12,end:20.5,text:'Мелодія починається з повторення.',detail:'Два однакові звуки. Потім — рух угору.',layout:'closeup',concept:'Повторення → підйом',notes:ODE.slice(0,4),sound:13.3,beats:[1,1,1,1]},
  {start:20.5,end:30,text:'Тепер напрям змінюється.',detail:'На межі фраз — повторення. Далі мелодія спускається.',layout:'descent',concept:'Повторення → спуск',notes:[67,67,65,64,62],sound:21.5,beats:[1,1,1,1,1]},
  {start:30,end:42.2,text:'Почуй мелодію як одну траєкторію.',detail:'Знайомі рухи складаються в музику.',layout:'ribbon',notes:ODE,sound:31,beats:ODE_BEATS},

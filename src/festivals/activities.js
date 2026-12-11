@@ -40,11 +40,11 @@ function starTasks(r) {
   const label = {up: 'Вище', down: 'Нижче', same: 'Так само'};
   const pairs = r.shuffle([[64, 60, 'down'], [62, 67, 'up'], [65, 65, 'same']]);
   return pairs.map(([a, b, answer]) => ({
-    prompt: 'Другий звук вищий, нижчий чи такий самий?',
+    prompt: 'Зірка ковзає небом. Вона злетіла вище, спустилася нижче чи завмерла на місці?',
     examples: [{id: 'task', label: 'Завдання', score: tone(a, b)}],
     options: ['up', 'down', 'same'].map(id => ({id, label: label[id]})),
     answer, pair: [a, b],
-    why: `Другий звук ${answer === 'up' ? 'вищий' : answer === 'down' ? 'нижчий' : 'такий самий'}.`
+    why: `${answer === 'up' ? 'Зірка злетіла: другий звук вищий.' : answer === 'down' ? 'Зірка спустилася: другий звук нижчий.' : 'Зірка завмерла: обидва звуки однакові.'}`
   }));
 }
 
@@ -61,12 +61,12 @@ function carolTasks(r) {
     const build = last => phrase(base.notes.map((n, k) => [k === base.notes.length - 1 ? last : n, base.value[k]]), {bpm: 80});
     const home = build(60), away = build(open);
     return {
-      prompt: 'Яке закінчення повертає фразу до опори?',
+      prompt: 'Колядник стоїть під вікном. Яка фраза закінчується так, що можна відчинити двері: пісня прийшла додому?',
       examples: [{id: 'A', label: 'Приклад A', score: homeFirst ? home : away}, {id: 'B', label: 'Приклад B', score: homeFirst ? away : home}],
       options: [{id: 'A', label: 'A'}, {id: 'B', label: 'B'}],
       answer: homeFirst ? 'A' : 'B',
       notes: base.notes, open,
-      why: `Опора — До. Фраза ${homeFirst ? 'A' : 'B'} закінчується на До, а інша зупиняється на ${open === 62 ? 'Ре' : 'Соль'} і ніби чекає продовження.`
+      why: `Двері відчиняє фраза ${homeFirst ? 'A' : 'B'}: вона закінчується на опорі До. Інша зупиняється на ${open === 62 ? 'Ре' : 'Соль'} і ніби чекає, що колядник заспіває далі.`
     };
   });
 }
@@ -77,11 +77,11 @@ function bellTasks(r) {
   return pairs.map(([a, b]) => {
     const size = b - a;
     return {
-      prompt: 'Два дзвони вдарили разом. Терція мала чи велика?',
+      prompt: 'Над селом вдарили два дзвони разом. Звучання ширше й світле — чи тісніше й темне?',
       examples: [{id: 'task', label: 'Завдання', score: together(a, b)}],
       options: [{id: '3', label: 'Мала'}, {id: '4', label: 'Велика'}],
       answer: String(size), pair: [a, b],
-      why: size === 4 ? 'Велика терція: звуки ширше, звучання світліше.' : 'Мала терція: звуки тісніше, звучання темніше.'
+      why: size === 4 ? 'Дзвони розійшлися ширше: це велика терція, звучання світле.' : 'Дзвони стоять тісніше: це мала терція, звучання темніше.'
     };
   });
 }
@@ -94,11 +94,11 @@ function shchedrykTasks(r) {
   return kinds.map(kind => {
     const notes = kind === 'same' ? SHCHEDRYK_MOTIF.map(([n]) => n) : variant;
     return {
-      prompt: 'Приклад B — той самий мотив, що й A, чи інший?',
+      prompt: 'Щедрівку заспівали двічі. У другому разі господар почув той самий мотив чи інший?',
       examples: [{id: 'A', label: 'Приклад A', score: motifScore(SHCHEDRYK_MOTIF)}, {id: 'B', label: 'Приклад B', score: motifScore(withNotes(notes))}],
       options: [{id: 'same', label: 'Той самий мотив'}, {id: 'changed', label: 'Інший'}],
       answer: kind, motif: withNotes(notes),
-      why: kind === 'same' ? 'Сі♭, Ля, Сі♭, Соль — обидва приклади однакові.' : `У прикладі B змінився ${notes[1] !== 69 ? 'другий' : 'четвертий'} звук.`
+      why: kind === 'same' ? 'Мотив той самий: Сі♭, Ля, Сі♭, Соль у обох разах.' : `У прикладі B змінився ${notes[1] !== 69 ? 'другий' : 'четвертий'} звук.`
     };
   });
 }
@@ -116,7 +116,7 @@ function detectiveTasks(r) {
   return positions.map(position => {
     const motif = changedMotif(position, r.pick([-2, -1, 1, 2]));
     return {
-      prompt: 'Спершу оригінал, потім переписаний мотив. Торкнися звука, який змінився.',
+      prompt: 'Через океан мотив «Щедрика» переписали з помилкою. Послухай оригінал і копію та торкнися звука, що змінився.',
       kind: 'note',
       examples: [{id: 'original', label: 'Оригінал', score: motifScore(SHCHEDRYK_MOTIF)}, {id: 'task', label: 'Завдання', score: motifScore(motif)}],
       options: [0, 1, 2, 3].map(i => ({id: String(i), label: `${i + 1}-й звук`})),

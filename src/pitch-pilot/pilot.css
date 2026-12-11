@@ -87,3 +87,26 @@ html[data-reduced-motion] .pilot-screen .pilot-story-content{opacity:1!important
 
 @media(max-width:520px){.pilot-screen .pilot-story-content>h1{width:100%;max-width:100%;min-width:0}.pilot-screen [data-composition=compare] .pilot-story-graph,.pilot-screen [data-composition=model] .pilot-story-graph{flex-direction:column}.pilot-screen [data-composition=compare] .story-diagram,.pilot-screen [data-composition=model] .story-diagram{width:100%;min-width:0}}
 @media(orientation:landscape) and (max-height:450px){.pilot-screen .story-listening-mark{height:22px}.pilot-screen .has-editorial .pilot-story-graph{margin-top:4px}}
+
+/* Live scenes replace the still photograph: they are drawn from the audio clock. */
+.pilot-editorial .pilot-live { display: none; }
+.pilot-editorial.is-live img { display: none; }
+.pilot-editorial.is-live .pilot-live { display: grid; align-content: center; gap: 12px; width: 100%; height: 100%; padding: 16px; box-sizing: border-box; background: radial-gradient(90% 70% at 30% 20%, #fff3cf 0%, transparent 60%), linear-gradient(160deg, #f7f2ff, #e9d9ff); border-radius: inherit; }
+.live-stack { display: grid; gap: 10px; width: 100%; }
+.live-scene { width: 100%; height: auto; max-height: 100%; display: block; }
+.live-grid { stroke: #8950db22; stroke-width: 1; }
+.live-trail { fill: none; stroke: #8950db; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.live-trail-glow { fill: none; stroke: #e5b85c; stroke-width: 16; stroke-linecap: round; opacity: .35; filter: blur(4px); }
+.live-dot { fill: #fffdf9; stroke: #8950db; stroke-width: 4; }
+.live-dot.is-sounding { fill: #e5b85c; stroke: #8950db; }
+.live-ring { fill: none; stroke: #e5b85c; stroke-width: 3; }
+.live-key-name { font: 700 12px 'Montserrat', 'Nunito', sans-serif; fill: #5a3d86; }
+.live-key.is-down { filter: drop-shadow(0 0 8px #b08af7); }
+.live-label { font: 800 15px 'Montserrat', 'Nunito', sans-serif; fill: #7a4f00; }
+.live-staff-line { stroke: #4a2f6e; stroke-width: 1.6; }
+.live-clef { font-size: 92px; fill: #4a2f6e; }
+.live-note { fill: #4a2f6e; } .live-note.is-future { fill: none; stroke: #4a2f6e55; stroke-width: 2; stroke-dasharray: 3 3; }
+.live-note.is-sounding { fill: #8950db; filter: drop-shadow(0 0 6px #e5b85c); }
+.live-stem { stroke: #4a2f6e; stroke-width: 2; } .live-accidental { font-size: 24px; fill: #4a2f6e; }
+.live-beat { fill: #e9d9ff; stroke: #8950db; stroke-width: 2; } .live-beat.is-hit { fill: #e5b85c; } .live-beat.is-past { opacity: .35; }
+@media (prefers-reduced-motion: reduce) { .live-key.is-down { filter: none; } .live-note.is-sounding { filter: none; } }

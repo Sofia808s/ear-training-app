@@ -46,3 +46,30 @@
 @media (prefers-reduced-motion: reduce) { .course-lesson button { transition: none; } .course-lesson button:hover { transform: none; } }
 html[data-reduced-motion] .course-lesson button { transition: none; }
 html[data-reduced-motion] .course-lesson button:hover { transform: none; }
+
+/* Lesson path: a winding trail of medallions (lavender, warm wood tones from the medallions). */
+.course-path { display: flex; flex-direction: column; gap: 0; max-width: 560px; margin: 8px auto 0; padding: 0; position: relative; }
+.course-path .course-lesson { position: relative; display: flex; padding: 0 0 34px; }
+.course-path .course-lesson[data-side="left"] { justify-content: flex-start; padding-left: 6%; }
+.course-path .course-lesson[data-side="right"] { justify-content: flex-end; padding-right: 6%; }
+.course-path .course-lesson:last-child { padding-bottom: 0; }
+/* one dashed trail behind the medallions */
+.course-path::before { content: ''; position: absolute; left: 50%; top: 40px; bottom: 40px; border-left: 3px dashed color-mix(in srgb, var(--course-main, #8950db) 35%, #fff); z-index: 0; pointer-events: none; }
+.course-path .course-lesson button { position: relative; z-index: 1; width: min(250px, 100%); grid-template-columns: 76px minmax(0, 1fr); justify-items: start; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; text-align: left; border-radius: 999px 28px 28px 999px !important; background: #fffdf9; box-shadow: 0 6px 18px #5b2c8a14; }
+.course-path .course-lesson[data-side="right"] button { border-radius: 28px 999px 999px 28px !important; grid-template-columns: minmax(0, 1fr) 76px; text-align: right; justify-items: end; padding: 10px 10px 10px 14px; }
+.course-path .course-lesson[data-side="right"] .course-lesson-medal { order: 2; }
+.course-path .course-lesson[data-side="right"] .course-lesson-copy { order: 1; justify-items: end; }
+.course-path .course-lesson-medal { width: 76px; height: 76px; border-radius: 50%; box-shadow: 0 0 0 4px #fff, 0 0 0 7px color-mix(in srgb, var(--course-main, #8950db) 40%, #fff); }
+.course-path .course-lesson.is-done .course-lesson-medal { box-shadow: 0 0 0 4px #fff, 0 0 0 7px #4f8a5c; }
+.course-path .course-lesson.is-next .course-lesson-medal, .course-path .course-lesson.is-pending .course-lesson-medal { box-shadow: 0 0 0 4px #fff, 0 0 0 8px var(--course-main, #8950db); }
+.course-path .course-lesson.is-locked button { cursor: not-allowed; background: #f4eff9; border-color: #e3d5f3; box-shadow: none; }
+.course-path .course-lesson.is-locked button:hover { transform: none; box-shadow: none; }
+.course-path .course-lesson.is-locked .course-lesson-medal { filter: grayscale(.85) opacity(.55); }
+.course-path .course-lesson.is-locked .course-lesson-title { color: #6c5a86; }
+.course-path .course-lesson-title { font-size: 15px; }
+@media (max-width: 599.98px) {
+  .course-path { max-width: 100%; }
+  .course-path .course-lesson[data-side="left"] { padding-left: 0; }
+  .course-path .course-lesson[data-side="right"] { padding-right: 0; }
+  .course-path .course-lesson button { width: 86%; }
+}

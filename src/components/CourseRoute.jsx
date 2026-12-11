@@ -4,6 +4,7 @@
 // the lesson directly, or resumes the saved attempt. Nothing is locked.
 // A completed course shows a short summary of what was practised and the way on.
 import {routeEntries} from '../course-map/lesson-route.js';
+import {openLessons} from '../course-map/unlock.js';
 import {objectFamily} from '../stage03/themes.js';
 import {courseIdentity, COURSE_SKILLS} from '../design/courses.js';
 import {lessonMedallion} from '../design/medallions.js';
@@ -13,7 +14,7 @@ const TEXT = {
   back: 'Курси',
   course: 'Курс',
   done: (n, total) => `${n} із ${total} завершено`,
-  status: {done: 'Завершено', practise: 'Потренувати', pending: 'Продовжити', next: 'Рекомендовано', open: 'Відкрито'},
+  status: {done: 'Завершено', practise: 'Потренувати', pending: 'Продовжити', next: 'Рекомендовано', open: 'Відкрито', locked: 'Закрито'},
   doneTitle: 'Курс завершено',
   doneLead: 'Що ти тепер практикуєш:',
   nextCourse: n => `Далі: курс ${n}`,
@@ -21,16 +22,19 @@ const TEXT = {
   repeat: 'Будь-який урок можна пройти ще раз. Глобальні досягнення й XP при цьому зберігаються.'
 };
 
-function statusOf(entry, recommended) {
+function statusOf(entry, recommended, locked) {
+  if (locked) return 'locked';
   if (entry.pending) return 'pending';
   if (entry.completed) return entry.practise ? 'practise' : 'done';
   if (recommended) return 'next';
   return 'open';
 }
-const ICON = {done: '✓', practise: '↻', pending: '▶', next: '●', open: ''};
+const ICON = {done: '✓', practise: '↻', pending: '▶', next: '●', open: '', locked: '🔒'};
 
 export default function CourseRoute({catalog, store, level, start, navigate}) {
-  const list = routeEntries(catalog, store.read(), level.number);
+  const data = store.read();
+  const list = routeEntries(catalog, data, level.number);
+  const open = openLessons(catalog, data);
   const identity = courseIdentity(level.number);
   const completed = list.filter(e => e.completed).length;
   const recommendedId = (list.find(e => e.pending) || list.find(e => e.current) || list.find(e => !e.completed))?.lesson.id;
@@ -61,11 +65,12 @@ export default function CourseRoute({catalog, store, level, start, navigate}) {
       </div>
     </section>}
 
-    <ol className="course-lessons">
+    <ol className="course-lessons course-path">
       {list.map((entry, i) => {
-        const status = statusOf(entry, entry.lesson.id === recommendedId);
-        return <li key={entry.lesson.id} className={`course-lesson is-${status}`}>
-          <button onClick={() => start(entry.lesson.id)} aria-current={entry.lesson.id === recommendedId ? 'step' : undefined}
+        const locked = !open.has(entry.lesson.id);
+        const status = statusOf(entry, entry.lesson.id === recommendedId, locked);
+        return <li key={entry.lesson.id} className={`course-lesson is-${status}`} data-side={i % 2 ? 'right' : 'left'}>
+          <button onClick={() => !locked && start(entry.lesson.id)} aria-disabled={locked || undefined} aria-current={entry.lesson.id === recommendedId ? 'step' : undefined}
             aria-label={`${level.number}.${i + 1}. ${entry.lesson.title}. ${TEXT.status[status]}.`}>
             <span className="course-lesson-medal" aria-hidden="true" dangerouslySetInnerHTML={{__html: lessonMedallion(objectFamily(entry.lesson), 'route-' + entry.lesson.id, identity.colors, entry.lesson.id)}}/>
             <span className="course-lesson-copy" aria-hidden="true">

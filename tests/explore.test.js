@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {PIECES, PUBLISHED, UNPUBLISHED, COLLECTIONS, searchPieces, excerptOf, pieceById} from '../src/explore/catalog.js';
-import {trailRounds, scoreTrail, pulseRound, scorePulse, memoryDeck, detectiveRounds, detectiveScore, melodyScore, motifScore} from '../src/explore/games.js';
+import {trailRounds, scoreTrail, pulseRound, scorePulseRound, memoryDeck, detectiveRounds, detectiveScores, melodyScore, motifScore} from '../src/explore/games.js';
 import {transposeDiatonic, mirrorDiatonic, mirrorChromatic, retrograde, scaleRhythm, TRANSFORMS, QUESTIONS} from '../src/explore/transform.js';
 import {createExploreStore, EXPLORE_KEY} from '../src/explore/state.js';
 import {validateScore} from '../src/core/score.js';
@@ -43,12 +43,12 @@ test('pieces with excerpts produce valid audio scores from the same staves that 
   assert.ok(pieceById('oi-khodyt-son').warning, 'the unverified lullaby carries its warning');
 });
 
-test('sound trail: 5 rounds, steps of 0–5 semitones inside MIDI 55–79, answers match the melody, same seed → same game', () => {
+test('sound trail: 5 rounds, 3/4/6 transitions, steps of 0–5 semitones inside MIDI 55–79, answers match the melody, same seed → same game', () => {
   for (const level of ['easy', 'middle', 'hard']) {
     const rounds = trailRounds(42, level);
     assert.equal(rounds.length, 5);
     for (const r of rounds) {
-      assert.equal(r.notes.length, {easy: 4, middle: 5, hard: 6}[level]);
+      assert.equal(r.notes.length, {easy: 4, middle: 5, hard: 7}[level]);
       r.notes.forEach((n, i) => { assert.ok(n >= 55 && n <= 79); if (i) assert.ok(Math.abs(n - r.notes[i - 1]) <= 5); });
       assert.deepEqual(r.answer, r.notes.slice(1).map((n, i) => Math.sign(n - r.notes[i])));
     }
@@ -64,41 +64,42 @@ test('sound trail: 5 rounds, steps of 0–5 semitones inside MIDI 55–79, answe
   assert.equal(oneOff.transitions, perfect.total - 1);
 });
 
-test('keep the pulse: 4 count-in + 4 clicks, then 8 silent beats; ±0.20 T window, extra taps counted', () => {
-  const round = pulseRound(5, 'easy');
+test('keep the pulse: 4 count-in + 4 clicks, then 8 scored beats; ±0.20 T window, extra taps counted', () => {
+  const round = pulseRound(5, 'easy', 0);
   validateScore(round.score);
-  assert.ok([72, 80, 88].includes(round.bpm));
+  assert.ok([64, 72, 80].includes(round.bpm));
   const clicks = round.score.events.filter(e => e.kind === 'click');
   assert.equal(clicks.length, 8);
   assert.equal(round.expected.length, 8);
-  assert.ok(round.score.events.filter(e => e.kind !== 'click').every(e => e.at >= 8 * round.T - 1e-9), 'accompaniment only in the silent part');
-  const exact = scorePulse(round.expected, round.expected, round.T);
-  assert.deepEqual([exact.hits, exact.extra, exact.meanErrorMs], [8, 0, 0]);
-  const late = scorePulse(round.expected.map(t => t + .25 * round.T), round.expected, round.T);
-  assert.equal(late.hits, 0, 'a quarter-beat late is outside the window');
-  const withExtra = scorePulse([...round.expected, round.expected[2] + round.T / 2], round.expected, round.T);
+  assert.ok(round.score.events.filter(e => e.kind !== 'click').every(e => e.at >= 8 * round.T - 1e-9), 'accompaniment only in the alone part');
+  const exact = scorePulseRound(round.expected, round);
+  assert.deepEqual([exact.matched, exact.extra, exact.missed], [8, 0, 0]);
+  const late = scorePulseRound(round.expected.map(t => t + .25 * round.T), round);
+  assert.equal(late.matched, 0, 'a quarter-beat late is outside the window');
+  const withExtra = scorePulseRound([...round.expected, round.expected[2] + round.T / 2], round);
   assert.equal(withExtra.extra, 1);
-  assert.equal(pulseRound(5, 'hard').bpm >= 96, true);
+  assert.equal(pulseRound(5, 'hard', 0).bpm >= 88, true);
 });
 
 test('sound memory: pairs are identical in pitch and rhythm, motifs differ between pairs', () => {
-  for (const [level, size] of [['easy', 6], ['middle', 8], ['hard', 12]]) {
+  for (const [level, size] of [['easy', 8], ['middle', 12], ['hard', 16]]) {
     const deck = memoryDeck(77, level);
     assert.equal(deck.length, size);
-    const byPair = Object.groupBy ? Object.groupBy(deck, c => c.pair) : deck.reduce((o, c) => ((o[c.pair] ||= []).push(c), o), {});
+    const byPair = deck.reduce((o, c) => ((o[c.pair] ||= []).push(c), o), {});
     const keys = Object.values(byPair).map(([a, b]) => { assert.deepEqual([a.notes, a.rhythm], [b.notes, b.rhythm]); return a.notes.join() + a.rhythm.join(); });
     assert.equal(new Set(keys).size, size / 2);
     deck.forEach(c => { assert.ok(c.notes.length >= 3 && c.notes.length <= 4); validateScore(motifScore(c)); });
   }
 });
 
-test('music detective: exactly one changed note (never the anchor), by 1–3 semitones', () => {
+test('music detective: exactly one changed note (never the anchor), by 1–4 semitones', () => {
   for (const level of ['easy', 'middle', 'hard']) for (const r of detectiveRounds(11, level)) {
     const diff = r.a.map((n, i) => n !== r.b[i] ? i : -1).filter(i => i >= 0);
     assert.deepEqual(diff, [r.changed]);
     assert.ok(r.changed >= 1);
-    assert.ok(Math.abs(r.b[r.changed] - r.a[r.changed]) >= 1 && Math.abs(r.b[r.changed] - r.a[r.changed]) <= 3);
-    validateScore(detectiveScore(r).score);
+    assert.ok(Math.abs(r.b[r.changed] - r.a[r.changed]) >= 1 && Math.abs(r.b[r.changed] - r.a[r.changed]) <= 4);
+    const s = detectiveScores(r);
+    validateScore(s.a); validateScore(s.b);
   }
   validateScore(melodyScore([60, 62, 64]));
 });

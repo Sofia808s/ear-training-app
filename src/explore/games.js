@@ -1,17 +1,26 @@
 // Explore → Games: material generators and scoring for the four games.
 // Pure functions only; the UI lives in src/components/ExploreGames.jsx.
 //
-// Shared rules (06_EXPLORE_AND_PRODUCT §3): no lives, no punishing timer, no course XP,
-// resume keeps seed and answers, the approved piano only.
+// Rules: V5 app/03 §1 and PACKAGE 06 §5. No lives, no punishing timer, no course XP.
+// Every game is rebuilt from its seed, so a resumed session continues with the same material.
+// GAME_SCHEMA marks sessions and records made under these rules: sessions from the earlier
+// generators are closed (not resumed with different material), their records stay visible.
 
 import {rng} from './random.js';
+import {scoreTaps} from '../core/tap-scoring.js';
+
+export const GAME_SCHEMA = 2;
 
 export const LEVELS = Object.freeze([
   {id: 'easy', label: 'Легко'},
   {id: 'middle', label: 'Середньо'},
   {id: 'hard', label: 'Складно'}
 ]);
-const levelIndex = level => Math.max(0, LEVELS.findIndex(l => l.id === level));
+const levelOf = level => (LEVELS.some(l => l.id === level) ? level : 'easy');
+
+const NAMES = ['До', 'До♯', 'Ре', 'Мі♭', 'Мі', 'Фа', 'Фа♯', 'Соль', 'Ля♭', 'Ля', 'Сі♭', 'Сі'];
+/** A note name with its octave in the app's convention (До4 = MIDI 60). */
+export const noteLabel = midi => `${NAMES[((midi % 12) + 12) % 12]}${Math.floor(midi / 12) - 1}`;
 
 /** Seconds-based score of single notes at a tempo (quarter = one beat). */
 export function melodyScore(notes, {bpm = 100, length = .8} = {}) {
@@ -24,108 +33,171 @@ export function melodyScore(notes, {bpm = 100, length = .8} = {}) {
 
 // ---------------------------------------------------------------- Звуковий маршрут
 
-export const TRAIL_ROUNDS = 5;
+/** 5 rounds; 3 / 4 / 6 transitions; smaller steps on harder levels; repeats allowed. */
+export const TRAIL = Object.freeze({
+  rounds: 5,
+  transitions: {easy: 3, middle: 4, hard: 6},
+  steps: {easy: [2, 5], middle: [1, 5], hard: [1, 4]},
+  range: [55, 79]
+});
 
-/** A phrase whose every step is 1–5 semitones up/down, or a repeat, inside MIDI 55–79. */
-export function trailRound(seed, level, round) {
-  const r = rng(seed * 31 + round * 7 + 1);
-  const length = 4 + levelIndex(level);
-  const notes = [r.int(60, 72)];
-  while (notes.length < length) {
-    const dir = r.pick([1, -1, 1, -1, 0]);
-    const step = dir === 0 ? 0 : dir * r.int(1, 5);
-    const next = notes.at(-1) + step;
-    if (next < 55 || next > 79) continue;
-    notes.push(next);
+/**
+ * Directions of one phrase: at least two different directions, ascending and descending
+ * balanced (their counts differ by at most one), at most one repeat on easy and middle.
+ */
+function trailDirections(r, count, level) {
+  for (;;) {
+    const maxSame = level === 'hard' ? 2 : 1;
+    const dirs = Array.from({length: count}, () => r.pick([1, -1, 1, -1, 0]));
+    const up = dirs.filter(d => d > 0).length, down = dirs.filter(d => d < 0).length, same = count - up - down;
+    if (new Set(dirs).size >= 2 && Math.abs(up - down) <= 1 && same <= maxSame && up && down) return dirs;
   }
-  return {notes, answer: notes.slice(1).map((n, i) => Math.sign(n - notes[i]))};
+}
+
+export function trailRound(seed, level, round) {
+  level = levelOf(level);
+  const r = rng(seed * 31 + round * 7 + 1);
+  const [lo, hi] = TRAIL.steps[level], [min, max] = TRAIL.range;
+  for (;;) {
+    const answer = trailDirections(r, TRAIL.transitions[level], level);
+    const notes = [r.int(60, 72)];
+    for (const dir of answer) notes.push(notes.at(-1) + dir * (dir ? r.int(lo, hi) : 0));
+    if (notes.every(n => n >= min && n <= max)) return {notes, answer};
+  }
 }
 
 export function trailRounds(seed, level) {
-  return Array.from({length: TRAIL_ROUNDS}, (_, i) => trailRound(seed, level, i));
+  return Array.from({length: TRAIL.rounds}, (_, i) => trailRound(seed, level, i));
 }
 
-/** Scores transitions and whole routes separately. */
+/** Scores transitions and whole routes separately; also lists the wrong steps of each round. */
 export function scoreTrail(rounds, answers) {
   let transitions = 0, total = 0, routes = 0;
+  const wrong = {up: 0, down: 0, same: 0};
   rounds.forEach((round, i) => {
     const given = answers[i] || [];
-    const hits = round.answer.filter((a, k) => given[k] === a).length;
-    transitions += hits;
-    total += round.answer.length;
-    if (hits === round.answer.length) routes++;
+    round.answer.forEach((a, k) => {
+      total++;
+      if (given[k] === a) transitions++;
+      else wrong[a > 0 ? 'up' : a < 0 ? 'down' : 'same']++;
+    });
+    if (round.answer.every((a, k) => given[k] === a)) routes++;
   });
-  return {transitions, total, routes, rounds: rounds.length};
+  return {transitions, total, routes, rounds: rounds.length, wrong};
 }
 
 // ---------------------------------------------------------------- Не загуби пульс
 
-export const PULSE_TEMPI = {easy: [72, 80, 88], middle: [80, 88, 96], hard: [96, 104, 112]};
-export const PULSE_PHASES = {countIn: 4, withClick: 4, silent: 8};
-
 /**
- * Score of one pulse round: 4 count-in clicks, 4 clicks to tap along, then 8 beats with
- * no click under a syncopated accompaniment (the tapper keeps the pulse alone).
- * Returns the score, the beat period and the expected tap times for the 8 silent beats.
+ * 3 rounds. Count-in 4 (not scored) → 4 beats with the click (tap along, shown but not in the
+ * record) → 8 beats alone (scored). The level changes the tempo range and the support in the
+ * alone part: easy keeps soft chords on beats 1 and 3, middle an off-beat accompaniment that
+ * never marks the beat, hard is silent. Only one of these changes per level step.
  */
-export function pulseRound(seed, level) {
-  const r = rng(seed + 11);
-  const bpm = r.pick(PULSE_TEMPI[level] || PULSE_TEMPI.easy);
+export const PULSE = Object.freeze({
+  rounds: 3,
+  tempi: {easy: [64, 72, 80], middle: [72, 84, 96], hard: [88, 100, 112]},
+  countIn: 4,
+  guided: 4,
+  alone: 8,
+  support: {easy: 'beats', middle: 'offbeat', hard: 'none'}
+});
+
+export function pulseRound(seed, level, round = 0) {
+  level = levelOf(level);
+  const r = rng(seed * 19 + round * 5 + 11);
+  const bpm = PULSE.tempi[level][round % PULSE.tempi[level].length];
   const T = 60 / bpm, events = [];
-  const clickBeats = PULSE_PHASES.countIn + PULSE_PHASES.withClick;
-  for (let b = 0; b < clickBeats; b++)
-    events.push({at: b * T, duration: .06, notes: [b % 4 === 0 ? 84 : 79], velocity: b < PULSE_PHASES.countIn ? .55 : .4, kind: 'click'});
-  // Syncopated accompaniment: off-beat chords and a tied-over bass, never on every beat.
-  const start = clickBeats * T;
-  const root = r.pick([48, 50, 53, 55]);
-  for (let bar = 0; bar < 2; bar++) {
+  const clicks = PULSE.countIn + PULSE.guided;
+  for (let b = 0; b < clicks; b++)
+    events.push({at: b * T, duration: .06, notes: [b % 4 === 0 ? 84 : 79], velocity: b < PULSE.countIn ? .55 : .42, kind: 'click'});
+  const start = clicks * T, root = r.pick([48, 50, 53, 55]), support = PULSE.support[level];
+  for (let bar = 0; bar < PULSE.alone / 4; bar++) {
     const b0 = start + bar * 4 * T;
-    events.push({at: b0, duration: T * 1.4, notes: [root], velocity: .5});
-    events.push({at: b0 + T * 1.5, duration: T * .45, notes: [root + 16, root + 19], velocity: .42});
-    events.push({at: b0 + T * 2.5, duration: T * 1.3, notes: [root + 7], velocity: .45});
-    events.push({at: b0 + T * 3.5, duration: T * .4, notes: [root + 16, root + 19], velocity: .38});
+    if (support === 'beats') {
+      events.push({at: b0, duration: T * 1.6, notes: [root, root + 7], velocity: .4});
+      events.push({at: b0 + 2 * T, duration: T * 1.6, notes: [root + 4 + 12, root + 7 + 12], velocity: .32});
+    } else if (support === 'offbeat') {
+      events.push({at: b0 + T * .5, duration: T * .4, notes: [root + 16, root + 19], velocity: .36});
+      events.push({at: b0 + T * 1.5, duration: T * .4, notes: [root + 16, root + 19], velocity: .34});
+      events.push({at: b0 + T * 2.5, duration: T * .4, notes: [root + 14, root + 17], velocity: .36});
+      events.push({at: b0 + T * 3.5, duration: T * .4, notes: [root + 14, root + 17], velocity: .34});
+    }
   }
-  const silentStart = start;
-  const expected = Array.from({length: PULSE_PHASES.silent}, (_, i) => silentStart + i * T);
-  const duration = start + PULSE_PHASES.silent * T + .2;
-  return {bpm, T, score: {events: events.sort((a, b) => a.at - b.at), duration}, expected, tapFrom: PULSE_PHASES.countIn * T - T / 2};
+  const guided = Array.from({length: PULSE.guided}, (_, i) => (PULSE.countIn + i) * T);
+  const expected = Array.from({length: PULSE.alone}, (_, i) => start + i * T);
+  const duration = start + PULSE.alone * T + T * .5;
+  return {bpm, T, support, score: {events: events.sort((a, b) => a.at - b.at), duration}, guided, expected,
+    tapFrom: PULSE.countIn * T - T / 2};
 }
 
-/** Hits inside ±0.20 T, extra taps, mean absolute error of hits (ms). */
-export function scorePulse(taps, expected, T) {
-  const window = .2 * T, used = new Set();
-  let hits = 0, errorSum = 0;
-  for (const target of expected) {
-    let best = -1, bestErr = Infinity;
-    taps.forEach((t, i) => { const err = Math.abs(t - target); if (!used.has(i) && err < bestErr) { best = i; bestErr = err; } });
-    if (best >= 0 && bestErr <= window) { used.add(best); hits++; errorSum += bestErr; }
+/** Precision band inside the ±0.20 T window: closer than 0.08 T counts as «точно». */
+const ON_TIME = .08;
+
+/**
+ * Scores the taps of one round with the shared tap scorer (1:1 matching, ±0.20 T, ±0.25 T
+ * intervals). Only taps near the alone beats are scored; the guided beats are reported apart.
+ */
+export function scorePulseRound(taps, round) {
+  const {T, expected, guided} = round;
+  const inside = (list, t) => t >= list[0] - T / 2 && t <= list.at(-1) + T / 2;
+  const alone = scoreTaps(taps.filter(t => inside(expected, t)), expected, T);
+  const along = scoreTaps(taps.filter(t => inside(guided, t)), guided, T);
+  let onTime = 0, early = 0, late = 0;
+  for (const m of alone.matched) {
+    const d = (m.tap - m.expected) / T;
+    if (Math.abs(d) <= ON_TIME) onTime++;
+    else if (d < 0) early++;
+    else late++;
   }
-  const lastExpected = expected.at(-1) + window, firstExpected = expected[0] - window;
-  const extra = taps.filter((t, i) => !used.has(i) && t >= firstExpected && t <= lastExpected).length;
-  return {hits, of: expected.length, extra, meanErrorMs: hits ? Math.round(errorSum / hits * 1000) : null};
+  return {
+    matched: alone.matched.length, of: expected.length, missed: alone.missed, extra: alone.extras,
+    onTime, early, late, tempo: alone.tempo, uneven: alone.uneven, steady: alone.evenIntervals && !alone.tempo && !alone.uneven && !alone.missed && !alone.extras,
+    verdict: alone.verdict, along: along.matched.length,
+    offsets: alone.matched.map(m => Math.round((m.tap - m.expected) / T * 100) / 100)
+  };
+}
+
+/** Sum of the rounds; the record compares matched beats minus extra taps. */
+export function scorePulse(results) {
+  const sum = key => results.reduce((s, r) => s + (r[key] || 0), 0);
+  const matched = sum('matched'), extra = sum('extra');
+  return {matched, of: sum('of'), missed: sum('missed'), extra, onTime: sum('onTime'), early: sum('early'), late: sum('late'),
+    steadyRounds: results.filter(r => r.steady).length, rounds: results.length, points: Math.max(0, matched - extra),
+    slow: results.filter(r => r.tempo === 'slow').length, fast: results.filter(r => r.tempo === 'fast').length};
 }
 
 // ---------------------------------------------------------------- Звукове меморі
 
-export const MEMORY_SIZES = {easy: 6, middle: 8, hard: 12};
+/** 4 / 6 / 8 pairs; motifs of 3–4 notes. */
+export const MEMORY = Object.freeze({pairs: {easy: 4, middle: 6, hard: 8}, closeAfterMs: 650});
 
-/** Distinct motifs of 3–4 notes; each appears on two cards (identical MIDI and rhythm). */
+const RHYTHMS = [[1, 1, 1], [.5, .5, 1], [1, .5, .5], [.5, .5, .5, .5], [1, 1, .5, .5], [.5, .5, 1, 1], [1, .5, .5, 1]];
+const contour = notes => notes.slice(1).map((n, i) => Math.sign(n - notes[i])).join('');
+
+/**
+ * Distinct motifs; each appears on exactly two cards with identical notes and rhythm.
+ * Two different motifs never share both rhythm and melodic contour, so a pair is found by
+ * what is heard, not by a small detail. Card positions are shuffled; ids follow positions.
+ */
 export function memoryDeck(seed, level) {
   const r = rng(seed + 23);
-  const pairs = (MEMORY_SIZES[level] || 6) / 2;
-  const motifs = [], keys = new Set();
-  const rhythms = [[1, 1, 1], [.5, .5, 1], [1, .5, .5], [.5, .5, .5, .5], [1, 1, .5, .5]];
+  const pairs = MEMORY.pairs[levelOf(level)];
+  const motifs = [], shapes = new Set();
   while (motifs.length < pairs) {
-    const rhythm = r.pick(rhythms), notes = [r.int(60, 69)];
+    const rhythm = r.pick(RHYTHMS), notes = [r.int(60, 69)];
     while (notes.length < rhythm.length) notes.push(Math.max(55, Math.min(79, notes.at(-1) + r.pick([-4, -3, -2, -1, 1, 2, 3, 4, 5]))));
-    const key = notes.join(',') + '|' + rhythm.join(',');
-    if (keys.has(key)) continue;
-    keys.add(key);
+    const shape = contour(notes) + '|' + rhythm.join(',');
+    if (shapes.has(shape)) continue;
+    shapes.add(shape);
     motifs.push({notes, rhythm});
   }
   const cards = r.shuffle(motifs.flatMap((m, i) => [{pair: i, ...m}, {pair: i, ...m}]));
   return cards.map((c, i) => ({...c, id: i}));
 }
+
+/** Two cards match only if their sounding material is identical. */
+export const sameSound = (a, b) => a.notes.join() === b.notes.join() && a.rhythm.join() === b.rhythm.join();
 
 export function motifScore({notes, rhythm}, bpm = 96) {
   const beat = 60 / bpm;
@@ -136,31 +208,57 @@ export function motifScore({notes, rhythm}, bpm = 96) {
 
 // ---------------------------------------------------------------- Музичний детектив
 
-export const DETECTIVE_ROUNDS = 5;
+/** 5 rounds; 4 / 5 / 7 notes; the change is larger on easy (3–4 semitones) and smaller on hard (1–2). */
+export const DETECTIVE = Object.freeze({
+  rounds: 5,
+  length: {easy: 4, middle: 5, hard: 7},
+  shift: {easy: [3, 4], middle: [2, 3], hard: [1, 2]},
+  range: [55, 79]
+});
 
-/** Melody A, and B with one note (never the first, the anchor) moved by 1–3 semitones. */
+const C_MAJOR = [0, 2, 4, 5, 7, 9, 11];
+const diatonic = midi => C_MAJOR.includes(((midi % 12) + 12) % 12);
+
+/**
+ * Melody A moves through C major by steps and small leaps; B is A with exactly one note
+ * moved (never the first, the anchor). The moved note differs from both neighbours, so the
+ * change is a new sound, not a repeated one. Rhythm, timbre and loudness are identical.
+ */
 export function detectiveRound(seed, level, round) {
+  level = levelOf(level);
   const r = rng(seed * 17 + round * 13 + 5);
-  const length = 4 + levelIndex(level);
-  const a = [r.int(60, 67)];
-  while (a.length < length) a.push(Math.max(55, Math.min(79, a.at(-1) + r.pick([-3, -2, -1, 1, 2, 3, 4]))));
-  const changed = r.int(1, length - 1);
-  const b = [...a];
-  let shift = r.pick([1, 2, 3]) * r.pick([1, -1]);
-  if (b[changed] + shift === b[changed - 1]) shift = -shift;
-  b[changed] += shift;
-  return {a, b, changed, shift};
+  const length = DETECTIVE.length[level], [min, max] = DETECTIVE.range;
+  for (;;) {
+    const a = [r.pick([60, 62, 64, 65, 67])];
+    while (a.length < length) {
+      const next = a.at(-1) + r.pick([-4, -3, -2, -1, 1, 2, 3, 4, 5]);
+      if (diatonic(next) && next >= min && next <= max && next !== a.at(-1)) a.push(next);
+    }
+    const changed = r.int(1, length - 1);
+    const size = r.int(...DETECTIVE.shift[level]) * r.pick([1, -1]);
+    const moved = a[changed] + size;
+    if (moved < min || moved > max || moved === a[changed - 1] || moved === a[changed + 1]) continue;
+    const b = [...a];
+    b[changed] = moved;
+    return {a, b, changed, shift: size};
+  }
 }
 
 export function detectiveRounds(seed, level) {
-  return Array.from({length: DETECTIVE_ROUNDS}, (_, i) => detectiveRound(seed, level, i));
+  return Array.from({length: DETECTIVE.rounds}, (_, i) => detectiveRound(seed, level, i));
 }
 
-/** A then B with a short gap; `marks` gives the onset of every note of B for the position buttons. */
-export function detectiveScore({a, b}, bpm = 96) {
-  const beat = 60 / bpm, gap = beat * 2;
-  const first = a.map((m, i) => ({at: i * beat, duration: beat * .85, notes: [m], velocity: .62}));
-  const offset = a.length * beat + gap;
-  const second = b.map((m, i) => ({at: offset + i * beat, duration: beat * .85, notes: [m], velocity: .62}));
-  return {score: {events: [...first, ...second], duration: offset + b.length * beat}, offset, beat};
+/** A and B are separate scores: each plays only by its own button, never one after the other. */
+export function detectiveScores({a, b}, bpm = 96) {
+  return {a: melodyScore(a, {bpm, length: .85}), b: melodyScore(b, {bpm, length: .85})};
+}
+
+/** The changed note alone, as it sounds in A and then in B, for the explanation after the answer. */
+export function detectiveDifference({a, b, changed}, bpm = 80) {
+  return melodyScore([a[changed], b[changed]], {bpm, length: .8});
+}
+
+/** «Змінився 3-й звук: Соль4 → Ля4». */
+export function detectiveExplanation({a, b, changed}) {
+  return {n: changed + 1, from: noteLabel(a[changed]), to: noteLabel(b[changed]), up: b[changed] > a[changed]};
 }

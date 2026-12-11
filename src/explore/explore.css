@@ -92,7 +92,6 @@
 .memory-grid button { aspect-ratio: 1; min-height: 64px; border-radius: 16px; border: 1px solid #c8b6dc; background: linear-gradient(160deg, #fffdf9, #efe4fb); font-size: 20px; color: #4a3263; }
 .memory-grid button.is-open { background: #b08af7; color: #fff; border-color: #8950db; }
 .memory-grid button.is-matched { background: #e6f3f0; border-color: #5d9290; color: #2f6461; }
-.memory-grid button.is-matched::after { content: ' ✓'; }
 .detective-positions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
 .detective-positions button { min-width: 96px; min-height: 52px; border-radius: 14px; border: 1px solid #c8b6dc; background: #fffdf9; font-size: 17px; }
 .detective-positions button.is-right { background: #e6f3f0; border-color: #5d9290; }
@@ -258,3 +257,44 @@
   .festival-chapters li { grid-template-columns: 48px 1fr; grid-template-rows: auto 1fr; align-items: start; }
   .festival-chapters li > button, .festival-chapters li > small { grid-column: 1 / -1; justify-self: start; }
 }
+
+/* PACKAGE 06 · games: editable route slots, pulse beat strip, A/B samples, notation after the answer. */
+.game-rules { max-width: 62ch; margin: 4px 0 12px; color: #4f3f66; }
+.trail-slots li { padding: 0; }
+.trail-slots li button { width: 100%; height: 100%; min-height: 44px; border: 0; background: none; font: inherit; color: inherit; border-radius: 12px; }
+.trail-slots li.is-editing { border-style: solid; border-color: #8950db; box-shadow: 0 0 0 3px #e9d9ff; }
+.trail-steps { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.game-view { width: min(640px, 100%); height: auto; display: block; }
+.game-tempo { margin: 0; color: #4f3f66; font-variant-numeric: tabular-nums; }
+.game-phase { margin: 0; font-weight: 700; color: #3d2560; min-height: 1.5em; text-align: center; }
+.pulse-beats { list-style: none; display: flex; gap: 6px; padding: 0; margin: 0; flex-wrap: wrap; justify-content: center; max-width: 100%; }
+.pulse-beats li { width: 14px; height: 14px; border-radius: 50%; background: #efe3d1; }
+.pulse-beats li.along { background: #e9d9ff; }
+.pulse-beats li.alone { background: #fff; box-shadow: inset 0 0 0 2px #8950db; }
+.pulse-tap { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.pulse-tap small { font-family: 'Nunito', system-ui, sans-serif; font-size: 14px; color: #4f3f66; }
+.pulse-tap:focus-visible, .detective-sample:focus-visible, .memory-grid button:focus-visible { outline: 3px solid #7336c2; outline-offset: 3px; }
+.memory-grid.size-16 { grid-template-columns: repeat(4, minmax(0, 92px)); }
+.memory-grid button.is-open { box-shadow: 0 0 0 3px #e9d9ff; }
+.memory-last { font-weight: 700; color: #3d2560; }
+.detective-ab { display: grid; grid-template-columns: repeat(2, minmax(0, 200px)); gap: 14px; }
+.detective-sample { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 96px; border-radius: 20px; border: 1px solid #c8b6dc;
+  background: linear-gradient(160deg, #fffdf9, #f7f2ff); color: #3d2560; box-shadow: 0 3px 8px rgba(36, 22, 59, .12); }
+.detective-sample strong { font-family: 'Montserrat', system-ui, sans-serif; font-size: 34px; line-height: 1; }
+.detective-sample.is-sounding { border-color: #8950db; box-shadow: 0 0 0 3px #e9d9ff; }
+.detective-question { margin: 6px 0 0; font-weight: 700; }
+.detective-game p.is-right { color: #2f6461; }
+.detective-game p.is-wrong { color: #8a3a2c; }
+.detective-staves { display: grid; gap: 6px; width: min(560px, 100%); }
+.detective-staves > div { display: grid; grid-template-columns: 28px 1fr; align-items: center; }
+.detective-staves span { font: 800 20px 'Montserrat', system-ui, sans-serif; color: #24163b; }
+.game-staff { width: 100%; height: auto; }
+.game-staff .is-changed { fill: #8950db; color: #8950db; }
+.game-result-main { font-size: 19px; font-weight: 700; color: #24163b; }
+.game-record { display: inline-block; padding: 8px 14px; border-radius: 999px; background: #f6ead2; color: #5c4210; font-weight: 700; }
+@media (max-width: 420px) {
+  .detective-ab { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  .memory-grid.size-16 { grid-template-columns: repeat(4, minmax(0, 72px)); }
+  .trail-slots li { width: 48px; height: 60px; }
+}
+.game-view-wrap { width: min(640px, 100%); }

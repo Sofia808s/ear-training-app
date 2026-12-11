@@ -9,6 +9,8 @@ import {giftScore} from '../festivals/activities.js';
 import {usePlayer} from '../explore/use-player.js';
 import {buildLabel} from '../core/build-info.js';
 import {offlineStatus, offlineText} from '../personal/offline.js';
+import {WorksList} from './Workshops.jsx';
+import {PlayRecords, TrainerHistory} from './ProfileActivity.jsx';
 import '../theme/onboarding.css';
 
 const NAMES = ['До', 'До♯', 'Ре', 'Мі♭', 'Мі', 'Фа', 'Фа♯', 'Соль', 'Ля♭', 'Ля', 'Сі♭', 'Сі'];
@@ -34,7 +36,7 @@ function DeleteButton({label, onDelete}) {
   </span>;
 }
 
-export function CollectionPanel({data, audio, navigate}) {
+export function CollectionPanel({data, audio, navigate, practice = null}) {
   const explore = useMemo(() => createExploreStore(), []);
   const festival = useMemo(() => createFestivalStore(), []);
   const [, refresh] = useState(0);
@@ -42,7 +44,6 @@ export function CollectionPanel({data, audio, navigate}) {
   const [playingId, setPlayingId] = useState(null);
   const state = explore.read();
   const favourites = state.favorites.map(id => PUBLISHED.find(p => p.id === id)).filter(Boolean);
-  const motifs = state.motifs;
   const melodies = (data.creations?.melodies ?? []).slice().sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
   const gift = festival.record('christmas').gift;
 
@@ -55,19 +56,13 @@ export function CollectionPanel({data, audio, navigate}) {
   const playLabel = id => playingId === id && player.playing ? '◼ Зупинити' : '▶ Послухати';
 
   return <section className="profile-collection">
-    <section className="piece-section">
-      <h2>Мої роботи</h2>
-      <p className="section-note">Мотиви з «Експериментів», мелодії з уроків і фестивальний подарунок. Усе зберігається лише на цьому пристрої.</p>
-      {!motifs.length && !melodies.length && !gift && <p>Поки що збережених робіт немає. Мотив можна скласти й зберегти у «Відкритті» → «Експерименти».</p>}
+    <WorksList explore={explore} audio={audio} changed={() => refresh(n => n + 1)}
+      onEdit={work => navigate('explore', `lab:${work.type}.${work.id}`)}
+      onLegacy={index => navigate('explore', `lab:melody.legacy${index}`)}/>
+    {(melodies.length > 0 || gift) && <section className="piece-section">
+      <h2>Мелодії з уроків і фестиваль</h2>
+      <p className="section-note">Мелодії, складені в уроках, і фестивальний подарунок. Усе зберігається лише на цьому пристрої.</p>
       <ul className="profile-works">
-        {motifs.map(m => <li key={'m' + m.at}>
-          <div><strong>Мотив · {m.notes.map(noteName).join(' · ')}</strong><small>Експерименти · {new Date(m.at).toLocaleDateString('uk-UA')}</small></div>
-          <div className="profile-work-actions">
-            <button type="button" className="secondary" onClick={() => play('m' + m.at, motifScore(m))}>{playLabel('m' + m.at)}</button>
-            <button type="button" className="quiet" onClick={() => navigate('explore', 'experiments')}>Відкрити в Експериментах</button>
-            <DeleteButton label={'мотив ' + m.notes.map(noteName).join(' ')} onDelete={() => { explore.removeMotif(m.at); refresh(n => n + 1); }}/>
-          </div>
-        </li>)}
         {melodies.map(m => <li key={'l' + m.id}>
           <div><strong>{m.name}</strong><small>Урок · {m.notes.length} звуків · {new Date(m.updatedAt).toLocaleDateString('uk-UA')}</small></div>
           <div className="profile-work-actions">
@@ -82,7 +77,9 @@ export function CollectionPanel({data, audio, navigate}) {
         </li>}
       </ul>
       {melodies.length > 0 && <p className="section-note">Мелодії з уроків звучать у фінальних історіях курсу 6, тому тут їх лише слухають. Переписати мелодію можна, пройшовши урок ще раз.</p>}
-    </section>
+    </section>}
+    <PlayRecords games={state.games} navigate={navigate}/>
+    {practice && <TrainerHistory practice={practice} navigate={navigate}/>}
     <section className="piece-section">
       <h2>Обране</h2>
       {favourites.length
@@ -127,7 +124,7 @@ export function ResetPanel({store, onDone}) {
       <button type="button" className="secondary" onClick={() => setOpen(true)}>Скинути прогрес…</button></>}
     {open && <div className="profile-reset-box" role="group" aria-label="Підтвердження скидання">
       <p><strong>Буде видалено:</strong> проходження всіх уроків і незавершені спроби, XP, досягнення, скарбничку, історію практики й результати тренажера.</p>
-      <p><strong>Залишиться:</strong> ім’я, налаштування, мелодії з уроків, обране, мотиви з «Експериментів» і поступ фестивалю.</p>
+      <p><strong>Залишиться:</strong> ім’я, налаштування, мелодії з уроків, обране, роботи з «Експериментів», рекорди ігор і поступ фестивалю.</p>
       <label className="check-label"><input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)}/>Розумію, що прогрес не можна буде повернути без резервної копії.</label>
       <div className="actions">
         <button type="button" className="primary" disabled={!confirmed} onClick={reset}>Скинути прогрес</button>

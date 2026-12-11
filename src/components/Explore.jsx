@@ -9,23 +9,18 @@ import {t, messages} from '../i18n/index.js';
 import {COLLECTIONS, RIGHTS, LAYER_NAMES, ABOUT, QUESTIONS as PIECE_QUESTIONS, searchPieces, pieceById, excerptOf} from '../explore/catalog.js';
 import {microscopeSvg, excerptAudio} from '../explore/score-view.js';
 import {createExploreStore} from '../explore/state.js';
-import {TRANSFORMS, QUESTIONS} from '../explore/transform.js';
-import {motifScore} from '../explore/games.js';
-import {engrave} from '../lesson-art/engraver.js';
 import {exploreVignette} from '../design/vignettes.js';
 import ExploreGames from './ExploreGames.jsx';
 import TrainerSpace from './TrainerSpace.jsx';
 import {MusicLibrary, WorkPage, MusicSources} from './MusicLibrary.jsx';
 import {MUSIC_CHANNEL} from '../music/registry.js';
 import {KnowledgeLibrary, MusicStory} from './ExperienceSpaces.jsx';
-import Laboratory from './Laboratory.jsx';
+import {ExperimentsHub, Workshop, TOOLS} from './Workshops.jsx';
 import {OneTimeHint} from './Settings.jsx';
 import '../explore/explore.css';
 
-const KEYS = [60, 62, 64, 65, 67, 69, 71, 72];
-const KEY_NAMES = ['До', 'Ре', 'Мі', 'Фа', 'Соль', 'Ля', 'Сі', 'До'];
 // Where the back button of each inner page leads.
-const PARENT = {piece: 'music', work: 'music', sources: 'music', knowledge: 'music', stories: 'music', game: 'games', studio: 'experiments'};
+const PARENT = {piece: 'music', work: 'music', sources: 'music', knowledge: 'music', stories: 'music', game: 'games', lab: 'experiments'};
 // V6.1: the 24-work library is an internal preview; the public build keeps the V5 library.
 const V6_LIBRARY = MUSIC_CHANNEL === 'preview';
 
@@ -52,10 +47,10 @@ export default function Explore({section, navigate, services, store, catalog, op
   else if (area === 'piece') body = <PiecePage catalog={catalog} piece={pieceById(id)} explore={explore} changed={changed} services={services} navigate={navigate} go={go}/>;
   else if (area === 'games' || area === 'game') body = <ExploreGames game={area === 'game' ? id : null} explore={explore} changed={changed} services={services} go={go}/>;
   else if (area === 'trainer') body = <TrainerSpace store={store} catalog={catalog} navigate={navigate}/>;
-  else if (area === 'experiments') body = <ExperimentsSpace explore={explore} changed={changed} services={services} go={go}/>;
+  else if (area === 'experiments' || area === 'studio') body = <ExperimentsHub explore={explore} changed={changed} services={services} go={go}/>;
+  else if (area === 'lab' && TOOLS.includes(id?.split('.')[0])) body = <Workshop key={id.split('.')[0]} tool={id.split('.')[0]} param={id.split('.')[1] || null} explore={explore} changed={changed} services={services} go={go}/>;
   else if (area === 'knowledge') body = <HostedSpace title={t('explore.hosted.knowledge')} text={t('explore.hosted.knowledgeText')}><KnowledgeLibrary store={store} catalog={catalog} open={open} start={start}/></HostedSpace>;
   else if (area === 'stories') body = <HostedSpace title={t('explore.hosted.stories')} text={t('explore.hosted.storiesText')}><MusicStory audio={services.audio}/></HostedSpace>;
-  else if (area === 'studio') body = <HostedSpace title={t('explore.hosted.studio')} text={t('explore.hosted.studioText')}><Laboratory services={services} onState={onState}/></HostedSpace>;
   else body = <ExploreHub go={go}/>;
 
   return <section className="explore" data-area={area || 'hub'}>
@@ -228,117 +223,4 @@ function ListeningQuestions({questions, onAnswer}) {
       </li>;
     })}</ol>
   </section>;
-}
-
-// ------------------------------------------------------------------ Experiments
-
-function MotifStaff({notes, rhythm, label}) {
-  if (!notes.length) {
-    // An empty bar with clef and time signature: the place where the motif will appear.
-    const blank = engrave({events: [], meter: [4, 4], x: 10, y: 34, width: 320, space: 11, bars: 1, showRests: false, finalBar: false});
-    return <div className="motif-staff empty" role="img" aria-label={label} dangerouslySetInnerHTML={{__html: `<svg class="lesson-svg" viewBox="0 0 340 120">${blank.svg}</svg>`}}/>;
-  }
-  let at = 0;
-  const events = notes.map((midi, i) => { const e = {at, duration: rhythm[i], notes: [midi]}; at += rhythm[i]; return e; });
-  const total = Math.max(4, Math.ceil(at));
-  const out = engrave({events, meter: [4, 4], x: 10, y: 34, width: Math.max(320, 90 * total), space: 11, bars: Math.ceil(total / 4), showRests: true});
-  return <div className="motif-staff" role="img" aria-label={label} dangerouslySetInnerHTML={{__html: `<svg class="lesson-svg" viewBox="0 0 ${Math.max(340, 90 * total + 20)} 120">${out.svg}</svg>`}}/>;
-}
-
-function KeyRow({onKey, sounding = []}) {
-  return <div className="explore-keys" role="group" aria-label="Клавіші До4–До5">
-    {KEYS.map((m, i) => <button key={m} className={sounding.includes(m) ? 'is-sounding' : ''} onClick={() => onKey(m)}>{KEY_NAMES[i]}{i === 7 ? '5' : '4'}</button>)}
-  </div>;
-}
-
-function ExperimentsSpace({explore, changed, services, go}) {
-  const {play} = usePlayer(services.audio);
-  const [motif, setMotif] = useState({notes: [], rhythm: []});
-  const [transform, setTransform] = useState(TRANSFORMS[0].id);
-  const [sounding, setSounding] = useState([]);
-  const [question, setQuestion] = useState(0);
-  const [answer, setAnswer] = useState({notes: [], rhythm: []});
-  const [message, setMessage] = useState('');
-  const chosen = TRANSFORMS.find(x => x.id === transform);
-  const result = motif.notes.length ? chosen.apply(motif) : {notes: [], rhythm: []};
-
-  const tap = m => { play(motifScore({notes: [m], rhythm: [1]})); };
-  const add = (state, set) => m => { tap(m); if (state.notes.length < 8) set({notes: [...state.notes, m], rhythm: [...state.rhythm, 1]}); };
-  const frames = list => frame => setSounding(frame.active?.length ? frame.active.map(i => list[i]).filter(Boolean) : []);
-  const playMotif = m => { if (m.notes.length < 2) { setMessage(t('explore.experiments.needNotes')); return; } setMessage(''); play(motifScore(m), frames(m.notes)); };
-  const both = () => {
-    if (motif.notes.length < 2) { setMessage(t('explore.experiments.needNotes')); return; }
-    const a = motifScore(motif), b = motifScore(result), gap = 1;
-    const score = {events: [...a.events, ...b.events.map(e => ({...e, at: e.at + a.duration + gap}))], duration: a.duration + gap + b.duration};
-    play(score, frames([...motif.notes, ...result.notes]));
-  };
-  const q = QUESTIONS[question];
-  const dialogue = () => {
-    const a = motifScore(q);
-    if (answer.notes.length < 2) { play(a, frames(q.notes)); return; }
-    const b = motifScore(answer), gap = .6;
-    play({events: [...a.events, ...b.events.map(e => ({...e, at: e.at + a.duration + gap}))], duration: a.duration + gap + b.duration}, frames([...q.notes, ...answer.notes]));
-  };
-  const saved = explore.read().motifs;
-
-  return <>
-    <header className="explore-head compact">
-      <h1>{t('explore.entries.experiments.title')}</h1>
-      <p>{t('explore.entries.experiments.text')}</p>
-    </header>
-
-    <section className="piece-section experiment">
-      <h2>{t('explore.experiments.motif')}</h2>
-      <p className="section-note">{t('explore.experiments.motifText')}</p>
-      <MotifStaff notes={motif.notes} rhythm={motif.rhythm} label={t('explore.experiments.original')}/>
-      <KeyRow onKey={add(motif, setMotif)} sounding={sounding}/>
-      <div className="experiment-tools">
-        <button className="secondary" onClick={() => playMotif(motif)}>{t('explore.experiments.play')}</button>
-        <button className="secondary" onClick={() => setMotif({notes: motif.notes.slice(0, -1), rhythm: motif.rhythm.slice(0, -1)})} disabled={!motif.notes.length}>{t('explore.experiments.undo')}</button>
-        <button className="secondary" onClick={() => setMotif({notes: [], rhythm: []})} disabled={!motif.notes.length}>{t('explore.experiments.clear')}</button>
-        <button className="secondary" onClick={() => { explore.saveMotif(motif); changed(); }} disabled={motif.notes.length < 2}>{t('explore.experiments.save')}</button>
-      </div>
-      {message && <p className="explore-message" role="status">{message}</p>}
-    </section>
-
-    <section className="piece-section experiment">
-      <h2>{t('explore.experiments.transforms')}</h2>
-      <div className="explore-tabs" role="group" aria-label={t('explore.experiments.transforms')}>
-        {TRANSFORMS.map(x => <button key={x.id} aria-pressed={transform === x.id} onClick={() => setTransform(x.id)}>{x.label}</button>)}
-      </div>
-      <p className="section-note">{chosen.explain}</p>
-      <MotifStaff notes={result.notes} rhythm={result.rhythm} label={t('explore.experiments.result')}/>
-      <button className="primary" onClick={both}>{t('explore.experiments.playBoth')}</button>
-    </section>
-
-    <section className="piece-section experiment">
-      <h2>{t('explore.experiments.dialogue')}</h2>
-      <p className="section-note">{t('explore.experiments.dialogueText')}</p>
-      <p>{q.text}</p>
-      <MotifStaff notes={q.notes} rhythm={q.rhythm} label={t('explore.experiments.question')}/>
-      <MotifStaff notes={answer.notes} rhythm={answer.rhythm} label={t('explore.experiments.answer')}/>
-      <KeyRow onKey={add(answer, setAnswer)} sounding={sounding}/>
-      <p className="section-note">{t('explore.experiments.hint')}</p>
-      <div className="experiment-tools">
-        <button className="primary" onClick={dialogue}>{answer.notes.length >= 2 ? t('explore.experiments.answer') : t('explore.experiments.question')}</button>
-        <button className="secondary" onClick={() => setAnswer({notes: answer.notes.slice(0, -1), rhythm: answer.rhythm.slice(0, -1)})} disabled={!answer.notes.length}>{t('explore.experiments.undo')}</button>
-        <button className="secondary" onClick={() => { setQuestion((question + 1) % QUESTIONS.length); setAnswer({notes: [], rhythm: []}); }}>{t('explore.experiments.nextQuestion')}</button>
-      </div>
-    </section>
-
-    {saved.length > 0 && <section className="piece-section">
-      <h2>{t('explore.experiments.saved')}</h2>
-      <ul className="saved-motifs">{saved.map(m => <li key={m.at}>
-        <span>{m.notes.map(n => KEY_NAMES[KEYS.indexOf(n)] ?? n).join(' · ')}</span>
-        <button className="secondary" onClick={() => setMotif({notes: m.notes, rhythm: m.rhythm})}>{t('explore.experiments.load')}</button>
-        <button className="quiet" onClick={() => { explore.removeMotif(m.at); changed(); }}>{t('explore.experiments.remove')}</button>
-      </li>)}</ul>
-    </section>}
-
-    <section className="piece-section studio-link">
-      <h2>{t('explore.experiments.studio')}</h2>
-      <p className="section-note">{t('explore.experiments.studioText')}</p>
-      <button className="secondary" onClick={() => go('studio')}>{t('explore.experiments.openStudio')}</button>
-    </section>
-  </>;
 }

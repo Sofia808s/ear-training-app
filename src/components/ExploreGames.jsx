@@ -15,11 +15,11 @@ import {usePlayer} from '../explore/use-player.js';
 import {gameScene, gameDemo} from '../explore/game-art.js';
 import {trailRoute, pulseLanes, melodyStaff} from '../explore/game-views.js';
 
-const GAMES = ['trail', 'pulse', 'memory', 'detective'];
-const recordKey = level => `${level}@${GAME_SCHEMA}`;
+export const GAMES = ['trail', 'pulse', 'memory', 'detective'];
+export const recordKey = level => `${level}@${GAME_SCHEMA}`;
 
 /** How two results compare, and how a record is shown on the card. */
-const RECORD = {
+export const RECORD = {
   trail: {better: (a, b) => a.routes > b.routes || (a.routes === b.routes && a.transitions > b.transitions), show: r => t('explore.games.trail.recordValue', r)},
   pulse: {better: (a, b) => (a.points ?? 0) > (b.points ?? 0), show: r => t('explore.games.pulse.recordValue', {points: r.points ?? r.hits ?? 0, of: r.of ?? 8})},
   memory: {better: (a, b) => a.moves < b.moves, show: r => t('explore.games.memory.recordValue', r)},

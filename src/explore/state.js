@@ -5,6 +5,8 @@
 // Optional, additive (PACKAGE 06): works[] (creative works of the four workshops), seen{} (one-time
 // intros), trainer{history[]}. Game records made under the PACKAGE 06 rules use the key `<level>@2`.
 
+import {validWork, newWorkId, cleanName, WORK_SCHEMA, MAX_WORKS} from './workshops.js';
+
 export const EXPLORE_KEY = 'ear-training-explore-v1';
 const empty = () => ({version: 1, favorites: [], discovered: {}, games: {}, motifs: []});
 
@@ -46,6 +48,33 @@ export function createExploreStore(storage = globalThis.localStorage) {
     readExploration: id => read().explorations?.[id] || null,
     saveExploration: (id, value) => update(s => { s.explorations = {...(s.explorations || {}), [id]: {...value, at: new Date().toISOString()}}; return s; }),
     saveMotif: motif => update(s => { s.motifs = [{...motif, at: new Date().toISOString()}, ...s.motifs].slice(0, 12); return s; }),
-    removeMotif: at => update(s => { s.motifs = s.motifs.filter(m => m.at !== at); return s; })
+    removeMotif: at => update(s => { s.motifs = s.motifs.filter(m => m.at !== at); return s; }),
+
+    // ---- PACKAGE 06: works of the four workshops and one-time intros (additive fields).
+    /** Saved works, newest change first; unreadable entries are skipped, never deleted. */
+    works: () => (Array.isArray(read().works) ? read().works : []).filter(validWork)
+      .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt))),
+    work: id => (Array.isArray(read().works) ? read().works : []).find(w => w.id === id && validWork(w)) || null,
+    /** Creates (no id) or updates (known id) a work; returns the stored work or null. */
+    saveWork(input, now = new Date()) {
+      const at = now.toISOString();
+      const existing = input.id && (read().works || []).find(w => w.id === input.id);
+      const work = existing
+        ? {...existing, name: input.name, data: input.data, updatedAt: at}
+        : {id: newWorkId(now.getTime()), schema: WORK_SCHEMA, type: input.type, name: input.name, data: input.data, createdAt: at, updatedAt: at};
+      if (!validWork(work)) return null;
+      const list = Array.isArray(read().works) ? read().works : [];
+      if (!existing && list.length >= MAX_WORKS) return null;
+      update(s => { s.works = existing ? (s.works || []).map(w => w.id === work.id ? work : w) : [work, ...(s.works || [])]; return s; });
+      return work;
+    },
+    duplicateWork(id, suffix, now = new Date()) {
+      const source = (read().works || []).find(w => w.id === id);
+      if (!source) return null;
+      return this.saveWork({type: source.type, name: cleanName(`${source.name} ${suffix}`, source.name), data: structuredClone(source.data)}, now);
+    },
+    removeWork: id => update(s => { s.works = (s.works || []).filter(w => w.id !== id); return s; }),
+    seen: id => Boolean(read().seen?.[id]),
+    markSeen: id => update(s => { s.seen = {...(s.seen || {}), [id]: new Date().toISOString()}; return s; })
   };
 }

@@ -314,3 +314,86 @@
   .explore .explore-head.trainer-head { grid-template-columns: 1fr; }
   .trainer-hero { max-width: 320px; }
 }
+
+/* PACKAGE 06 · experiments: hub, workshops, works */
+.workshop-cards { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px; }
+.workshop-card { width: 100%; height: 100%; display: grid; gap: 8px; align-content: start; text-align: left; padding: 18px; border-radius: 20px; border: 1px solid #e3d5f3; background: linear-gradient(180deg, #fffdf9, #f7f2ff); color: #24163b; box-shadow: 0 8px 22px rgba(36, 22, 59, .06); cursor: pointer; }
+.workshop-card:hover { border-color: #b08af7; }
+.workshop-card strong { font-family: 'Montserrat', system-ui, sans-serif; font-size: 19px; }
+.workshop-card > span { color: #4f3f66; font-size: 15px; line-height: 1.45; }
+.workshop-card .workshop-card-open { color: #6b3fc0; font-weight: 600; }
+.workshop-card-art { display: block; width: 120px; height: 72px; }
+.workshop-card-art svg { width: 100%; height: 100%; display: block; }
+.workshop-head .quiet { margin-top: 8px; }
+.workshop-guide { margin: 0 0 16px; padding: 16px 18px; border-radius: 18px; background: #f7f2ff; border: 1px solid #d9c3f6; }
+.workshop-guide p { margin: 6px 0 12px; font-size: 17px; color: #2f2343; max-width: 62ch; }
+.workshop .is-guided { outline: 3px solid #b08af7; outline-offset: 6px; border-radius: 14px; }
+.workshop-panel { display: grid; gap: 12px; }
+.workshop-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.workshop-row { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.workshop-row .explore-tabs { margin: 0; }
+.workshop-label { font-weight: 600; color: #3e2a57; }
+.workshop-sounding { margin: 0; color: #3e2a57; font-weight: 600; min-height: 1.5em; }
+.workshop-controls { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+.workshop-controls label { display: grid; gap: 4px; color: #3e2a57; font-size: 15px; }
+.workshop-controls label.check-label { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.workshop-controls select { min-height: 44px; border-radius: 12px; border: 1px solid #c8b6dc; background: #fff; padding: 0 10px; font: inherit; color: #24163b; }
+.workshop-controls input[type=range] { width: min(260px, 70vw); min-height: 44px; accent-color: #8950db; }
+.workshop-controls input[type=checkbox] { width: 22px; height: 22px; accent-color: #8950db; }
+.workshop-save { display: grid; gap: 10px; padding-top: 12px; border-top: 1px solid #eadff7; }
+.workshop-save label { display: grid; gap: 4px; max-width: 360px; color: #3e2a57; }
+.workshop-save input { min-height: 44px; border-radius: 12px; border: 1px solid #c8b6dc; padding: 0 12px; font: inherit; background: #fff; color: #24163b; }
+.workshop-tabs { margin-top: 0; }
+
+/* Piano and chord keyboards in the light shell: ivory keys, ebony sharps, lavender marks. */
+.workshop .piano-scroll { padding: 4px 2px 12px; }
+.workshop .studio-piano { height: 210px; max-width: 760px; }
+.workshop .piano-key { background: #fffdf9; color: #3e2a57; border-color: #c4b8ce; box-shadow: inset 0 -6px 0 #efe6dc; }
+.workshop .piano-key.black-key { background: linear-gradient(180deg, #3a2d4f, #1f1730); color: #f4eefc; height: 60%; z-index: 2; border-color: #1f1730; box-shadow: none; }
+.workshop .piano-key span { font-size: 12px; }
+.workshop .piano-key.selected { background: #e9d9ff; box-shadow: inset 0 -8px 0 #8950db; }
+.workshop .piano-key.black-key.selected { background: linear-gradient(180deg, #7a4bc4, #5a2fa6); }
+.workshop .piano-key.sounding { background: #b08af7; color: #fff; box-shadow: inset 0 -8px 0 #6b3fc0; }
+
+.rhythm-grid { display: grid; grid-template-columns: repeat(min(var(--steps), 8), minmax(0, 1fr)); gap: 6px; max-width: 760px; }
+.rhythm-cell { min-height: 64px; min-width: 0; display: grid; place-items: center; gap: 2px; padding: 6px 0; border-radius: 12px; border: 1px solid #d9c8ec; background: #fffdf9; color: #6c5a86; font-size: 15px; }
+.rhythm-cell.is-beat { border-color: #c4aee3; }
+.rhythm-cell.is-bar { box-shadow: inset 3px 0 0 #b08af7; }
+.rhythm-cell small { font-size: 11px; }
+.rhythm-cell.is-on { background: #8950db; border-color: #8950db; color: #fff; }
+.rhythm-cell.is-now { outline: 3px solid #e0a54a; outline-offset: 1px; }
+
+.melody-slots { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; max-width: 760px; }
+.melody-slots button { width: 100%; min-height: 56px; min-width: 0; display: grid; place-items: center; padding: 4px 0; border-radius: 12px; border: 1px dashed #cdb8e6; background: #fffdf9; color: #8b7aa3; }
+.melody-slots button.is-filled { border-style: solid; color: #2f2343; }
+.melody-slots button strong { font-size: 14px; }
+.melody-slots button small { font-size: 11px; color: #6c5a86; }
+.melody-slots button[aria-pressed=true] { background: #e9d9ff; border-color: #8950db; }
+.melody-slots button.is-now { outline: 3px solid #e0a54a; }
+.motif-staff .staff-selected { fill: #e9d9ff; }
+.motif-staff .staff-active { fill: #f6e3c2; }
+.transform-preview { display: grid; gap: 8px; }
+.chord-name { display: grid; gap: 4px; padding: 12px 16px; border-radius: 14px; background: #f7f2ff; border: 1px solid #e3d5f3; }
+.chord-name strong { font-size: 19px; color: #2f2343; }
+.chord-name span { color: #4f3f66; }
+.works-list h3 { margin-top: 20px; }
+.works-list .profile-works li > div:first-child small + small { color: #4f3f66; }
+
+@media (max-width: 520px) {
+  .rhythm-cell { min-height: 52px; }
+  .rhythm-cell small { display: none; }
+  .melody-slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .workshop .studio-piano { height: 180px; }
+}
+.workshop-panel > *, .workshop > * { min-width: 0; }
+.workshop .piano-scroll { max-width: 100%; }
+.workshop .piano-key.black-key span { font-size: 10px; letter-spacing: -.02em; }
+.workshop .piano-key.black-key { padding: 8px 0; }
+.workshop .piano-key.white-key { height: 100%; }
+.workshop-save input { width: 100%; }
+.workshop .piano-hint { display: none; }
+@media (max-width: 720px) { .workshop .piano-hint { display: block; } }
+@media (max-width: 520px) {
+  .workshop .motif-staff svg { min-width: 460px; }
+  .melody-slots button small { font-size: 12px; }
+}

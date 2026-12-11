@@ -5,6 +5,7 @@
 // device), ?unlock-all=0 restores the rule.
 import {availableLessons, safeCheckpoint} from '../core/home-state.js';
 import {loadProgress} from '../core/progress.js';
+import {startLessonOf} from '../personal/start-target.js';
 
 const KEY = 'ear-training-unlock-all';
 
@@ -32,6 +33,9 @@ export function openLessons(catalog, data, {all = unlockAll()} = {}) {
     if (previousDone || done || safeCheckpoint(lesson, value.checkpoint)) open.add(lesson.id);
     previousDone = done;
   }
+  // The lesson the learner's own goal points at is open from the start (e.g. 1.2 for «Ритм»).
+  const start = startLessonOf(data?.profile);
+  if (start && lessons.some(l => l.id === start)) open.add(start);
   return open;
 }
 

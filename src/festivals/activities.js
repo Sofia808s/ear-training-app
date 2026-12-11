@@ -14,6 +14,7 @@
 // a new attempt gets a new seed.
 
 import {rng} from '../explore/random.js';
+import {carol, voiceTasks, voiceDemo, phraseTasks, phraseWindows, clip, walkMelody} from './carols.js';
 
 /** Audio score in seconds from [midi | midi[], quarters] steps. */
 export function phrase(steps, {bpm = 80, velocity = .62, start = 0} = {}) {
@@ -132,7 +133,34 @@ const BUILDERS = {star: starTasks, koliadka: carolTasks, bells: bellTasks, shche
 /** Tasks of an evening for a seed (the tap and the creative evenings have their own screens). */
 export function chapterTasks(chapterId, seed) {
   const build = BUILDERS[chapterId];
-  return build ? build(rng(seed)) : [];
+  if (!build) return [];
+  // Evenings 2 and 5 use the real carols when they are in this build; otherwise the own tasks stay.
+  if (chapterId === 'koliadka' && carol('UA08')) { const real = phraseTasks(carol('UA08'), rng(seed)); if (real) return real; }
+  if (chapterId === 'shchedryk' && carol('UA01')) { const real = voiceTasks(carol('UA01'), rng(seed)); if (real) return real; }
+  return build(rng(seed));
+}
+
+/** True when the evening is built on a real carol (so the screen can name it). */
+export function realCarolOf(chapterId) {
+  if (chapterId === 'koliadka' && carol('UA08') && phraseTasks(carol('UA08'), rng(1))) return 'Добрий вечір тобі';
+  if (chapterId === 'shchedryk' && carol('UA01') && voiceTasks(carol('UA01'), rng(1))) return 'Щедрик';
+  if (chapterId === 'vertep' && carol('UA07') && walkMelody(carol('UA07')).length >= 3) return 'Нова радість стала';
+  return null;
+}
+
+/** The guided mini example of an evening: the real carol's own demonstration when it is there. */
+export function demoFor(chapterId) {
+  if (chapterId === 'koliadka' && carol('UA08')) {
+    const wins = phraseWindows(carol('UA08')), tl = carol('UA08'), sec = b => b * 60 / (tl.tempo?.[0]?.bpm ?? 96);
+    const first = wins.find((w, i) => wins.slice(i + 1).some(x => x.signature === w.signature)), again = first && wins.slice(wins.indexOf(first) + 1).find(w => w.signature === first.signature);
+    if (again) {
+      const part = w => clip({events: tl.events.filter(e => e.layer === '1')}, {from: sec(w.b), to: sec(w.b + 4)});
+      return {text: 'Колядник співає «Добрий вечір тобі». Послухай: ця фраза повертається точно такою самою.', examples: [{id: 'a', label: 'Перша фраза', score: part(first)}, {id: 'b', label: 'Повтор', score: part(again)}]};
+    }
+  }
+  if (chapterId === 'shchedryk' && carol('UA01')) return voiceDemo(carol('UA01'));
+  if (chapterId === 'vertep' && carol('UA07') && walkMelody(carol('UA07')).length >= 3) return {text: 'Вертеп іде під мелодію «Нова радість стала». Один крок на кожну долю.', examples: [{id: 'demo', label: 'Послухати мелодію', score: clip(carol('UA07'), {from: 0, to: 6})}]};
+  return DEMOS[chapterId];
 }
 
 /** The guided mini example before the tasks (F12, F23, F32, F42, F52, F62, F72). */
@@ -151,13 +179,25 @@ export const DEMOS = Object.freeze({
 
 // Evening 3 «Вертеп»: count-in 4, four steps with the clicks, four steps alone (F33).
 export const VERTEP = Object.freeze({bpm: 80, countIn: 4, together: 4, alone: 4});
-export function vertepScore({bpm, countIn, together: withClicks} = VERTEP) {
+/** The walk of evening 3: the real tempo of «Нова радість стала» when that carol is in the build. */
+export function vertepPlan() {
+  const tl = carol('UA07');
+  if (tl && walkMelody(tl).length >= 3) return {...VERTEP, bpm: tl.tempo?.[0]?.bpm ?? VERTEP.bpm, carol: true};
+  return VERTEP;
+}
+export function vertepScore(plan = vertepPlan()) {
+  const {bpm, countIn, together: withClicks} = plan;
   const T = 60 / bpm, events = [];
+  if (plan.carol) {
+    for (let i = 0; i < countIn; i++) events.push({at: i * T, duration: .12, notes: [i === 0 ? 84 : 79], velocity: i === 0 ? .7 : .5});
+    for (const e of walkMelody(carol('UA07'), withClicks)) events.push({at: (countIn + e.startBeat) * T, duration: Math.max(.1, (e.endBeat - e.startBeat) * T * .95), notes: [e.midi], velocity: Math.min(.7, e.velocity)});
+    return {events, duration: (countIn + withClicks + plan.alone) * T + .3};
+  }
   for (let i = 0; i < countIn; i++) events.push({at: i * T, duration: .12, notes: [i === 0 ? 84 : 79], velocity: i === 0 ? .7 : .5});
   for (let i = 0; i < withClicks; i++) events.push({at: (countIn + i) * T, duration: .12, notes: [76], velocity: .45});
   return {events, duration: (countIn + withClicks + VERTEP.alone) * T + .3};
 }
-export function vertepTargets({bpm, countIn, together: withClicks, alone} = VERTEP) {
+export function vertepTargets({bpm, countIn, together: withClicks, alone} = vertepPlan()) {
   const T = 60 / bpm;
   return Array.from({length: withClicks + alone}, (_, i) => (countIn + i) * T);
 }

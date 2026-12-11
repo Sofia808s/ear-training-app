@@ -10,7 +10,7 @@ html[data-theme="dark"] body { background: #181126; }
 /* The filter goes on the page blocks, not on #root: a filter makes its element the containing block
    of fixed descendants, and overlays (tour, dialogs, festival intro) must stay tied to the viewport. */
 html[data-theme="dark"] #root .app > *,
-html[data-theme="dark"] #root .tour-card,
+html[data-theme="dark"] #root .tour-bubble,
 html[data-theme="dark"] #root > dialog { filter: url(#ear-dark); }
 /* true colours for pictures and graphics (the same filter again, which undoes the parent) */
 html[data-theme="dark"] #root img,
@@ -42,3 +42,23 @@ html[data-theme="dark"][data-course-map] body,
 html[data-theme="dark"] #root .app,
 html[data-theme="dark"] #root .app.course-world-app { background: #181126 !important; color: #2a1c3d; }
 html[data-theme="dark"] #root .app::before, html[data-theme="dark"] #root .app::after { display: none; }
+
+/* Saturated colour cards keep their own light-on-deep colours in both themes. */
+html[data-theme="dark"] #root .profile-hero-card,
+html[data-theme="dark"] #root .skill-card,
+html[data-theme="dark"] #root .medal-disc { filter: url(#ear-dark-undo); }
+/* The profile sheet is portaled to <body>, so it gets the dark map itself. */
+html[data-theme="dark"] .profile-sheet { filter: url(#ear-dark); }
+
+/* Theme-card previews show the two real palettes: values are pre-images of the shown colours. */
+html[data-theme="dark"] .profile-sheet .theme-light .theme-swatch { background: #251738; border-color: #3a2458; }
+html[data-theme="dark"] .profile-sheet .theme-light .theme-swatch i:nth-child(1) { background: #3a2458; }
+html[data-theme="dark"] .profile-sheet .theme-light .theme-swatch i:nth-child(2) { background: #8a52ce; }
+html[data-theme="dark"] .profile-sheet .theme-light .theme-swatch i:nth-child(3) { background: #3a2458; }
+html[data-theme="dark"] .profile-sheet .theme-dark .theme-swatch { background: #ffffff; }
+html[data-theme="dark"] .profile-sheet .theme-dark .theme-swatch i:nth-child(1) { background: #fcfaf7; }
+html[data-theme="dark"] .profile-sheet .theme-dark .theme-swatch i:nth-child(2) { background: #865200; }
+html[data-theme="dark"] .profile-sheet .theme-dark .theme-swatch i:nth-child(3) { background: #251738; }
+
+html[data-theme="dark"] #root .game-cards .game-card,
+html[data-theme="dark"] #root .trainer-quick-card { filter: url(#ear-dark-undo); }

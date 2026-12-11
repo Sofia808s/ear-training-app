@@ -3,6 +3,7 @@
 // rows that wrap (no horizontal scrolling); a phone shows one vertical list. A click starts
 // the lesson directly, or resumes the saved attempt. Nothing is locked.
 // A completed course shows a short summary of what was practised and the way on.
+import {startLessonOf} from '../personal/start-target.js';
 import {routeEntries} from '../course-map/lesson-route.js';
 import {openLessons} from '../course-map/unlock.js';
 import {objectFamily} from '../stage03/themes.js';
@@ -43,7 +44,9 @@ export default function CourseRoute({catalog, store, level, start, navigate}) {
   const open = openLessons(catalog, data);
   const identity = courseIdentity(level.number);
   const completed = list.filter(e => e.completed).length;
-  const recommendedId = (list.find(e => e.pending) || list.find(e => e.current) || list.find(e => !e.completed))?.lesson.id;
+  const startId = startLessonOf(data.profile);
+  const startEntry = startId && list.find(e => e.lesson.id === startId && !e.completed);
+  const recommendedId = startEntry?.lesson.id ?? (list.find(e => e.pending) || list.find(e => e.current) || list.find(e => !e.completed))?.lesson.id;
   const finished = list.length > 0 && completed === list.length;
   const nextLevel = catalog.levels.find(l => l.number === level.number + 1);
   return <section className="course-page" style={{'--course-main': identity.colors.main, '--course-second': identity.colors.accent}} aria-labelledby="course-page-title">

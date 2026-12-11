@@ -16,6 +16,8 @@ import {gameScene, gameDemo} from '../explore/game-art.js';
 import {trailRoute, pulseLanes, melodyStaff} from '../explore/game-views.js';
 
 export const GAMES = ['trail', 'pulse', 'memory', 'detective'];
+// Three or four words per card; the longer rules live inside each game.
+const GAME_TAGLINES = {trail: 'Піднімайся звуковими кроками', pulse: 'Лови рівний пульс', memory: 'Знайди пару звуків', detective: 'Знайди змінену ноту'};
 export const recordKey = level => `${level}@${GAME_SCHEMA}`;
 
 /** How two results compare, and how a record is shown on the card. */
@@ -47,7 +49,7 @@ function GameList({explore, go}) {
         return <article key={id} className={`game-card game-${id}`}>
           <div className="game-card-art" aria-hidden="true" dangerouslySetInnerHTML={{__html: gameScene(id)}}/>
           <h2>{t(`explore.games.${id}.title`)}</h2>
-          <p>{t(`explore.games.${id}.text`)}</p>
+          <p className="game-tagline">{GAME_TAGLINES[id]}</p>
           <small>{best.length ? best.join(' · ') : legacy ? t('explore.games.legacyRecord') : t('explore.games.noRecord')}</small>
           <button className="primary" onClick={() => go(`game:${id}`)}>{live ? t('explore.games.resume') : t('explore.games.open')}</button>
         </article>;

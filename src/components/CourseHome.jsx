@@ -9,6 +9,8 @@ import {rewards} from '../personal/rewards.js';
 import {formatNumber} from '../i18n/index.js';
 import {goalCourses, GOALS} from '../personal/profile.js';
 import {openLessons} from '../course-map/unlock.js';
+import {startTarget} from '../personal/start-target.js';
+import {progressFor} from '../personal/statistics.js';
 import FestivalCard from './FestivalCard.jsx';
 import '../course-map/course-home.css';
 
@@ -47,6 +49,19 @@ function ContinueBand({course, lesson, resuming, fresh, start}) {
   </section>;
 }
 
+/** The start the learner's own goal points at: a bright card with one clear action. */
+function StartBand({target, start, navigate}) {
+  const go = () => (target.kind === 'lesson' ? start(target.lesson) : navigate(...target.route));
+  return <section className="courses-band start-band" aria-labelledby="start-band-title">
+    <div className="courses-band-copy">
+      <span className="courses-band-eyebrow">★ Рекомендовано для твоєї мети</span>
+      <h2 id="start-band-title">{target.title}</h2>
+      <p>{target.why}.</p>
+    </div>
+    <button className="primary courses-band-action" onClick={go}>{target.kind === 'lesson' ? 'Почати' : 'Відкрити'}</button>
+  </section>;
+}
+
 function ProgrammeBand({navigate}) {
   return <section className="courses-band courses-band-complete" aria-labelledby="courses-band-title">
     <div className="courses-band-copy">
@@ -74,7 +89,7 @@ function CourseCorner({course, index, navigate, recommended}) {
       <span className="course-corner-art" data-art={identity.art.kind} aria-hidden="true">
         <img src={identity.art.src} alt="" width={identity.art.width} height={identity.art.height} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" draggable="false"/>
         {recommended && <span className="course-corner-recommended">★ Рекомендовано для твоєї мети</span>}
-        {status && <span className="course-corner-status">{course.done ? '✓ ' : ''}{status}</span>}
+        {status && !recommended && <span className="course-corner-status">{course.done ? '✓ ' : ''}{status}</span>}
       </span>
       <span className="course-corner-copy" aria-hidden="true">
         <span className="course-corner-number">{TEXT.course} {course.number}</span>
@@ -104,7 +119,10 @@ export default function CourseHome({store, catalog, start, navigate, now}) {
   const wantedOpen = wanted && (() => { const first = catalog.lessons.find(l => l.level === wanted); return Boolean(first && open.has(first.id)); })();
   const goalCourse = wanted;
   // The card to highlight: the first goal course that is already open to start (profile goals only).
-  const recommendedCourse = profile.onboarding?.status === 'completed' ? goalCourses(profile.goals).find(n => { const first = catalog.lessons.find(l => l.level === n); return first && open.has(first.id) && view.courses.find(c => c.number === n && !c.done); }) : null;
+  const target = profile.onboarding?.status === 'completed' ? startTarget(profile.goals) : null;
+  const targetDone = target?.kind === 'lesson' && Boolean(progressFor(data, target.lesson)?.completed);
+  const showStart = Boolean(target) && !targetDone && view.completed === 0;
+  const recommendedCourse = showStart && target.kind === 'lesson' ? catalog.lessons.find(l => l.id === target.lesson)?.level ?? null : null;
   const goalTitle = wanted && view.courses.find(c => c.number === wanted)?.title;
   const onlyExplore = profile.goals.length === 1 && profile.goals[0] === 'explore';
   const goalName = profile.goals.filter(g => GOALS[g]).map(g => GOALS[g].toLowerCase()).join(', ');
@@ -117,7 +135,7 @@ export default function CourseHome({store, catalog, start, navigate, now}) {
       {xp > 0 && <span className="courses-xp"><strong>{formatNumber(xp)}</strong> <small>{TEXT.xp}</small></span>}
     </header>
     <FestivalCard navigate={navigate} now={now}/>
-    {finished ? <ProgrammeBand navigate={navigate}/> : lesson && course &&
+    {finished ? <ProgrammeBand navigate={navigate}/> : showStart ? <StartBand target={target} start={start} navigate={navigate}/> : lesson && course &&
       <ContinueBand course={course} lesson={lesson} resuming={course.resuming && course.recommended === lesson.id} fresh={view.completed === 0} start={start}/>}
     {onlyExplore && <p className="goal-hint">Твоя мета: вільно досліджувати музику — зазирни у розділ «Відкриття» або почни з першого уроку. <button type="button" className="quiet" onClick={() => navigate('explore')}>До Відкриття</button></p>}
     {!onlyExplore && goalCourse && goalCourse !== course?.number && <p className="goal-hint">{wantedOpen

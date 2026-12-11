@@ -3,9 +3,10 @@
 // Compared fragments always have separate buttons; nothing plays by itself.
 // Listening evenings: examples → one tap answer (final) → explanation → «Далі» (always).
 // Evening 3 is tapped along with the step; evening 7 is a small composer with a saved draft.
-import {useMemo, useRef, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {t} from '../i18n/index.js';
-import {chapterTasks, SHCHEDRYK_MOTIF, giftScore, GIFT_KEYS, GIFT_LENGTH, DEMOS, ENDINGS, VERTEP, vertepScore, vertepTargets} from '../festivals/activities.js';
+import {chapterTasks, SHCHEDRYK_MOTIF, giftScore, GIFT_KEYS, GIFT_LENGTH, ENDINGS, VERTEP, vertepPlan, vertepScore, vertepTargets, demoFor, realCarolOf} from '../festivals/activities.js';
+import {preloadCarols} from '../festivals/carols.js';
 import {eveningArt} from '../festivals/evening-art.js';
 import {engrave} from '../lesson-art/engraver.js';
 import {usePlayer} from '../explore/use-player.js';
@@ -43,11 +44,14 @@ function Listen({examples, player, heard, onHeard}) {
 
 export default function FestivalChapter({festival, chapter, number, store, audio, onClose, onChanged, onNext}) {
   const [attempt, setAttempt] = useState(() => store.attempt(festival.id, chapter.id));
-  const tasks = useMemo(() => chapterTasks(chapter.id, attempt.seed), [chapter.id, attempt.seed]);
+  const [carolsReady, setCarolsReady] = useState(false);
+  useEffect(() => { let live = true; preloadCarols().then(() => { if (live) setCarolsReady(true); }); return () => { live = false; }; }, []);
+  const tasks = useMemo(() => chapterTasks(chapter.id, attempt.seed), [chapter.id, attempt.seed, carolsReady]);
   const player = usePlayer(audio);
   const [heard, setHeard] = useState([]);
   const [demoDone, setDemoDone] = useState(() => attempt.index > 0 || attempt.answers.length > 0 || Boolean(attempt.finished));
-  const demo = DEMOS[chapter.id];
+  const demo = useMemo(() => demoFor(chapter.id), [chapter.id, carolsReady]);
+  const carolName = carolsReady ? realCarolOf(chapter.id) : null;
   const close = () => { player.stop(); onClose(); };
   const markHeard = id => setHeard(h => h.includes(id) ? h : [...h, id]);
 
@@ -64,11 +68,13 @@ export default function FestivalChapter({festival, chapter, number, store, audio
       <h1>{chapter.title}</h1>
       <p className="festival-story">{chapter.story}</p>
       <p className="section-note">{STORY_COVERS_CULTURE.has(chapter.id) ? null : chapter.culture}{chapter.source ? <> <span className="festival-source">Джерело: {chapter.source}</span></> : null}</p>
-      {chapter.id === 'koliadka' && <p className="festival-label">Навчальний приклад: фрази створено для застосунку, це не запис колядки.</p>}
+      {carolName ? <p className="festival-label">Справжня пісня: «{carolName}». Ноти з фонду застосунку; редакційна звірка ще триває.</p>
+        : chapter.id === 'koliadka' && <p className="festival-label">Навчальний приклад: фрази створено для застосунку, це не запис колядки.</p>}
     </header>
   </>;
   const shell = body => <section className="explore festival festival-chapter">{header}{body}</section>;
 
+  if (!carolsReady) return shell(<p className="section-note" role="status">Готуємо пісню…</p>);
   if (!demoDone && demo) return shell(<section className="piece-section festival-task festival-demo">
     <p className="festival-progress">Приклад</p>
     <h2>{demo.text}</h2>
@@ -135,17 +141,18 @@ function TapWalk({festival, chapter, store, attempt, setAttempt, audio, player, 
   const run = useRef(null);
   const [state, setState] = useState('ready');
   const [result, setResult] = useState(attempt.answers[0]?.result || null);
-  const T = 60 / VERTEP.bpm;
+  const plan = useMemo(() => vertepPlan(), []);
+  const T = 60 / plan.bpm;
   async function start() {
     setResult(null);
     setState('count');
     run.current = {start: null, taps: []};
-    const score = vertepScore();
+    const score = vertepScore(plan);
     const ok = await player.play(score, f => {
-      if (f.elapsed >= VERTEP.countIn * T && state !== 'go') setState('go');
+      if (f.elapsed >= plan.countIn * T && state !== 'go') setState('go');
     }, s => { if (run.current) run.current.start = s.startPerformanceTime; });
     if (!ok || !run.current) return;
-    const r = scoreTaps(run.current.taps, vertepTargets(), T);
+    const r = scoreTaps(run.current.taps, vertepTargets(plan), T);
     run.current = null;
     setState('done');
     setResult(r);

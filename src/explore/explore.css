@@ -496,3 +496,19 @@ html[data-reduced-motion] .flip-card { transition: none; }
 @keyframes confetti { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(360px) rotate(540deg); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .pulse-orb i, .pulse-orb span, .game-medal, .game-confetti i, .trail-stones li { animation: none; transition: none; } }
 html[data-reduced-motion] .pulse-orb i, html[data-reduced-motion] .pulse-orb span, html[data-reduced-motion] .game-medal, html[data-reduced-motion] .game-confetti i { animation: none; }
+
+/* ===== Juicy colour cards for the games and the trainer (v2) ===== */
+.game-cards .game-card { --c1: #8950db; --c2: #5b2c9e; position: relative; overflow: hidden; color: #fff; border: 0; padding: 14px 14px 18px; gap: 6px; border-radius: 28px; background: linear-gradient(150deg, var(--c1), var(--c2)); box-shadow: 0 18px 34px color-mix(in srgb, var(--c2) 55%, transparent), inset 0 1px 0 #ffffff55; transition: transform .2s ease; }
+.game-cards .game-card:hover { transform: translateY(-3px); }
+.game-cards .game-trail { --c1: #1fb5a6; --c2: #0b6f7a; } .game-cards .game-pulse { --c1: #ff7a66; --c2: #c93c52; } .game-cards .game-memory { --c1: #8950db; --c2: #4f2394; } .game-cards .game-detective { --c1: #f0b53a; --c2: #a8620a; }
+.game-cards .game-card-art { border-radius: 20px; background: #fffdf9eb; padding: 6px; box-shadow: inset 0 0 0 1px #ffffff80, 0 8px 18px #00000030; }
+.game-cards .game-card-art svg { width: 100%; height: auto; display: block; }
+.game-cards .game-card h2 { color: #fff; font-size: 24px; margin-top: 6px; } .game-cards .game-card p:not(.game-tagline) { display: none; }
+.game-cards .game-tagline { color: #ffffffeb; font: 800 16px 'Nunito', sans-serif; margin: 0; }
+.game-cards .game-card small { color: #ffffffd1; font-weight: 700; }
+.game-cards .game-card .primary { margin-top: 6px; min-height: 48px; background: linear-gradient(180deg, #fff7d6, #ffe08a); color: #3d2600; border: 0; box-shadow: 0 8px 16px #00000033; }
+.trainer-quick-cards .trainer-quick-card { position: relative; overflow: hidden; color: #fff; border: 0; background: linear-gradient(150deg, var(--c1, #8950db), var(--c2, #5b2c9e)); box-shadow: 0 14px 28px color-mix(in srgb, var(--c2, #5b2c9e) 50%, transparent), inset 0 1px 0 #ffffff55; border-radius: 24px; }
+.trainer-quick-card[data-card="intervals"] { --c1: #1fb5a6; --c2: #0b6f7a; } .trainer-quick-card[data-card="chords"] { --c1: #8950db; --c2: #4f2394; } .trainer-quick-card[data-card="rhythm"] { --c1: #ff7a66; --c2: #c93c52; } .trainer-quick-card[data-card="memory"] { --c1: #f0b53a; --c2: #a8620a; }
+.trainer-quick-card .trainer-quick-art { border-radius: 16px; background: #fffdf9eb; padding: 6px; box-shadow: 0 6px 14px #00000030; }
+.trainer-quick-card strong { color: #fff; font: 800 20px 'Montserrat', 'Nunito', sans-serif; } .trainer-quick-card > span:last-child { color: #ffffffeb; font-weight: 700; }
+@media (max-width: 640px) { .game-cards { grid-template-columns: 1fr; } }

@@ -13,9 +13,8 @@ import {TRANSFORMS, QUESTIONS} from '../explore/transform.js';
 import {motifScore} from '../explore/games.js';
 import {engrave} from '../lesson-art/engraver.js';
 import {exploreVignette} from '../design/vignettes.js';
-import {statistics} from '../personal/statistics.js';
-import {categorySkill} from '../personal/taxonomy.js';
 import ExploreGames from './ExploreGames.jsx';
+import TrainerSpace from './TrainerSpace.jsx';
 import {MusicLibrary, WorkPage, MusicSources} from './MusicLibrary.jsx';
 import {MUSIC_CHANNEL} from '../music/registry.js';
 import {KnowledgeLibrary, MusicStory} from './ExperienceSpaces.jsx';
@@ -229,43 +228,6 @@ function ListeningQuestions({questions, onAnswer}) {
       </li>;
     })}</ol>
   </section>;
-}
-
-// ------------------------------------------------------------------ Trainer
-
-function TrainerSpace({store, catalog, navigate}) {
-  const stats = useMemo(() => { try { return statistics(store.read(), catalog); } catch { return null; } }, [store, catalog]);
-  const weakest = stats?.recommendations?.[0];
-  const weakestCategory = weakest && Object.keys(categorySkill).find(c => categorySkill[c] === weakest.id);
-  const skills = stats ? Object.values(stats.skills).filter(s => s.total > 0) : [];
-  return <>
-    <header className="explore-head compact">
-      <h1>{t('explore.trainer.title')}</h1>
-      <p>{t('explore.entries.trainer.text')}</p>
-    </header>
-    <section className="piece-section trainer-card">
-      <h2>{t('explore.trainer.recommendation')}</h2>
-      <p>{weakest ? t('explore.trainer.basedOnErrors', {skill: weakest.label, percent: Math.round(weakest.correct / weakest.total * 100)}) : t('explore.trainer.general')}</p>
-      <div className="trainer-actions">
-        <button className="primary" onClick={() => navigate('practice', weakestCategory ? `quick-${weakestCategory}` : 'quick')}>{t('explore.trainer.quick')}</button>
-        <button className="secondary" onClick={() => navigate('practice')}>{t('explore.trainer.change')}</button>
-      </div>
-    </section>
-    <section className="piece-section">
-      <h2>{t('explore.trainer.exercises')}</h2>
-      <div className="explore-subentries">
-        {[['echo', 'game:echo'], ['rhythm-game', 'game:rhythm-game']].map(([intent, key]) => <button key={intent} className="subentry" onClick={() => navigate('practice', intent)}>
-          <strong>{t(`explore.trainer.${intent === 'echo' ? 'echo' : 'rhythm'}`)}</strong>
-          <span>{t(`explore.trainer.${intent === 'echo' ? 'echoText' : 'rhythmText'}`)}</span>
-          {store.practiceState().eventCheckpoints?.[key] && <small className="is-ready">{t('explore.trainer.resume')}</small>}
-        </button>)}
-      </div>
-    </section>
-    {skills.length > 0 && <section className="piece-section">
-      <h2>{t('explore.trainer.skills')}</h2>
-      <ul className="skill-bars">{skills.map(s => <li key={s.id}><span>{s.label}</span><meter min="0" max={s.total} value={s.correct}/><small>{s.correct} / {s.total}</small></li>)}</ul>
-    </section>}
-  </>;
 }
 
 // ------------------------------------------------------------------ Experiments

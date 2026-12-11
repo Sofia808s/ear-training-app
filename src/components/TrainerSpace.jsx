@@ -1,0 +1,109 @@
+// Explore → Trainer (V5 app/03 §2 TR01–TR04).
+// One screen: a recommendation from real independent answers, «Почати 10 завдань», skill presets
+// with a level, the last session with its main confusion and the next training, and the
+// per-skill bars. Sessions run in Practice with the shared, tested course controllers.
+
+import {useMemo, useState} from 'react';
+import {t} from '../i18n/index.js';
+import {statistics} from '../personal/statistics.js';
+import {exploreVignette} from '../design/vignettes.js';
+import {PRESETS, DIFFICULTIES, recommendation, quickIntent, nextTraining} from '../practice/trainer.js';
+import {PRACTICE_CATEGORIES} from '../practice/settings.js';
+
+export default function TrainerSpace({store, catalog, navigate}) {
+  const stats = useMemo(() => { try { return statistics(store.read(), catalog); } catch { return null; } }, [store, catalog]);
+  const advice = recommendation(stats?.skills);
+  const practice = store.practiceState();
+  const sessions = practice.sessions.filter(s => !s.settings?.diagnostic && !s.settings?.eventId);
+  const last = sessions.at(-1);
+  const skills = stats ? Object.values(stats.skills).filter(s => s.total > 0) : [];
+  const [levels, setLevels] = useState({});
+
+  const start = intent => navigate('practice', intent);
+  const quick = advice.kind === 'general' || !advice.category ? quickIntent() : quickIntent(advice.category);
+
+  return <>
+    <header className="explore-head compact trainer-head">
+      <div>
+        <span className="eyebrow">{t('trainer.eyebrow')}</span>
+        <h1>{t('trainer.title')}</h1>
+        <p>{t('trainer.intro')}</p>
+      </div>
+      {/* R18 (tuning fork) is not delivered yet: the coded metronome vignette stands in. */}
+      <span className="trainer-hero" role="img" aria-label={t('trainer.heroLabel')} dangerouslySetInnerHTML={{__html: exploreVignette('trainer')}}/>
+    </header>
+
+    <section className="piece-section trainer-card">
+      <h2>{t('trainer.recommendation')}</h2>
+      <p>{advice.kind === 'weak' ? t('trainer.weak', {skill: advice.skill.label, percent: advice.percent, total: advice.skill.total})
+        : advice.kind === 'steady' ? t('trainer.steady', {skill: advice.skill.label})
+          : t('trainer.general')}</p>
+      <div className="trainer-actions">
+        <button className="primary" onClick={() => start(quick)}>
+          {advice.kind === 'general' ? t('trainer.quick') : t('trainer.quickFor', {skill: advice.skill.label})}
+        </button>
+        <button className="secondary" onClick={() => navigate('practice')}>{t('trainer.configure')}</button>
+      </div>
+    </section>
+
+    {last && <LastSession last={last} start={start}/>}
+
+    <section className="piece-section">
+      <h2>{t('trainer.presets')}</h2>
+      <p className="section-note">{t('trainer.presetsNote')}</p>
+      <ul className="trainer-presets">
+        {PRESETS.map(p => {
+          const level = levels[p.id] || 'beginner';
+          return <li key={p.id} className="trainer-preset">
+            <strong>{p.title}</strong>
+            <span>{p.description}</span>
+            <label>{t('trainer.level')}
+              <select value={level} onChange={e => setLevels({...levels, [p.id]: e.target.value})}>
+                {DIFFICULTIES.map(d => <option key={d} value={d}>{t(`trainer.levels.${d}`)}</option>)}
+              </select>
+            </label>
+            <button className="secondary" onClick={() => start(quickIntent(p.id, level))}
+              aria-label={`${t('trainer.startPreset')}: ${p.title}, ${t(`trainer.levels.${level}`)}`}>{t('trainer.startPreset')}</button>
+          </li>;
+        })}
+      </ul>
+    </section>
+
+    <section className="piece-section">
+      <h2>{t('trainer.exercises')}</h2>
+      <div className="explore-subentries">
+        {[['echo', 'game:echo'], ['rhythm-game', 'game:rhythm-game']].map(([intent, key]) =>
+          <button key={intent} className="subentry" onClick={() => start(intent)}>
+            <strong>{t(`trainer.${intent === 'echo' ? 'echo' : 'rhythm'}`)}</strong>
+            <span>{t(`trainer.${intent === 'echo' ? 'echoText' : 'rhythmText'}`)}</span>
+            {practice.eventCheckpoints?.[key] && <small className="is-ready">{t('trainer.resume')}</small>}
+          </button>)}
+      </div>
+    </section>
+
+    {skills.length > 0 && <section className="piece-section">
+      <h2>{t('trainer.skills')}</h2>
+      <p className="section-note">{t('trainer.skillsNote')}</p>
+      <ul className="skill-bars">{skills.map(s => <li key={s.id}>
+        <span>{s.label}</span><meter min="0" max={s.total} value={s.correct}/><small>{s.correct} / {s.total}</small>
+      </li>)}</ul>
+      <p className="section-note">{t('trainer.historyCount', {n: sessions.length})}</p>
+    </section>}
+  </>;
+}
+
+function LastSession({last, start}) {
+  const title = PRACTICE_CATEGORIES.find(c => c.id === last.settings?.category)?.title || t('trainer.title');
+  const percent = last.total ? Math.round(last.correct / last.total * 100) : 0;
+  const top = last.confusions?.[0];
+  const next = last.settings ? nextTraining(last.settings, last) : null;
+  return <section className="piece-section trainer-last">
+    <h2>{t('trainer.lastTitle')}</h2>
+    <p>{t('trainer.last', {title, correct: last.correct, total: last.total, percent})}</p>
+    {top && <p>{t('trainer.lastConfusion', top)}</p>}
+    {next && <>
+      <p><strong>{t('trainer.nextTitle')}.</strong> {t(`trainer.summary.next.${next.key}`, next.values)}</p>
+      <button className="secondary" onClick={() => start(next.intent)}>{t('trainer.startNext')}</button>
+    </>}
+  </section>;
+}

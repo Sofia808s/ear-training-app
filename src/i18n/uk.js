@@ -1,8 +1,10 @@
 // New experience copy lives here; English is intentionally not advertised as available.
 import {exploreText,festivalText,settingsText} from './uk-explore.js';
+import {trainerText} from './uk-p06.js';
 export const uk={
  settings:settingsText,
  explore:exploreText,
+ trainer:trainerText,
  festival:festivalText,
  nav:{courses:'Курси',festival:'Фестиваль',journey:'Подорож',explore:'Відкриття',play:'Ігровий простір',events:'Події',world:'Музичний світ',profile:'Профіль',settings:'Налаштування',label:'Основна навігація',home:'Ear Training — подорож',exit:'Вийти з уроку',theory:'Теорія',mentor:'Наставник',footer:'Ear Training · Слухай. Відкривай. Створюй.'},
  units:{semitoneOne:'півтон',semitoneFew:'півтони',semitoneMany:'півтонів'},

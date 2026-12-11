@@ -298,3 +298,19 @@
   .trail-slots li { width: 48px; height: 60px; }
 }
 .game-view-wrap { width: min(640px, 100%); }
+
+/* PACKAGE 06 · trainer */
+.explore .explore-head.trainer-head { display: grid; grid-template-columns: 1fr minmax(180px, 300px); gap: 20px; align-items: center; }
+.trainer-hero { display: block; border-radius: 20px; overflow: hidden; box-shadow: 0 12px 32px rgba(36, 22, 59, .10); }
+.trainer-hero svg { display: block; width: 100%; height: auto; }
+.trainer-presets { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 12px; }
+.trainer-preset { display: grid; gap: 8px; align-content: start; padding: 16px; border-radius: 18px; border: 1px solid #e3d5f3; background: #fffdf9; }
+.trainer-preset span { color: #4f3f66; font-size: 15px; }
+.trainer-preset label { display: grid; gap: 4px; font-size: 14px; color: #4f3f66; }
+.trainer-preset select { min-height: 44px; border-radius: 12px; border: 1px solid #c8b6dc; background: #fff; padding: 0 10px; font: inherit; color: #24163b; }
+.trainer-preset button { justify-self: start; }
+.trainer-last p { margin: 4px 0; }
+@media (max-width: 640px) {
+  .explore .explore-head.trainer-head { grid-template-columns: 1fr; }
+  .trainer-hero { max-width: 320px; }
+}

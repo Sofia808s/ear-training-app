@@ -6,9 +6,10 @@
 import {currentFestival} from './model.js';
 import {christmas} from './christmas.js';
 import {t} from '../i18n/index.js';
+import {countdownBadge} from './journey.js';
 
 export function festivalNavEntry(now = new Date(), {festivals = [christmas], approved, preview = null} = {}) {
   const found = currentFestival(festivals, approved, now, preview);
-  if (found && (found.preview || ['announce', 'active'].includes(found.state.phase))) return {route: 'festival', label: t('nav.festival')};
+  if (found && (found.preview || ['announce', 'active'].includes(found.state.phase))) return {route: 'festival', label: t('nav.festival'), badge: countdownBadge(now)};
   return null;
 }

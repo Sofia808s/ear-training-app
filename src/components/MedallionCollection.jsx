@@ -3,13 +3,21 @@
 import {lessonMedallion} from '../design/medallions.js';
 import {COURSE} from '../design/tokens.js';
 import {objectFamily} from '../stage03/themes.js';
-import {createFestivalStore} from '../festivals/store.js';
+import {createFestivalStore, FESTIVAL_KEY, FESTIVAL_PREVIEW_KEY} from '../festivals/store.js';
+import {previewFromLocation} from '../festivals/preview.js';
 import {festivalProgress} from '../festivals/model.js';
 import {christmas} from '../festivals/christmas.js';
+import {JOURNEY} from '../festivals/journey.js';
+import {artImage} from '../design/art-v7.js';
 
 export default function MedallionCollection({lessons, available}) {
   let star = null;
-  try { star = festivalProgress(christmas, createFestivalStore().record(christmas.id)).reward; } catch { star = null; }
+  let trophy = null;
+  try {
+    const store = createFestivalStore(globalThis.localStorage, previewFromLocation() ? FESTIVAL_PREVIEW_KEY : FESTIVAL_KEY);
+    star = festivalProgress(christmas, store.record(christmas.id)).reward;
+    trophy = store.journey(JOURNEY.id).trophyAt ?? null;
+  } catch { star = null; }
   const earned = [...lessons].sort((a, b) => (a.level - b.level) || (a.number - b.number));
   return (
     <section className="medallion-collection" aria-labelledby="medallion-collection-title">
@@ -31,6 +39,12 @@ export default function MedallionCollection({lessons, available}) {
         </ul>
       ) : (
         <p className="medallion-empty">Перший медальйон з’явиться після першого завершеного уроку.</p>
+      )}
+      {trophy && (
+        <article className="festival-star-award festival-trophy-award">
+          <img {...artImage('festival-trophy', '96px')} alt="" loading="lazy" decoding="async"/>
+          <div><strong>{JOURNEY.trophy.title} {JOURNEY.trophy.season}</strong><p>Зіграно всі дев'ять дій «{JOURNEY.title}» · {new Date(trophy).toLocaleDateString('uk-UA')}</p></div>
+        </article>
       )}
       {star && (
         <article className="festival-star-award">

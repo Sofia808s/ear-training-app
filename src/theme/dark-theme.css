@@ -21,6 +21,8 @@ html[data-theme="dark"] #root .piano,
 html[data-theme="dark"] #root svg.lesson-svg,
 html[data-theme="dark"] #root .festival-star,
 html[data-theme="dark"] #root .festival-scene { filter: url(#ear-dark-undo); }
+html[data-theme="dark"] #root .festival-v7 { filter: url(#ear-dark-undo); }
+html[data-theme="dark"] #root .app-nav-badge { filter: url(#ear-dark-undo); }
 
 /* Warm gold for the main action: colours below are the pre-images of #E5B85C / #181126 under the map. */
 html[data-theme="dark"] #root .primary { background: #865200; color: #fff; }

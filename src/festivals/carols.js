@@ -7,7 +7,7 @@
 // fails to load, is simply absent and the evening keeps its own safe tasks (activities.js).
 import {musicRegistry} from '../music/registry.js';
 
-export const CAROL_IDS = Object.freeze(['UA01', 'UA07', 'UA08']);
+export const CAROL_IDS = Object.freeze(['UA01', 'UA07', 'UA08', 'UA05']);
 const cache = new Map();
 let loading = null;
 

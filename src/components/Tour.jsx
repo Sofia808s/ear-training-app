@@ -9,7 +9,7 @@ import '../theme/onboarding.css';
 const ALL_STEPS = [
   {id: 'courses', route: ['home'], target: ['.start-band', '.courses-band', '.course-corner'], title: 'Мапа курсів', text: 'Шість курсів. Обери картку й мандруй уроками по черзі.'},
   {id: 'explore', route: ['explore'], target: ['.explore-entry'], title: 'Відкриття', text: 'Музика, ігри, тренажер і майстерня: тут завжди відкрито.'},
-  {id: 'festival', route: ['festival'], needsNav: 'festival', target: ['.festival-chapters', '.festival-page-star'], title: 'Фестиваль', text: 'Сім вечорів: з кожним засвічується промінь зірки.'},
+  {id: 'festival', route: ['festival'], needsNav: 'festival', target: ['.fest-scenes', '.fest-hero-star'], title: 'Фестиваль', text: 'Три святкові концерти: кожна зіграна дія засвічує промінь зірки.'},
   {id: 'settings', route: ['profile', 'settings'], target: ['.profile-sheet .theme-choices', '.profile-gear'], title: 'Налаштування', text: 'Тема, звук і мова. Тут же можна пройти тур знову.'}
 ];
 const WINK_KEY = 'ear-training-profile-wink';

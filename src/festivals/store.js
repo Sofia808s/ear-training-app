@@ -67,6 +67,16 @@ export function createFestivalStore(storage = globalThis.localStorage, key = FES
         return record;
       }).chapters[chapterId];
     },
+    /** «Різдвяна мандрівка Україною» (journey.js): {role, acts: {<scene.act>: {done, at, tries}}, solo, trophyAt}.
+     *  Added to the same version-1 record, so the earlier evenings and the gift stay as they were. */
+    journey: festivalId => read().festivals[festivalId]?.journey ?? {role: null, acts: {}, solo: null, trophyAt: null},
+    updateJourney(festivalId, change) {
+      return update(festivalId, record => {
+        const j = record.journey ?? {role: null, acts: {}, solo: null, trophyAt: null};
+        record.journey = change({...j, acts: {...j.acts}}) || j;
+        return record;
+      }).journey;
+    },
     /** Unfinished gift: kept between visits, never counted as done. */
     saveGiftDraft(festivalId, notes) {
       return update(festivalId, record => { record.giftDraft = [...notes]; return record; });

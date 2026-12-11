@@ -29,6 +29,9 @@ const localIso = now => {
   return `${parts.year}-${parts.month}-${parts.day}`;
 };
 
+/** Today on the Kyiv calendar as YYYY-MM-DD. */
+export const kyivDay = (now = new Date()) => localIso(now);
+
 export function validDates({start, end} = {}) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(start || '') || !/^\d{4}-\d{2}-\d{2}$/.test(end || '')) return false;
   const length = dayIndex(end) - dayIndex(start) + 1;

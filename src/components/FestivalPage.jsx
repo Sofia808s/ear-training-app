@@ -1,68 +1,194 @@
-// Temporary festival page. Shown only for an approved festival, or in an explicit dev preview
-// (?festival-preview=christmas&festival-day=YYYY-MM-DD&festival-start=…&festival-end=…).
-import {t} from '../i18n/index.js';
-import {useMemo, useState} from 'react';
-import {currentFestival, festivalProgress} from '../festivals/model.js';
+// «Різдвяна мандрівка Україною»: the festival page. A night splash with the eight-ray star and the
+// choice of role, then a panorama with a live countdown, three concert scenes that open by date
+// (all open in preview), their nine acts, and the trophy showcase with the endless «Святковий Джем».
+//
+// Shown only for an approved festival or in the preview channel (currentFestival).
+import {useEffect, useMemo, useState} from 'react';
+import {createPortal} from 'react-dom';
+import {currentFestival} from '../festivals/model.js';
 import {createFestivalStore, FESTIVAL_KEY, FESTIVAL_PREVIEW_KEY} from '../festivals/store.js';
-import FestivalChapter from './FestivalChapter.jsx';
 import {christmas} from '../festivals/christmas.js';
-import {christmasScene} from '../festivals/scene.js';
-import '../explore/explore.css';
-import FestivalStar from './FestivalStar.jsx';
-import FestivalIntro, {introSeen} from './FestivalIntro.jsx';
-import {seasonState} from '../festivals/season.js';
-import {APPROVED_DATES} from '../festivals/model.js';
 import {previewFromLocation} from '../festivals/preview.js';
-
-const FESTIVALS = [christmas];
-const MECHANIC_ROUTE = {'game:trail': ['explore', 'game:trail'], 'game:pulse': ['explore', 'game:pulse'], 'game:memory': ['explore', 'game:memory'],
-  'game:detective': ['explore', 'game:detective'], experiments: ['explore', 'experiments'], dictation: ['lesson', 'melodic-dictation'], intervals: ['practice', 'quick-intervals']};
+import {preloadCarols, carol} from '../festivals/carols.js';
+import {JOURNEY, ROLES, countdownText, sceneOpen, opensLabel, journeyProgress, sceneProgress, jamOpen} from '../festivals/journey.js';
+import {unlockAll} from '../course-map/unlock.js';
+import {artImage} from '../design/art-v7.js';
+import {recordActivity} from '../personal/daily.js';
+import FestivalStar from './FestivalStar.jsx';
+import {ACTS, EncoreAct} from './festival/Acts.jsx';
+import '../explore/explore.css';
+import '../festivals/festival-v7.css';
 
 export {previewFromLocation};
+const FESTIVALS = [christmas];
+const BELLS = {duration: 5, events: [[67, 0], [74, .35], [79, .7], [71, 1.1], [86, 1.6]].map(([m, at]) => ({at, duration: 3, notes: [m], velocity: .32}))};
 
-export default function FestivalPage({navigate, services, now = new Date()}) {
+function Sparkles({count = 34}) {
+  return <div className="fest-sky" aria-hidden="true">
+    {Array.from({length: count}, (_, i) => <i key={i} style={{left: `${(i * 37 + 11) % 100}%`, top: `${(i * 23 + 7) % 82}%`, animationDelay: `${(i % 9) * .45}s`, '--s': 0.6 + (i % 4) * 0.35}}/>)}
+  </div>;
+}
+
+function Splash({journey, onRole, onClose, rays, now}) {
+  useEffect(() => { document.querySelector('.fest-splash .fest-role')?.focus({preventScroll: true}); }, []);
+  const hero = artImage('festival-hero', '100vw');
+  return createPortal(<div className="fest-splash" role="dialog" aria-modal="true" aria-labelledby="fest-splash-title">
+    <img className="fest-splash-art" {...hero} alt="" decoding="async" fetchPriority="high"/>
+    <Sparkles count={44}/>
+    <div className="fest-splash-inner">
+      <div className="fest-splash-star"><FestivalStar done={rays} total={8} size={92} id="fsp"/><small>Зірка мандрівки: променів {rays} із 8</small></div>
+      <p className="fest-countdown">{countdownText(now)}</p>
+      <h1 id="fest-splash-title">{JOURNEY.title}</h1>
+      <p className="fest-splash-lead">Три святкові концерти від колядницької площі до сцени Карнеґі-холу. Обери, як мандруватимеш:</p>
+      <div className="fest-roles">
+        {Object.values(ROLES).map(r => <button key={r.id} type="button" className={`fest-role${journey.role === r.id ? ' is-current' : ''}`} onClick={() => onRole(r.id)}>
+          <strong>{r.title}</strong><span>{r.text}</span>
+        </button>)}
+      </div>
+      {journey.role && <button type="button" className="fest-link" onClick={onClose}>Залишити роль «{ROLES[journey.role].title}»</button>}
+    </div>
+  </div>, document.body);
+}
+
+function SceneCard({scene, open, progress, onOpen}) {
+  const img = artImage(scene.art, '(max-width: 700px) 100vw, 420px');
+  return <li className={`fest-scene-card${open ? '' : ' is-locked'}${progress.complete ? ' is-done' : ''}`}>
+    <figure><img {...img} alt="" loading="lazy" decoding="async"/>{!open && <figcaption className="fest-lock"><span aria-hidden="true">🔒</span>{opensLabel(scene)}</figcaption>}</figure>
+    <div className="fest-scene-text">
+      <span className="fest-eyebrow">Сцена {scene.number}{open ? ` · ${progress.done} із ${progress.total}` : ''}</span>
+      <h2>{scene.title}</h2>
+      <p>{scene.text}</p>
+      {open && <button type="button" className={progress.complete ? 'secondary' : 'primary'} onClick={onOpen}>{progress.complete ? 'Повернутися на сцену' : progress.done ? 'Продовжити концерт' : 'Вийти на сцену'}</button>}
+    </div>
+  </li>;
+}
+
+function SceneView({scene, journey, role, audio, timelines, onBack, onAct, seed}) {
+  const first = scene.acts.findIndex(a => !journey.acts[`${scene.id}.${a.id}`]?.done);
+  const [current, setCurrent] = useState(first < 0 ? 0 : first);
+  const act = scene.acts[current], key = `${scene.id}.${act.id}`;
+  const Act = ACTS[key];
+  const img = artImage(scene.art, '(max-width: 700px) 100vw, 1100px');
+  const finish = result => {
+    onAct(key, result);
+    const next = scene.acts.findIndex((a, i) => i > current && !journey.acts[`${scene.id}.${a.id}`]?.done);
+    if (next >= 0) setCurrent(next);
+  };
+  return <section className="fest-scene" aria-labelledby="fest-scene-title">
+    <figure className="fest-scene-banner"><img {...img} alt="" decoding="async"/><Sparkles count={18}/></figure>
+    <div className="fest-scene-head">
+      <button type="button" className="quiet" onClick={onBack}>← До програми фестивалю</button>
+      <span className="fest-eyebrow">Сцена {scene.number} · {ROLES[role].title}</span>
+      <h1 id="fest-scene-title">{scene.title}</h1>
+    </div>
+    <ol className="fest-act-tabs">
+      {scene.acts.map((a, i) => {
+        const done = journey.acts[`${scene.id}.${a.id}`]?.done;
+        return <li key={a.id}><button type="button" aria-current={i === current ? 'step' : undefined} className={done ? 'is-done' : ''} onClick={() => setCurrent(i)}>
+          <span aria-hidden="true">{done ? '✓' : i + 1}</span>{a.title}{done && <span className="sr-only"> (пройдено)</span>}
+        </button></li>;
+      })}
+    </ol>
+    <article className="fest-act" key={key}>
+      <h2>{act.title}</h2>
+      <p className="fest-act-text">{act.text}</p>
+      <Act audio={audio} timelines={timelines} role={ROLES[role]} seed={seed + current * 7} onDone={finish}/>
+    </article>
+  </section>;
+}
+
+function Trophy({progress, journey, onJam, canJam, onSaveSolo, soloSaved}) {
+  const img = artImage('festival-trophy', '(max-width: 700px) 100vw, 520px');
+  return <section className={`fest-trophy${progress.complete ? ' is-won' : ''}`} aria-labelledby="fest-trophy-title">
+    <figure><img {...img} alt="Золота восьмипроменева зірка на постаменті" loading="lazy" decoding="async"/></figure>
+    <div>
+      <span className="fest-eyebrow">Вітрина нагород</span>
+      <h2 id="fest-trophy-title">{JOURNEY.trophy.title} {JOURNEY.trophy.season}</h2>
+      {progress.complete
+        ? <p>Усі дев'ять дій зіграно. Зірка сезону світить у твоєму профілі.</p>
+        : <p>Засвічено дій: {progress.done} із {progress.total}. Кожна зіграна дія запалює промінь зірки; після фінального БІСу нагорода переходить у профіль.</p>}
+      {progress.complete && <div className="fest-actions">
+        {journey.lastSolo && <button type="button" className="secondary" onClick={onSaveSolo} disabled={soloSaved}>{soloSaved ? 'Соло збережено в профілі' : 'Зберегти соло в профіль'}</button>}
+        {canJam && <button type="button" className="primary" onClick={onJam}>Святковий Джем</button>}
+      </div>}
+    </div>
+  </section>;
+}
+
+export default function FestivalPage({services, now = new Date()}) {
   const found = currentFestival(FESTIVALS, undefined, now, previewFromLocation());
   const isPreview = Boolean(found?.preview);
+  const preview = isPreview || unlockAll();
   const store = useMemo(() => createFestivalStore(globalThis.localStorage, isPreview ? FESTIVAL_PREVIEW_KEY : FESTIVAL_KEY), [isPreview]);
-  const [openId, setOpenId] = useState(null);
-  const [intro, setIntro] = useState(() => found ? !introSeen(found.festival.id) && !document.querySelector('.tour-layer') : false);
-  const [, setVersion] = useState(0);
-  const changed = () => setVersion(v => v + 1);
-  if (!found) return <section className="explore festival"><header className="explore-head"><h1>{t('festival.none')}</h1><p>{t('festival.noneText')}</p></header></section>;
-  const {festival: f, state, preview} = found;
-  const record = store.record(f.id), progress = festivalProgress(f, record);
-  const opened = f.chapters.findIndex(c => c.id === openId);
-  if (opened >= 0 && opened < state.openChapters && services?.audio)
-    return <FestivalChapter key={f.chapters[opened].id} festival={f} chapter={f.chapters[opened]} number={opened + 1} store={store} audio={services.audio}
-      onClose={() => { setOpenId(null); changed(); }} onChanged={changed}
-      onNext={opened + 1 < state.openChapters ? () => { setOpenId(f.chapters[opened + 1].id); changed(); } : null}/>;
-  return <section className="explore festival">
-    {intro && <FestivalIntro festival={f} audio={services?.audio} onDone={() => setIntro(false)}/>}
-    <header className="explore-head">
-      <span className="eyebrow">{state.phase === 'active' || preview ? `Фестиваль триває · ${seasonState(preview ? previewFromLocation().dates : APPROVED_DATES[f.id]).range}` : state.phase === 'announce' ? t('festival.soon', {days: state.daysToStart}) : state.phase === 'ended' ? t('festival.ended') : state.countdown ? t('festival.countdown', {days: state.daysLeft + 1}) : t('festival.day', {n: state.dayNumber, total: state.length})}</span>
-      <h1>{f.title}</h1>
-      <div className="festival-page-star"><FestivalStar done={progress.done} total={f.chapters.length} size={96} id="fp"/></div>
-      <p>{state.phase === 'announce' ? f.teaser : f.subtitle}</p>
-    </header>
-    <div className="microscope-paper festival-art" dangerouslySetInnerHTML={{__html: christmasScene({openChapters: state.openChapters, total: f.chapters.length, done: progress.done})}}/>
-    {state.phase !== 'announce' && <>
-      <section className="piece-section"><p>{f.intro.text}</p>
-        <p className="festival-progress">{t('festival.progress', {done: progress.done, total: progress.total})}</p></section>
-      {progress.completed && <section className="piece-section festival-reward" role="status">
-        <svg viewBox="0 0 80 80" aria-hidden="true" className="reward-star"><circle cx="40" cy="40" r="36" fill="#fff6dc" stroke="#d8ae4f" strokeWidth="3"/><path d="M40 14 l7 17 18 2 -14 12 5 18 -16 -10 -16 10 5 -18 -14 -12 18 -2z" fill="#f2c45a" stroke="#b88a2a" strokeWidth="1.5"/></svg>
-        <div><h2>{f.reward.title}</h2><p>{f.finale}</p></div>
-      </section>}
-      <ol className="festival-chapters">{f.chapters.map((c, i) => {
-        const open = i < state.openChapters, done = Boolean(record.chapters[c.id]?.completed);
-        const started = !done && record.chapters[c.id]?.answers?.length > 0;
-        const go = () => { if (c.mechanic === 'festival') setOpenId(c.id); else { const [route, id] = MECHANIC_ROUTE[c.mechanic] || ['explore', '']; navigate(route, id); } };
-        return <li key={c.id} className={(open ? 'is-open' : 'is-locked') + (done ? ' is-done' : '')}>
-          <span className="chapter-number" aria-label={done ? t('festival.chapterDoneShort') : undefined}>{done ? '✓' : i + 1}</span>
-          <div><h2>{c.title}</h2><p>{c.culture}</p>{open && <p className="section-note">{c.mission}</p>}</div>
-          {open ? <button className={done ? 'quiet' : 'secondary'} onClick={go}>{done ? t('festival.replay') : started ? t('festival.resume') : t('festival.go')}</button> : <small>{t('festival.later')}</small>}
-        </li>;
-      })}</ol>
-      <p className="section-note">{t('festival.catchUp')} {f.afterwards}</p>
+  const [version, setVersion] = useState(0);
+  const journey = useMemo(() => store.journey(JOURNEY.id), [store, version]);
+  const [splash, setSplash] = useState(() => !journey.role && !document.querySelector('.tour-layer'));
+  const [sceneId, setSceneId] = useState(null);
+  const [jam, setJam] = useState(false);
+  const [showcase, setShowcase] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [seed] = useState(() => 1 + Math.floor(Math.random() * 100000));
+  useEffect(() => { preloadCarols().then(() => setLoaded(true)); }, []);
+  if (!found) return <section className="explore festival"><header className="explore-head"><h1>Фестивалю зараз немає</h1><p>Наступний фестиваль з'явиться тут, щойно його оголосять.</p></header></section>;
+  const timelines = loaded ? {UA01: carol('UA01'), UA05: carol('UA05'), UA07: carol('UA07'), UA08: carol('UA08')} : {};
+  const progress = journeyProgress(journey);
+  const update = change => { store.updateJourney(JOURNEY.id, change); setVersion(v => v + 1); };
+  const chooseRole = id => {
+    update(j => ({...j, role: id}));
+    try { services?.audio?.playScore({...BELLS, events: BELLS.events.map(e => ({...e}))}).catch(() => {}); } catch { /* sound is optional */ }
+    setSplash(false);
+  };
+  const onAct = (key, result = {}) => {
+    const first = !journey.acts[key]?.done;
+    const wasComplete = journeyProgress(journey).complete;
+    update(j => {
+      const acts = {...j.acts, [key]: {done: true, at: new Date().toISOString(), tries: (j.acts[key]?.tries ?? 0) + 1}};
+      const next = {...j, acts, lastSolo: result.solo ?? j.lastSolo ?? null};
+      if (journeyProgress(next).complete && !next.trophyAt) next.trophyAt = new Date().toISOString();
+      return next;
+    });
+    if (first) recordActivity('festival', {win: true});
+    if (!wasComplete && journeyProgress(store.journey(JOURNEY.id)).complete) setShowcase(true);
+  };
+  const scene = JOURNEY.scenes.find(s => s.id === sceneId);
+  const role = journey.role ?? 'guest';
+  const hero = artImage('festival-hero', '(max-width: 700px) 100vw, 1400px');
+  const sceneOpenNow = s => sceneOpen(s, now, {preview});
+  return <section className="festival-v7">
+    {showcase && createPortal(<div className="fest-splash fest-showcase" role="dialog" aria-modal="true" aria-labelledby="fest-trophy-title">
+      <Sparkles count={50}/>
+      <div className="fest-splash-inner">
+        <Trophy progress={progress} journey={journey} canJam onJam={() => { setShowcase(false); setSceneId(null); setJam(true); }}
+          soloSaved={Boolean(journey.solo && journey.lastSolo && journey.solo.at === journey.lastSolo.at)} onSaveSolo={() => update(j => ({...j, solo: j.lastSolo}))}/>
+        <button type="button" className="fest-link" onClick={() => { setShowcase(false); setSceneId(null); }}>До програми фестивалю</button>
+      </div>
+    </div>, document.body)}
+    {splash && <Splash journey={journey} rays={progress.rays} now={now} onRole={chooseRole} onClose={() => setSplash(false)}/>}
+    {jam && <section className="fest-scene">
+      <div className="fest-scene-head"><button type="button" className="quiet" onClick={() => setJam(false)}>← До програми фестивалю</button>
+        <span className="fest-eyebrow">До 7 січня</span><h1>Святковий Джем</h1></div>
+      <article className="fest-act"><p className="fest-act-text">Безкінечний супровід «Щедрика»: усі клавіші звучать злагоджено, грай у будь-який момент.</p>
+        <EncoreAct jam audio={services?.audio} timelines={timelines} role={ROLES[role]} onDone={r => update(j => ({...j, lastSolo: r.solo}))}/></article>
+    </section>}
+    {!jam && scene && <SceneView scene={scene} journey={journey} role={role} audio={services?.audio} timelines={timelines} seed={seed} onAct={onAct} onBack={() => setSceneId(null)}/>}
+    {!jam && !scene && <>
+      <header className="fest-hero">
+        <img className="fest-hero-art" {...hero} alt="" decoding="async" fetchPriority="high"/>
+        <Sparkles/>
+        <div className="fest-hero-text">
+          <p className="fest-countdown">{countdownText(now)}</p>
+          <h1>{JOURNEY.title}</h1>
+          <p>11 грудня — 7 січня · три концерти, дев'ять музичних дій.</p>
+          <button type="button" className="fest-role-chip" onClick={() => setSplash(true)}>Роль: {ROLES[role].title} · змінити</button>
+        </div>
+        <div className="fest-hero-star"><FestivalStar done={progress.rays} total={8} size={120} id="fhs"/><small>Променів: {progress.rays} із 8</small></div>
+      </header>
+      <ol className="fest-scenes">
+        {JOURNEY.scenes.map(s => <SceneCard key={s.id} scene={s} open={sceneOpenNow(s)} progress={sceneProgress(s, journey)} onOpen={() => setSceneId(s.id)}/>)}
+      </ol>
+      <Trophy progress={progress} journey={journey} canJam={jamOpen(journey, now) || (preview && progress.complete)} onJam={() => setJam(true)}
+        soloSaved={Boolean(journey.solo && journey.lastSolo && journey.solo.at === journey.lastSolo.at)} onSaveSolo={() => update(j => ({...j, solo: j.lastSolo}))}/>
+      {preview && <p className="fest-preview-note">Режим перегляду: усі три сцени відкриті. У публічній версії друга сцена відкриється 19 грудня, третя — 25 грудня.</p>}
     </>}
   </section>;
 }

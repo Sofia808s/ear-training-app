@@ -21,7 +21,7 @@ export default function AppNav({screen, navigate, now, profile}) {
   const items = [
     {id: 'courses', route: 'home', label: t('nav.courses'), current: COURSE_SCREENS.includes(screen)},
     {id: 'explore', route: 'explore', label: t('nav.explore'), current: screen === 'explore'},
-    festival && {id: 'festival', route: festival.route, label: festival.label, current: screen === festival.route, temporary: true},
+    festival && {id: 'festival', route: festival.route, label: festival.label, badge: festival.badge, current: screen === festival.route, temporary: true},
     {id: 'profile', route: 'profile', label: t('nav.profile'), current: screen === 'profile'}
   ].filter(Boolean);
   return <nav className="app-nav" aria-label={t('nav.label')}>
@@ -31,7 +31,7 @@ export default function AppNav({screen, navigate, now, profile}) {
     <ul>
       {items.map(item => <li key={item.id}>
         <button className={`app-nav-item${item.temporary ? ' is-temporary' : ''}`} data-nav-id={item.id} aria-current={item.current ? 'page' : undefined} onClick={() => navigate(item.route)}>
-          <span className="app-nav-icon">{item.id === 'profile' ? <Avatar kind={profile?.avatar} size={28}/> : <Icon name={item.id}/>}</span>
+          <span className="app-nav-icon">{item.id === 'profile' ? <Avatar kind={profile?.avatar} size={28}/> : <Icon name={item.id}/>}{item.badge && <span className="app-nav-badge" title="До завершення фестивалю"><span className="sr-only">Залишилось </span>{item.badge}</span>}</span>
           <span className="app-nav-label">{item.label}</span>
         </button>
       </li>)}

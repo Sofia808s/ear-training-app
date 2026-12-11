@@ -3,10 +3,13 @@
 import {MusicSources} from './MusicLibrary.jsx';
 import {useEffect, useMemo, useState} from 'react';
 import {createExploreStore} from '../explore/state.js';
-import {createFestivalStore} from '../festivals/store.js';
+import {createFestivalStore, FESTIVAL_KEY, FESTIVAL_PREVIEW_KEY} from '../festivals/store.js';
+import {previewFromLocation} from '../festivals/preview.js';
 import {PUBLISHED} from '../explore/catalog.js';
 import {motifScore} from '../explore/games.js';
 import {giftScore} from '../festivals/activities.js';
+import {soloScore} from '../festivals/acts-music.js';
+import {JOURNEY} from '../festivals/journey.js';
 import {usePlayer} from '../explore/use-player.js';
 import {PATREON_URL, supportAvailable} from '../core/support.js';
 import {offlineStatus, offlineText} from '../personal/offline.js';
@@ -39,7 +42,7 @@ function DeleteButton({label, onDelete}) {
 
 export function CollectionPanel({data, audio, navigate, practice = null}) {
   const explore = useMemo(() => createExploreStore(), []);
-  const festival = useMemo(() => createFestivalStore(), []);
+  const festival = useMemo(() => createFestivalStore(globalThis.localStorage, previewFromLocation() ? FESTIVAL_PREVIEW_KEY : FESTIVAL_KEY), []);
   const [, refresh] = useState(0);
   const player = usePlayer(audio);
   const [playingId, setPlayingId] = useState(null);
@@ -47,6 +50,7 @@ export function CollectionPanel({data, audio, navigate, practice = null}) {
   const favourites = state.favorites.map(id => PUBLISHED.find(p => p.id === id)).filter(Boolean);
   const melodies = (data.creations?.melodies ?? []).slice().sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
   const gift = festival.record('christmas').gift;
+  const solo = festival.journey(JOURNEY.id).solo;
 
   async function play(id, score) {
     if (playingId === id && player.playing) { player.stop(); setPlayingId(null); return; }
@@ -61,7 +65,7 @@ export function CollectionPanel({data, audio, navigate, practice = null}) {
       onEdit={work => navigate('explore', `lab:${work.type}.${work.id}`)}
       onLegacy={index => navigate('explore', `lab:melody.legacy${index}`)}
       drafts={data.creations?.drafts} onDraft={type => navigate('explore', `lab:${type}.draft`)}/>
-    {(melodies.length > 0 || gift) && <section className="piece-section">
+    {(melodies.length > 0 || gift || solo) && <section className="piece-section">
       <h2>Мелодії з уроків і фестиваль</h2>
       <p className="section-note">Мелодії, складені в уроках, і фестивальний подарунок. Усе зберігається лише на цьому пристрої.</p>
       <ul className="profile-works">
@@ -71,6 +75,12 @@ export function CollectionPanel({data, audio, navigate, practice = null}) {
             <button type="button" className="secondary" onClick={() => play('l' + m.id, melodyScore(m))}>{playLabel('l' + m.id)}</button>
           </div>
         </li>)}
+        {solo && <li>
+          <div><strong>Соло на БІС «Щедрика» · {solo.notes.length} звуків</strong><small>Фестиваль «{JOURNEY.title}» · {new Date(solo.at).toLocaleDateString('uk-UA')}</small></div>
+          <div className="profile-work-actions">
+            <button type="button" className="secondary" onClick={() => play('solo', soloScore(solo))}>{playLabel('solo')}</button>
+          </div>
+        </li>}
         {gift && <li>
           <div><strong>Різдвяний подарунок · {gift.map(noteName).join(' · ')}</strong><small>Фестиваль</small></div>
           <div className="profile-work-actions">

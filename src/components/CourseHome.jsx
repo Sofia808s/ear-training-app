@@ -13,6 +13,7 @@ import {startTarget} from '../personal/start-target.js';
 import {progressFor} from '../personal/statistics.js';
 import FestivalCard from './FestivalCard.jsx';
 import DailyPlate from './DailyPlate.jsx';
+import LanguageSwitch from './LanguageSwitch.jsx';
 import '../course-map/course-home.css';
 
 const TEXT = {
@@ -133,7 +134,10 @@ export default function CourseHome({store, catalog, start, navigate, now}) {
         <h1 id="courses-title">{TEXT.title}</h1>
         <p>{TEXT.subtitle}</p>
       </div>
-      {xp > 0 && <span className="courses-xp"><strong>{formatNumber(xp)}</strong> <small>{TEXT.xp}</small></span>}
+      <div className="courses-head-side">
+        <LanguageSwitch compact/>
+        {xp > 0 && <span className="courses-xp"><strong>{formatNumber(xp)}</strong> <small>{TEXT.xp}</small></span>}
+      </div>
     </header>
     <DailyPlate now={now} navigate={navigate}/>
     <FestivalCard navigate={navigate} now={now}/>

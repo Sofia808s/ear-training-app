@@ -44,3 +44,11 @@ html[data-reduced-motion] .daily-plate .daily-flame { animation: none; }
 .reminder-times button { min-height: 44px; padding: 0 14px; border-radius: 14px; border: 1px solid #d6c0f4; background: #fffdf9; color: #2b1d43; font-weight: 700; cursor: pointer; }
 .reminder-times button[aria-checked="true"] { background: #e9d9ff; border-color: #8950db; color: #4b2190; }
 .reminder-note { margin: 8px 0 0; font-size: .88rem; color: #6c5a86; }
+
+/* UA / EN switch (LanguageSwitch.jsx) */
+.language-switch { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #f7f2ff; border: 1px solid #e9d9ff; }
+.language-switch button { min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: 999px; border: 0; background: none; color: #4f3f66; font: 700 15px Nunito, sans-serif; cursor: pointer; }
+.language-switch button[aria-checked="true"] { background: #8950db; color: #fff; }
+.language-switch button:focus-visible { outline: 3px solid #8950db; outline-offset: 2px; }
+.language-switch.is-compact button { padding: 0 12px; font-size: 14px; }
+.courses-head-side { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }

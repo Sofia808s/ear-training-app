@@ -11,7 +11,8 @@ test('preferences: light by default, own key, invalid values refused, progress u
   assert.equal(p.read().theme, 'light');
   assert.ok(p.setTheme('dark'));
   assert.equal(p.setTheme('neon'), false);
-  assert.equal(p.setLanguage('en'), false, 'English is not offered before full localisation');
+  assert.equal(p.setLanguage('en'), true, 'English is offered (owner decision 11.12.2026)');
+  assert.equal(p.setLanguage('fr'), false);
   assert.equal(JSON.parse(s.getItem(PREFERENCES_KEY)).theme, 'dark');
   assert.equal(s.getItem('ear-training-app-v1'), '{"lessons":{}}');
 });

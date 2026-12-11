@@ -556,3 +556,6 @@ html[data-reduced-motion] .pulse-orb i, html[data-reduced-motion] .pulse-orb spa
 @keyframes knowledge-bubble-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (max-width: 560px) { .knowledge-entry { grid-template-columns: auto 1fr; } .knowledge-entry-count { grid-column: 1 / -1; grid-auto-flow: column; gap: 8px; align-items: baseline; justify-content: start; } .knowledge-entry-chest { width: 56px; height: 46px; } }
 @media (prefers-reduced-motion: reduce) { .knowledge-entry.has-rules .knowledge-entry-count, .knowledge-bubble { animation: none; } }
+
+/* FINAL V8: level buttons wrap on narrow screens (longer English labels) */
+.trainer-level { flex-wrap: wrap; max-width: 100%; }

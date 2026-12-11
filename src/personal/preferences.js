@@ -2,7 +2,7 @@
 // can never damage progress: theme, language, and one-time hints already shown.
 export const PREFERENCES_KEY = 'ear-training-ui-v1';
 export const THEMES = ['light', 'system', 'dark'];
-export const LANGUAGES = [{id: 'uk', available: true}, {id: 'en', available: false}];
+export const LANGUAGES = [{id: 'uk', available: true}, {id: 'en', available: true}];
 const DEFAULTS = () => ({version: 1, theme: 'light', language: 'uk', hints: []});
 
 export function validPreferences(v) {

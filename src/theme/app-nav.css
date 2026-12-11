@@ -31,8 +31,10 @@
   .app-nav { left: 0; right: 0; bottom: 0; height: calc(var(--nav-bar) + env(safe-area-inset-bottom)); padding: 6px 8px env(safe-area-inset-bottom); background: rgba(252, 250, 247, .95); backdrop-filter: blur(14px); border-top: 1px solid #e3d5f3; justify-content: center; }
   .app-nav-brand { display: none; }
   .app-nav ul { flex: 1; max-width: 560px; justify-content: space-around; gap: 4px; }
-  .app-nav li { flex: 1; display: flex; }
-  .app-nav-item { flex: 1; font-size: 12px; padding: 4px 2px; }
+  .app-nav li { flex: 1; display: flex; min-width: 0; }
+  .app-nav { box-sizing: border-box; max-width: 100vw; }
+  .app-nav ul { min-width: 0; }
+  .app-nav-item { flex: 1; min-width: 0; font-size: 12px; padding: 4px 2px; }
   body:has(.app-nav) .app { padding-bottom: calc(var(--nav-bar) + 16px + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) { .app-nav, .app-nav-item, .app-nav-label { transition: none; } }

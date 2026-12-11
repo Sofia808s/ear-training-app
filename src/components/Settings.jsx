@@ -7,6 +7,7 @@ import {ambientEnabled, setAmbientEnabled} from '../audio/ambient.js';
 import {MUSIC_CHANNEL} from '../music/registry.js';
 import {readDaily, setReminder, REMINDER_TIMES} from '../personal/daily.js';
 import '../course-map/daily-plate.css';
+import LanguageSwitch from './LanguageSwitch.jsx';
 
 const NOTIFY = typeof Notification !== 'undefined';
 const permissionText = state => state === 'granted' ? 'Сповіщення дозволено: нагадування прийде, якщо застосунок відкритий у фоні.'
@@ -72,7 +73,7 @@ export default function InterfacePreferences({onState, onTour, store}) {
       </fieldset>
       <ReminderCard/>
       <fieldset className="settings-card"><legend>Мова</legend>
-        <div className="settings-choices"><button type="button" aria-pressed="true">Українська</button><button type="button" disabled>English · готується</button></div>
+        <LanguageSwitch/>
       </fieldset>
       <fieldset className="settings-card"><legend>Тур і підказки</legend>
         {onTour && <button type="button" className="secondary" onClick={onTour}>Пройти тур знову</button>}

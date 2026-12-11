@@ -190,3 +190,7 @@ html[data-theme="dark"] #root .section-banner { filter: url(#ear-dark-undo); }
 .profile-v2 .medal-shelf { grid-auto-flow: column; grid-auto-columns: minmax(96px, 1fr); overflow-x: auto; }
 .profile-about-link { display: flex; justify-content: center; margin: 18px 0 8px; }
 .profile-about-link button { min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
+
+/* FINAL V8: the one-row awards shelf scrolls inside its card instead of widening the page */
+.profile-showcase-v2, .profile-showcase-v2 > * { min-width: 0; max-width: 100%; }
+.profile-v2 .medal-shelf { max-width: 100%; position: relative; }

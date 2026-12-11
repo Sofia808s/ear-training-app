@@ -226,3 +226,12 @@
 @keyframes v4-halo { 0%, 100% { opacity: .2; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .v4-summary-top > svg, .v4-summary-top::before { animation: none; } }
 html[data-reduced-motion] .v4-summary-top > svg, html[data-reduced-motion] .v4-summary-top::before { animation: none; }
+
+/* Listening ribbon under a picture that does not follow the clock (engine.js) */
+.v4-lesson .v4-live-strip { max-width: 760px; margin: 4px auto 0; min-height: 0; }
+.v4-lesson .v4-live-strip:empty { display: none; }
+.v4-lesson .v4-live-strip svg { display: block; width: 100%; height: auto; }
+.live-pulse-track { fill: #e9d9ff; }
+.live-pulse-ribbon { fill: #e5b85c; opacity: .78; filter: drop-shadow(0 0 6px #f3c76a); }
+.live-pulse-onset { fill: #8950db; } .live-pulse-onset.is-sounding { fill: #fff3cf; stroke: #c99a3b; stroke-width: 2; }
+.live-pulse-head { fill: #fff7d6; stroke: #e5b85c; stroke-width: 3; filter: drop-shadow(0 0 8px #f3c76a); }

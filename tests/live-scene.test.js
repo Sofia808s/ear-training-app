@@ -47,3 +47,13 @@ test('scenes never show raw template junk and stay deterministic', () => {
   assert.match(liveScene(['staff', 'keys'], {events, time: 0.3}), /live-staff[\s\S]*live-keys/);
   assert.deepEqual(soundingNow(events, 0.3), [60]);
 });
+
+import {livePulse} from '../src/core/live-scene.js';
+test('listening ribbon follows the clock and never draws a pitch', () => {
+  const events = [{at: 0, duration: 0.5, notes: [60]}, {at: 0.6, duration: 0.5, notes: [79]}];
+  const a = livePulse({events, time: 0.1}), b = livePulse({events, time: 0.9});
+  assert.notEqual(a, b);
+  const same = livePulse({events: events.map(e => ({...e, notes: [e.notes[0] + 7]})), time: 0.9});
+  assert.equal(same, b, 'pitch does not change the picture');
+  assert.match(livePulse({events, time: -1}), /<svg/);
+});

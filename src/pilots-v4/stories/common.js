@@ -36,7 +36,10 @@ export function buildStory(id, kind, parts) {
   const scene = (p, time, {motion = true, sounding = false} = {}) => {
     const local = Math.max(0, time - p.start);
     const svg = p.scene(local, {events: p.events ?? [], motion, sounding, part: p});
-    return `<div class="production-art lesson-story v4-story composition-${esc(id)}" data-scene="${p.index}" data-part="${esc(p.id)}">${svg}</div>`;
+    // A silent part (a summary over the picture) gets a slow light that crosses it on the story
+    // clock: the scene stays alive without pretending to be sound.
+    const quiet = (p.events ?? []).length ? '' : `<div class="story-quiet-light" aria-hidden="true" style="--sweep:${(((local % 6) / 6) * 140 - 20).toFixed(1)}%"></div>`;
+    return `<div class="production-art lesson-story v4-story composition-${esc(id)}" data-scene="${p.index}" data-part="${esc(p.id)}">${svg}${quiet}</div>`;
   };
   return {definition, scene};
 }

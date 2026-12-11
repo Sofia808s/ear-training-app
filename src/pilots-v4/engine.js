@@ -9,6 +9,7 @@
  * help, pause, records (first answer immutable, help before the answer marks
  * it assisted), checkpoints, stories and the summary.
  */
+import {livePulse} from '../core/live-scene.js';
 import {PHASES, STAGE_NAMES, freshState, validState, submitFirst, VERSION} from './state.js';
 import {KINDS} from './kinds/index.js';
 import {summaryView, resultOf} from './summary.js';
@@ -136,9 +137,18 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
     const stamps = [];
     if (tap) tapRun = {ticket, start: null, stamps, ...tap};
     const graph = () => host.querySelector('[data-production-graph]');
+    // A picture that does not follow the clock gets the listening ribbon beneath it, so every
+    // sounding step has graphics on the audio time. Hidden where the sound itself is the answer
+    // to write down (keys: false, rhythm cells) and in tap tasks, which keep their own pulse.
+    let still = null, follows = false;
+    const ribbon = !preview && keys !== false && !tap && st?.kind !== 'pattern';
     const draw = frame => {
       const g = graph();
-      if (g && kind?.graph) patchHTML(g, kind.graph(st, api(), {...frame, events: score.events, name, marks, stamps}));
+      let html = null;
+      if (g && kind?.graph) { html = kind.graph(st, api(), {...frame, events: score.events, name, marks, stamps}); patchHTML(g, html); }
+      if (still === null) still = html; else if (html !== still) follows = true;
+      const strip = host.querySelector('[data-live-strip]');
+      if (strip) strip.innerHTML = ribbon && !follows && frame.time >= 0 ? livePulse({events: score.events, time: frame.time}) : '';
     };
     draw({time: -1, active: [], label: marks?.[0]?.label ?? ''});
     try {
@@ -359,6 +369,7 @@ export function createLessonEngine({host, live, engine, store, lesson, panels, o
       <h1>${esc(title)}</h1>
       ${lead ? `<p class="production-instruction v4-lead">${esc(lead)}</p>` : ''}
       ${kind.graph ? `<div data-production-graph class="production-art v4-graph">${kind.graph(st, a, null)}</div>` : ''}
+      <div data-live-strip class="v4-live-strip" aria-hidden="true"></div>
       <div class="v4-controls">${kind.view(st, a)}</div>
       <div class="v4-feedback" role="status" aria-live="polite">${kind.feedback?.(st, a) ?? ''}</div>
       <aside class="pilot-support v4-rail"><button class="quiet" data-prod="help">? Потрібна допомога?</button>${done ? `<button class="primary pilot-next" data-prod="next" ${busy ? 'disabled' : ''}>${nextLabel}</button>` : ''}</aside>

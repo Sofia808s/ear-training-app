@@ -130,3 +130,20 @@ for (const [id, sc] of Object.entries(V5_SCENARIOS)) {
     assert.ok(sc.help.default);
   });
 }
+
+test('every sounding story part of the 54 lessons moves with the story clock', () => {
+  let parts = 0;
+  for (const [id, sc] of Object.entries(V5_SCENARIOS)) {
+    for (const kind of ['intro', 'outro']) {
+      const st = sc.story(kind);
+      for (const p of st.definition.parts) {
+        if (!(p.events ?? []).length) continue;
+        parts++;
+        const L = p.end - p.start;
+        const frames = new Set([0.02, L * 0.4, L * 0.8].map(t => st.scene(p, p.start + t, {sounding: true})));
+        assert.ok(frames.size > 1, `${id}/${kind}/${p.id}: picture follows the sound`);
+      }
+    }
+  }
+  assert.ok(parts > 250);
+});

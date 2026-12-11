@@ -157,9 +157,43 @@ export function liveStaff({events, time}) {
 }
 
 /** One call for the player: kinds is a name or a list (stacked in one view). */
+/**
+ * A listening ribbon: a golden light runs along the score with the audio clock and swells
+ * while something sounds. It shows *when* sound happens, never which pitch, so it may stay
+ * on screen during an independent answer without giving the answer away.
+ */
+export function livePulse({events, time}) {
+  const W = 800, H = 96, pad = 24, mid = H / 2;
+  const list = events.filter(e => Number.isFinite(e.at) && Number.isFinite(e.duration));
+  const end = Math.max(0.5, ...list.map(e => e.at + e.duration));
+  const now = Number.isFinite(time) && time >= 0 ? Math.min(time, end) : 0;
+  const px = t => pad + (W - pad * 2) * (t / end);
+  const level = t => list.reduce((sum, e) => {
+    if (t < e.at || t > e.at + e.duration) return sum;
+    const k = (t - e.at) / Math.max(0.05, e.duration);
+    return Math.max(sum, Math.min(1, k * 8) * (1 - k * 0.55));
+  }, 0);
+  const steps = 120;
+  let top = '', bottom = '';
+  for (let i = 0; i <= steps; i++) {
+    const t = end * i / steps;
+    if (t > now) break;
+    const a = 6 + 26 * level(t) * (0.82 + 0.18 * Math.sin(t * 22));
+    top += `${i ? 'L' : 'M'}${px(t).toFixed(1)},${(mid - a).toFixed(1)}`;
+    bottom = `L${px(t).toFixed(1)},${(mid + a).toFixed(1)}` + bottom;
+  }
+  let svg = `<svg class="live-scene live-pulse" viewBox="0 0 ${W} ${H}" aria-hidden="true">`;
+  svg += `<rect x="4" y="${mid - 3}" width="${W - 8}" height="6" rx="3" class="live-pulse-track"/>`;
+  if (top) svg += `<path d="${top}${bottom}Z" class="live-pulse-ribbon"/>`;
+  list.filter(e => e.at <= now).forEach(e => { svg += `<circle cx="${px(e.at).toFixed(1)}" cy="${mid}" r="${now < e.at + e.duration ? 7 : 4}" class="live-pulse-onset${now < e.at + e.duration ? ' is-sounding' : ''}"/>`; });
+  const on = level(now);
+  svg += `<circle cx="${px(now).toFixed(1)}" cy="${mid}" r="${(10 + 10 * on).toFixed(1)}" class="live-pulse-head"/>`;
+  return svg + '</svg>';
+}
+
 export function liveScene(kinds, {events, time, beatTimes = null, label = null}) {
   const list = Array.isArray(kinds) ? kinds : [kinds];
   const make = k => k === 'keys' ? liveKeys({events, time, label}) : k === 'wave' ? liveWave({events, time})
-    : k === 'pendulum' ? livePendulum({beatTimes: beatTimes ?? events.map(e => e.at), time}) : k === 'staff' ? liveStaff({events, time}) : '';
+    : k === 'pendulum' ? livePendulum({beatTimes: beatTimes ?? events.map(e => e.at), time}) : k === 'staff' ? liveStaff({events, time}) : k === 'pulse' ? livePulse({events, time}) : '';
   return `<div class="live-stack">${list.map(make).join('')}</div>`;
 }

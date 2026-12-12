@@ -4,6 +4,6 @@
  * block disappears (no inactive button).
  * No paywall, no pop-ups, no payments inside the app.
  */
-export const PATREON_URL = 'https://www.patreon.com/eartrainingapp'; // confirmed by the author, 11.12.2026
+export const PATREON_URL = 'https://patreon.com/Ear_to_Ear'; // the public page, confirmed by the author 12.12.2026
 
 export const supportAvailable = (url = PATREON_URL) => /^https:\/\/(www\.)?patreon\.com\/[\w.-]+\/?$/.test(url);

@@ -1,11 +1,12 @@
 // Interface preferences (inside the profile) and one-time hints. No AI, no voice.
-import {useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {t} from '../i18n/index.js';
 import {preferences} from '../personal/preferences.js';
 import {ambientEnabled, setAmbientEnabled} from '../audio/ambient.js';
-import {readDaily, setReminder, REMINDER_TIMES, GOAL_CHOICES, setGoalMinutes, goalMinutes} from '../personal/daily.js';
+import {readDaily, setReminder, REMINDER_TIMES, GOAL_CHOICES, setGoalMinutes, goalMinutes, resetDays} from '../personal/daily.js';
 import '../course-map/daily-plate.css';
 import LanguageSwitch from './LanguageSwitch.jsx';
+import {PATREON_URL, supportAvailable} from '../core/support.js';
 
 const NOTIFY = typeof Notification !== 'undefined';
 const permissionText = state => state === 'granted' ? 'Сповіщення дозволено: нагадування прийде, якщо застосунок відкритий у фоні.'
@@ -42,9 +43,48 @@ function ReminderCard() {
   </fieldset>;
 }
 
+/**
+ * «Скинути прогрес»: a quiet button, then a confirmation dialog. Clears the lessons (and their XP and
+ * awards, which are counted from them) and the days of the streak; the name, settings, own melodies
+ * and favourites stay, so a fresh start does not wipe the person's own work.
+ */
+function ResetCard({store, onReset}) {
+  const dialog = useRef(null);
+  const [message, setMessage] = useState('');
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const d = dialog.current;
+    if (!d) return;
+    if (open && !d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+    if (!open && d.open) d.close();
+  }, [open]);
+  function confirm() {
+    const result = store.resetProgress({confirmed: true});
+    if (!result?.ok) { setMessage(result?.error || 'Не вдалося скинути прогрес.'); setOpen(false); return; }
+    resetDays();
+    setOpen(false);
+    setMessage('Прогрес очищено. Можна починати з чистого аркуша.');
+    onReset?.();
+  }
+  return <fieldset className="settings-card settings-reset"><legend>Скинути прогрес</legend>
+    <p className="settings-note">Почати навчання з нуля на цьому пристрої. Ім’я, налаштування, власні мелодії й обране залишаться.</p>
+    <button type="button" className="secondary settings-reset-button" onClick={() => { setMessage(''); setOpen(true); }}>Скинути прогрес</button>
+    {message && <p role="status">{message}</p>}
+    <dialog ref={dialog} className="settings-reset-dialog" aria-labelledby="reset-dialog-title" aria-describedby="reset-dialog-text" onClose={() => setOpen(false)} onCancel={() => setOpen(false)}>
+      <h3 id="reset-dialog-title">Скинути прогрес?</h3>
+      <p id="reset-dialog-text">Ви впевнені, що хочете очистити прогрес уроків, серію днів та нагороди?</p>
+      <p className="settings-note">Повернути їх можна лише з резервної копії.</p>
+      <div className="actions">
+        <button type="button" className="quiet" autoFocus onClick={() => setOpen(false)}>Скасувати</button>
+        <button type="button" className="primary danger" onClick={confirm}>Так, скинути</button>
+      </div>
+    </dialog>
+  </fieldset>;
+}
+
 /** Interface preferences shown inside the profile's «Налаштування» tab:
  *  one-time hints (theme and language choices return when complete). Sound, motion and backup stay in the profile form. */
-export default function InterfacePreferences({onState, onTour, store}) {
+export default function InterfacePreferences({onState, onTour, store, onReset}) {
   const [volume, setVolume] = useState(() => store?.profileState?.().volume ?? .24);
   function changeVolume(value) {
     setVolume(value);
@@ -84,7 +124,12 @@ export default function InterfacePreferences({onState, onTour, store}) {
         <button type="button" className="secondary" onClick={() => { save(() => preferences.resetHints()); setMessage(t('settings.hintsReset')); }}>{t('settings.showHints')}</button>
         {message && <p role="status">{message}</p>}
       </fieldset>
+      {store?.resetProgress && <ResetCard store={store} onReset={onReset}/>}
     </div>
+    {supportAvailable() && <p className="settings-support">
+      <span>Ear to Ear безкоштовний і без реклами.</span>{' '}
+      <a href={PATREON_URL} target="_blank" rel="noopener noreferrer">Підтримати на Patreon</a>
+    </p>}
   </section>;
 }
 

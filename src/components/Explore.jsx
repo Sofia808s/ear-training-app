@@ -14,6 +14,7 @@ import {exploreVignette} from '../design/vignettes.js';
 import ExploreGames from './ExploreGames.jsx';
 import TrainerSpace from './TrainerSpace.jsx';
 import {MusicLibrary, WorkPage, MusicSources} from './MusicLibrary.jsx';
+import {musicRegistry} from '../music/registry.js';
 import {MUSIC_CHANNEL} from '../music/registry.js';
 import {KnowledgeLibrary, MusicStory} from './ExperienceSpaces.jsx';
 import {ExperimentsHub, Workshop, ToolSwitch, TOOLS} from './Workshops.jsx';
@@ -51,6 +52,7 @@ export default function Explore({section, navigate, services, store, catalog, op
   else if (area === 'work' && V6_LIBRARY) body = <WorkPage key={id} id={id} explore={explore} changed={changed} services={services} go={go}/>;
   else if (area === 'sources' && V6_LIBRARY) body = <MusicSources/>;
   else if (area === 'audition' && BindingAudition) body = <Suspense fallback={<p>{t('ui.loading')}</p>}><BindingAudition services={services}/></Suspense>;
+  else if (area === 'piece' && V6_LIBRARY) body = <PieceToWork key={id} id={id} fallback={<PiecePage catalog={catalog} piece={pieceById(id)} explore={explore} changed={changed} services={services} navigate={navigate} go={go}/>}/>;
   else if (area === 'piece') body = <PiecePage catalog={catalog} piece={pieceById(id)} explore={explore} changed={changed} services={services} navigate={navigate} go={go}/>;
   else if (area === 'games' || area === 'game') body = <ExploreGames game={area === 'game' ? id : null} explore={explore} changed={changed} services={services} go={go}/>;
   else if (area === 'trainer') body = <TrainerSpace store={store} catalog={catalog} navigate={navigate}/>;
@@ -120,6 +122,25 @@ function MusicSpace({explore, changed, go, known = 0}) {
     </ul>
     {!list.length && <p className="explore-empty">{collection === 'favorites' && !query ? t('explore.music.noFavorites') : t('explore.music.empty')}</p>}
   </>;
+}
+
+/**
+ * V13: an older piece link (lesson summary, favourites) opens the modern work page of the same
+ * music, where the microscope now lives; the old page stays only for pieces without one.
+ */
+function PieceToWork({id, fallback}) {
+  const [missing, setMissing] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    musicRegistry().get(id).then(work => {
+      if (!alive) return;
+      if (work?.kind !== 'library') { setMissing(true); return; }
+      history.replaceState(null, '', `#explore/${encodeURIComponent('work:' + work.id)}`);
+      dispatchEvent(new HashChangeEvent('hashchange'));
+    }).catch(() => alive && setMissing(true));
+    return () => { alive = false; };
+  }, [id]);
+  return missing ? fallback : <p className="explore-empty">{t('ui.loading')}</p>;
 }
 
 function PiecePage({catalog, piece, explore, changed, services, navigate, go}) {

@@ -1,0 +1,67 @@
+/*
+ * V13: the profile as a musician's own study. The whole page is one velvet lavender composition:
+ * deep plum at the edges, a warm lavender glow behind the hero, a soft gold light from the upper
+ * right (a desk lamp), faint stave lines like paper under velvet. The cards stay ivory and readable;
+ * text that sits directly on the velvet turns light. Same in light and dark themes (a scene, not a theme).
+ * Set by Profile.jsx with html[data-profile-scene]; kept out of the dark-palette generator.
+ */
+html[data-profile-scene], html[data-profile-scene] body { background: #2b1650 !important; }
+html[data-profile-scene] #root .app {
+  max-width: none; min-height: 100svh;
+  background:
+    radial-gradient(60% 45% at 50% 12%, #8c5ad866 0%, transparent 70%),
+    radial-gradient(38% 32% at 88% 6%, #f3c96a3d 0%, transparent 70%),
+    radial-gradient(45% 40% at 8% 92%, #e5b85c1f 0%, transparent 70%),
+    repeating-linear-gradient(180deg, transparent 0 46px, #ffffff08 46px 47px, transparent 47px 54px, #ffffff08 54px 55px, transparent 55px 62px, #ffffff08 62px 63px, transparent 63px 70px, #ffffff08 70px 71px, transparent 71px 78px, #ffffff08 78px 79px, transparent 79px 180px),
+    linear-gradient(160deg, #3a1f6b 0%, #2b1650 45%, #1f1038 100%) !important;
+}
+html[data-profile-scene] #root .app::before, html[data-profile-scene] #root .app::after { display: none; }
+html[data-profile-scene] #main { background: transparent; }
+
+/* The hero card: velvet edged with a thin gold line. */
+html[data-profile-scene] .profile-hero-card { box-shadow: 0 0 0 1px #f3d58a55, 0 24px 60px #12061f88, inset 0 1px 0 #ffffff40; }
+
+/* Ivory cabinet cards on the velvet (light theme; the dark theme keeps its own night cards). */
+html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences.settings-cozy {
+  background: linear-gradient(180deg, #fffdf9, #f8f1ff); color: #2e1a4d; border: 1px solid #f3d58a66;
+  box-shadow: 0 22px 50px #12061f66, inset 0 1px 0 #fff;
+}
+html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences .settings-card { background: linear-gradient(180deg, #fffdf9, #f6efff); color: #2e1a4d; border-color: #8950db26; }
+html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences h2, html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences legend, html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences label,
+html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences strong, html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences span { color: #2e1a4d; }
+html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences .settings-note, html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences small,
+html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences .settings-lead, html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences .reminder-note { color: #5e4a7c; }
+html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences .theme-card { background: #fffdf9; border-color: #8950db33; }
+html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences .theme-card[aria-checked=true] { border-color: #8950db; box-shadow: 0 0 0 2px #8950db55; }
+html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences button.secondary { background: #fffdf9; color: #4b2a85; border-color: #8950db55; }
+html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences .goal-choices button, html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences .reminder-times button { background: #fffdf9; color: #4b2a85; border-color: #8950db40; }
+html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences .goal-choices button[aria-checked=true], html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences .reminder-times button[aria-checked=true] { background: #8950db; color: #fff; border-color: #8950db; }
+html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences .goal-choices button[aria-checked=true] *, html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences .reminder-times button[aria-checked=true] * { color: #fff; }
+html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences .language-switch { background: #f1e8ff; }
+html[data-profile-scene]:not([data-theme="dark"]) .interface-preferences input[type=checkbox] { accent-color: #8950db; }
+
+/* Awards shelf straight on the velvet: light text, gold for what is earned. */
+html[data-profile-scene] .showcase-head h2 { color: #fff4dc; }
+html[data-profile-scene] .showcase-head span { color: #e9dcff; }
+html[data-profile-scene] .medal-name { color: #f6eeff; }
+html[data-profile-scene] .medal.is-locked .medal-name { color: #cdbbe9; }
+html[data-profile-scene] .medal.is-locked .medal-disc { background: #ffffff14; border-color: #e9dcff66; opacity: .75; filter: none; }
+html[data-profile-scene] .medal.is-locked .medal-disc svg { opacity: .55; }
+html[data-profile-scene] .profile-link { background: #ffffff12; color: #fff4dc; border-color: #f3d58a55; }
+html[data-profile-scene] .profile-link:hover { background: #ffffff1f; }
+html[data-profile-scene] .profile-link * { color: inherit; }
+
+/* The way out to «about» and the footer. */
+html[data-profile-scene] .profile-about-link button.quiet { color: #fff0c8; }
+html[data-profile-scene] .profile-message { color: #fff4dc; }
+html[data-profile-scene] .app-footer { background: transparent; border-top-color: #f3d58a33; color: #d9c8f2; }
+html[data-profile-scene] .app-footer a { color: #fff0c8; }
+
+/* The navigation rail on the velvet. */
+html[data-profile-scene] .app-nav { background: rgba(33, 17, 61, .94); border-color: #f3d58a33; box-shadow: none; }
+html[data-profile-scene] .app-nav button { color: #eadcff; }
+html[data-profile-scene] .app-nav-item:hover { background: #ffffff14; }
+html[data-profile-scene] .app-nav-item[aria-current=page] { background: #f3d58a26; color: #fff0c8; box-shadow: inset 0 0 0 1px #f3d58a88; }
+
+/* The rank stays a gold plaque in both themes. */
+html[data-profile-scene] .profile-rank { background: linear-gradient(180deg, #ffe08a, #e5b85c) !important; color: #4a2d00 !important; }

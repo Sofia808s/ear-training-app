@@ -23,7 +23,7 @@ const DARK = 'html[data-theme="dark"]';
 
 // Styles that keep their own colours in both themes, and the hand-made dark theme files.
 // audio/lab.css and control-scenes/ belong to separate dev pages with their own global selectors.
-const SKIP_FILES = [/festival-v10\.css$/, /festival-v7\.css$/, /dark-theme\.css$/, /dark-palette\.css$/, /audio\/lab\.css$/, /control-scenes\//, /fonts\.css$/];
+const SKIP_FILES = [/festival-v10\.css$/, /festival-v7\.css$/, /dark-theme\.css$/, /dark-palette\.css$/, /audio\/lab\.css$/, /control-scenes\//, /fonts\.css$/, /profile-scene\.css$/];
 // Selectors of drawn art: their SVG paint (fill, stroke, stop-color) is never re-coloured.
 const ART = /piano|keyboard|\.key\b|lesson-svg|corner-art|medal|-art\b|art-|cover|illustr|instrument|wood|staff-art/i;
 // The festival is a night scene in both themes; the saturated colour cards keep their own colours

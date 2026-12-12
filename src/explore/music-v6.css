@@ -505,3 +505,56 @@ button.form-block:focus-visible { outline: 3px solid #8950db; outline-offset: 2p
 .library-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; } .library-tools .suggest-work-button { order: 2; }
 .suggest-dialog input { width: 100%; box-sizing: border-box; font-weight: 600; }
 .suggest-dialog label { font-size: 15px; }
+
+/* ───────── V13: the work page as a warm stage ─────────
+   Lavender velvet above, a honey-coloured wooden floor below, the player card framed in polished
+   wood like a music stand, ivory paper inside. The contour and the microscope sit in the same frame. */
+.work-page {
+  position: relative; isolation: isolate; padding: clamp(16px, 3vw, 34px); border-radius: 34px;
+  background:
+    radial-gradient(70% 55% at 50% 0%, #e7d6ff 0%, transparent 72%),
+    radial-gradient(40% 30% at 92% 8%, #ffe9b84d 0%, transparent 70%),
+    linear-gradient(180deg, #f6eeff 0%, #f1e6fb 100%);
+  box-shadow: 0 0 0 1px #e3d2f3, 0 26px 60px #4a2a7a1f, inset 0 1px 0 #fff;
+}
+.work-page::before { /* the boards of the stage floor */
+  content: ''; position: absolute; inset: auto 0 0; height: min(240px, 34%); z-index: -1; border-radius: 0 0 34px 34px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 118px, #8a5a2b1f 118px 120px), linear-gradient(180deg, #ecdcc4 0%, #e2c9a4 45%, #d6b78c 100%);
+}
+.work-player {
+  border: 10px solid transparent; border-radius: 28px;
+  background:
+    linear-gradient(180deg, #fffdf9, #fbf4e8) padding-box,
+    linear-gradient(135deg, #a8743f 0%, #e0b47a 22%, #8d5a2c 48%, #c99256 72%, #7a4a22 100%) border-box;
+  box-shadow: 0 18px 40px #5a3a1a33, 0 0 0 1px #6b401c33, 0 0 60px #b08af733;
+}
+.contour-strip { box-shadow: inset 0 0 0 1px #d9b98a, inset 0 0 0 5px #fff8ea, inset 0 0 0 6px #e7cfa6, inset 0 10px 22px rgba(150, 110, 50, .10); }
+.work-banner, .work-cover img { box-shadow: 0 0 0 4px #fffdf9, 0 0 0 6px #d6b07a, 0 16px 36px #3a22591f; }
+.work-entry { background: linear-gradient(180deg, #fffdf9, #f7efff); border-color: #d9c2a0; }
+
+/* The microscope inside the same frame. */
+.work-microscope { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+.work-microscope-frame { min-width: 0; overflow: hidden; }
+.work-microscope .section-note { margin: 0; color: #5a4a6c; }
+.work-microscope-frame { border-radius: 16px; padding: 6px; background: linear-gradient(180deg, #f4e4c8, #e9d2ab); box-shadow: inset 0 0 0 1px #d0ad78; }
+.work-microscope-frame .microscope-paper { border-radius: 12px; min-height: 180px; }
+.work-microscope-layers { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.work-microscope-layers label { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: #3a2457; }
+.work-microscope-layers input { width: 20px; height: 20px; accent-color: #8950db; }
+.work-contour-body[hidden] { display: none; }
+
+html[data-theme="dark"] .work-page {
+  background:
+    radial-gradient(70% 55% at 50% 0%, #4a2a7e 0%, transparent 72%),
+    radial-gradient(40% 30% at 92% 8%, #e5b85c26 0%, transparent 70%),
+    linear-gradient(180deg, #24163d 0%, #1f1536 100%);
+  box-shadow: 0 0 0 1px #3a2a55, 0 26px 60px #0008;
+}
+html[data-theme="dark"] .work-player { background: linear-gradient(180deg, #221838, #1c1430) padding-box, linear-gradient(135deg, #7a4f2a 0%, #b88a52 22%, #5e3a1c 48%, #9a6c3c 72%, #4e2e14 100%) border-box; }
+html[data-theme="dark"] .work-microscope .section-note, html[data-theme="dark"] .work-microscope-layers label { color: #e8dcff; }
+html[data-theme="dark"] .work-page::before { background: repeating-linear-gradient(90deg, transparent 0 118px, #0000002e 118px 120px), linear-gradient(180deg, #3a2616, #4a3019 50%, #3a2412); }
+@media (max-width: 420px) {
+  .work-page { padding: 10px; border-radius: 24px; }
+  .work-player { border-width: 6px; border-radius: 22px; padding: 12px; }
+}
+.contour-head { flex-wrap: wrap; }

@@ -11,12 +11,15 @@ import MedallionCollection from './MedallionCollection.jsx';
 import { CollectionPanel,AboutPanel,ResetPanel } from './ProfileExtras.jsx';
 import { ProfileHero,ProfileShowcase,SupportCard,rankOf } from './ProfileHome.jsx';
 import { collectExtras,applyExtras,extrasSummary } from '../personal/backup-extras.js';
+import '../theme/profile-scene.css';
 // FINAL V8: the profile is three calm blocks (hero, open settings, awards with support); the name,
 // backup and the about page open as sheets. Detailed statistics are no longer shown.
 // FINAL V9: the name is edited with a pencil on the hero card; backup and reset live inside that sheet.
 const SHEETS={account:'Ім’я та образ',achievements:'Усі нагороди',works:'Роботи й обране',about:'Про застосунок і права'};
 export default function Profile({store,catalog,navigate,onState,now,initialTab,audio}){
  const [sheet,setSheet]=useState(['account','works','achievements','about'].includes(initialTab)?initialTab:null),settingsRef=useRef(null),[form,setForm]=useState(()=>store.profileState()),[message,setMessage]=useState(''),[backup,setBackup]=useState(null),[confirmed,setConfirmed]=useState(false),panelHeading=useRef(null),data=store.read(),stats=statistics(data,catalog,now),reward=rewards(data,catalog,now),profile=store.profileState(),rank=rankOf(stats.completed.length);
+ // V13: the velvet study behind the whole page (src/theme/profile-scene.css).
+ useEffect(()=>{document.documentElement.setAttribute('data-profile-scene','');return()=>document.documentElement.removeAttribute('data-profile-scene');},[]);
  useEffect(()=>{if(sheet)panelHeading.current?.focus({preventScroll:true});},[sheet]);
  useEffect(()=>{if(initialTab==='settings')setTimeout(()=>settingsRef.current?.scrollIntoView({block:'start'}),60);},[initialTab]);
  useEffect(()=>{if(!sheet)return;const onKey=e=>{if(e.key==='Escape')setSheet(null);};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey);},[sheet]);
@@ -28,7 +31,7 @@ export default function Profile({store,catalog,navigate,onState,now,initialTab,a
  return <section className="profile-screen profile-v2">
  <ProfileHero profile={profile} rank={rank} stats={stats} xp={reward.xp} now={now} onEdit={()=>setSheet('account')} onSettings={()=>settingsRef.current?.scrollIntoView({behavior:'smooth',block:'start'})}/>
  <div className="profile-settings-open" ref={settingsRef} id="profile-settings">
-  <InterfacePreferences store={store} onState={onState} onTour={restart}/>
+  <InterfacePreferences store={store} onState={onState} onTour={restart} onReset={()=>{setForm(store.profileState());onState();}}/>
  </div>
  <ProfileShowcase achievements={reward.achievements} stats={stats} onMore={id=>setSheet(id)}/>
  <SupportCard/>

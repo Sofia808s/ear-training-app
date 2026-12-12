@@ -43,6 +43,12 @@ function write(value, storage) {
   return value;
 }
 
+/** A clean start: the days played (and so the streak) are cleared; the goal and the reminder stay. */
+export function resetDays(storage = globalThis.localStorage) {
+  const data = readDaily(storage);
+  return write({...data, days: {}, reminder: {...data.reminder, lastShown: null}}, storage);
+}
+
 /** Adds music time (and a win) for today. Keeps 60 days of history. */
 export function recordActivity(source, {seconds = 0, minutes = 0, win = false} = {}, now = new Date(), storage = globalThis.localStorage) {
   if (!SOURCES.includes(source)) return readDaily(storage);

@@ -409,3 +409,6 @@ html[data-festival-scene] .app-nav-item.is-temporary { color: #f1c869; }
 .f10 .f10-space.is-wrong { border-color: var(--try); }
 .f10 .f10-space.is-wrong strong::after { content: ' •'; color: var(--try); }
 .f10 .f10-wait { margin: 0; color: var(--ink-2); font-size: .92rem; font-style: italic; }
+/* V14: the confirmation after an act, before the way on to the next one. */
+.f10 .f10-act-done { margin: 6px 0 0; color: #ffe7a8; font-weight: 800; font-size: 1.02rem; }
+.f10 a.f10-secondary { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }

@@ -17,6 +17,7 @@ import {offlineStatus, offlineText} from '../personal/offline.js';
 import {WorksList} from './Workshops.jsx';
 import {PlayRecords, TrainerHistory} from './ProfileActivity.jsx';
 import '../theme/onboarding.css';
+import '../theme/about-sheet.css';
 
 const NAMES = ['До', 'До♯', 'Ре', 'Мі♭', 'Мі', 'Фа', 'Фа♯', 'Соль', 'Ля♭', 'Ля', 'Сі♭', 'Сі'];
 const noteName = midi => NAMES[((midi % 12) + 12) % 12];
@@ -104,30 +105,53 @@ export function CollectionPanel({data, audio, navigate, practice = null}) {
   </section>;
 }
 
+/**
+ * «Про застосунок, права та ліцензії» (V14): the brand card, four cards (sound, music, offline,
+ * privacy), a gold support card, and the music sources as cards, in the Ear to Ear lavender and gold.
+ */
 export function AboutPanel() {
   const [offline, setOffline] = useState('');
   useEffect(() => { let live = true; offlineStatus().then(s => { if (live) setOffline(offlineText(s)); }); return () => { live = false; }; }, []);
-  return <section className="profile-about piece-section">
-    <h2>Про застосунок та музичні джерела</h2>
-    <p><strong>Ear to Ear</strong> — застосунок для розвитку музичного слуху: шість курсів, шістдесят уроків, «Відкриття» з музикою, іграми й тренажером. Створено в Україні.</p>
-    {supportAvailable() && <section className="profile-support" aria-labelledby="support-title">
-      <h3 id="support-title">Підтримати Ear to Ear</h3>
-      <p>Якщо тобі подобається застосунок, ти можеш добровільно підтримати його розвиток.</p>
-      <a className="secondary" href={PATREON_URL} target="_blank" rel="noopener noreferrer">Patreon</a>
+  return <section className="profile-about about14">
+    <header className="about14-hero">
+      <img className="about14-icon" src="/icons/icon-192.png" alt="" width="72" height="72"/>
+      <div>
+        <p className="about14-eyebrow">Ear to Ear · Слухай. Відкривай. Створюй.</p>
+        <h2>Про застосунок та музичні джерела</h2>
+        <p className="about14-lead"><strong>Ear to Ear</strong> — застосунок для розвитку музичного слуху: шість курсів, шістдесят уроків, «Відкриття» з музикою, іграми й тренажером. Створено в Україні.</p>
+      </div>
+    </header>
+    <div className="about14-grid">
+      <article className="about14-card">
+        <h3><span aria-hidden="true">♪</span>Звук</h3>
+        <p>Фортепіано: семпли Salamander Grand Piano (Yamaha C5) і VCSL (Steinway B).</p>
+        <p><a href="/audio-credits.html">Фортепіано · джерела та ліцензії</a></p>
+      </article>
+      <article className="about14-card">
+        <h3><span aria-hidden="true">𝄞</span>Музика</h3>
+        <p>Фрагменти творів записано нотами для застосунку за першоджерелами у суспільному надбанні. Народні мелодії подано у звірених варіантах; де варіант ще звіряється, на сторінці твору є примітка. Сучасних захищених редакцій і фонограм немає.</p>
+      </article>
+      <article className="about14-card">
+        <h3><span aria-hidden="true">☁</span>Без інтернету</h3>
+        <p>{offline || 'Перевіряємо, що збережено на пристрої…'}</p>
+      </article>
+      <article className="about14-card">
+        <h3><span aria-hidden="true">🔒</span>Приватність</h3>
+        <p>Облікового запису немає. Прогрес, налаштування, роботи й обране зберігаються лише в цьому браузері на цьому пристрої. Застосунок не використовує мікрофон, рекламу чи аналітику. Дані можна експортувати або видалити тут, у налаштуваннях. Якщо ти надсилаєш пропозицію твору, її назву й автора отримує авторка проєкту через сервіс Formspree.</p>
+      </article>
+    </div>
+    {supportAvailable() && <section className="about14-support" aria-labelledby="support-title">
+      <div>
+        <h3 id="support-title">Підтримати Ear to Ear</h3>
+        <p>Якщо тобі подобається застосунок, ти можеш добровільно підтримати його розвиток.</p>
+      </div>
+      <a className="about14-support-link" href={PATREON_URL} target="_blank" rel="noopener noreferrer">Patreon</a>
     </section>}
-    <h3>Без інтернету</h3>
-    <p>{offline || 'Перевіряємо, що збережено на пристрої…'}</p>
-    <h3>Звук</h3>
-    <p>Фортепіано: семпли Salamander Grand Piano (Yamaha C5) і VCSL (Steinway B). <a href="/audio-credits.html">Фортепіано · джерела та ліцензії</a></p>
-    <h3>Музика</h3>
-    <p>Фрагменти творів записано нотами для застосунку за першоджерелами у суспільному надбанні. Народні мелодії подано у звірених варіантах; де варіант ще звіряється, на сторінці твору є примітка. Сучасних захищених редакцій і фонограм немає.</p>
-    <details className="about-sources">
+    <details className="about-sources about14-sources">
       <summary>Автори, партитури, видання й ліцензії</summary>
       <p className="note">Усі відомості про авторів, джерела нот (зокрема IMSLP), видання та ліцензії зібрано тут, в одному місці.</p>
       <MusicSources/>
     </details>
-    <h3>Приватність</h3>
-    <p>Облікового запису немає. Прогрес, налаштування, роботи й обране зберігаються лише в цьому браузері на цьому пристрої. Застосунок не використовує мікрофон, рекламу чи аналітику. Дані можна експортувати або видалити тут, у налаштуваннях. Якщо ти надсилаєш пропозицію твору, її назву й автора отримує авторка проєкту через сервіс Formspree.</p>
   </section>;
 }
 

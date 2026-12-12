@@ -12,16 +12,21 @@
 // After every act a short success line and one large button lead to the next unfinished act.
 import {useEffect, useMemo, useState} from 'react';
 import {tx, fill, W} from '../lang.js';
-import {piece as pieceOf, phraseNotes, windowEvents, drumFor, bellsFrom, bassFrom, ev, voiceName, tonicEnding, OWN_IDS} from '../material.js';
+import {phraseNotes, windowEvents, drumFor, bellsFrom, bassFrom, ev, voiceName, tonicEnding} from '../material.js';
 import {SPACES} from '../stage-audio.js';
 import {cadenceKeys, cadenceCount} from './cadence-rules.js';
 import {Note, Rounds, ListenButton, GoldKeys, useFlash, VoiceDesk, useStage, playOnce, seeded, Hint} from './kit.jsx';
 
-const POOL = ['UA08', 'own-sleigh', 'UA07', 'own-lullaby', 'UA01', 'own-snowfall', 'own-carol'];
-/** The piece of the day: the pool in a fixed order, fund carols only where the build has them. */
-export function pieceOfDay(day, timelines = {}) {
-  const ids = POOL.filter(id => OWN_IDS.includes(id) || timelines[id]);
-  return pieceOf(ids[((day % ids.length) + ids.length) % ids.length], timelines);
+export {pieceOfDay, daySeed} from '../box-day.js';
+import {pieceOfDay, daySeed} from '../box-day.js';
+
+/** The calendar date of a festival day, for the header: «12 грудня» / «12 December». */
+export function dateOfDay(day) {
+  const date = new Date(Date.UTC(2026, 11, 11 + day));
+  return tx({
+    uk: `${date.getUTCDate()} ${date.getUTCMonth() === 11 ? 'грудня' : 'січня'}`,
+    en: `${date.getUTCDate()} ${date.getUTCMonth() === 11 ? 'December' : 'January'}`
+  });
 }
 
 export const ACTS = Object.freeze([
@@ -29,6 +34,14 @@ export const ACTS = Object.freeze([
   {id: 'console', title: {uk: 'Акт II · Складання святкового полотна', en: 'Act II · Weaving the festive canvas'}},
   {id: 'cadence', title: {uk: 'Акт III · Фінальний акорд побажання', en: 'Act III · The final chord of a wish'}}
 ]);
+const NEXT_LABEL = [null,
+  {uk: 'Далі до Акту II · Складання святкового полотна', en: 'On to Act II · Weaving the festive canvas'},
+  {uk: 'Далі до Акту III · Фінальний акорд побажання', en: 'On to Act III · The final chord of a wish'},
+  {uk: 'Запалити іскру дня', en: 'Light the spark of the day'}];
+const DONE_LINE = [
+  {uk: '✓ Акт I завершено: листівку дня почуто.', en: '✓ Act I complete: the postcard of the day is heard.'},
+  {uk: '✓ Акт II завершено: святкове полотно складено.', en: '✓ Act II complete: the festive canvas is woven.'},
+  {uk: '✓ Акт III завершено.', en: '✓ Act III complete.'}];
 const SPACE_INFO = [
   {id: 'square', icon: '❄', title: {uk: 'Снігова площа', en: 'Snowy square'}, text: {uk: 'Сухо й близько: звук тоне в снігу.', en: 'Dry and close: the sound sinks into the snow.'}},
   {id: 'church', icon: '🕯', title: {uk: 'Дерев’яна церква зі свічками', en: 'Wooden church with candles'}, text: {uk: 'Тепле дерево, звук тягнеться під склепінням.', en: 'Warm wood; the sound lingers under the vault.'}},
@@ -43,7 +56,7 @@ const SPACE_WHY = {
   hall: {uk: 'Концертний зал: глибоко й урочисто — звук далі, а після кожного акорду тягнеться довгий світлий шлейф.', en: 'The concert hall: deep and festive; the sound is further away and a long, bright trail follows every chord.'}
 };
 
-function SpaceAct({stage, p, seed, role, onDone, onReached, nextLabel}) {
+function SpaceAct({stage, p, seed, role, onDone, onReached, nextLabel, doneLine}) {
   const r = useMemo(() => seeded(seed), [seed]);
   const tempo = p.bpm * role.tempo;
   // The postcard: the arrangement twice (a short tune three times), then a close on the tonic.
@@ -126,6 +139,7 @@ function SpaceAct({stage, p, seed, role, onDone, onReached, nextLabel}) {
     {!heard && !picked && <p className="f10-wait">{tx({uk: 'Спершу дослухай фрагмент до кінця — разом із відлунням.', en: 'First hear the fragment to the end, echo included.'})}</p>}
     {picked && <>
       <Note tone={picked === right ? 'good' : 'try'}>{tx(picked === right ? {uk: 'Так!', en: 'Yes!'} : {uk: 'Це був інший простір.', en: 'It was another space.'})} {tx(SPACE_WHY[right])}</Note>
+      {last && <p className="f10-act-done" role="status">{tx(doneLine)}</p>}
       {last
         ? <button type="button" className="f10-primary f10-next-act" onClick={() => onDone()}>{tx(nextLabel)}</button>
         : <button type="button" className="f10-primary" onClick={nextRound}>{tx(W.next)}</button>}
@@ -198,7 +212,7 @@ const LANE_STATUS = {
   wait: {uk: 'чекає на крок {n}', en: 'waits for step {n}'}
 };
 
-function ConsoleAct({stage, p, seed, role, onDone, onReached, nextLabel}) {
+function ConsoleAct({stage, p, seed, role, onDone, onReached, nextLabel, doneLine}) {
   const r = useMemo(() => seeded(seed + 5), [seed]);
   const span = useMemo(() => fullWindow(p), [p]);
   const length = span[1] - span[0];
@@ -271,6 +285,7 @@ function ConsoleAct({stage, p, seed, role, onDone, onReached, nextLabel}) {
     {message && <Note tone={message.tone}>{tx(message.text)}</Note>}
     {phase === 'full' && <>
       <Note tone="good">{tx({uk: 'Полотно складено — звучить повний ансамбль!', en: 'The canvas is complete: the full ensemble sounds!'})}</Note>
+      <p className="f10-act-done" role="status">{tx(doneLine)}</p>
       <button type="button" className="f10-primary f10-next-act" onClick={() => { stage.stop(); onDone(); }}>{tx(nextLabel)}</button>
     </>}
   </div>;
@@ -362,25 +377,20 @@ export default function DailyBox({audio, timelines, day, role, seed, today, onAc
   const done = id => Boolean(today.acts?.[id]);
   // An act is recorded the moment its music is complete; «Далі» only moves on.
   const reached = () => onAct(ACTS[act].id, p.id);
-  // The next unfinished act after this one (then one before it); the finale when all are done.
-  const nextOpen = () => {
-    const others = [...ACTS.keys()].filter(i => i !== act);
-    const order = others.filter(i => i > act).concat(others.filter(i => i < act));
-    return order.find(i => !today.acts?.[ACTS[i].id]) ?? ACTS.length;
-  };
-  const target = nextOpen();
-  const nextLabel = target < ACTS.length
-    ? fill({uk: 'Далі до Акту {n}', en: 'On to Act {n}'}, {n: ['I', 'II', 'III'][target]})
-    : {uk: 'Запалити іскру дня', en: 'Light the spark of the day'};
-  const finish = () => { reached(); setAct(nextOpen()); globalThis.scrollTo?.({top: 0, behavior: 'smooth'}); };
-  const props = {stage, p, timelines, seed: seed + act * 11, role, onReached: reached, nextLabel};
+  // The show runs in order: Act I → Act II → Act III → the spark of the day. Nothing in between
+  // leaves the box; the finale with the spark comes only after Act III.
+  const target = act + 1;
+  const nextLabel = NEXT_LABEL[Math.min(target, ACTS.length)];
+  const doneLine = DONE_LINE[Math.min(act, ACTS.length - 1)];
+  const finish = () => { reached(); setAct(Math.min(target, ACTS.length)); globalThis.scrollTo?.({top: 0, behavior: 'smooth'}); };
+  const props = {stage, p, timelines, seed: daySeed(day, seed) + act * 11, role, onReached: reached, nextLabel, doneLine};
   const missing = ACTS.filter(a => !today.acts?.[a.id]);
   return <section className="f10-concert f10-box" aria-labelledby="f10-box-title" data-no-translate>
     <header className="f10-concert-head f10-box-head">
       <button type="button" className="f10-back" onClick={onBack}>{tx(W.back)}</button>
       <span className="f10-eyebrow">{tx({uk: 'Щоденна святкова вистава · ~5 хвилин', en: 'Daily festive performance · ~5 minutes'})}</span>
       <h1 id="f10-box-title">{tx({uk: 'Святкова скринька дня', en: 'The festive box of the day'})}</h1>
-      <p className="f10-lead">{tx({uk: 'Сьогодні звучить', en: 'Today’s music'})}: <strong>{tx(p.title)}</strong></p>
+      <p className="f10-lead">{dateOfDay(day)} · {tx({uk: 'сьогодні звучить', en: 'today’s music'})}: <strong>{tx(p.title)}</strong></p>
     </header>
     <ol className="f10-programme" aria-label={tx({uk: 'Програма вистави', en: 'The programme'})}>
       {ACTS.map((a, i) => <li key={a.id}><button type="button" aria-current={i === act ? 'step' : undefined} className={done(a.id) ? 'is-done' : ''} onClick={() => setAct(i)}>
@@ -401,6 +411,7 @@ export default function DailyBox({audio, timelines, day, role, seed, today, onAc
         <div className="f10-actions">
           {!today.spark && missing.length > 0 && <button type="button" className="f10-primary" onClick={() => setAct(ACTS.indexOf(missing[0]))}>{tx(missing[0].title)}</button>}
           <button type="button" className={today.spark ? 'f10-primary' : 'f10-secondary'} onClick={onBack}>{tx(W.back)}</button>
+          {today.spark && <a className="f10-secondary" href="#home">{tx({uk: 'До застосунку', en: 'Back to the app'})}</a>}
         </div>
       </div>}
     </article>

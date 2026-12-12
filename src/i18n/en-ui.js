@@ -81,7 +81,7 @@ export const EN_EXACT = {
   'Мій профіль': 'My profile', 'Твій профіль': 'Your profile', 'Мої цифри': 'My numbers', 'Новачок слуху': 'Ear newcomer',
   'Слухач': 'Listener', 'Уважний слухач': 'Attentive listener', 'Знавець інтервалів': 'Interval expert', 'Майстер слуху': 'Master of listening', 'Маестро': 'Maestro',
   'Ім’я, образ і резервна копія': 'Name, avatar and backup', 'Профіль і дані': 'Profile and data', 'Нагороди': 'Awards',
-  'Усі нагороди': 'All awards', 'Роботи й обране': 'Works and favourites', 'Про застосунок і права': 'About the app and rights',
+  'Усі нагороди': 'All awards', 'Роботи й обране': 'Works and favourites', 'Про застосунок і права': 'About the app and rights', 'Про застосунок, права та ліцензії': 'About the app, rights and licences',
   'Підтримати Ear to Ear': 'Support Ear to Ear',
   'Застосунок безкоштовний і без реклами. Якщо він тобі корисний, допоможи йому рости.': 'The app is free and has no ads. If it helps you, help it grow.',
   'Ear to Ear безкоштовний і без реклами.': 'Ear to Ear is free and has no ads.',

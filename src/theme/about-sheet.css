@@ -1,0 +1,97 @@
+/*
+ * «Про застосунок, права та ліцензії» (V14): the sheet in the Ear to Ear look. A velvet lavender
+ * header with a gold line, an ivory body, a brand card, four information cards, a gold support
+ * card and the music sources as cards. Light and dark are written out here (kept out of the
+ * dark-palette generator).
+ */
+.profile-sheet.sheet-about { background: linear-gradient(180deg, #fbf7ff 0%, #fffdf9 40%); border: 1px solid #e5b85c66; }
+.profile-sheet.sheet-about > header {
+  background: radial-gradient(60% 140% at 85% 0%, #f3c96a40, transparent 70%), linear-gradient(135deg, #5b2c9e, #3a1f6b);
+  border-bottom: 2px solid #e5b85c; border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0;
+}
+.profile-sheet.sheet-about > header h2 { color: #fff4dc; font-family: 'Montserrat', 'Nunito', sans-serif; font-weight: 800; }
+.profile-sheet.sheet-about .profile-sheet-close { background: #ffffff22; color: #fff4dc; box-shadow: inset 0 0 0 1px #f3d58a88; }
+.profile-sheet.sheet-about .profile-sheet-close:hover { background: #ffffff33; }
+
+.about14 { margin: 0; padding: 0; border: 0; display: grid; gap: 16px; color: #2e1a4d; }
+.about14 h2, .about14 h3, .about14 p { margin: 0; }
+.about14-hero, .profile-sheet .about14-hero {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center;
+  padding: 18px; border-radius: 22px; color: #fff;
+  background: radial-gradient(50% 90% at 100% 0%, #f3c96a33, transparent 70%), linear-gradient(140deg, #8950db, #5b2c9e 70%, #47227f);
+  box-shadow: 0 14px 30px #3a1f6b33, inset 0 1px 0 #ffffff40;
+}
+.about14-icon { width: 72px; height: 72px; border-radius: 20px; box-shadow: 0 0 0 2px #f3d58a, 0 8px 18px #00000033; }
+.about14-eyebrow { font: 800 12px/1.3 'Nunito', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #ffe08a; }
+.about14-hero h2 { margin: 4px 0 6px; font: 800 clamp(20px, 2.4vw, 24px)/1.2 'Montserrat', 'Nunito', sans-serif; color: #fff; }
+.about14-lead { color: #f3eaff; font-size: 15.5px; line-height: 1.5; }
+.about14-lead strong { color: #fff4dc; }
+
+.about14-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.about14-card {
+  display: grid; align-content: start; gap: 8px; padding: 16px; border-radius: 20px;
+  background: linear-gradient(180deg, #fffdf9, #f7f0ff); border: 1px solid #e3d2f3; box-shadow: 0 6px 16px #4a2a7a14;
+}
+.about14-card h3 { display: flex; align-items: center; gap: 10px; font: 800 17px/1.25 'Montserrat', 'Nunito', sans-serif; color: #3a1f6b; }
+.about14-card h3 span { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(180deg, #ffe9b0, #e5b85c); color: #4a2d00; font-size: 17px; flex: none; }
+.about14-card p { font-size: 15px; line-height: 1.55; color: #4a3a60; overflow-wrap: anywhere; }
+.about14-card a { color: #6a33c2; font-weight: 700; text-underline-offset: 3px; display: inline-flex; min-height: 44px; align-items: center; }
+
+.about14-support {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px;
+  padding: 16px 18px; border-radius: 20px; background: linear-gradient(135deg, #fff3cf, #ffe08a); border: 1px solid #e5b85c; color: #4a2d00;
+}
+.about14-support > div { flex: 1 1 260px; min-width: 0; display: grid; gap: 4px; }
+.about14-support h3 { font: 800 17px 'Montserrat', 'Nunito', sans-serif; color: #4a2d00; }
+.about14-support p { font-size: 15px; color: #5c3d08; }
+.about14-support-link {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 999px;
+  background: linear-gradient(135deg, #8950db, #5b2c9e); color: #fff; font-weight: 800; text-decoration: none; box-shadow: 0 8px 18px #5b2c9e44;
+}
+.about14-support-link:focus-visible, .about14 a:focus-visible, .about14 summary:focus-visible { outline: 3px solid #8950db; outline-offset: 3px; }
+
+.about14-sources { border-radius: 20px; border: 1px solid #e3d2f3; background: #fffdf9; overflow: hidden; }
+.about14-sources > summary {
+  list-style: none; cursor: pointer; min-height: 52px; display: flex; align-items: center; gap: 10px; padding: 12px 18px;
+  font: 800 16px 'Montserrat', 'Nunito', sans-serif; color: #3a1f6b; background: linear-gradient(180deg, #f7f0ff, #efe4fd);
+}
+.about14-sources > summary::-webkit-details-marker { display: none; }
+.about14-sources > summary::before { content: '▸'; color: #b07a1c; transition: transform .2s; }
+.about14-sources[open] > summary::before { transform: rotate(90deg); }
+.about14-sources > .note { padding: 12px 18px 0; font-size: 14.5px; color: #5a4a6c; margin: 0; }
+.about14-sources .music-sources { padding: 4px 18px 18px; }
+.about14-sources .music-sources > header h1 { display: none; }
+.about14-sources .music-sources > header { margin: 8px 0 0; padding: 0; }
+.about14-sources .music-sources > header p { font-size: 14.5px; color: #5a4a6c; margin: 0; }
+.about14-sources .music-sources h2 { font: 800 18px 'Montserrat', 'Nunito', sans-serif; color: #3a1f6b; margin: 18px 0 10px; display: flex; align-items: center; gap: 8px; }
+.about14-sources .music-sources h2::before { content: ''; width: 18px; height: 3px; border-radius: 2px; background: #e5b85c; }
+.about14-sources .music-sources ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.about14-sources .source-entry { border-radius: 18px; border: 1px solid #e3d2f3; border-top: 3px solid #e5b85c; background: linear-gradient(180deg, #fffdf9, #faf5ff); padding: 14px 16px; min-width: 0; }
+.about14-sources .source-entry dl { grid-template-columns: minmax(0, max-content) minmax(0, 1fr); }
+.about14-sources .source-entry a { color: #6a33c2; overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .about14-hero { grid-template-columns: 1fr; text-align: left; }
+  .about14-icon { width: 56px; height: 56px; border-radius: 16px; }
+  .about14-sources .source-entry dl { grid-template-columns: 1fr; gap: 2px; }
+  .about14-sources .source-entry dd { margin-bottom: 6px; }
+}
+
+/* Dark theme: the same composition at night. */
+html[data-theme="dark"] .profile-sheet.sheet-about { background: linear-gradient(180deg, #231640, #1a1030); border-color: #e5b85c55; }
+html[data-theme="dark"] .about14 { color: #efe6ff; }
+html[data-theme="dark"] .about14-card, html[data-theme="dark"] .about14-sources, html[data-theme="dark"] .about14-sources .source-entry { background: linear-gradient(180deg, #2a1c47, #221639); border-color: #4a3570; }
+html[data-theme="dark"] .about14-sources .source-entry { border-top-color: #e5b85c; }
+html[data-theme="dark"] .about14-card h3, html[data-theme="dark"] .about14-sources > summary, html[data-theme="dark"] .about14-sources .music-sources h2,
+html[data-theme="dark"] .about14-sources .source-entry h3 { color: #fff0c8; }
+html[data-theme="dark"] .about14-card p, html[data-theme="dark"] .about14-sources > .note, html[data-theme="dark"] .about14-sources .music-sources > header p,
+html[data-theme="dark"] .about14-sources .source-entry dd, html[data-theme="dark"] .about14-sources .source-entry h3 span { color: #ddd0f3; }
+html[data-theme="dark"] .about14-sources .source-entry dt { color: #cbb5f0; }
+html[data-theme="dark"] .about14-card a, html[data-theme="dark"] .about14-sources .source-entry a { color: #d2b8ff; }
+html[data-theme="dark"] .about14-sources > summary { background: linear-gradient(180deg, #33225a, #2a1c47); }
+html[data-theme="dark"] .about14-support { background: linear-gradient(135deg, #4a3415, #6b4a17); border-color: #e5b85c; }
+html[data-theme="dark"] .about14-support h3 { color: #ffe7a8; }
+html[data-theme="dark"] .about14-support p { color: #f3dfb0; }
+/* The sheet's own «header» rule (a flex row with a border) must not reach the brand card. */
+.profile-sheet .about14-hero { display: grid; justify-content: stretch; border-bottom: 0; padding: 18px; height: auto; }
+@media (max-width: 480px) { .profile-sheet .about14-hero { grid-template-columns: 1fr; padding: 16px; } }
+.about14-sources > .note, .about14-sources .music-sources > header, .about14-sources .music-sources > header p { text-align: left; }

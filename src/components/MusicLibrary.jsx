@@ -466,6 +466,11 @@ function Player({transport, state, work, registry, mode, onDetail, onWhole, comp
 
 // ------------------------------------------------------------------ sources
 
+/** A source address as people read it: «Добрий_вечір_тобі.png», not «%D0%94…». */
+function readableUrl(url) {
+  try { return decodeURI(url); } catch { return url; }
+}
+
 export function MusicSources() {
   const registry = musicRegistry();
   const [loaded, retry] = useRegistryCall(() => registry.load(), []);
@@ -483,7 +488,7 @@ export function MusicSources() {
         <dt>{t('explore.sources.license')}</dt><dd>{r5.license || t('explore.sources.unknown')}</dd>
         <dt>{t('explore.sources.status')}</dt><dd>{work.rights.hold ? t('explore.sources.hold') : work.rights.status}</dd>
         {r5.conditions && <><dt>{t('explore.sources.conditions')}</dt><dd>{r5.conditions}</dd></>}
-        {(r5.source || work.sourceUrl) && <><dt>{t('explore.sources.source')}</dt><dd><a href={r5.source || work.sourceUrl} target="_blank" rel="noreferrer noopener">{r5.source || work.sourceUrl}</a></dd></>}
+        {(r5.source || work.sourceUrl) && <><dt>{t('explore.sources.source')}</dt><dd><a href={r5.source || work.sourceUrl} target="_blank" rel="noreferrer noopener">{readableUrl(r5.source || work.sourceUrl)}</a></dd></>}
       </dl>
       {work.release.notBefore && <p className="source-date">{t('explore.sources.notBefore', {date: work.release.notBefore.split('-').reverse().join('.')})}</p>}
     </li>;

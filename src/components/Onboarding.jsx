@@ -123,7 +123,7 @@ export default function Onboarding({store, catalog, audio, onState, navigate}) {
   const position = Math.min(step, total);
   const skip = <button type="button" className="quiet" onClick={() => finish('skipped')}>Пропустити</button>;
   const titles = {
-    [STEP.welcome]: 'EarTrainingApp',
+    [STEP.welcome]: 'Ear to Ear',
     [STEP.experience]: 'З чого почнемо?',
     [STEP.goals]: 'Що хочеш розвинути?',
     [STEP.offer]: expert ? 'Експрес-діагностика слуху' : 'Хочеш перевірити, з чого зручніше почати?',

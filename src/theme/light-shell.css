@@ -176,8 +176,6 @@ html[data-light-shell] .panel-body, html[data-light-shell] .panel-body p { color
 .section-banner img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 @media (max-width: 700px) { .section-banner { aspect-ratio: 16 / 9; border-radius: 22px; } }
 .explore .explore-head.trainer-head { grid-template-columns: 1fr; }
-html[data-theme="dark"] #root .section-banner { filter: url(#ear-dark-undo); }
-
 /* FINAL V8 profile: hero with the streak and the daily goal, open settings, compact awards. */
 .profile-badges li.is-lit svg { filter: drop-shadow(0 0 6px #ffd27a); }
 .profile-hero-goal { position: relative; z-index: 1; display: grid; gap: 6px; margin-top: 14px; font-size: 15px; color: #fff; }

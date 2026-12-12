@@ -100,3 +100,5 @@ html[data-reduced-motion] .course-map-main,html[data-reduced-motion] .music-isla
 .lesson-medallion .m-one-line { stroke: #4F3F66; stroke-width: 1.2; }
 .lesson-medallion .m-beam { stroke: #24163B; stroke-width: 4; }
 .lesson-medallion .m-dot { fill: #24163B; }
+
+.islands-brand-icon{width:44px;height:44px;flex:none;border-radius:13px;box-shadow:0 4px 12px #8950db33}

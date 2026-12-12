@@ -1,7 +1,7 @@
 {
-  "name": "EarTrainingApp",
-  "short_name": "EarTrainingApp",
-  "description": "Розвиток музичного слуху: навчання, звукова практика та скарбничка знань.",
+  "name": "Ear to Ear",
+  "short_name": "Ear to Ear",
+  "description": "Ear to Ear: розвиток музичного слуху — навчання, звукова практика та скарбничка знань.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#fcfaf7",
@@ -30,12 +30,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    },
-    {
-      "src": "/icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ],
   "id": "/",

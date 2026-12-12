@@ -2,15 +2,18 @@
 // the day (a fund carol where the build has it, otherwise a winter tune written for the app).
 //   I   «Звукова листівка дня»: the arrangement plays while the visitor moves it between three
 //       acoustic spaces live, then recognises the melody among three.
-//   II  «Складання святкового полотна»: a four-bar loop plays without stopping; the bass, the bells
-//       and the melody are missing or wrong; the visitor auditions variants in the live mix on the
-//       director's desk and weaves in the right ones until the full ensemble sounds.
+//   II  «Складання святкового полотна»: a four-bar loop plays without stopping and the canvas is
+//       built in three steps: first the bass, then the bells, then the melody. Each step shows the
+//       three variants of one layer only; a tap puts a variant into the live mix, one button weaves it.
 //   III «Фінальний акорд побажання»: the visitor plays the closing notes of the piece on the keys
 //       over the ensemble and lights the spark of the day (1 of 7 in the week's constellation).
+//       Guest: a calmer tempo, three notes, the first key glows gold. Soloist: five notes, by ear.
+// After every act a short success line and one large button lead to the next unfinished act.
 import {useEffect, useMemo, useState} from 'react';
-import {tx, W} from '../lang.js';
+import {tx, fill, W} from '../lang.js';
 import {piece as pieceOf, phraseNotes, windowEvents, keysFor, drumFor, bellsFrom, bassFrom, ev, voiceName, OWN_IDS} from '../material.js';
 import {SPACES} from '../stage-audio.js';
+import {cadenceKeys, cadenceCount} from './cadence-rules.js';
 import {Note, PartDone, ListenButton, GoldKeys, useFlash, VoiceDesk, useStage, playOnce, seeded, Hint} from './kit.jsx';
 
 const POOL = ['UA08', 'own-sleigh', 'UA07', 'own-lullaby', 'UA01', 'own-snowfall', 'own-carol'];
@@ -33,7 +36,7 @@ const SPACE_INFO = [
 
 // ───────── Act I ─────────
 
-function SpaceAct({stage, p, timelines, seed, role, onDone, onReached}) {
+function SpaceAct({stage, p, timelines, seed, role, onDone, onReached, nextLabel}) {
   const r = useMemo(() => seeded(seed), [seed]);
   const tempo = p.bpm * role.tempo;
   const loopSeconds = p.length * 60 / tempo;
@@ -87,7 +90,7 @@ function SpaceAct({stage, p, timelines, seed, role, onDone, onReached}) {
       </div>
       {picked && <>
         <Note tone={picked === p.id ? 'good' : 'try'}>{tx(picked === p.id ? {uk: 'Так! Листівку прочитано.', en: 'Yes! The postcard is read.'} : {uk: 'Листівка звучала іншою мелодією — вона світиться золотом. Послухай її початок ще раз.', en: 'The postcard had another melody; it glows gold. Hear its beginning again.'})}</Note>
-        <button type="button" className="f10-primary" onClick={() => onDone()}>{tx(W.next)}</button>
+        <button type="button" className="f10-primary f10-next-act" onClick={() => onDone()}>{tx(nextLabel)}</button>
       </>}
     </>}
   </div>;
@@ -130,8 +133,8 @@ export function layerVariants(p, [from, to], r) {
   };
   const WHY = {
     bass: [{uk: 'Цей бас іде на півтон вище — чуєш, як він треться з гармонією?', en: 'This bass runs a semitone higher: do you hear it rub against the harmony?'}, {uk: 'Цей бас запізнюється на долю — опора зсунулася.', en: 'This bass is a beat late: the support has slipped.'}],
-    bells: [{uk: 'Ці дзвіночки звучать в іншій тональності.', en: 'These bells ring in another key.'}, {uk: 'Ці дзвіночки грають акорди не в тому порядку.', en: 'These bells play the chords in the wrong order.'}],
-    melody: [{uk: 'Мелодія знайома, але зсунута нижче — вона не пасує до гармонії.', en: 'The melody is familiar but shifted lower: it does not fit the harmony.'}, {uk: 'Ці звуки з мелодії, але в зворотному порядку — це не наш твір.', en: 'These are the melody’s notes in reverse order: this is not our piece.'}]
+    bells: [{uk: 'Ці дзвіночки звучать в іншій тональності: чуєш, як вони сперечаються з басом?', en: 'These bells ring in another key: do you hear them argue with the bass?'}, {uk: 'Ці дзвіночки міняють акорд не там, де бас: гармонія розходиться.', en: 'These bells change chord where the bass does not: the harmony splits apart.'}],
+    melody: [{uk: 'Мелодія знайома, але зсунута нижче — вона не пасує до гармонії.', en: 'The melody is familiar but shifted lower: it does not fit the harmony.'}, {uk: 'Звуки схожі, але лінія рухається інакше, ніж у листівці. Пригадай її початок.', en: 'The notes are similar, but the line moves differently from the postcard. Recall how it began.'}]
   };
   return Object.fromEntries(['bass', 'bells', 'melody'].map(layer => {
     const list = r.shuffle([{id: 'right', events: right[layer], good: true}, {id: 'w0', events: wrong[layer][0], why: WHY[layer][0]}, {id: 'w1', events: wrong[layer][1], why: WHY[layer][1]}]);
@@ -139,86 +142,111 @@ export function layerVariants(p, [from, to], r) {
   }));
 }
 
-function ConsoleAct({stage, p, seed, role, onDone, onReached}) {
+const STEPS = Object.freeze([
+  {layer: 'bass',
+    title: {uk: 'Крок 1 з 3 · Басова опора', en: 'Step 1 of 3 · The bass support'},
+    tip: {uk: 'Торкнись кожного варіанта: він одразу зазвучить у міксі. Правильний бас звучить в одній гармонії з музикою і стоїть на сильних долях.', en: 'Touch each option: it sounds in the mix at once. The right bass agrees with the harmony and sits on the strong beats.'}},
+  {layer: 'bells',
+    title: {uk: 'Крок 2 з 3 · Передзвін дзвіночків', en: 'Step 2 of 3 · The chiming bells'},
+    tip: {uk: 'Бас уже на місці. Обери дзвіночки, які звучать в одній гармонії з басом.', en: 'The bass is in place. Choose the bells that ring in one harmony with the bass.'}},
+  {layer: 'melody',
+    title: {uk: 'Крок 3 з 3 · Головна мелодія', en: 'Step 3 of 3 · The main melody'},
+    tip: {uk: 'Залишилася мелодія. Правильна — та сама, що звучала в листівці дня.', en: 'Only the melody is left. The right one is the tune from the postcard of the day.'}}
+]);
+const LANE_STATUS = {
+  woven: {uk: 'вплетено', en: 'woven'},
+  choose: {uk: 'обери варіант', en: 'choose an option'},
+  mix: {uk: 'варіант {n} у міксі', en: 'option {n} in the mix'},
+  wait: {uk: 'чекає на крок {n}', en: 'waits for step {n}'}
+};
+
+function ConsoleAct({stage, p, seed, role, onDone, onReached, nextLabel}) {
   const r = useMemo(() => seeded(seed + 5), [seed]);
   const span = useMemo(() => fullWindow(p), [p]);
   const length = span[1] - span[0];
   const variants = useMemo(() => layerVariants(p, span, r), [p, span, r]);
   const second = useMemo(() => p.voices.filter(v => ['second', 'inner', 'alto', 'tenor', 'motion'].includes(v.role)).map(v => ({id: v.id, events: windowEvents(p, span, [v.id])})), [p, span]);
   const [phase, setPhase] = useState('ready');
-  const [active, setActive] = useState({bass: null, bells: null, melody: null});
-  const [woven, setWoven] = useState({});
+  const [step, setStep] = useState(0);
+  const [active, setActive] = useState(null);
+  const [heard, setHeard] = useState({});
   const [message, setMessage] = useState(null);
   const tempo = p.bpm * role.tempo;
-  const all = ['bass', 'bells', 'melody'].every(l => woven[l]);
+  const current = STEPS[step];
   async function start() {
-    // The loop starts with a soft inner voice and the drum; every layer starts wrong or silent.
-    const first = Object.fromEntries(['bass', 'bells', 'melody'].map((l, i) => [l, i === 1 ? null : variants[l].findIndex(v => !v.good)]));
-    setActive(first);
+    // The loop starts with a soft inner voice (or a held tonic) and the drum; the layers come step by step.
     const tracks = [{id: 'drum', events: drumFor(p.bar, length, {vel: 0.32}), loop: length},
-      ...second.map(s => ({id: s.id, events: s.events, loop: length, gain: 0.7}))];
-    ['bass', 'bells', 'melody'].forEach(l => { if (first[l] != null) tracks.push({id: l, events: variants[l][first[l]].events, loop: length}); });
+      ...second.map(v => ({id: v.id, events: v.events, loop: length, gain: 0.7}))];
+    if (!second.length) tracks.push({id: 'pad', events: [ev(0, length, p.tonic - 12, 0.22)], loop: length});
     await stage.start({tempo, tracks, keys: [], space: 'church'});
     setPhase('playing');
   }
-  function audition(layer, k) {
-    if (phase !== 'playing' || woven[layer]) return;
-    setActive(a => ({...a, [layer]: k}));
+  function audition(k) {
+    if (phase !== 'playing') return;
+    setActive(k);
+    setHeard(h => ({...h, [k]: true}));
     setMessage(null);
-    stage.add({id: layer, events: variants[layer][k].events, loop: length});
+    stage.add({id: current.layer, events: variants[current.layer][k].events, loop: length});
   }
-  function weave(layer) {
-    const k = active[layer];
-    if (k == null) { setMessage({tone: 'try', text: {uk: 'Спершу обери варіант і послухай його в міксі.', en: 'First choose a variant and hear it in the mix.'}}); return; }
-    const v = variants[layer][k];
-    if (v.good) {
-      setWoven(w => ({...w, [layer]: true}));
-      setMessage({tone: 'good', text: {uk: `«${voiceName(layer)}» вплетено в полотно!`, en: `“${voiceName(layer)}” is woven into the canvas!`}});
-    } else setMessage({tone: 'try', text: v.why});
-  }
-  useEffect(() => {
-    if (!all || phase !== 'playing') return;
-    // The full orchestra: the bells brighter, the drum fuller.
+  function weave() {
+    if (active == null) return;
+    const v = variants[current.layer][active];
+    if (!v.good) { setMessage({tone: 'try', text: v.why}); return; }
+    if (step < STEPS.length - 1) {
+      setMessage({tone: 'good', text: fill({uk: '«{v}» вплетено! Слухай, як полотно стає повнішим.', en: '“{v}” is woven in! Hear the canvas grow fuller.'}, {v: voiceName(current.layer)})});
+      setStep(step + 1); setActive(null); setHeard({});
+      return;
+    }
+    // The full ensemble: the drum fuller.
     stage.add({id: 'drum', events: drumFor(p.bar, length, {vel: 0.5}), loop: length});
+    setMessage(null);
     setPhase('full');
     onReached();
-  }, [all]); // eslint-disable-line react-hooks/exhaustive-deps
+  }
   useEffect(() => () => stage.stop(), [stage]);
-  const lanes = ['bass', 'bells', 'melody'].map(l => ({id: l, state: active[l] == null && !woven[l] ? 'wait' : 'on',
-    status: woven[l] ? {uk: 'вплетено', en: 'woven'} : active[l] == null ? {uk: 'мовчить', en: 'silent'} : {uk: `варіант ${active[l] + 1}`, en: `option ${active[l] + 1}`}, mark: woven[l] ? 'woven' : ''}));
+  const lanes = STEPS.map((st, i) => {
+    const woven = i < step || phase === 'full';
+    const now = i === step && phase === 'playing';
+    const status = woven ? LANE_STATUS.woven : !now ? fill(LANE_STATUS.wait, {n: i + 1}) : active == null ? LANE_STATUS.choose : fill(LANE_STATUS.mix, {n: active + 1});
+    return {id: st.layer, state: woven || (now && active != null) ? 'on' : 'wait', mark: woven ? 'woven' : '', status};
+  });
   return <div className="f10-round">
-    <p className="f10-prompt">{tx({uk: 'Мелодія дня грає по колу, але полотно розплутане. На пульті перемикай варіанти кожного шару — вони звучать у живому міксі — і вплітай правильні.', en: 'The tune of the day loops, but the canvas is tangled. On the desk switch the variants of each layer, which sound in the live mix, and weave in the right ones.'})}</p>
+    <p className="f10-prompt">{tx({uk: 'Мелодія дня грає по колу. Склади святкове полотно за три кроки: бас, дзвіночки, мелодія.', en: 'The tune of the day loops. Build the festive canvas in three steps: bass, bells, melody.'})}</p>
     <VoiceDesk stage={stage} lanes={lanes} label={{uk: 'Режисерський пульт', en: 'Director’s desk'}}/>
     {phase === 'ready' && <button type="button" className="f10-primary" onClick={start}>{tx({uk: 'Увімкнути пульт', en: 'Switch on the desk'})}</button>}
-    {phase !== 'ready' && <div className="f10-console">
-      {['bass', 'bells', 'melody'].map(l => <div key={l} className={`f10-console-row${woven[l] ? ' is-woven' : ''}`}>
-        <strong>{voiceName(l)}</strong>
-        <div className="f10-console-vars" role="radiogroup" aria-label={voiceName(l)}>
-          {variants[l].map((v, k) => <button key={v.id} type="button" role="radio" aria-checked={active[l] === k} className={`f10-var${active[l] === k ? ' is-on' : ''}`} disabled={Boolean(woven[l])} onClick={() => audition(l, k)}>
-            {tx({uk: `Варіант ${k + 1}`, en: `Option ${k + 1}`})}
-          </button>)}
-        </div>
-        <button type="button" className="f10-weave" disabled={Boolean(woven[l]) || phase !== 'playing'} onClick={() => weave(l)}>{tx(woven[l] ? {uk: '✓ Вплетено', en: '✓ Woven'} : {uk: 'Вплести', en: 'Weave in'})}</button>
-      </div>)}
+    {phase === 'playing' && <div className="f10-console-step" key={current.layer}>
+      <ol className="f10-console-steps" aria-hidden="true">{STEPS.map((st, i) => <li key={st.layer} className={i < step ? 'is-done' : i === step ? 'is-now' : ''}>{i < step ? '✓' : i + 1}</li>)}</ol>
+      <h3>{tx(current.title)}</h3>
+      <p className="f10-console-tip">{tx(current.tip)}</p>
+      <div className="f10-console-vars" role="radiogroup" aria-label={voiceName(current.layer)}>
+        {variants[current.layer].map((v, k) => <button key={v.id} type="button" role="radio" aria-checked={active === k} className={`f10-var${active === k ? ' is-on' : ''}${heard[k] ? ' is-heard' : ''}`} onClick={() => audition(k)}>
+          <span className="f10-var-wave" aria-hidden="true"><i/><i/><i/><i/></span>
+          <strong>{tx({uk: 'Варіант {n}', en: 'Option {n}'}, {n: k + 1})}</strong>
+          <small>{tx(active === k ? {uk: 'звучить у міксі', en: 'in the mix now'} : heard[k] ? {uk: 'послухати ще', en: 'hear again'} : {uk: 'послухати в міксі', en: 'hear in the mix'})}</small>
+        </button>)}
+      </div>
+      <button type="button" className="f10-primary f10-weave-main" disabled={active == null} onClick={weave}>
+        {active == null ? tx({uk: 'Спершу послухай варіант', en: 'First hear an option'}) : tx({uk: 'Вплести варіант {n}', en: 'Weave in option {n}'}, {n: active + 1})}
+      </button>
     </div>}
     {message && <Note tone={message.tone}>{tx(message.text)}</Note>}
     {phase === 'full' && <>
       <Note tone="good">{tx({uk: 'Полотно складено — звучить повний ансамбль!', en: 'The canvas is complete: the full ensemble sounds!'})}</Note>
-      <button type="button" className="f10-primary" onClick={() => { stage.stop(); onDone(); }}>{tx(W.next)}</button>
+      <button type="button" className="f10-primary f10-next-act" onClick={() => { stage.stop(); onDone(); }}>{tx(nextLabel)}</button>
     </>}
-    {phase === 'playing' && <Hint text={{uk: 'Слухай, чи шар зливається з іншими: правильний бас тримає гармонію, правильна мелодія — та, що звучала в листівці.', en: 'Listen whether the layer blends with the others: the right bass holds the harmony, the right melody is the one from the postcard.'}}/>}
   </div>;
 }
 
 // ───────── Act III ─────────
 
-function CadenceAct({stage, p, role, onDone, onReached}) {
+function CadenceAct({stage, p, role, onDone, onReached, nextLabel}) {
   const w = p.phrases[p.phrases.length - 1];
   const notes = useMemo(() => phraseNotes(p, w), [p, w]);
-  const count = Math.min(notes.length - 1, role.id === 'guest' ? 2 : 4);
-  const target = notes.slice(-count);
+  const soloist = role.id === 'soloist';
+  const count = cadenceCount(notes.length, role.id);
+  const target = useMemo(() => notes.slice(-count), [notes, count]);
   const cut = target[0].beat;
-  const keys = useMemo(() => keysFor(p, {extra: 2}).slice(0, 11), [p]);
+  const keys = useMemo(() => cadenceKeys(p, target), [p, target]);
   const tempo = p.bpm * role.tempo;
   const melodyId = p.voices.find(v => v.role === 'melody').id;
   const others = p.voices.filter(v => v.id !== melodyId).map(v => v.id);
@@ -247,25 +275,29 @@ function CadenceAct({stage, p, role, onDone, onReached}) {
       return;
     }
     const next = [...played, m];
-    setPlayed(next); setMessage(null);
+    setPlayed(next); setMessage(null); setMisses(0);
     if (next.length === target.length) {
       setPhase('resolved');
       setTimeout(async () => {
         const final = windowEvents(p, [w[0] + cut - 0.001, w[1]], null);
         await playOnce(stage, {tempo, tracks: [{id: 'final', events: final.map(e => ({...e, vel: Math.min(0.85, e.vel * 1.1)}))}], keys, space: 'hall', tail: 1.6});
         onReached();
-        onDone();
+        setPhase('done');
       }, 350);
     }
   }
-  const hint = phase === 'answer' && misses >= 2 ? target[played.length]?.midi : null;
+  // Guest: the first note of the answer glows gold from the start, a later one after two misses.
+  // Soloist: no glowing key at all; the task is by ear.
+  const hint = phase !== 'answer' || soloist ? null : played.length === 0 ? target[0].midi : misses >= 2 ? target[played.length]?.midi : null;
   return <div className="f10-round">
-    <p className="f10-prompt">{tx({uk: `Ансамбль заграє останню фразу й зупиниться перед розв’язанням. Догравай ${count} останні ноти — і музика прийде додому.`, en: `The ensemble plays the last phrase and stops before the resolution. Play the last ${count} notes and the music comes home.`})}</p>
+    <p className="f10-prompt">{tx({uk: 'Ансамбль заграє останню фразу й зупиниться перед розв’язанням. Дограй останні ноти ({n}) — і музика прийде додому.', en: 'The ensemble plays the last phrase and stops before the resolution. Play the last {n} notes and the music comes home.'}, {n: count})}</p>
+    <p className="f10-role-line">{tx(soloist ? {uk: 'Роль «Соліст»: довша фраза, жодних підсвічених клавіш — лише слух.', en: 'Role “Soloist”: a longer phrase, no glowing keys, only your ear.'} : {uk: 'Роль «Гість свята»: спокійніший темп, коротка фраза, перша клавіша світиться золотом.', en: 'Role “Festival guest”: a calmer tempo, a short phrase, the first key glows gold.'})}</p>
     <div className="f10-echo-steps" aria-hidden="true">{target.map((n, i) => <i key={i} className={i < played.length ? 'is-sung' : ''}/>)}</div>
     {(phase === 'ready' || phase === 'answer') && <div className="f10-listen-row"><ListenButton label={phase === 'ready' ? {uk: 'Слухати ансамбль', en: 'Hear the ensemble'} : W.listenAgain} onClick={listen}/></div>}
     <GoldKeys keys={keys} onPlay={press} disabled={phase !== 'answer'} lit={lit} hint={hint}/>
     {message && <Note tone={message.tone}>{tx(message.text)}</Note>}
-    {phase === 'resolved' && <Note tone="good">{tx({uk: 'Розв’язання! Ансамбль підхоплює фінальний акорд.', en: 'Resolution! The ensemble takes up the final chord.'})}</Note>}
+    {(phase === 'resolved' || phase === 'done') && <Note tone="good">{tx({uk: 'Розв’язання! Ансамбль підхоплює фінальний акорд.', en: 'Resolution! The ensemble takes up the final chord.'})}</Note>}
+    {phase === 'done' && <button type="button" className="f10-primary f10-next-act" onClick={onDone}>{tx(nextLabel)}</button>}
     {phase === 'answer' && <Hint text={{uk: 'Остання нота — опора твору, тоніка: на ній музика заспокоюється.', en: 'The last note is the support of the piece, the tonic: the music comes to rest on it.'}}/>}
   </div>;
 }
@@ -287,11 +319,21 @@ export default function DailyBox({audio, timelines, day, role, seed, today, onAc
   const done = id => Boolean(today.acts?.[id]);
   // An act is recorded the moment its music is complete; «Далі» only moves on.
   const reached = () => onAct(ACTS[act].id, p.id);
-  const finish = () => { reached(); setAct(act < ACTS.length - 1 ? act + 1 : ACTS.length); };
-  const props = {stage, p, timelines, seed: seed + act * 11, role, onReached: reached};
+  // The next unfinished act after this one (then one before it); the finale when all are done.
+  const nextOpen = () => {
+    const others = [...ACTS.keys()].filter(i => i !== act);
+    const order = others.filter(i => i > act).concat(others.filter(i => i < act));
+    return order.find(i => !today.acts?.[ACTS[i].id]) ?? ACTS.length;
+  };
+  const target = nextOpen();
+  const nextLabel = target < ACTS.length
+    ? fill({uk: 'Далі до Акту {n}', en: 'On to Act {n}'}, {n: ['I', 'II', 'III'][target]})
+    : {uk: 'Запалити іскру дня', en: 'Light the spark of the day'};
+  const finish = () => { reached(); setAct(nextOpen()); globalThis.scrollTo?.({top: 0, behavior: 'smooth'}); };
+  const props = {stage, p, timelines, seed: seed + act * 11, role, onReached: reached, nextLabel};
   const missing = ACTS.filter(a => !today.acts?.[a.id]);
   return <section className="f10-concert f10-box" aria-labelledby="f10-box-title" data-no-translate>
-    <header className="f10-concert-head">
+    <header className="f10-concert-head f10-box-head">
       <button type="button" className="f10-back" onClick={onBack}>{tx(W.back)}</button>
       <span className="f10-eyebrow">{tx({uk: 'Щоденна святкова вистава · ~5 хвилин', en: 'Daily festive performance · ~5 minutes'})}</span>
       <h1 id="f10-box-title">{tx({uk: 'Святкова скринька дня', en: 'The festive box of the day'})}</h1>

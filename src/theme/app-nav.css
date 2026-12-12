@@ -10,8 +10,7 @@
 .app-nav-item.is-temporary[aria-current=page] { background: #fff1d6; box-shadow: inset 0 0 0 1px #ecd09a; color: #6d4508; }
 .app-nav-icon { display: grid; place-items: center; width: 30px; height: 30px; }
 .app-nav-brand { display: grid; place-items: center; }
-.app-nav-mark { position: relative; font: italic 36px Georgia, serif; color: #8950db; width: 34px; height: 40px; display: grid; place-items: center; }
-.app-nav-mark span { position: absolute; right: -4px; top: 0; font: 17px Georgia, serif; color: #24163b; }
+.app-nav-mark { width: 40px; height: 40px; display: block; border-radius: 12px; box-shadow: 0 4px 12px #8950db33; }
 .app-nav :focus-visible { outline: 3px solid #8950db; outline-offset: 2px; }
 
 @media (min-width: 900px) {

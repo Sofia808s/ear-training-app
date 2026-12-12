@@ -5,8 +5,8 @@
 export const EN_EXACT = {
   // Navigation and shell
   'Курси': 'Courses', 'Відкриття': 'Explore', 'Фестиваль': 'Festival', 'Профіль': 'Profile',
-  'Основна навігація': 'Main navigation', 'EarTrainingApp — подорож': 'EarTrainingApp — journey',
-  'EarTrainingApp · Слухай. Відкривай. Створюй.': 'EarTrainingApp · Listen. Explore. Create.',
+  'Основна навігація': 'Main navigation', 'Ear to Ear — подорож': 'Ear to Ear — journey',
+  'Ear to Ear · Слухай. Відкривай. Створюй.': 'Ear to Ear · Listen. Explore. Create.',
   'Фортепіано · авторство': 'Piano · credits', 'Фортепіано · джерела та ліцензії': 'Piano · sources and licences',
   'До завершення фестивалю': 'Until the festival ends', 'Залишилось': 'Left',
   'Твоя музична подорож': 'Your musical journey', 'Зараз тут': 'You are here', 'Рекомендовано': 'Recommended',
@@ -82,7 +82,7 @@ export const EN_EXACT = {
   'Слухач': 'Listener', 'Уважний слухач': 'Attentive listener', 'Знавець інтервалів': 'Interval expert', 'Майстер слуху': 'Master of listening', 'Маестро': 'Maestro',
   'Ім’я, образ і резервна копія': 'Name, avatar and backup', 'Профіль і дані': 'Profile and data', 'Нагороди': 'Awards',
   'Усі нагороди': 'All awards', 'Роботи й обране': 'Works and favourites', 'Про застосунок і права': 'About the app and rights',
-  'Підтримати EarTrainingApp': 'Support EarTrainingApp',
+  'Підтримати Ear to Ear': 'Support Ear to Ear',
   'Застосунок безкоштовний і без реклами. Якщо він тобі корисний, допоможи йому рости.': 'The app is free and has no ads. If it helps you, help it grow.',
   'Ім’я або звертання': 'Name or how to address you', 'Образ профілю': 'Profile image', 'Музичний досвід': 'Musical experience',
   'Навчальні цілі': 'Learning goals', 'Орієнтир на день': 'Daily target', 'Аватар: Клавіші': 'Avatar: Keys', 'Аватар: Орбіта звуку': 'Avatar: Sound orbit',
@@ -359,7 +359,7 @@ export const EN_EXACT = {
   'Традиційна французька': 'Traditional French', 'Традиційна мелодія, власне перенесення та транспозиція': 'Traditional melody, own transcription and transposition',
   'Обробка української народної щедрівки для мішаного хору. Тут чотири хорові голоси — сопрано, альт, тенор і бас — звучать як фортепіанна адаптація.': 'An arrangement of a Ukrainian folk New Year carol for mixed choir. Here the four choir voices — soprano, alto, tenor and bass — sound as a piano adaptation.',
   'Справжні твори зблизька: послухати, роздивитися ноти, розібрати на голоси.': 'Real works up close: listen, look at the notes, take them apart into voices.',
-  'Оригінальний навчальний фрагмент EarTrainingApp · власне синтезоване виконання.': 'An original EarTrainingApp teaching excerpt · the app’s own synthesised performance.',
+  'Оригінальний навчальний фрагмент Ear to Ear · власне синтезоване виконання.': 'An original Ear to Ear teaching excerpt · the app’s own synthesised performance.',
   'не вказано': 'not stated', 'потребує уточнення': 'needs checking', 'Публікацію затримано до правової перевірки': 'Publication is held until a legal check',
   'Публічний реліз не раніше 01.01.2027': 'Public release not before 01.01.2027', 'Не підтверджено для конкретної редакції': 'Not confirmed for the specific edition',
 
@@ -404,6 +404,9 @@ export const EN_EXACT = {
   'Кожен завершений урок залишає медальйон із власною нотною прикметою. Зібрано': 'Every completed lesson leaves a medallion with its own musical sign. Collected:',
   '· фраза з': '· phrase of', 'із 8': 'of 8', 'Залишити роль «': 'Keep the role “',
   'Українська народна пісня; нова навчальна гармонізація R8': 'Ukrainian folk song; a new teaching harmonisation R8',
+  'Українська народна пісня; нова навчальна гармонізація': 'Ukrainian folk song; a new teaching harmonisation',
+  'Нова навчальна гармонізація застосунку': 'A new teaching harmonisation by the app',
+  'Нова навчальна гармонізація традиційної мелодії': 'A new teaching harmonisation of a traditional melody',
   'Традиційна, пов’язана із Семеном Климовським': 'Traditional, associated with Semen Klymovskyi',
   'R7 — редакційна звірка SATB, 37 записаних тактів': 'R7 — editorial check of SATB, 37 notated bars', 'R7 — практичне нотне приймання R6': 'R7 — practical acceptance of the R6 notation',
   'PD позначка Commons; джерело 1970, редакторські внески не встановлені.': 'Commons PD mark; source from 1970, editorial contributions not identified.',

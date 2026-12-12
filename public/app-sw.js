@@ -6,11 +6,11 @@
 //  - art, icons, manifest: cached copy at once, refreshed in the background;
 //  - piano samples (/audio/*): served from the sample cache the audio engine already fills
 //    ('ear-training-audio-v1'); this worker never deletes or rewrites that cache.
-const SHELL = 'ear-training-shell-v1';
+const SHELL = 'ear-training-shell-v2';
 const AUDIO = 'ear-training-audio-v1';
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(SHELL).then(cache => cache.addAll(['/', '/manifest.webmanifest', '/icons/icon.svg'])).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(SHELL).then(cache => cache.addAll(['/', '/manifest.webmanifest', '/icons/icon-192.png', '/favicon.ico'])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {

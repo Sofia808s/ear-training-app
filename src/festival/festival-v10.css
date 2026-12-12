@@ -318,9 +318,48 @@ button.f10-lantern { cursor: pointer; }
 .f10-trophy > div { display: grid; gap: 8px; }
 .f10-preview-note { color: var(--ink-3); font-size: .9rem; padding: 0 6px; }
 
+/* headers inside the festival are text columns, not the app's 76-px bar */
+.f10 header { display: grid; height: auto; min-height: 0; border: 0; justify-content: stretch; align-items: start; gap: 10px; }
+.f10-box-head { gap: 10px; padding-bottom: 4px; }
+.f10-box-head h1 { line-height: 1.15; }
+.f10-box .f10-programme { margin-top: 4px; }
+
+/* Act II: one layer at a time */
+.f10-console-step { display: grid; gap: 14px; padding: 16px; border-radius: 18px; background: #ffffff08; border: 1px solid #e5b85c44; animation: f10-rise .35s ease-out both; }
+.f10-console-step h3 { font-size: 1.15rem; }
+.f10-console-tip { margin: 0; color: var(--ink); max-width: 58em; }
+.f10-console-steps { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
+.f10-console-steps li { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: var(--ink-3); background: #ffffff10; border: 1px solid #e5b85c44; }
+.f10-console-steps li.is-now { color: #2a1206; background: var(--gold); box-shadow: 0 0 14px #e5b85c77; }
+.f10-console-steps li.is-done { color: #12301a; background: var(--ok); border-color: var(--ok); }
+.f10-console-step .f10-console-vars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 10px; }
+.f10-console-step .f10-var { display: grid; gap: 4px; justify-items: start; text-align: left; min-height: 84px; padding: 12px 14px; }
+.f10-console-step .f10-var small { color: var(--ink-3); font-weight: 700; }
+.f10-console-step .f10-var.is-on small { color: var(--gold-soft); }
+.f10-var-wave { display: flex; gap: 3px; align-items: end; height: 18px; }
+.f10-var-wave i { width: 4px; border-radius: 2px; background: var(--gold-2); height: 6px; opacity: .6; }
+.f10-var.is-on .f10-var-wave i { background: var(--gold-glow); opacity: 1; animation: f10-eq .9s ease-in-out infinite alternate; }
+.f10-var.is-on .f10-var-wave i:nth-child(2) { animation-delay: .15s; } .f10-var.is-on .f10-var-wave i:nth-child(3) { animation-delay: .3s; } .f10-var.is-on .f10-var-wave i:nth-child(4) { animation-delay: .45s; }
+@keyframes f10-eq { from { height: 5px; } to { height: 18px; } }
+@keyframes f10-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.f10-weave-main { justify-self: start; min-width: 240px; }
+.f10-next-act { justify-self: start; min-width: 260px; min-height: 52px; font-size: 1.05rem; }
+.f10-role-line { margin: 0; color: var(--gold-soft); font-weight: 700; font-size: .92rem; }
+.f10-role-badge { justify-self: start; font-style: normal; padding: 3px 10px; border-radius: 999px; background: var(--gold); color: #2a1206; font-size: .78rem; font-weight: 800; }
+
+/* The festival is one night scene: the whole page, both themes. */
+html[data-festival-scene], html[data-festival-scene] body { background: #140d24 !important; }
+html[data-festival-scene] #root .app { background: #140d24 !important; max-width: none; }
+html[data-festival-scene] #root .app::before, html[data-festival-scene] #root .app::after { display: none; }
+html[data-festival-scene] #main { background: transparent; }
+html[data-festival-scene] .app-footer { border-top-color: #e5b85c33; color: #c9b3b8; background: transparent; }
+html[data-festival-scene] .app-footer a { color: #fff0c8; }
+.f10 { box-shadow: none; }
+
 /* narrow screens */
 @media (max-width: 720px) {
   .f10 { padding: 8px; border-radius: 0; gap: 18px; }
+  .f10-weave-main, .f10-next-act { justify-self: stretch; min-width: 0; }
   .f10-hero-star { position: relative; right: auto; top: auto; justify-self: start; padding: 0 22px 18px; order: 2; }
   .f10-hero { display: flex; flex-direction: column; justify-content: flex-end; }
   .f10-boxcard { grid-template-columns: 1fr; }
@@ -350,3 +389,11 @@ button.f10-lantern { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .f10 *, .f10-splash * { animation: none !important; transition: none !important; }
 }
+
+/* the navigation rail joins the night scene */
+html[data-festival-scene] .app-nav { background: rgba(24, 14, 40, .94); border-color: #e5b85c33; box-shadow: none; }
+html[data-festival-scene] .app-nav button { color: #e7d6cc; }
+html[data-festival-scene] .app-nav-item:hover { background: #ffffff14; }
+html[data-festival-scene] .app-nav-item[aria-current=page],
+html[data-festival-scene] .app-nav-item.is-temporary[aria-current=page] { background: #e5b85c26; color: #fff0c8; box-shadow: inset 0 0 0 1px #e5b85c88; }
+html[data-festival-scene] .app-nav-item.is-temporary { color: #f1c869; }

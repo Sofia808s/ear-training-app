@@ -553,7 +553,7 @@ html[data-reduced-motion] .pulse-orb i, html[data-reduced-motion] .pulse-orb spa
 @keyframes knowledge-count-glow { 0%, 100% { box-shadow: 0 0 0 4px #f1c86933, 0 0 14px #f1c86966; } 50% { box-shadow: 0 0 0 6px #f1c86944, 0 0 26px #f1c869aa; } }
 .knowledge-bubble { position: absolute; z-index: 5; top: calc(100% + 12px); left: 24px; max-width: min(420px, calc(100% - 48px)); display: flex; gap: 8px; align-items: flex-start; padding: 12px 14px 12px 16px; border-radius: 16px; background: #4b2190; color: #fff; box-shadow: 0 14px 30px #2b1d4340; font-size: .95rem; line-height: 1.4; animation: knowledge-bubble-in .4s ease-out; }
 .knowledge-bubble::before { content: ''; position: absolute; top: -8px; left: 40px; width: 16px; height: 16px; background: #4b2190; transform: rotate(45deg); }
-.knowledge-bubble button { flex: none; min-width: 44px; min-height: 44px; margin: -10px -8px -10px 0; color: #fff; background: none; border: 0; font-size: 1.4rem; }
+.knowledge-bubble button, .knowledge-bubble button.quiet { flex: none; min-width: 44px; min-height: 44px; margin: -10px -8px -10px 0; color: #fff; background: none; border: 0; font-size: 1.4rem; }
 @keyframes knowledge-bubble-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (max-width: 560px) { .knowledge-entry { grid-template-columns: auto 1fr; } .knowledge-entry-count { grid-column: 1 / -1; grid-auto-flow: column; gap: 8px; align-items: baseline; justify-content: start; } .knowledge-entry-chest { width: 56px; height: 46px; } }
 @media (prefers-reduced-motion: reduce) { .knowledge-entry.has-rules .knowledge-entry-count, .knowledge-bubble { animation: none; } }

@@ -109,9 +109,9 @@ export function AboutPanel() {
   useEffect(() => { let live = true; offlineStatus().then(s => { if (live) setOffline(offlineText(s)); }); return () => { live = false; }; }, []);
   return <section className="profile-about piece-section">
     <h2>Про застосунок та музичні джерела</h2>
-    <p><strong>EarTrainingApp</strong> — застосунок для розвитку музичного слуху: шість курсів, шістдесят уроків, «Відкриття» з музикою, іграми й тренажером. Створено в Україні.</p>
+    <p><strong>Ear to Ear</strong> — застосунок для розвитку музичного слуху: шість курсів, шістдесят уроків, «Відкриття» з музикою, іграми й тренажером. Створено в Україні.</p>
     {supportAvailable() && <section className="profile-support" aria-labelledby="support-title">
-      <h3 id="support-title">Підтримати EarTrainingApp</h3>
+      <h3 id="support-title">Підтримати Ear to Ear</h3>
       <p>Якщо тобі подобається застосунок, ти можеш добровільно підтримати його розвиток.</p>
       <a className="secondary" href={PATREON_URL} target="_blank" rel="noopener noreferrer">Patreon</a>
     </section>}

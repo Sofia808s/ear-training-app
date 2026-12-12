@@ -51,7 +51,7 @@ function Sky({count = 30}) {
   </div>;
 }
 
-function Splash({role, rays, now, onRole, onClose}) {
+function Splash({role, suggested, rays, now, onRole, onClose}) {
   useEffect(() => { document.querySelector('.f10-splash .f10-role')?.focus({preventScroll: true}); }, []);
   const hero = artImage('festival-hero', '100vw');
   return createPortal(<div className="f10-splash" role="dialog" aria-modal="true" aria-labelledby="f10-splash-title" data-no-translate>
@@ -64,6 +64,7 @@ function Splash({role, rays, now, onRole, onClose}) {
       <p className="f10-splash-lead">{tx({uk: 'Три тижні святкових концертів: від колядницької площі до сцени Карнеґі-холу. Обери, як мандруватимеш:', en: 'Three weeks of festive concerts, from the carollers’ square to the stage of Carnegie Hall. Choose how you travel:'})}</p>
       <div className="f10-roles">
         {Object.values(ROLES).map(r => <button key={r.id} type="button" className={`f10-role${role === r.id ? ' is-current' : ''}`} onClick={() => onRole(r.id)}>
+          {!role && suggested === r.id && <em className="f10-role-badge">{tx({uk: 'Радимо для тебе', en: 'Suggested for you'})}</em>}
           <strong>{tx(r.title)}</strong><span>{tx(r.text)}</span>
         </button>)}
       </div>
@@ -197,6 +198,14 @@ export default function FestivalV10({store, journeyId, services, now = new Date(
   const [version, setVersion] = useState(0);
   const journey = useMemo(() => store.journey(journeyId), [store, journeyId, version]);
   const [splash, setSplash] = useState(() => !journey.role && !document.querySelector('.tour-layer'));
+  // The page becomes one night scene (#140D24) while the festival is open, in both themes.
+  useEffect(() => {
+    document.documentElement.setAttribute('data-festival-scene', '');
+    return () => document.documentElement.removeAttribute('data-festival-scene');
+  }, []);
+  // Without a chosen role: a newcomer starts as a guest, an experienced musician as a soloist.
+  const experience = services?.store?.profileState?.()?.experience;
+  const suggested = ['experienced', 'learning'].includes(experience) ? 'soloist' : 'guest';
   const [view, setView] = useState({name: 'home'});
   const [loaded, setLoaded] = useState(false);
   const [seed] = useState(() => 1 + Math.floor(Math.random() * 100000));
@@ -208,7 +217,7 @@ export default function FestivalV10({store, journeyId, services, now = new Date(
     return out;
   }, [loaded]);
   const update = change => { store.updateJourney(journeyId, change); setVersion(v => v + 1); return store.journey(journeyId); };
-  const role = journey.role && ROLES[journey.role] ? journey.role : 'guest';
+  const role = journey.role && ROLES[journey.role] ? journey.role : suggested;
   const progress = festivalProgress(journey);
   const go = next => { setView(next); window.scrollTo?.(0, 0); };
   const chooseRole = id => { update(j => ({...j, role: id})); setSplash(false); };
@@ -238,7 +247,7 @@ export default function FestivalV10({store, journeyId, services, now = new Date(
     return list[i + 1] ?? null;
   })() : null;
   return <section className="f10" data-no-translate lang={tx({uk: 'uk', en: 'en'})}>
-    {splash && <Splash role={journey.role} rays={progress.rays} now={now} onRole={chooseRole} onClose={() => setSplash(false)}/>}
+    {splash && <Splash role={journey.role} suggested={suggested} rays={progress.rays} now={now} onRole={chooseRole} onClose={() => setSplash(false)}/>}
     {view.name !== 'home' && !loaded && <Note>{tx(W.tuning)}</Note>}
     {view.name === 'box' && loaded && <DailyBox audio={services?.audio} timelines={timelines} day={festivalDay(now)} role={ROLES[role]} seed={seed}
       today={boxToday(journey, now)} sparks={sparksOfWeek(journey, now)} onAct={onBoxAct} onBack={() => go({name: 'home'})}/>}

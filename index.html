@@ -6,17 +6,19 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fcfaf7">
-<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<meta name="apple-mobile-web-app-title" content="Ear to Ear">
+<meta name="application-name" content="Ear to Ear">
 <link rel="manifest" href="/manifest.webmanifest">
-<title>EarTrainingApp</title>
+<title>Ear to Ear</title>
 <style>
   /* A01: first paint. No artificial delay: React replaces this as soon as the app is ready. */
   html, body { margin: 0; background: #fcfaf7; }
   .boot { min-height: 100vh; min-height: 100svh; display: grid; place-content: center; justify-items: center; gap: 14px; font-family: 'Montserrat', 'Nunito', system-ui, sans-serif; color: #2e1a4d; }
-  .boot-mark { position: relative; width: 76px; height: 76px; border-radius: 24px; display: grid; place-items: center; background: #f7f2ff; box-shadow: inset 0 0 0 2px #b08af7; animation: boot-ring .25s ease-out both; overflow: hidden; }
-  .boot-mark span { font: italic 600 44px/1 Georgia, 'Times New Roman', serif; color: #8950db; }
-  .boot-mark i { position: absolute; top: 12px; right: 13px; font-style: normal; font-size: 20px; color: #6b3fc0; animation: boot-note .3s .2s ease-out both; }
+  .boot-mark { position: relative; width: 76px; height: 76px; border-radius: 24px; display: grid; place-items: center; background: transparent; box-shadow: 0 10px 26px #8950db40; overflow: hidden; animation: boot-ring .25s ease-out both; overflow: hidden; }
+  .boot-mark img { width: 76px; height: 76px; display: block; border-radius: 22px; }
   .boot-mark::after { content: ''; position: absolute; inset: -20%; background: linear-gradient(115deg, transparent 40%, #ffffffb0 50%, transparent 60%); transform: translateX(-120%); animation: boot-glint .8s .1s ease-out both; }
   .boot-name { font-size: 28px; font-weight: 700; letter-spacing: -.01em; }
   .boot-wait { visibility: hidden; margin: 0; font: 16px/1.4 'Nunito', system-ui, sans-serif; color: #5f4c78; animation: boot-wait 0s 2s forwards; }
@@ -31,11 +33,7 @@
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<filter id="ear-dark" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feComponentTransfer><feFuncR type="table" tableValues="1 0"/><feFuncG type="table" tableValues="1 0"/><feFuncB type="table" tableValues="1 0"/></feComponentTransfer><feColorMatrix type="hueRotate" values="180"/><feColorMatrix type="matrix" values="0.90779 0 0 0 0.11383  0 0.97178 0 0 0.08059  0 0 0.78526 0 0.21474  0 0 0 1 0"/></filter>
-<filter id="ear-dark-undo" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix type="matrix" values="1.10158 0 0 0 -0.12539  0 1.02904 0 0 -0.08293  0 0 1.27347 0 -0.27347  0 0 0 1 0"/><feColorMatrix type="hueRotate" values="180"/><feComponentTransfer><feFuncR type="table" tableValues="1 0"/><feFuncG type="table" tableValues="1 0"/><feFuncB type="table" tableValues="1 0"/></feComponentTransfer></filter>
-</defs></svg>
-<div id="root"><div class="boot" id="boot" role="status"><div class="boot-mark" aria-hidden="true"><span>e</span><i>♪</i></div><div class="boot-name">EarTrainingApp</div><p class="boot-wait" id="boot-wait">Завантажуємо застосунок…</p><button class="boot-retry" type="button" onclick="location.reload()">Спробувати ще раз</button></div></div>
+<div id="root"><div class="boot" id="boot" role="status"><div class="boot-mark" aria-hidden="true"><img src="/icons/icon-192.png" alt="" width="76" height="76"></div><div class="boot-name">Ear to Ear</div><p class="boot-wait" id="boot-wait">Завантажуємо застосунок…</p><button class="boot-retry" type="button" onclick="location.reload()">Спробувати ще раз</button></div></div>
 <script>
   // A01: a real failure (the app script could not load) offers a retry instead of an endless wait.
   window.addEventListener('error', function (e) {

@@ -26,7 +26,7 @@ export default function AppNav({screen, navigate, now, profile}) {
   ].filter(Boolean);
   return <nav className="app-nav" aria-label={t('nav.label')}>
     <button className="app-nav-brand" onClick={() => navigate('home')} aria-label={t('nav.home')}>
-      <span className="app-nav-mark" aria-hidden="true">e<span>♪</span></span>
+      <img className="app-nav-mark" src="/icons/icon-96.png" alt="" width="40" height="40" aria-hidden="true"/>
     </button>
     <ul>
       {items.map(item => <li key={item.id}>

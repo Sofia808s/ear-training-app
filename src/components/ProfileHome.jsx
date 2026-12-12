@@ -65,7 +65,7 @@ export function SupportCard() {
   if (!supportAvailable()) return null;
   return <section className="support-card" aria-labelledby="support-card-title">
     <span className="support-card-icon" aria-hidden="true"><Heart size={26}/></span>
-    <div><h2 id="support-card-title">Підтримати EarTrainingApp</h2><p>Застосунок безкоштовний і без реклами. Якщо він тобі корисний, допоможи йому рости.</p></div>
+    <div><h2 id="support-card-title">Підтримати Ear to Ear</h2><p>Застосунок безкоштовний і без реклами. Якщо він тобі корисний, допоможи йому рости.</p></div>
     <a className="support-card-link" href={PATREON_URL} target="_blank" rel="noopener noreferrer">Patreon<ChevronRight size={18} aria-hidden="true"/></a>
   </section>;
 }

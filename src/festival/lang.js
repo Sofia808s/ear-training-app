@@ -13,6 +13,12 @@ export function tx(value, vars = {}) {
   return text.replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
 }
 
+/** A {uk, en} pair with the placeholders filled in both languages. */
+export function fill(pair, vars = {}) {
+  const put = text => String(text ?? '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
+  return {uk: put(pair.uk), en: put(pair.en ?? pair.uk)};
+}
+
 /** Plural forms: uk [one, few, many], en [one, other]. */
 export function plural(n, uk, en) {
   if (lang() === 'en') return `${n} ${n === 1 ? en[0] : en[1]}`;

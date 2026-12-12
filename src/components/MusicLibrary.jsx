@@ -17,6 +17,15 @@ import {hasExploration, loadExploration} from '../music/explorations/index.js';
 import {VoiceExploration, SpeedChoice} from './VoiceExploration.jsx';
 import SuggestWork from './SuggestWork.jsx';
 import {PUBLISHED as V5_PUBLISHED} from '../explore/catalog.js';
+
+/** Internal edition codes (R8 …) are for the registry, not for the reader. */
+const cleanCredit = text => String(text || '').replace(/\s*\bR\d+\b/g, '').trim();
+const editionLabel = work => {
+  const raw = String(work.edition || work.editorialRevision || '');
+  if (/^R\d+$/.test(raw)) return 'Нова навчальна гармонізація застосунку';
+  const text = raw.replace(/^R\d+\s*[—–-]\s*/, '');
+  return text ? text[0].toUpperCase() + text.slice(1) : '';
+};
 import '../explore/music-v6.css';
 
 // Library view state survives the trip to a work page and back (and a reload of the tab).
@@ -114,7 +123,7 @@ export function MusicLibrary({explore, changed, go, known = 0}) {
               </span>
               <span className="work-text">
                 <strong>{work.title}</strong>
-                <span>{work.composer}</span>
+                <span>{cleanCredit(work.composer)}</span>
                 <span className="work-skills">{(work.skills || []).slice(0, 2).map(skill => <small key={skill}>{skill}</small>)}</span>
               </span>
             </button>
@@ -206,7 +215,7 @@ export function WorkPage({id, explore, changed, services, go}) {
   const microscope = v5Piece ? () => go(`piece:${v5Piece.id}`) : null;
   const heading = <div className="work-heading">
     <h1>{work.title}</h1>
-    <p className="work-composer">{work.composer}</p>
+    <p className="work-composer">{cleanCredit(work.composer)}</p>
     <p className="work-skills">{(work.skills || []).slice(0, 2).map(skill => <small key={skill}>{skill}</small>)}</p>
     {story && <p className="work-about">{story}</p>}
     {work.pianoAdaptation && <p className="work-adaptation"><strong>{t('explore.work.adaptation')}.</strong> {t('explore.work.adaptationText')}</p>}
@@ -453,9 +462,9 @@ export function MusicSources() {
   const row = work => {
     const r5 = work.rights.r5 || {};
     return <li key={work.id} className="source-entry">
-      <h3>{work.title} <span>· {work.composer || t('explore.sources.unknown')}</span></h3>
+      <h3>{work.title} <span>· {cleanCredit(work.composer) || t('explore.sources.unknown')}</span></h3>
       <dl>
-        <dt>{t('explore.sources.edition')}</dt><dd>{work.edition || work.editorialRevision || t('explore.sources.unknown')}</dd>
+        <dt>{t('explore.sources.edition')}</dt><dd>{editionLabel(work) || t('explore.sources.unknown')}</dd>
         <dt>{t('explore.sources.editor')}</dt><dd>{r5.digitalEditor || t('explore.sources.unknown')}</dd>
         <dt>{t('explore.sources.license')}</dt><dd>{r5.license || t('explore.sources.unknown')}</dd>
         <dt>{t('explore.sources.status')}</dt><dd>{work.rights.hold ? t('explore.sources.hold') : work.rights.status}</dd>

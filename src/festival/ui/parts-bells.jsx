@@ -4,7 +4,7 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {tx, W, noteName} from '../lang.js';
 import {ev} from '../material.js';
-import {Rounds, Note, PartDone, ListenButton, playOnce, seeded} from './kit.jsx';
+import {Rounds, Note, PartDone, ListenButton, playOnce, seeded, useWhen} from './kit.jsx';
 
 /** One bell stroke: hum an octave below, the prime, the minor «tierce», the quint and the nominal. */
 export function bellStroke(midi, beat = 0, {vel = 0.55, wrong = null, dur = 3.2} = {}) {
@@ -44,13 +44,16 @@ export function BellRolePart({stage, role, seed, onDone}) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState(null);
   const [ringing, setRinging] = useState(null);
+  const [struck, setStruck] = useState({});
   if (index >= rounds.length) return <PartDone text={{uk: 'Основний тон, терція й квінта — ти чуєш місце кожного дзвону в співзвуччі.', en: 'Root, third and fifth: you hear the place of each bell in the chord.'}} onNext={() => onDone()}/>;
   const it = rounds[index];
   const ASK = {root: {uk: 'Який дзвін — основний тон, опора співзвуччя?', en: 'Which bell is the root, the foundation of the chord?'},
     third: {uk: 'Який дзвін — терція, середина співзвуччя?', en: 'Which bell is the third, the middle of the chord?'},
     fifth: {uk: 'Який дзвін — квінта, верх співзвуччя?', en: 'Which bell is the fifth, the top of the chord?'}};
-  const ring = async (i) => { setRinging(i); await strike(chordBell(it.bells[i].midi, 0, 0.6)); setRinging(x => (x === i ? null : x)); };
-  const together = async () => { setRinging('all'); await strike(it.bells.flatMap(b => chordBell(b.midi, 0, 0.45))); setRinging(null); };
+  const ring = async (i) => { setRinging(i); const ok = await strike(chordBell(it.bells[i].midi, 0, 0.6)); if (ok) setStruck(h => ({...h, [i]: true})); setRinging(x => (x === i ? null : x)); };
+  const together = async () => { setRinging('all'); const ok = await strike(it.bells.flatMap(b => chordBell(b.midi, 0, 0.45))); if (ok) setStruck(h => ({...h, all: true})); setRinging(null); };
+  // The answer opens once the chord (or every bell) has rung out, not while a bell still sounds.
+  const ready = ringing == null && (struck.all || [0, 1, 2].every(i => struck[i]));
   return <div className="f10-round">
     <Rounds current={index} total={rounds.length}/>
     <p className="f10-prompt">{tx(ASK[it.ask])}</p>
@@ -59,13 +62,14 @@ export function BellRolePart({stage, role, seed, onDone}) {
         <button type="button" className="f10-bell-strike" onClick={() => ring(i)} aria-label={tx({uk: `Ударити дзвін ${i + 1}`, en: `Strike bell ${i + 1}`})}>
           <BellIcon ring={ringing === i || ringing === 'all'}/><span>{tx({uk: `Дзвін ${i + 1}`, en: `Bell ${i + 1}`})}</span>
         </button>
-        <button type="button" className={`f10-choice${picked == null ? '' : b.id === it.ask ? ' is-right' : picked === i ? ' is-wrong' : ''}`} disabled={picked != null} onClick={() => setPicked(i)}>{tx({uk: 'Це він', en: 'This one'})}</button>
+        <button type="button" className={`f10-choice${picked == null ? '' : b.id === it.ask ? ' is-right' : picked === i ? ' is-wrong' : ''}`} disabled={picked != null || !ready} onClick={() => setPicked(i)}>{tx({uk: 'Це він', en: 'This one'})}</button>
       </div>)}
     </div>
     <div className="f10-listen-row"><ListenButton label={{uk: 'Усі разом', en: 'All together'}} busy={ringing === 'all'} onClick={together}/></div>
+    {picked == null && !ready && <p className="f10-wait">{tx({uk: 'Спершу послухай дзвони до кінця: усі разом або кожен по черзі.', en: 'First hear the bells to the end: all together or each in turn.'})}</p>}
     {picked != null && <>
       <Note tone={it.bells[picked].id === it.ask ? 'good' : 'try'}>{tx(it.bells[picked].id === it.ask ? {uk: 'Так!', en: 'Yes!'} : {uk: 'Золотом світиться потрібний дзвін. Удар його разом з іншими й послухай, де він у співзвуччі.', en: 'The right bell glows gold. Strike it with the others and hear its place in the chord.'})}</Note>
-      <button type="button" className="f10-primary" onClick={() => { setPicked(null); setIndex(i => i + 1); }}>{tx(W.next)}</button>
+      <button type="button" className="f10-primary" onClick={() => { setPicked(null); setStruck({}); setIndex(i => i + 1); }}>{tx(W.next)}</button>
     </>}
   </div>;
 }
@@ -90,7 +94,11 @@ export function BellTunePart({stage, role, seed, onDone}) {
   useEffect(() => {
     if (phase !== 'tuning' && phase !== 'finding') return;
     stage.setDetune(`b${it.wrong}`, it.cents + pull);
-    if (phase === 'tuning' && Math.abs(it.cents + pull) <= 6 && !tuned) setTuned(true);
+    if (phase === 'tuning' && Math.abs(it.cents + pull) <= 6 && !tuned) {
+      setTuned(true);
+      // The beating is gone: the loop stops and one last pure stroke of all the bells rings out.
+      stage.finish({events: it.notes.flatMap((m, i) => chordBell(m, i * 0.08, 0.5, 4)), length: 4}, {bar: 4});
+    }
   }, [pull, phase]); // eslint-disable-line react-hooks/exhaustive-deps
   if (index >= rounds.length) return <PartDone text={{uk: 'Дзвони налаштовано: співзвуччя чисте, биття зникло.', en: 'The bells are tuned: the chord is pure and the beating is gone.'}} onNext={() => onDone()}/>;
   async function start() {
@@ -155,10 +163,12 @@ export function BellFalsePart({stage, role, seed, onDone}) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState(null);
   const [ringing, setRinging] = useState(null);
+  const [struck, setStruck] = useState({});
   if (index >= rounds.length) return <PartDone text={{uk: 'Ти чуєш навіть фальшивий обертон у голосі дзвону.', en: 'You hear even a false overtone in the voice of a bell.'}} onNext={() => onDone()}/>;
   const it = rounds[index];
   const stroke = i => bellStroke(it.root + 12, 0, {wrong: i === it.bad ? it.wrong : null});
-  const ring = async i => { setRinging(i); await strike(stroke(i)); setRinging(x => (x === i ? null : x)); };
+  const ring = async i => { setRinging(i); const ok = await strike(stroke(i)); if (ok) setStruck(h => ({...h, [i]: true})); setRinging(x => (x === i ? null : x)); };
+  const ready = ringing == null && [0, 1, 2].every(i => struck[i]);
   return <div className="f10-round">
     <Rounds current={index} total={rounds.length}/>
     <p className="f10-prompt">{tx({uk: 'Три дзвони однієї висоти. В голосі одного з них фальшивий обертон. Котрий?', en: 'Three bells of the same pitch. One of them has a false overtone in its voice. Which?'})}</p>
@@ -167,12 +177,13 @@ export function BellFalsePart({stage, role, seed, onDone}) {
         <button type="button" className="f10-bell-strike" onClick={() => ring(i)} aria-label={tx({uk: `Ударити дзвін ${i + 1}`, en: `Strike bell ${i + 1}`})}>
           <BellIcon ring={ringing === i}/><span>{tx({uk: `Дзвін ${i + 1}`, en: `Bell ${i + 1}`})}</span>
         </button>
-        <button type="button" className={`f10-choice${picked == null ? '' : i === it.bad ? ' is-right' : picked === i ? ' is-wrong' : ''}`} disabled={picked != null} onClick={() => setPicked(i)}>{tx({uk: 'Фальшивий', en: 'False'})}</button>
+        <button type="button" className={`f10-choice${picked == null ? '' : i === it.bad ? ' is-right' : picked === i ? ' is-wrong' : ''}`} disabled={picked != null || !ready} onClick={() => setPicked(i)}>{tx({uk: 'Фальшивий', en: 'False'})}</button>
       </div>)}
     </div>
+    {picked == null && !ready && <p className="f10-wait">{tx({uk: 'Удар кожен із трьох дзвонів і дослухай, як він згасає, — тоді обирай.', en: 'Strike each of the three bells and hear it fade, then choose.'})}</p>}
     {picked != null && <>
       <Note tone={picked === it.bad ? 'good' : 'try'}>{tx(picked === it.bad ? {uk: 'Так! Один обертон зсунувся на півтон — і дзвін звучить кисло.', en: 'Yes! One overtone moved by a semitone and the bell sounds sour.'} : {uk: 'Золотом світиться фальшивий дзвін: послухай, як «кисло» звучить його верх.', en: 'The false bell glows gold: hear how sour its top sounds.'})}</Note>
-      <button type="button" className="f10-primary" onClick={() => { setPicked(null); setIndex(i => i + 1); }}>{tx(W.next)}</button>
+      <button type="button" className="f10-primary" onClick={() => { setPicked(null); setStruck({}); setIndex(i => i + 1); }}>{tx(W.next)}</button>
     </>}
   </div>;
 }
@@ -190,12 +201,17 @@ export function BellComposePart({stage, role, onDone}) {
   useEffect(() => () => { stage.stop(); cancelAnimationFrame(raf.current); }, [stage]);
   const cells = Object.keys(grid).filter(k => grid[k]).map(k => k.split(':').map(Number));
   const events = cells.flatMap(([s, b]) => chordBell(PEAL[b], s * 0.5, 0.5, 2.2)).concat([ev(0, 3.8, 38, 0.3)]);
-  useEffect(() => { if (playing) stage.add({id: 'peal', events, loop: STEPS * 0.5}); }, [grid]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cycle = STEPS * 0.5, passes = 4, end = cycle * passes;
+  // The peal rings four times (changes are heard from the next stroke), then the low D and the
+  // high D close it on the tonic and the bells fall silent.
+  const close = [ev(0, 4, 38, 0.42), ...chordBell(62, 0, 0.5, 4), ...chordBell(74, 0.06, 0.42, 4)];
+  useEffect(() => { if (playing) stage.add({id: 'peal', events, loop: cycle, until: end}); }, [grid]); // eslint-disable-line react-hooks/exhaustive-deps
+  useWhen(stage, playing ? end + 4 : null, () => { setTimeout(() => { stage.stop(); setPlaying(false); cancelAnimationFrame(raf.current); setStep(-1); }, 2400); });
   async function play() {
     if (playing) { stage.stop(); setPlaying(false); cancelAnimationFrame(raf.current); setStep(-1); return; }
-    await stage.start({tempo: 96, tracks: [{id: 'peal', events, loop: STEPS * 0.5}], keys: [...PEAL, ...PEAL.map(m => m + 12), ...PEAL.map(m => m - 12), 38], space: 'church'});
+    await stage.start({tempo: 96, tracks: [{id: 'peal', events, loop: cycle, until: end}, {id: 'close', events: close, from: end}], keys: [...PEAL, ...PEAL.map(m => m + 12), ...PEAL.map(m => m - 12), 38], space: 'church'});
     setPlaying(true); setHeard(true);
-    const tick = () => { const b = stage.beatNow(); setStep(b >= 0 ? Math.floor((b % (STEPS * 0.5)) / 0.5) : -1); raf.current = requestAnimationFrame(tick); };
+    const tick = () => { const b = stage.beatNow(); setStep(b >= 0 && b < end ? Math.floor((b % cycle) / 0.5) : -1); raf.current = requestAnimationFrame(tick); };
     raf.current = requestAnimationFrame(tick);
   }
   const toggle = (s, b) => setGrid(g => ({...g, [`${s}:${b}`]: !g[`${s}:${b}`]}));

@@ -50,10 +50,15 @@ export const bpmAt = (map, beat) => { let s = map[0]; for (const step of map) { 
 // ───────── acoustic spaces ─────────
 
 /** «Снігова площа», «Дерев'яна церква зі свічками», «Концертний зал». */
+// seconds: length of the tail; damp: how bright the tail starts; darken: how fast it loses its highs; wet/dry: levels; tone: a low-pass
+// over the whole space (open air keeps every partial, wood softens the highs).
+//   square: open air in the snow, dry and close, a clear attack, almost no echo;
+//   church: warm wood under a low vault, a medium velvet echo, softened highs;
+//   hall:   a large hall, deep and festive, a long bright trail, the direct sound further away.
 export const SPACES = Object.freeze({
-  square: {seconds: 0.55, damp: 9000, wet: 0.16, predelay: 0.004, early: 2},
-  church: {seconds: 2.3, damp: 3200, wet: 0.46, predelay: 0.018, early: 5},
-  hall: {seconds: 3.1, damp: 5200, wet: 0.38, predelay: 0.032, early: 8}
+  square: {seconds: 0.28, damp: 11000, darken: 3, wet: 0.05, dry: 1, predelay: 0.002, early: 1, tone: 18000},
+  church: {seconds: 2.4, damp: 2300, darken: 1.6, wet: 0.5, dry: 0.72, predelay: 0.02, early: 6, tone: 3200},
+  hall: {seconds: 4.2, damp: 7500, darken: 0.45, wet: 0.62, dry: 0.52, predelay: 0.048, early: 9, tone: 12000}
 });
 
 /** A stereo impulse response: early reflections, then a decaying, darkening noise tail. */
@@ -70,7 +75,7 @@ export function impulse(ctx, space) {
     for (let i = start; i < length; i++) {
       const t = (i - start) / rate;
       const decay = Math.exp(-6.9 * t / space.seconds);
-      const cutoff = space.damp * Math.exp(-t * 1.4) + 400;
+      const cutoff = space.damp * Math.exp(-t * (space.darken ?? 1.4)) + 400;
       const a = Math.exp(-2 * Math.PI * cutoff / rate);
       low = (1 - a) * random() + a * low;
       data[i] = low * decay * 0.55;
@@ -130,7 +135,8 @@ function jingle(ctx, output, at, vel) {
  *              gain = 1, detune = 0 (cents for every note of the track)}.
  */
 export function createStage(audio) {
-  let ctx = null, provider = null, master = null, dry = null, wet = null, convolver = null;
+  let spaceNow = SPACES.square;
+  let ctx = null, provider = null, master = null, tone = null, dry = null, wet = null, convolver = null;
   let origin = 0, map = normaliseTempo(90), timer = null, token = 0, spaceId = 'square';
   const tracks = new Map();
   const voices = new Set();
@@ -215,22 +221,26 @@ export function createStage(audio) {
 
   function buildSpace(id) {
     const s = SPACES[id] ?? SPACES.square;
+    spaceNow = s;
     const next = ctx.createConvolver();
     next.buffer = impulse(ctx, s);
     next.connect(wet);
     const now = ctx.currentTime;
-    master.connect(next);
+    tone.connect(next);
     if (convolver) {
-      const old = convolver;
-      setTimeout(() => { try { master?.disconnect(old); old.disconnect(); } catch { /* gone */ } }, 120);
+      const old = convolver, from = tone;
+      setTimeout(() => { try { from?.disconnect(old); old.disconnect(); } catch { /* gone */ } }, 120);
     }
+    tone.frequency.cancelScheduledValues(now);
+    tone.frequency.setValueAtTime(tone.frequency.value, now);
+    tone.frequency.exponentialRampToValueAtTime(s.tone, now + 0.2);
     convolver = next;
     wet.gain.cancelScheduledValues(now);
     wet.gain.setValueAtTime(wet.gain.value, now);
     wet.gain.linearRampToValueAtTime(s.wet, now + 0.25);
     dry.gain.cancelScheduledValues(now);
     dry.gain.setValueAtTime(dry.gain.value, now);
-    dry.gain.linearRampToValueAtTime(1 - s.wet * 0.55, now + 0.25);
+    dry.gain.linearRampToValueAtTime(s.dry, now + 0.25);
     spaceId = id;
   }
 
@@ -257,8 +267,9 @@ export function createStage(audio) {
       if (own !== token) return false;
       ready.clear(); midis.forEach(m => ready.add(m));
       master = ctx.createGain(); dry = ctx.createGain(); wet = ctx.createGain();
+      tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.Q.value = 0.5; tone.frequency.value = (SPACES[space] ?? SPACES.square).tone;
       master.gain.value = 1; dry.gain.value = 1; wet.gain.value = 0;
-      master.connect(dry);
+      master.connect(tone); tone.connect(dry);
       const out = audio.output ?? ctx.destination;
       dry.connect(out); wet.connect(out);
       convolver = null;
@@ -302,6 +313,30 @@ export function createStage(audio) {
       t.detune = cents;
       for (const v of voices) if (v.track === id && v.osc?.detune) v.osc.detune.setTargetAtTime(cents, ctx.currentTime, 0.03);
     },
+    /**
+     * Ends the music properly: every track stops at the next bar line (after `bars` more bars), the
+     * ending (beats from 0) sounds there, and the stage stops when it has rung out. Resolves true
+     * when the ending has sounded, false if something else stopped the stage first.
+     */
+    finish(ending, {bar = 4, bars = 0, ring = null} = {}) {
+      if (!ctx || timer === null) return Promise.resolve(false);
+      const now = beatNow();
+      const at = Math.ceil((Math.max(0, now) + 0.25) / bar) * bar + bars * bar;
+      for (const t of tracks.values()) t.until = Math.min(t.until ?? Infinity, at);
+      this.add({id: 'ending', events: ending.events, from: at});
+      const own = token, end = at + ending.length;
+      return new Promise(resolve => {
+        const id = setInterval(() => {
+          if (own !== token) { clearInterval(id); resolve(false); return; }
+          if (beatNow() >= end) {
+            clearInterval(id);
+            // The last chord rings out in the hall before the clock stops.
+            const wait = ring ?? Math.max(1.4, spaceNow.seconds * 0.9);
+            setTimeout(() => { if (own === token) this.stop(); resolve(true); }, wait * 1000);
+          }
+        }, 40);
+      });
+    },
     /** Moves the whole ensemble into another hall, while it plays. */
     setSpace(id) { if (ctx && master) buildSpace(id); },
     /** The visitor's note: now, or at the next grid point (beats). Returns its beat. */
@@ -326,10 +361,10 @@ export function createStage(audio) {
       }
       voices.clear();
       const buses = [...tracks.values()].map(t => t.bus);
-      const nodes = [master, dry, wet, convolver];
+      const nodes = [master, tone, dry, wet, convolver];
       setTimeout(() => { for (const n of [...buses, ...nodes]) { try { n?.disconnect(); } catch { /* gone */ } } }, 400);
       tracks.clear();
-      master = dry = wet = convolver = null;
+      master = tone = dry = wet = convolver = null;
     }
   };
 }

@@ -47,14 +47,17 @@ export function useSounding(stage, fn) {
     return () => { off(); timers.forEach(clearTimeout); };
   }, [stage]);
 }
-/** Plays a one-shot score on the stage and resolves when it has sounded. */
+/** Plays a one-shot score on the stage and resolves when it has sounded completely (true), or false
+ *  when something else stopped it. */
 export async function playOnce(stage, {tempo, tracks, keys = [], space = 'square', tail = 0.6}) {
   await stage.start({tempo, tracks, keys, space});
   const length = Math.max(0, ...tracks.flatMap(t => t.events.map(e => (t.from ?? 0) + e.beat + e.dur)));
   return new Promise(resolve => {
     const id = setInterval(() => {
-      const b = stage.beatNow();
-      if (b < 0 || b >= length + tail) { clearInterval(id); resolve(b >= 0); }
+      // Stopped from outside (another start, leaving the part): resolve false. The count-in before
+      // the first beat is negative on the clock and must not end the demonstration early.
+      if (!stage.running) { clearInterval(id); resolve(false); return; }
+      if (stage.beatNow() >= length + tail) { clearInterval(id); resolve(true); }
     }, 40);
   });
 }

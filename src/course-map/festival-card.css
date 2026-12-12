@@ -23,3 +23,24 @@ html[data-reduced-motion] .festival-card-star { animation: none; }
 .festival-card-star svg { width: 100%; height: 100%; }
 .festival-page-star { margin-top: 8px; }
 @media (max-width: 719.98px) { .festival-card-star { width: 72px; height: 72px; } }
+
+/* V12: the festival illustration on the card, framed like the course covers: a warm night scene on
+   the right that melts into the lavender paper, the text stays on the light side. */
+.festival-card { isolation: isolate; min-height: 168px; }
+.festival-card-art { position: absolute; z-index: -1; top: 0; right: 0; width: 52%; height: 100%; object-fit: cover; object-position: 60% 40%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 42%); mask-image: linear-gradient(90deg, transparent 0, #000 42%); pointer-events: none; }
+.festival-card-copy { position: relative; }
+.festival-card-week { margin-top: 6px !important; font-weight: 700; color: #5b3a92 !important; }
+.festival-card-season { flex-wrap: wrap; }
+.festival-card-count { color: #6b5687; font-size: 13px; }
+.festival-card-go { position: relative; box-shadow: 0 6px 20px #2a124d55; }
+@media (min-width: 720px) {
+  .festival-card-copy { max-width: 62%; padding: 6px 10px 6px 0; border-radius: 18px; }
+}
+@media (max-width: 719.98px) {
+  .festival-card { padding-top: 132px; }
+  .festival-card-art { width: 100%; height: 150px; object-position: 50% 35%;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+  .festival-card-star { align-self: start; }
+}
+html[data-theme="dark"] .festival-card-count { color: var(--text-muted, #cbbbe6); }

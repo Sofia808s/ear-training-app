@@ -397,3 +397,15 @@ html[data-festival-scene] .app-nav-item:hover { background: #ffffff14; }
 html[data-festival-scene] .app-nav-item[aria-current=page],
 html[data-festival-scene] .app-nav-item.is-temporary[aria-current=page] { background: #e5b85c26; color: #fff0c8; box-shadow: inset 0 0 0 1px #e5b85c88; }
 html[data-festival-scene] .app-nav-item.is-temporary { color: #f1c869; }
+
+/* V12: space cards never clip their text (long Ukrainian titles, narrow phones), answer states for
+   the «which space?» task, and the quiet line that asks to hear an example to its end first. */
+.f10 .f10-space { height: auto; min-width: 0; align-content: start; white-space: normal; overflow-wrap: anywhere; line-height: 1.35; padding-right: 46px; }
+.f10 .f10-space strong, .f10 .f10-space small { display: block; white-space: normal; }
+.f10 .f10-space:disabled { cursor: default; opacity: .62; }
+.f10 .f10-space.is-on:disabled, .f10 .f10-space.is-right, .f10 .f10-space.is-wrong { opacity: 1; }
+.f10 .f10-space.is-right { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
+.f10 .f10-space.is-right strong::after { content: ' ✓'; color: var(--ok); }
+.f10 .f10-space.is-wrong { border-color: var(--try); }
+.f10 .f10-space.is-wrong strong::after { content: ' •'; color: var(--try); }
+.f10 .f10-wait { margin: 0; color: var(--ink-2); font-size: .92rem; font-style: italic; }

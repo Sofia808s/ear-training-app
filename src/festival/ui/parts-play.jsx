@@ -3,7 +3,7 @@
 // improvises. The ensemble keeps playing on one clock; mistakes are explained, never punished.
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {tx, W} from '../lang.js';
-import {piece as pieceOf, phraseNotes, windowEvents, tracksOf, keysFor, majorVersion, isColour, toMajor, drumFor, ev, voiceName, QUALITY} from '../material.js';
+import {piece as pieceOf, phraseNotes, windowEvents, tracksOf, keysFor, majorVersion, isColour, toMajor, drumFor, ev, voiceName, QUALITY, tonicEnding} from '../material.js';
 import {tempoRamp} from '../stage-audio.js';
 import {scoreTaps} from '../../core/tap-scoring.js';
 import {Rounds, Note, Choice, ListenButton, PartDone, Hint, GoldKeys, useFlash, VoiceDesk, PulseLamps, Lanterns, useBeat, useWhen, playOnce, seeded, useSounding} from './kit.jsx';
@@ -49,10 +49,13 @@ export function EchoPart({stage, piece: p, cfg, role, onDone}) {
   async function listen() {
     setMessage(null); setPlayed([]); setMisses(0); setSinging(-1);
     setPhase('listening');
-    await playOnce(stage, {tempo, tracks: [{id: 'choir', events: r.choir}], keys});
+    const heard = await playOnce(stage, {tempo, tracks: [{id: 'choir', events: r.choir}], keys});
     setSinging(-1);
+    if (!heard) return;
+    // A breath after the choir, then the visitor's turn.
+    await new Promise(resolve => setTimeout(resolve, 450));
     // The answer: keys sound on the same stage; in tempo, the accompaniment goes on under them.
-    await stage.start({tempo, keys, tracks: accompaniment.map(t => ({...t, gain: 0.7}))});
+    await stage.start({tempo, keys, tracks: accompaniment.map(t => ({...t, gain: 0.7, until: p.length * 2}))});
     setPhase('answer');
   }
   function press(m) {
@@ -107,7 +110,8 @@ export function PulsePart({stage, piece: p, cfg, role, onDone}) {
   const beat = useBeat(stage, phase === 'playing');
   useEffect(() => () => stage.stop(), [stage]);
   useWhen(stage, phase === 'playing' ? end + 0.3 : null, () => {
-    stage.stop();
+    // The ensemble closes on the tonic instead of breaking off.
+    stage.finish(tonicEnding(p), {bar, bars: 0});
     const score = scoreTaps(taps.current, targets, bar);
     setResult(score); setPhase('result'); setTries(t => t + 1);
   });
@@ -167,7 +171,6 @@ export function CuePart({stage, piece: p, cfg, role, onDone}) {
   const [finale, setFinale] = useState(null);
   const beat = useBeat(stage, phase !== 'ready');
   useEffect(() => () => stage.stop(), [stage]);
-  useWhen(stage, finale, () => { setPhase('done'); });
   async function start() {
     setEntered([]); setMessage(null); setFinale(null);
     const tracks = [...tracksOf(p, {ids: [melodyId, ...order.filter(id => id !== 'drum')], gains: Object.fromEntries(order.map(id => [id, 0]))})];
@@ -191,21 +194,26 @@ export function CuePart({stage, piece: p, cfg, role, onDone}) {
     const now = [...entered, id];
     setEntered(now);
     setMessage({tone: 'good', text: {uk: `Вступ! «${voiceName(id)}» у грі.`, en: `Entry! “${voiceName(id)}” is in.`}});
-    if (now.length === order.length) setFinale(point + p.length);
+    if (now.length === order.length) {
+      // Every voice is in: the entry countdown stops at once, the whole group plays two bars and
+      // closes on the tonic, then the music stops.
+      setFinale(true);
+      stage.finish(tonicEnding(p), {bar: span, bars: 1}).then(ok => { if (ok) setPhase('done'); });
+    }
   }
-  const toEntry = phase === 'playing' && beat >= 0 ? span - (beat % span) : null;
+  const toEntry = phase === 'playing' && finale == null && beat >= 0 ? span - (beat % span) : null;
   const lanes = [{id: melodyId, state: 'on', status: {uk: 'співає', en: 'singing'}},
     ...order.map(id => ({id, state: entered.includes(id) ? 'on' : order[entered.length] === id ? 'next' : 'wait',
       status: entered.includes(id) ? {uk: 'у грі', en: 'in'} : order[entered.length] === id ? {uk: 'чекає знаку', en: 'waits for your sign'} : {uk: 'тиша', en: 'silent'},
-      disabled: phase !== 'playing' || entered.includes(id)}))];
+      disabled: phase !== 'playing' || finale != null || entered.includes(id)}))];
   return <div className="f10-round">
     <p className="f10-prompt">{tx({uk: 'Давай вступ на початку фрази — тоді, коли спалахує великий ліхтар.', en: 'Give the entry at the start of a phrase, when the big lantern flashes.'})}</p>
-    <PulseLamps beat={beat >= 0 ? beat % span : -1} bar={span}/>
+    <PulseLamps beat={beat >= 0 && finale == null ? beat % span : -1} bar={span}/>
     {toEntry != null && <p className="f10-tocue" aria-hidden="true">{tx({uk: 'До початку фрази', en: 'To the next phrase'})}: {Math.ceil(toEntry - 0.01)}</p>}
     <VoiceDesk stage={stage} lanes={lanes} onLane={cue}/>
     {phase === 'ready' && <button type="button" className="f10-primary" onClick={start}>{tx(W.start)}</button>}
     {message && <Note tone={message.tone}>{tx(message.text)}</Note>}
-    {finale != null && phase !== 'done' && <Note tone="good">{tx({uk: 'Звучить увесь гурт — послухай кульмінацію.', en: 'The whole group sounds: hear the climax.'})}</Note>}
+    {finale != null && phase !== 'done' && <Note tone="good">{tx({uk: 'Звучить увесь гурт — послухай, як музика завершується на тоніці.', en: 'The whole group sounds: hear the music come to rest on the tonic.'})}</Note>}
     {phase === 'done' && <button type="button" className="f10-primary" onClick={() => { stage.stop(); onDone(); }}>{tx(W.next)}</button>}
   </div>;
 }
@@ -254,7 +262,7 @@ export function EntryPart({stage, piece: p, cfg, role, seed, onDone}) {
     {phase === 'waiting' && <button type="button" className="f10-pad is-live" onClick={heard}>{tx({uk: 'Чую новий голос', en: 'I hear a new voice'})}</button>}
     {message && <Note tone={message.tone}>{tx(message.text)}</Note>}
     {phase === 'ask' && <Choice options={[{id: 'above', label: {uk: 'Вище за мелодію', en: 'Above the melody'}}, {id: 'below', label: {uk: 'Нижче за мелодію', en: 'Below the melody'}}]}
-      answer={answer} picked={picked} onPick={setPicked}/>}
+      answer={answer} picked={picked} onPick={id => { setPicked(id); stage.finish(tonicEnding(p), {bar: span}); }}/>}
     {picked && <>
       <Note tone={picked === answer ? 'good' : 'try'}>{tx(answer === 'above' ? {uk: `«${voiceName(id)}» звучить над мелодією.`, en: `“${voiceName(id)}” sounds above the melody.`} : {uk: `«${voiceName(id)}» звучить під мелодією й підтримує її.`, en: `“${voiceName(id)}” sounds below the melody and supports it.`})}</Note>
       <button type="button" className="f10-primary" onClick={() => { stage.stop(); setIndex(i => i + 1); setPhase('ready'); setAt(null); }}>{tx(W.next)}</button>
@@ -299,7 +307,7 @@ export function SilentPart({stage, piece: p, cfg, role, seed, onDone}) {
     setMessage({tone: 'good', text: {uk: `Так, замовк «${voiceName(id)}». Свічка знову горить.`, en: `Yes, “${voiceName(id)}” fell silent. The candle burns again.`}});
     const n = round + 1;
     setRound(n);
-    if (n >= total) { setPhase('done'); setAt(null); }
+    if (n >= total) { setPhase('done'); setAt(null); stage.finish(tonicEnding(p), {bar: p.bar * 2}); }
     else setAt(Math.ceil((stage.beatNow() + wait + p.bar) / p.bar) * p.bar);
   }
   const lanes = ids.map(id => ({id, state: 'on', status: {uk: 'звучить', en: 'sounding'}, disabled: phase !== 'playing'}));
@@ -337,7 +345,7 @@ export function TempoPart({stage, piece: p, cfg, role, seed, onDone}) {
   const beat = useBeat(stage, phase === 'playing');
   useEffect(() => () => stage.stop(), [stage]);
   const it = items[index];
-  useWhen(stage, phase === 'playing' && it ? it.length + p.bar * 0.5 : null, () => {
+  useWhen(stage, phase === 'playing' && it ? it.length + tonicEnding(p).length + p.bar * 0.5 : null, () => {
     stage.stop();
     setPhase('ended');
     setAnswer(a => a ?? {id: 'none', good: it.kind === 'steady'});
@@ -347,7 +355,7 @@ export function TempoPart({stage, piece: p, cfg, role, seed, onDone}) {
     setAnswer(null);
     const tracks = tracksOf(p, {ids: choirIds(p)}).map(t => ({...t, loop: p.length}));
     tracks.push(drumTrack(p));
-    await stage.start({tempo: it.map, keys: [], tracks: tracks.map(t => ({...t, until: it.length}))});
+    await stage.start({tempo: it.map, keys: [], tracks: [...tracks.map(t => ({...t, until: it.length})), {id: 'ending', events: tonicEnding(p).events, from: it.length}]});
     setPhase('playing');
   }
   function press(id) {
@@ -519,6 +527,8 @@ export function RebuildPart({stage, piece: p, cfg, role, onDone}) {
   const done = colour.every((c, i) => !c || raised[i]);
   useEffect(() => () => stage.stop(), [stage]);
   useEffect(() => { if (phase === 'playing') stage.add({id: 'melody', events: melody, loop: length}); }, [raised]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Once every colour note is raised, the major version plays on to the phrase end and closes on the tonic.
+  useEffect(() => { if (done && phase === 'playing') { stage.finish(tonicEnding({...p, mode: 'major'}), {bar: length, bars: 0}); setPhase('closing'); } }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
   async function start() {
     await stage.start({tempo, keys: [...notes.map(n => n.midi), ...notes.map(n => toMajor(n.midi, p.tonic))], tracks: [{id: 'accomp', events: accomp, loop: length, gain: 0.8}, {id: 'melody', events: melody, loop: length}]});
     setPhase('playing');
@@ -556,17 +566,26 @@ export function AccompPart({stage, piece: base, cfg, role, seed, timelines, onDo
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState(null);
   const [playing, setPlaying] = useState(false);
+  const [heardOnce, setHeardOnce] = useState(false);
   const tempo = p.bpm * role.tempo;
   useEffect(() => () => stage.stop(), [stage]);
+  // Listening only: the answer opens once the phrase has sounded through one time.
+  const firstLen = items[index] ? items[index].w[1] - items[index].w[0] : 0;
+  useWhen(stage, cfg.listenOnly && playing && !heardOnce ? firstLen : null, () => setHeardOnce(true));
   if (index >= items.length) return <PartDone text={{uk: 'Мелодія й супровід звучать в одному ладі — ти чуєш, коли вони пасують.', en: 'Melody and accompaniment sound in one mode: you hear when they fit.'}} onNext={() => onDone()}/>;
   const it = items[index];
   const len = it.w[1] - it.w[0];
   const melodyOf = kind => windowEvents(kind === 'major' ? major : minor, it.w, [melodyId]);
   const accOf = kind => windowEvents(kind === 'major' ? major : minor, it.w, others.length ? others : null).filter(e => !e.kind);
   async function start() {
-    setPicked(null);
+    setPicked(null); setHeardOnce(false);
     const tracks = [{id: 'melody', events: melodyOf(it.kind), loop: len}];
-    if (cfg.listenOnly) tracks.push({id: 'acc', events: accOf(it.kind), loop: len});
+    if (cfg.listenOnly) {
+      // Listening only: the phrase sounds three times and closes on the tonic of its mode.
+      tracks[0].until = len * 3;
+      tracks.push({id: 'acc', events: accOf(it.kind), loop: len, until: len * 3});
+      tracks.push({id: 'ending', events: tonicEnding({...p, mode: it.kind}).events, from: len * 3});
+    }
     await stage.start({tempo, keys: [], tracks});
     setPlaying(true);
   }
@@ -574,18 +593,22 @@ export function AccompPart({stage, piece: base, cfg, role, seed, timelines, onDo
     if (picked) return;
     setPicked(kind);
     if (!cfg.listenOnly) stage.add({id: 'acc', events: accOf(kind), loop: len, gain: 0.85});
+    if (kind === it.kind && !cfg.listenOnly) closeOn(it.kind);
   }
+  /** After the answer the phrase plays to its end and closes on the tonic of its mode. */
+  function closeOn(kind) { stage.finish(tonicEnding({...p, mode: kind === 'major' ? 'major' : 'minor'}), {bar: len, bars: 0}); }
   const good = picked === it.kind;
   return <div className="f10-round">
     <Rounds current={index} total={items.length}/>
     <p className="f10-prompt">{tx(cfg.listenOnly ? {uk: 'У якому ладі грає піаніст?', en: 'In which mode does the pianist play?'} : {uk: 'Мелодія співає. Увімкни супровід, що їй пасує.', en: 'The melody sings. Switch on the accompaniment that fits it.'})}</p>
     {!playing && <button type="button" className="f10-primary" onClick={start}>{tx(W.listen)}</button>}
     {playing && <Choice options={[{id: 'minor', label: cfg.listenOnly ? {uk: 'Мінор', en: 'Minor'} : {uk: 'Мінорний супровід', en: 'Minor accompaniment'}, icon: '☾'}, {id: 'major', label: cfg.listenOnly ? {uk: 'Мажор', en: 'Major'} : {uk: 'Мажорний супровід', en: 'Major accompaniment'}, icon: '☀'}]}
-      answer={it.kind} picked={picked} onPick={choose}/>}
+      answer={it.kind} picked={picked} onPick={choose} disabled={cfg.listenOnly && !heardOnce && !picked}/>}
+    {playing && cfg.listenOnly && !heardOnce && !picked && <p className="f10-wait">{tx({uk: 'Дослухай фразу до кінця — потім обирай.', en: 'Hear the phrase to its end, then choose.'})}</p>}
     {picked && <>
       <Note tone={good ? 'good' : 'try'}>{tx(good ? {uk: 'Пасує! Мелодія й гармонія в одному ладі.', en: 'It fits! Melody and harmony share one mode.'} : {uk: 'Чуєш тертя? Мелодія в іншому ладі. Послухай, як звучав би правильний супровід.', en: 'Do you hear the rub? The melody is in the other mode. Hear how the right accompaniment would sound.'})}</Note>
-      {!good && !cfg.listenOnly && <ListenButton label={{uk: 'Правильний супровід', en: 'The right accompaniment'}} onClick={() => stage.add({id: 'acc', events: accOf(it.kind), loop: len, gain: 0.85})}/>}
-      <button type="button" className="f10-primary" onClick={() => { stage.stop(); setPlaying(false); setIndex(i => i + 1); setPicked(null); }}>{tx(W.next)}</button>
+      {!good && !cfg.listenOnly && <ListenButton label={{uk: 'Правильний супровід', en: 'The right accompaniment'}} onClick={() => { stage.add({id: 'acc', events: accOf(it.kind), loop: len, gain: 0.85}); closeOn(it.kind); }}/>}
+      <button type="button" className="f10-primary" onClick={() => { stage.stop(); setPlaying(false); setHeardOnce(false); setIndex(i => i + 1); setPicked(null); }}>{tx(W.next)}</button>
     </>}
   </div>;
 }

@@ -1,7 +1,8 @@
 // «Святкова скринька дня» (V10): a five-minute daily performance in three acts on the piece of
 // the day (a fund carol where the build has it, otherwise a winter tune written for the app).
 //   I   «Звукова листівка дня»: the arrangement plays while the visitor moves it between three
-//       acoustic spaces live, then recognises the melody among three.
+//       acoustic spaces live and ends on the tonic; then two fragments sound in hidden spaces and
+//       the visitor names the space by ear.
 //   II  «Складання святкового полотна»: a four-bar loop plays without stopping and the canvas is
 //       built in three steps: first the bass, then the bells, then the melody. Each step shows the
 //       three variants of one layer only; a tap puts a variant into the live mix, one button weaves it.
@@ -11,10 +12,10 @@
 // After every act a short success line and one large button lead to the next unfinished act.
 import {useEffect, useMemo, useState} from 'react';
 import {tx, fill, W} from '../lang.js';
-import {piece as pieceOf, phraseNotes, windowEvents, keysFor, drumFor, bellsFrom, bassFrom, ev, voiceName, OWN_IDS} from '../material.js';
+import {piece as pieceOf, phraseNotes, windowEvents, drumFor, bellsFrom, bassFrom, ev, voiceName, tonicEnding, OWN_IDS} from '../material.js';
 import {SPACES} from '../stage-audio.js';
 import {cadenceKeys, cadenceCount} from './cadence-rules.js';
-import {Note, PartDone, ListenButton, GoldKeys, useFlash, VoiceDesk, useStage, playOnce, seeded, Hint} from './kit.jsx';
+import {Note, Rounds, ListenButton, GoldKeys, useFlash, VoiceDesk, useStage, playOnce, seeded, Hint} from './kit.jsx';
 
 const POOL = ['UA08', 'own-sleigh', 'UA07', 'own-lullaby', 'UA01', 'own-snowfall', 'own-carol'];
 /** The piece of the day: the pool in a fixed order, fund carols only where the build has them. */
@@ -36,62 +37,99 @@ const SPACE_INFO = [
 
 // ───────── Act I ─────────
 
-function SpaceAct({stage, p, timelines, seed, role, onDone, onReached, nextLabel}) {
+const SPACE_WHY = {
+  square: {uk: 'Снігова площа: сухо й близько — кожен звук обривається одразу, луни майже немає.', en: 'The snowy square: dry and close; every note stops at once, there is almost no echo.'},
+  church: {uk: 'Дерев’яна церква: тепло й м’яко — високі звуки приглушені, за акордами тягнеться середнє оксамитове відлуння.', en: 'The wooden church: warm and soft; the high notes are muted and a medium, velvet echo follows the chords.'},
+  hall: {uk: 'Концертний зал: глибоко й урочисто — звук далі, а після кожного акорду тягнеться довгий світлий шлейф.', en: 'The concert hall: deep and festive; the sound is further away and a long, bright trail follows every chord.'}
+};
+
+function SpaceAct({stage, p, seed, role, onDone, onReached, nextLabel}) {
   const r = useMemo(() => seeded(seed), [seed]);
   const tempo = p.bpm * role.tempo;
-  const loopSeconds = p.length * 60 / tempo;
-  const passes = Math.max(2, Math.ceil(34 / loopSeconds));
+  // The postcard: the arrangement twice (a short tune three times), then a close on the tonic.
+  const passes = p.length * 60 / tempo < 14 ? 3 : 2;
   const total = p.length * passes;
+  // The task after it: two short fragments, each in a hidden space, never the same one twice.
+  const hidden = useMemo(() => r.shuffle(['square', 'church', 'hall']).slice(0, 2), [r]);
+  const fragment = useMemo(() => windowEvents(p, p.phrases[0], null).filter(e => !e.kind), [p]);
   const [phase, setPhase] = useState('ready');
   const [space, setSpace] = useState('square');
   const [visited, setVisited] = useState({square: true});
   const [beat, setBeat] = useState(-1);
+  const [round, setRound] = useState(0);
+  const [heard, setHeard] = useState(false);
+  const [busy, setBusy] = useState(false);
   const [picked, setPicked] = useState(null);
-  const options = useMemo(() => {
-    const others = r.shuffle([...OWN_IDS, 'UA08', 'UA07', 'UA01'].filter(id => id !== p.id && (OWN_IDS.includes(id) || timelines[id]))).slice(0, 2).map(id => pieceOf(id, timelines));
-    return r.shuffle([p, ...others.filter(o => o.id !== p.id)]).slice(0, 3);
-  }, [p, r, timelines]);
+  const [score, setScore] = useState(0);
   useEffect(() => {
     if (phase !== 'playing') return undefined;
-    const id = setInterval(() => { const b = stage.beatNow(); setBeat(b); if (b >= total) { stage.stop(); setPhase('ask'); } }, 120);
+    const id = setInterval(() => setBeat(stage.beatNow()), 120);
     return () => clearInterval(id);
-  }, [phase, stage, total]);
+  }, [phase, stage]);
+  useEffect(() => () => stage.stop(), [stage]);
   async function start() {
     const tracks = p.voices.map(v => ({id: v.id, events: v.events, loop: p.length, until: total, gain: v.role === 'bells' ? 0.8 : 1}));
     tracks.push({id: 'drum', events: drumFor(p.bar, p.length, {vel: 0.35}), loop: p.length, until: total, from: p.length});
+    tracks.push({id: 'ending', events: tonicEnding(p).events, from: total});
     await stage.start({tempo, tracks, keys: [], space});
     setPhase('playing');
+    // The music ends on the tonic and rings out in the space that is on at that moment.
+    const end = total + tonicEnding(p).length;
+    const id = setInterval(() => {
+      if (!stage.running) { clearInterval(id); return; }
+      if (stage.beatNow() >= end) { clearInterval(id); setTimeout(() => { stage.stop(); setPhase('task'); }, Math.max(1400, (SPACES[stage.space]?.seconds ?? 1) * 900)); }
+    }, 60);
   }
-  function move(id) { setSpace(id); setVisited(v => ({...v, [id]: true})); stage.setSpace(id); }
-  const incipit = q => phraseNotes(q, q.phrases[0]);
-  const progress = phase === 'playing' ? Math.min(1, beat / total) : phase === 'ready' ? 0 : 1;
+  function move(id) {
+    if (phase !== 'playing') return;
+    setSpace(id); setVisited(v => ({...v, [id]: true})); stage.setSpace(id);
+  }
+  async function listenFragment() {
+    setBusy(true);
+    const ok = await playOnce(stage, {tempo, tracks: [{id: 'fragment', events: fragment}], space: hidden[round], tail: 4 * tempo / 60});
+    setBusy(false);
+    if (ok) setHeard(true);
+  }
+  function answer(id) {
+    if (picked || !heard || busy) return;
+    setPicked(id);
+    if (id === hidden[round]) setScore(s => s + 1);
+    if (round === hidden.length - 1) onReached();
+  }
+  function nextRound() { setRound(x => x + 1); setPicked(null); setHeard(false); }
+  const progress = phase === 'playing' ? Math.min(1, Math.max(0, beat) / (total + tonicEnding(p).length)) : phase === 'ready' ? 0 : 1;
+  const cards = (onPick, state) => <div className="f10-spaces" role={onPick ? 'group' : 'radiogroup'} aria-label={tx({uk: 'Акустичний простір', en: 'Acoustic space'})}>
+    {SPACE_INFO.map(s => <button key={s.id} type="button" {...(onPick ? {} : {role: 'radio', 'aria-checked': space === s.id})}
+      className={`f10-space is-${s.id}${state(s.id)}`} onClick={() => (onPick ? onPick(s.id) : move(s.id))}
+      disabled={onPick ? Boolean(picked) || !heard || busy : phase !== 'playing'}>
+      <span className="f10-space-icon" aria-hidden="true">{s.icon}</span>
+      <strong>{tx(s.title)}</strong><small>{tx(s.text)}</small>
+      <i className="f10-space-echo" aria-hidden="true" style={{'--t': `${SPACES[s.id].seconds}s`}}/>
+    </button>)}
+  </div>;
+  if (phase === 'ready' || phase === 'playing') return <div className="f10-round">
+    <p className="f10-prompt">{tx({uk: 'Звучить листівка дня. Переноси музику з простору в простір і слухай, як змінюються тембр і глибина. Музика завершиться на тоніці.', en: 'The postcard of the day is playing. Move the music from space to space and hear the timbre and depth change. The music ends on the tonic.'})}</p>
+    {cards(null, id => (space === id ? ' is-on' : ''))}
+    <div className="f10-progress" aria-hidden="true"><i style={{width: `${(progress * 100).toFixed(1)}%`}}/></div>
+    {phase === 'ready' && <button type="button" className="f10-primary" onClick={start}>{tx({uk: 'Відкрити листівку', en: 'Open the postcard'})}</button>}
+    {phase === 'playing' && Object.keys(visited).length < 3 && <Note>{tx({uk: 'Спробуй усі три простори, поки грає музика.', en: 'Try all three spaces while the music plays.'})}</Note>}
+    {phase === 'playing' && Object.keys(visited).length === 3 && <Note tone="good">{tx({uk: 'Усі три простори почуто. Дослухай фінал — далі завдання.', en: 'All three spaces heard. Listen to the end; the task comes next.'})}</Note>}
+  </div>;
+  if (round >= hidden.length) return null;
+  const right = hidden[round];
+  const last = round === hidden.length - 1;
   return <div className="f10-round">
-    {phase !== 'ask' && phase !== 'done' && <>
-      <p className="f10-prompt">{tx({uk: 'Звучить листівка дня. Переноси музику з простору в простір і слухай, як змінюються тембр і глибина.', en: 'The postcard of the day is playing. Move the music from space to space and hear the timbre and depth change.'})}</p>
-      <div className="f10-spaces" role="radiogroup" aria-label={tx({uk: 'Акустичний простір', en: 'Acoustic space'})}>
-        {SPACE_INFO.map(s => <button key={s.id} type="button" role="radio" aria-checked={space === s.id} className={`f10-space is-${s.id}${space === s.id ? ' is-on' : ''}`} onClick={() => move(s.id)} disabled={phase !== 'playing'}>
-          <span className="f10-space-icon" aria-hidden="true">{s.icon}</span>
-          <strong>{tx(s.title)}</strong><small>{tx(s.text)}</small>
-          <i className="f10-space-echo" aria-hidden="true" style={{'--t': `${SPACES[s.id].seconds}s`}}/>
-        </button>)}
-      </div>
-      <div className="f10-progress" aria-hidden="true"><i style={{width: `${(progress * 100).toFixed(1)}%`}}/></div>
-      {phase === 'ready' && <button type="button" className="f10-primary" onClick={start}>{tx({uk: 'Відкрити листівку', en: 'Open the postcard'})}</button>}
-      {phase === 'playing' && Object.keys(visited).length < 3 && <Note>{tx({uk: 'Спробуй усі три простори, поки грає музика.', en: 'Try all three spaces while the music plays.'})}</Note>}
-    </>}
-    {phase === 'ask' && <>
-      <p className="f10-prompt">{tx({uk: 'Яка з трьох мелодій звучала в листівці?', en: 'Which of the three melodies was in the postcard?'})}</p>
-      <div className="f10-cards">
-        {options.map(o => <div key={o.id} className={`f10-card${picked ? (o.id === p.id ? ' is-right' : picked === o.id ? ' is-wrong' : '') : ''}`}>
-          <strong>{tx(o.title)}</strong>
-          <ListenButton label={W.listen} onClick={() => playOnce(stage, {tempo: o.bpm, tracks: [{id: 'inc', events: incipit(o)}], space})}/>
-          <button type="button" className="f10-choice" disabled={Boolean(picked)} onClick={() => { setPicked(o.id); onReached(); }}>{tx({uk: 'Це вона', en: 'This is it'})}</button>
-        </div>)}
-      </div>
-      {picked && <>
-        <Note tone={picked === p.id ? 'good' : 'try'}>{tx(picked === p.id ? {uk: 'Так! Листівку прочитано.', en: 'Yes! The postcard is read.'} : {uk: 'Листівка звучала іншою мелодією — вона світиться золотом. Послухай її початок ще раз.', en: 'The postcard had another melody; it glows gold. Hear its beginning again.'})}</Note>
-        <button type="button" className="f10-primary f10-next-act" onClick={() => onDone()}>{tx(nextLabel)}</button>
-      </>}
+    <Rounds current={round} total={hidden.length}/>
+    <p className="f10-prompt">{tx({uk: 'Тепер на слух: у якому просторі звучить цей фрагмент?', en: 'Now by ear: in which space does this fragment sound?'})}</p>
+    <div className="f10-listen-row"><ListenButton busy={busy} label={heard ? W.listenAgain : {uk: 'Послухати фрагмент', en: 'Hear the fragment'}} onClick={listenFragment}/></div>
+    {cards(answer, id => (picked ? (id === right ? ' is-right' : id === picked ? ' is-wrong' : '') : ''))}
+    {!heard && !picked && <p className="f10-wait">{tx({uk: 'Спершу дослухай фрагмент до кінця — разом із відлунням.', en: 'First hear the fragment to the end, echo included.'})}</p>}
+    {picked && <>
+      <Note tone={picked === right ? 'good' : 'try'}>{tx(picked === right ? {uk: 'Так!', en: 'Yes!'} : {uk: 'Це був інший простір.', en: 'It was another space.'})} {tx(SPACE_WHY[right])}</Note>
+      {last
+        ? <button type="button" className="f10-primary f10-next-act" onClick={() => onDone()}>{tx(nextLabel)}</button>
+        : <button type="button" className="f10-primary" onClick={nextRound}>{tx(W.next)}</button>}
+      {last && <p className="f10-role-line">{tx({uk: 'Простори впізнано: {n} із {t}.', en: 'Spaces recognised: {n} of {t}.'}, {n: score, t: hidden.length})}</p>}
     </>}
   </div>;
 }
@@ -197,8 +235,9 @@ function ConsoleAct({stage, p, seed, role, onDone, onReached, nextLabel}) {
       setStep(step + 1); setActive(null); setHeard({});
       return;
     }
-    // The full ensemble: the drum fuller.
+    // The full ensemble for two bars with a fuller drum, then a close on the tonic: the loop stops.
     stage.add({id: 'drum', events: drumFor(p.bar, length, {vel: 0.5}), loop: length});
+    stage.finish(tonicEnding(p), {bar: p.bar * 2, bars: 1});
     setMessage(null);
     setPhase('full');
     onReached();
@@ -259,10 +298,13 @@ function CadenceAct({stage, p, role, onDone, onReached, nextLabel}) {
   async function listen() {
     setPlayed([]); setMessage(null); setPhase('listening');
     const lead = windowEvents(p, [w[0], w[0] + cut], null);
-    await playOnce(stage, {tempo, tracks: [{id: 'lead', events: lead}], keys, tail: 0.1});
-    // The ensemble holds the harmony of the closing bar while the visitor plays.
+    const heard = await playOnce(stage, {tempo, tracks: [{id: 'lead', events: lead}], keys, tail: 0.1});
+    if (!heard) return;
+    // The ensemble holds the harmony of the closing bar while the visitor plays (a few times, not
+    // forever: then it falls silent and waits).
     const hold = windowEvents(p, [w[0] + cut, w[1]], others).filter(e => !e.kind).map(e => ({...e, dur: Math.max(e.dur, 1.5), vel: e.vel * 0.7}));
-    await stage.start({tempo, keys, tracks: [{id: 'hold', events: hold.length ? hold : [ev(0, 4, p.tonic - 12, 0.3)], loop: Math.max(2, w[1] - w[0] - cut)}]});
+    const span = Math.max(2, w[1] - w[0] - cut);
+    await stage.start({tempo, keys, tracks: [{id: 'hold', events: hold.length ? hold : [ev(0, 4, p.tonic - 12, 0.3)], loop: span, until: span * 4}]});
     setPhase('answer');
   }
   function press(m) {
@@ -281,6 +323,7 @@ function CadenceAct({stage, p, role, onDone, onReached, nextLabel}) {
       setTimeout(async () => {
         const final = windowEvents(p, [w[0] + cut - 0.001, w[1]], null);
         await playOnce(stage, {tempo, tracks: [{id: 'final', events: final.map(e => ({...e, vel: Math.min(0.85, e.vel * 1.1)}))}], keys, space: 'hall', tail: 1.6});
+        stage.stop();
         onReached();
         setPhase('done');
       }, 350);
@@ -338,8 +381,6 @@ export default function DailyBox({audio, timelines, day, role, seed, today, onAc
       <span className="f10-eyebrow">{tx({uk: 'Щоденна святкова вистава · ~5 хвилин', en: 'Daily festive performance · ~5 minutes'})}</span>
       <h1 id="f10-box-title">{tx({uk: 'Святкова скринька дня', en: 'The festive box of the day'})}</h1>
       <p className="f10-lead">{tx({uk: 'Сьогодні звучить', en: 'Today’s music'})}: <strong>{tx(p.title)}</strong></p>
-      {p.own && <p className="f10-own">{tx(W.ownTune)}</p>}
-      {!p.own && p.arranged && <p className="f10-own">{tx(W.arrangement)}</p>}
     </header>
     <ol className="f10-programme" aria-label={tx({uk: 'Програма вистави', en: 'The programme'})}>
       {ACTS.map((a, i) => <li key={a.id}><button type="button" aria-current={i === act ? 'step' : undefined} className={done(a.id) ? 'is-done' : ''} onClick={() => setAct(i)}>

@@ -68,8 +68,8 @@ export default function FestivalChapter({festival, chapter, number, store, audio
       <h1>{chapter.title}</h1>
       <p className="festival-story">{chapter.story}</p>
       <p className="section-note">{STORY_COVERS_CULTURE.has(chapter.id) ? null : chapter.culture}{chapter.source ? <> <span className="festival-source">Джерело: {chapter.source}</span></> : null}</p>
-      {carolName ? <p className="festival-label">Справжня пісня: «{carolName}». Ноти з фонду застосунку; редакційна звірка ще триває.</p>
-        : chapter.id === 'koliadka' && <p className="festival-label">Навчальний приклад: фрази створено для застосунку, це не запис колядки.</p>}
+      {carolName ? <p className="festival-label">Справжня пісня: «{carolName}».</p>
+        : chapter.id === 'koliadka' && <p className="festival-label">Навчальний приклад у дусі колядки.</p>}
     </header>
   </>;
   const shell = body => <section className="explore festival festival-chapter">{header}{body}</section>;

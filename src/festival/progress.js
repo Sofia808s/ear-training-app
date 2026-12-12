@@ -5,11 +5,14 @@
 // Earlier records (journey.acts of V7–V9, rehearsals) stay untouched; XP is never touched.
 import {kyivDay} from '../festivals/model.js';
 import {WEEKS, CONCERTS, CONCERT_IDS} from './concerts.js';
+export {CONCERTS};
 
 const DAY = 86400000;
 const dayIndex = iso => Math.floor(Date.parse(iso + 'T00:00:00Z') / DAY);
 export const FESTIVAL_START = '2026-12-11';
 export const FESTIVAL_END = '2027-01-07';
+/** The three acts of the daily box, in order (DailyBox.jsx ACTS uses the same ids). */
+export const BOX_ACT_IDS = Object.freeze(['space', 'console', 'cadence']);
 
 /** Is a festival week open today? ?dev=1 (preview) opens all. */
 export function weekOpen(week, now = new Date(), {preview = false} = {}) {
@@ -74,7 +77,8 @@ export const boxToday = (journey, now = new Date()) => journey?.box?.[kyivDay(no
 /** Days to the festival end on the Kyiv calendar (negative before the start is not used). */
 export function festivalClock(now = new Date()) {
   const today = dayIndex(kyivDay(now));
-  return {before: today < dayIndex(FESTIVAL_START), after: today > dayIndex(FESTIVAL_END), daysLeft: Math.max(0, dayIndex(FESTIVAL_END) - today)};
+  return {before: today < dayIndex(FESTIVAL_START), after: today > dayIndex(FESTIVAL_END), daysLeft: Math.max(0, dayIndex(FESTIVAL_END) - today),
+    daysToStart: Math.max(0, dayIndex(FESTIVAL_START) - today)};
 }
 
 /** The two roles of the festival: the guest plays slower with the first key lit. */

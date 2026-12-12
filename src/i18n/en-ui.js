@@ -412,6 +412,7 @@ export const EN_EXACT = {
   'PD позначка Commons; джерело 1970, редакторські внески не встановлені.': 'Commons PD mark; source from 1970, editorial contributions not identified.',
   'ОНМА: немає ліцензії конкретної нотної редакції.': 'ONMA: no licence for the specific score edition.',
   'Ред. М. Вілінський (1956), IMSLP Non-PD EU; перевірити територію та строк, не публікувати зараз.': 'Ed. M. Vilinskyi (1956), IMSLP Non-PD EU; check territory and term, do not publish now.',
+  'Нотний фрагмент, набраний для застосунку': 'A score excerpt engraved for the app', 'Ноти, набрані для застосунку': 'A score engraved for the app',
   'R13 — ручна редакційна звірка фрагмента (такти 1–22)': 'R13 — manual editorial check of the excerpt (bars 1–22)',
   'Ред. М. Вілінський (1956), IMSLP EU 2027; перевірити територію та строк.': 'Ed. M. Vilinskyi (1956), IMSLP EU 2027; check territory and term.',
   'Вказати традиційне походження та автора цифрової гармонізації; публікувати тільки конкретну CC0 версію.': 'State the traditional origin and the author of the digital harmonisation; publish only the specific CC0 version.',

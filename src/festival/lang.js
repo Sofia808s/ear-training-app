@@ -57,7 +57,5 @@ export const W = Object.freeze({
   of: {uk: 'із', en: 'of'},
   round: {uk: 'Раунд', en: 'Round'},
   done: {uk: 'Готово', en: 'Done'},
-  tuning: {uk: 'Музиканти налаштовуються…', en: 'The musicians are tuning…'},
-  ownTune: {uk: 'Звучить мелодія, написана для застосунку: фондовий запис цього твору ще чекає на приймання нот.', en: 'You hear a tune written for the app: the fund recording of this work is still waiting for its notation to be accepted.'},
-  arrangement: {uk: 'Мелодія з нот твору; бас і дзвіночки дописано для застосунку.', en: 'The melody comes from the score; the bass and the bells were added for the app.'}
+  tuning: {uk: 'Музиканти налаштовуються…', en: 'The musicians are tuning…'}
 });

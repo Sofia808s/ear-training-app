@@ -153,7 +153,6 @@ function ConcertView({concert, week, journey, role, audio, timelines, seed, onPa
       <h1 id="f10-concert-title" tabIndex={-1}>{tx(concert.title)}</h1>
       <p className="f10-lead">{tx(concert.lead)}</p>
       <p className="f10-piece">{tx({uk: 'Звучить', en: 'Music'})}: <strong>{tx(p.title)}</strong></p>
-      {p.own && <p className="f10-own">{tx(W.ownTune)}</p>}
     </header>
     <ol className="f10-programme" aria-label={tx({uk: 'Програма концерту', en: 'The concert programme'})}>
       {concert.parts.map((part, i) => {

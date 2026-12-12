@@ -20,10 +20,14 @@ import {PUBLISHED as V5_PUBLISHED} from '../explore/catalog.js';
 
 /** Internal edition codes (R8 …) are for the registry, not for the reader. */
 const cleanCredit = text => String(text || '').replace(/\s*\bR\d+\b/g, '').trim();
+// The reader sees what the recording is, never the state of the editorial work behind it
+// (checks, review rounds, bar counts): those stay in the registry.
+const EDITORIAL = /звірк|review|correction|приймання|не повна партитура|записаних тактів/i;
 const editionLabel = work => {
   const raw = String(work.edition || work.editorialRevision || '');
   if (/^R\d+$/.test(raw)) return 'Нова навчальна гармонізація застосунку';
   const text = raw.replace(/^R\d+\s*[—–-]\s*/, '');
+  if (EDITORIAL.test(text)) return /фрагмент|excerpt|mm\./i.test(text) ? 'Нотний фрагмент, набраний для застосунку' : 'Ноти, набрані для застосунку';
   return text ? text[0].toUpperCase() + text.slice(1) : '';
 };
 import '../explore/music-v6.css';

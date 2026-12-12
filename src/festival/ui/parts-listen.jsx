@@ -23,11 +23,19 @@ async function playSeries(stage, p, fragments, role, space) {
   return playOnce(stage, {tempo, tracks, space});
 }
 /** Which fragment sounds now (for lighting its button). */
-function useListening() {
+/** `ready`: the example of this round has sounded to the end at least once and nothing plays now.
+ *  Until then the answers stay locked, so nobody answers while the demonstration is still sounding. */
+function useListening(roundKey = 0) {
   const [busy, setBusy] = useState(null);
-  const run = async (id, fn) => { setBusy(id); try { await fn(); } finally { setBusy(b => (b === id ? null : b)); } };
-  return [busy, run];
+  const [heard, setHeard] = useState(false);
+  useEffect(() => { setHeard(false); }, [roundKey]);
+  const run = async (id, fn) => {
+    setBusy(id);
+    try { const ok = await fn(); if (ok !== false) setHeard(true); } finally { setBusy(b => (b === id ? null : b)); }
+  };
+  return [busy, run, heard && busy == null];
 }
+const LISTEN_FIRST = {uk: 'Спершу дослухай приклад до кінця — потім відповідай.', en: 'First hear the example to the end, then answer.'};
 
 /** A one-tap round frame: listen, answer, hear why, go on. */
 function useRounds(count) {
@@ -37,14 +45,15 @@ function useRounds(count) {
   return {index, picked, setPicked, next, finished: index >= count};
 }
 
-function RoundFrame({rounds, total, prompt, listen, options, answer, why, onNext, extra = null, hint = null}) {
+function RoundFrame({rounds, ready = true, total, prompt, listen, options, answer, why, onNext, extra = null, hint = null}) {
   const right = rounds.picked != null && rounds.picked === answer;
   return <div className="f10-round">
     <Rounds current={rounds.index} total={total}/>
     <p className="f10-prompt">{tx(prompt)}</p>
     <div className="f10-listen-row">{listen}</div>
     {extra}
-    <Choice options={options} answer={answer} picked={rounds.picked} onPick={id => rounds.setPicked(id)}/>
+    <Choice options={options} answer={answer} picked={rounds.picked} disabled={!ready && rounds.picked == null} onPick={id => rounds.setPicked(id)}/>
+    {!ready && rounds.picked == null && <p className="f10-wait">{tx(LISTEN_FIRST)}</p>}
     {rounds.picked != null && <>
       <Note tone={right ? 'good' : 'try'}>{tx(right ? {uk: 'Так!', en: 'Yes!'} : {uk: 'Послухай ще раз:', en: 'Listen again:'})} {tx(why)}</Note>
       <button type="button" className="f10-primary" onClick={onNext}>{tx(W.next)}</button>
@@ -73,11 +82,11 @@ export function SameDiffPart({stage, piece: p, cfg, role, seed, onDone}) {
     return {first: windowEvents(p, A, choirIds(p)), second, answer: same ? 'same' : 'different'};
   }), [p, cfg, r]);
   const rounds = useRounds(items.length);
-  const [busy, run] = useListening();
+  const [busy, run, ready] = useListening(rounds.index);
   useEffect(() => () => stage.stop(), [stage]);
   if (rounds.finished) return <PartDone text={{uk: 'Ти чуєш, де пісня повторюється, а де несе нову думку.', en: 'You hear where the song repeats and where it brings a new thought.'}} onNext={() => onDone()}/>;
   const it = items[rounds.index];
-  return <RoundFrame rounds={rounds} total={items.length} prompt={{uk: 'Друга фраза — та сама чи інша?', en: 'Is the second phrase the same or different?'}}
+  return <RoundFrame rounds={rounds} ready={ready} total={items.length} prompt={{uk: 'Друга фраза — та сама чи інша?', en: 'Is the second phrase the same or different?'}}
     listen={<>
       <ListenButton busy={busy === 'both'} label={{uk: 'Обидві фрази', en: 'Both phrases'}} onClick={() => run('both', () => playSeries(stage, p, [it.first, it.second], role))}/>
       <ListenButton busy={busy === 'a'} label={{uk: 'Перша', en: 'First'}} onClick={() => run('a', () => playSeries(stage, p, [it.first], role))}/>
@@ -121,7 +130,7 @@ export function CadencePart({stage, piece: p, cfg, role, seed, onDone}) {
     });
   }, [p, cfg, r]);
   const rounds = useRounds(items.length);
-  const [busy, run] = useListening();
+  const [busy, run, ready] = useListening(rounds.index);
   useEffect(() => () => stage.stop(), [stage]);
   if (rounds.finished) return <PartDone text={{uk: 'Ти чуєш, коли музика приходить додому — на тоніку.', en: 'You hear when the music comes home, to the tonic.'}} onNext={() => onDone()}/>;
   const it = items[rounds.index];
@@ -131,7 +140,7 @@ export function CadencePart({stage, piece: p, cfg, role, seed, onDone}) {
     open: {uk: 'фраза зупинилася на домінанті — ніби запитання без відповіді.', en: 'the phrase stopped on the dominant, like a question without an answer.'},
     lead: {uk: 'останній звук — вступний тон, він тягнеться вгору й не дає спокою.', en: 'the last note is the leading tone; it pulls upwards and gives no rest.'}
   };
-  return <RoundFrame rounds={rounds} total={items.length}
+  return <RoundFrame rounds={rounds} ready={ready} total={items.length}
     prompt={{uk: 'Після якого закінчення строфа справді завершена?', en: 'After which ending is the verse truly complete?'}}
     listen={names.map(n => <ListenButton key={n.id} busy={busy === n.id} label={n.label} onClick={() => run(n.id, () => playSeries(stage, it.piece, [it.e[n.id]], role))}/>)}
     options={names} answer="home" why={WHY.home}
@@ -149,14 +158,14 @@ export function DialoguePart({stage, role, seed, onDone}) {
     return {d, order: r.shuffle(d.options.map(o => o.id))};
   }), [r]);
   const rounds = useRounds(items.length);
-  const [busy, run] = useListening();
+  const [busy, run, ready] = useListening(rounds.index);
   useEffect(() => () => stage.stop(), [stage]);
   const p = {bpm: 92};
   if (rounds.finished) return <PartDone text={{uk: 'Розмову завершено: відповідь повернулася на тоніку.', en: 'The conversation is over: the answer returned to the tonic.'}} onNext={() => onDone()}/>;
   const it = items[rounds.index];
   const toEv = list => list.map(e => ({...e}));
   const names = it.order.map((id, k) => ({id, label: {uk: `Відповідь ${k + 1}`, en: `Answer ${k + 1}`}}));
-  return <RoundFrame rounds={rounds} total={items.length}
+  return <RoundFrame rounds={rounds} ready={ready} total={items.length}
     prompt={{uk: 'Яка відповідь завершує розмову?', en: 'Which answer ends the conversation?'}}
     listen={<>
       <ListenButton busy={busy === 'q'} label={{uk: 'Запитання', en: 'Question'}} onClick={() => run('q', () => playSeries(stage, p, [toEv(it.d.question.events)], role))}/>
@@ -190,14 +199,14 @@ export function MeterPart({stage, piece: p, role, seed, timelines, onDone}) {
     });
   }, [p, r, timelines, compound]);
   const rounds = useRounds(items.length);
-  const [busy, run] = useListening();
+  const [busy, run, ready] = useListening(rounds.index);
   useEffect(() => () => stage.stop(), [stage]);
   if (rounds.finished) return <PartDone text={{uk: 'Ти відчуваєш, як рухається музика: на два чи на три.', en: 'You feel how the music moves: in two or in three.'}} onNext={() => onDone()}/>;
   const it = items[rounds.index];
   const options = compound
     ? [{id: 'two', label: {uk: 'Дві великі хвилі', en: 'Two big waves'}, icon: '〰'}, {id: 'three', label: {uk: 'Три кроки вальсу', en: 'Three waltz steps'}, icon: '∿'}]
     : [{id: 'two', label: {uk: 'Хода на два', en: 'A walk in two'}, icon: '♩♩'}, {id: 'three', label: {uk: 'Коливання на три', en: 'A sway in three'}, icon: '♩♩♩'}];
-  return <RoundFrame rounds={rounds} total={items.length}
+  return <RoundFrame rounds={rounds} ready={ready} total={items.length}
     prompt={{uk: 'Як рухається цей фрагмент?', en: 'How does this fragment move?'}}
     listen={<ListenButton busy={busy === 'x'} label={W.listen} onClick={() => run('x', () => playSeries(stage, it.src, [it.events], role))}/>}
     options={options} answer={it.kind}
@@ -220,11 +229,11 @@ export function ModePickPart({stage, piece: p, cfg, role, seed, onDone}) {
     });
   }, [p, cfg, r]);
   const rounds = useRounds(items.length);
-  const [busy, run] = useListening();
+  const [busy, run, ready] = useListening(rounds.index);
   useEffect(() => () => stage.stop(), [stage]);
   if (rounds.finished) return <PartDone text={{uk: 'Світло мажору й тінь мінору — ти розрізняєш їх на слух.', en: 'The light of major and the shade of minor: you tell them apart by ear.'}} onNext={() => onDone()}/>;
   const it = items[rounds.index];
-  return <RoundFrame rounds={rounds} total={items.length}
+  return <RoundFrame rounds={rounds} ready={ready} total={items.length}
     prompt={{uk: 'Як звучить фраза зараз?', en: 'How does the phrase sound now?'}}
     listen={<ListenButton busy={busy === 'x'} label={W.listen} onClick={() => run('x', () => playSeries(stage, it.src, [it.events], role))}/>}
     options={[{id: 'minor', label: {uk: 'Архаїчний мінор', en: 'Ancient minor'}, icon: '☾'}, {id: 'major', label: {uk: 'Світлий мажор', en: 'Bright major'}, icon: '☀'}]}
@@ -257,12 +266,12 @@ export function VoicesPart({stage, piece: p, cfg, role, seed, onDone}) {
     })};
   }, [p, cfg, r]);
   const rounds = useRounds(items.rounds.length);
-  const [busy, run] = useListening();
+  const [busy, run, ready] = useListening(rounds.index);
   useEffect(() => () => stage.stop(), [stage]);
   if (rounds.finished) return <PartDone text={{uk: 'Ти чуєш фактуру: скільки голосів співає одночасно.', en: 'You hear the texture: how many voices sing at once.'}} onNext={() => onDone()}/>;
   const it = items.rounds[rounds.index];
   const WORD = {1: {uk: 'Один голос', en: 'One voice'}, 2: {uk: 'Два голоси', en: 'Two voices'}, 3: {uk: 'Три голоси', en: 'Three voices'}, 4: {uk: 'Чотири голоси', en: 'Four voices'}};
-  return <RoundFrame rounds={rounds} total={items.rounds.length}
+  return <RoundFrame rounds={rounds} ready={ready} total={items.rounds.length}
     prompt={{uk: 'Скільки голосів звучить?', en: 'How many voices are sounding?'}}
     listen={<ListenButton busy={busy === 'x'} label={W.listen} onClick={() => run('x', () => playSeries(stage, p, [it.events], role))}/>}
     options={items.counts.map(n => ({id: String(n), label: WORD[n] ?? {uk: String(n), en: String(n)}}))}
@@ -299,11 +308,11 @@ export function ContourPart({stage, piece: p, cfg, role, seed, onDone}) {
     return {notes, options: r.shuffle(options.map((midis, k) => ({id: k === 0 ? 'real' : `x${k}`, midis})))};
   }), [p, cfg, r]);
   const rounds = useRounds(items.length);
-  const [busy, run] = useListening();
+  const [busy, run, ready] = useListening(rounds.index);
   useEffect(() => () => stage.stop(), [stage]);
   if (rounds.finished) return <PartDone text={{uk: 'Ти бачиш рельєф мелодії, коли її чуєш.', en: 'You see the shape of a melody when you hear it.'}} onNext={() => onDone()}/>;
   const it = items[rounds.index];
-  return <RoundFrame rounds={rounds} total={items.length}
+  return <RoundFrame rounds={rounds} ready={ready} total={items.length}
     prompt={{uk: 'Який слід намалювала фраза?', en: 'Which trail did the phrase draw?'}}
     listen={<ListenButton busy={busy === 'x'} label={W.listen} onClick={() => run('x', () => playSeries(stage, p, [it.notes], role))}/>}
     options={it.options.map((o, k) => ({id: o.id, label: {uk: `Слід ${k + 1}`, en: `Trail ${k + 1}`}, icon: <Trail midis={o.midis}/>}))}
@@ -321,7 +330,7 @@ export function StepsPart({stage, piece: p, cfg, role, onDone}) {
   const [k, setK] = useState({phrase: 0, move: 0});
   const [result, setResult] = useState(null);
   const [active, setActive] = useState(-1);
-  const [busy, run] = useListening();
+  const [busy, run, ready] = useListening(`${k.phrase}-${k.move}`);
   useEffect(() => () => stage.stop(), [stage]);
   useSounding(stage, e => { if (e.track === 'f0') setActive(a => a + 1); });
   if (k.phrase >= phrases.length) return <PartDone text={{uk: 'Кроки, стрибки й повтори — ти чуєш кожен рух мелодії.', en: 'Steps, leaps and repeats: you hear every move of the melody.'}} onNext={() => onDone()}/>;
@@ -347,7 +356,8 @@ export function StepsPart({stage, piece: p, cfg, role, onDone}) {
       <ListenButton busy={busy === 'p'} label={{uk: 'Уся фраза', en: 'Whole phrase'}} onClick={() => { setActive(-1); run('p', () => playSeries(stage, p, [notes], role)); }}/>
     </div>
     <Choice options={[{id: 'step', label: {uk: 'Крок', en: 'Step'}}, {id: 'leap', label: {uk: 'Стрибок', en: 'Leap'}}, {id: 'repeat', label: {uk: 'Повтор', en: 'Repeat'}}]}
-      answer={answer} picked={result?.id ?? null} onPick={pick}/>
+      answer={answer} picked={result?.id ?? null} disabled={!ready && !result} onPick={pick}/>
+    {!ready && !result && <p className="f10-wait">{tx(LISTEN_FIRST)}</p>}
     {result && <>
       <Note tone={result.good ? 'good' : 'try'}>{tx(answer === 'step' ? {uk: 'Крок: сусідній звук, зірка ступає поруч.', en: 'A step: the next note, the star moves close.'} : answer === 'leap' ? {uk: 'Стрибок: зірка перелітає через кілька сходинок.', en: 'A leap: the star jumps over several rungs.'} : {uk: 'Повтор: зірка стоїть на місці.', en: 'A repeat: the star stays where it is.'})}</Note>
       <button type="button" className="f10-primary" onClick={go}>{tx(W.next)}</button>
@@ -362,7 +372,7 @@ export function ClimaxPart({stage, piece: p, cfg, role, onDone}) {
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState(null);
   const [active, setActive] = useState(-1);
-  const [busy, run] = useListening();
+  const [busy, run, ready] = useListening(index);
   useEffect(() => () => stage.stop(), [stage]);
   useSounding(stage, e => { if (e.track === 'f0') setActive(a => a + 1); });
   if (index >= items.length) return <PartDone text={{uk: 'Ти знаходиш кульмінацію — найвищу точку фрази.', en: 'You find the climax, the highest point of a phrase.'}} onNext={() => onDone()}/>;
@@ -374,7 +384,8 @@ export function ClimaxPart({stage, piece: p, cfg, role, onDone}) {
     <Rounds current={index} total={items.length}/>
     <p className="f10-prompt">{tx({uk: 'Торкнися ліхтарика найвищого звука.', en: 'Tap the lantern of the highest note.'})}</p>
     <div className="f10-listen-row"><ListenButton busy={busy === 'p'} label={W.listen} onClick={() => { setActive(-1); run('p', () => playSeries(stage, p, [notes], role)); }}/></div>
-    <Lanterns notes={notes} heights={picked != null} active={busy === 'p' ? active : -1} marks={marks} onPick={picked == null ? setPicked : null}/>
+    <Lanterns notes={notes} heights={picked != null} active={busy === 'p' ? active : -1} marks={marks} onPick={picked == null && ready ? setPicked : null}/>
+    {picked == null && !ready && <p className="f10-wait">{tx(LISTEN_FIRST)}</p>}
     {picked != null && <>
       <Note tone={good ? 'good' : 'try'}>{tx(good ? {uk: 'Так, тут зірка злітає найвище.', en: 'Yes, here the star rises highest.'} : {uk: 'Найвищий звук світиться золотом: послухай, як фраза піднімається до нього.', en: 'The highest note glows gold: hear how the phrase climbs to it.'})}</Note>
       <button type="button" className="f10-primary" onClick={() => { setPicked(null); setIndex(i => i + 1); }}>{tx(W.next)}</button>
@@ -402,7 +413,7 @@ export function ColourPart({stage, piece: p, cfg, role, onDone}) {
   const [index, setIndex] = useState(0);
   const [marked, setMarked] = useState({});
   const [checked, setChecked] = useState(null);
-  const [busy, run] = useListening();
+  const [busy, run, ready] = useListening(index);
   useEffect(() => () => stage.stop(), [stage]);
   if (index >= items.length) return <PartDone text={{uk: 'Фарбові ноти знайдено: саме вони змінюють світло ладу.', en: 'The colour notes are found: they are what changes the light of the mode.'}} onNext={() => onDone()}/>;
   const it = items[index];
@@ -417,8 +428,9 @@ export function ColourPart({stage, piece: p, cfg, role, onDone}) {
       <ListenButton busy={busy === 'a'} label={{uk: 'Мінор', en: 'Minor'}} onClick={() => run('a', () => playSeries(stage, base, [it.minor], role))}/>
       <ListenButton busy={busy === 'b'} label={{uk: 'Мажор', en: 'Major'}} onClick={() => run('b', () => playSeries(stage, base, [it.major], role))}/>
     </div>
-    <Lanterns notes={it.units} marks={marks} onPick={toggle}/>
-    <button type="button" className="f10-primary" onClick={check} disabled={checked?.good}>{tx({uk: 'Перевірити', en: 'Check'})}</button>
+    <Lanterns notes={it.units} marks={marks} onPick={ready ? toggle : null}/>
+    {!ready && !checked && <p className="f10-wait">{tx(LISTEN_FIRST)}</p>}
+    <button type="button" className="f10-primary" onClick={check} disabled={checked?.good || !ready}>{tx({uk: 'Перевірити', en: 'Check'})}</button>
     {checked && <Note tone={checked.good ? 'good' : 'try'}>{tx(checked.good ? {uk: 'Так! Ці звуки піднялися на півтон — і лад посвітлішав.', en: 'Yes! These notes rose by a semitone and the mode brightened.'} : {uk: 'Золотом світяться ноти, що змінилися. Послухай обидві версії ще раз і познач їх.', en: 'The notes that changed glow gold. Hear both versions again and mark them.'})}</Note>}
     {checked?.good && <button type="button" className="f10-primary" onClick={() => { setChecked(null); setMarked({}); setIndex(i => i + 1); }}>{tx(W.next)}</button>}
     {!checked && <Hint text={{uk: 'Фарбові ноти — третій, шостий і сьомий ступені від опори. Решта звуків не змінюється.', en: 'Colour notes are the third, sixth and seventh degrees above the support. The other notes stay the same.'}}/>}
@@ -442,7 +454,7 @@ export function FixPart({stage, piece: p, cfg, role, seed, onDone}) {
   const [found, setFound] = useState(null);
   const [fixed, setFixed] = useState(false);
   const [tries, setTries] = useState([]);
-  const [busy, run] = useListening();
+  const [busy, run, ready] = useListening(index);
   useEffect(() => () => stage.stop(), [stage]);
   if (index >= items.length) return <PartDone text={{uk: 'Партія чиста: фальшиву ноту знайдено й замінено нотою партитури.', en: 'The part is clean: the false note was found and replaced with the note of the score.'}} onNext={() => onDone()}/>;
   const it = items[index];
@@ -457,7 +469,8 @@ export function FixPart({stage, piece: p, cfg, role, seed, onDone}) {
     <Rounds current={index} total={items.length}/>
     <p className="f10-prompt">{tx(found !== it.k ? {uk: 'Яка нота сфальшивила? Торкнися її ліхтарика.', en: 'Which note went wrong? Tap its lantern.'} : {uk: 'Тепер постав правильну ноту: спробуй варіанти.', en: 'Now put the right note in: try the options.'})}</p>
     <div className="f10-listen-row"><ListenButton busy={busy === 'p'} label={{uk: 'Репетиція', en: 'Rehearsal'}} onClick={() => run('p', () => playSeries(stage, p, [withNote(fixed ? it.right : it.wrong)], role))}/></div>
-    <Lanterns notes={it.notes} marks={marks} onPick={found === it.k ? null : i => setFound(i)}/>
+    <Lanterns notes={it.notes} marks={marks} onPick={found === it.k || (!ready && found == null) ? null : i => setFound(i)}/>
+    {!ready && found == null && <p className="f10-wait">{tx(LISTEN_FIRST)}</p>}
     {found != null && found !== it.k && <Note tone="try">{tx({uk: 'Ця нота звучить як у партитурі. Послухай ще раз, де мелодія «спотикається».', en: 'This note is as in the score. Listen again for where the melody stumbles.'})}</Note>}
     {found === it.k && <div className="f10-choices">
       {it.candidates.map((m, c) => <button key={m} type="button" className={`f10-choice${tries.includes(m) ? (m === it.right ? ' is-right' : ' is-wrong') : ''}`} disabled={fixed} onClick={() => tryNote(m)}>

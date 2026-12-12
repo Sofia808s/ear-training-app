@@ -1,0 +1,362 @@
+[
+[
+"Напрям поточного переходу",
+"Direction of the current step"
+],
+[
+"Готуємо фортепіано…",
+"Getting the piano ready…"
+],
+[
+"Слухай.",
+"Listen."
+],
+[
+"Звук перервано. Послухай ще раз.",
+"The sound was interrupted. Listen again."
+],
+[
+"Керована практика",
+"Guided practice"
+],
+[
+"Некоректний перехід мелодії.",
+"Invalid step of the melody."
+],
+[
+"Змінити перехід ${i+1}",
+"Change step {1}"
+],
+[
+"Мелодія змінюється. Як саме?",
+"The melody changes. How exactly?"
+],
+[
+"Почуй рух угору.",
+"Hear the movement up."
+],
+[
+"Тепер рух змінюється.",
+"Now the movement changes."
+],
+[
+"Два звуки — однакова висота.",
+"Two notes, the same pitch."
+],
+[
+"Новий звук, той самий рівень.",
+"A new note, the same level."
+],
+[
+"Три способи руху звуку.",
+"Three ways a sound moves."
+],
+[
+"А тепер — рух усієї мелодії.",
+"And now the movement of a whole melody."
+],
+[
+"Кожний звук пов’язаний із попереднім.",
+"Each note is connected to the one before."
+],
+[
+"Тепер досліди три напрями самостійно.",
+"Now explore the three directions on your own."
+],
+[
+"Бетховен. «Ода до радості».",
+"Beethoven. “Ode to Joy”."
+],
+[
+"Тема з Дев’ятої симфонії. Спершу просто послухай.",
+"The theme from the Ninth Symphony. First just listen."
+],
+[
+"Мелодія починається з повторення.",
+"The melody begins with a repeat."
+],
+[
+"Два однакові звуки. Потім — рух угору.",
+"Two identical notes. Then movement up."
+],
+[
+"Повторення → підйом",
+"Repeat → rise"
+],
+[
+"Тепер напрям змінюється.",
+"Now the direction changes."
+],
+[
+"На межі фраз — повторення. Далі мелодія спускається.",
+"At the boundary of the phrases, a repeat. Then the melody goes down."
+],
+[
+"Повторення → спуск",
+"Repeat → descent"
+],
+[
+"Почуй мелодію як одну траєкторію.",
+"Hear the melody as one path."
+],
+[
+"Знайомі рухи складаються в музику.",
+"Familiar movements add up to music."
+],
+[
+"У знайомій музиці вже можна шукати рух.",
+"In familiar music you can now look for movement."
+],
+[
+"Повторення. Підйом. Спуск.",
+"Repeat. Rise. Descent."
+],
+[
+"${Math.floor(f.elapsed)} / ${Math.ceil(story.score.duration)} с",
+"{1} / {2} s"
+],
+[
+"${Math.floor(f.elapsed)} із ${Math.ceil(story.score.duration)} секунд",
+"{1} of {2} seconds"
+],
+[
+"▶ Увімкнути звук",
+"▶ Turn on the sound"
+],
+[
+"Увімкнути звук",
+"Turn on the sound"
+],
+[
+"Продовжити історію",
+"Continue the story"
+],
+[
+"Натисни, щоб увімкнути звук.",
+"Press to turn on the sound."
+],
+[
+"Та сама висота",
+"The same pitch"
+],
+[
+"Спочатку — повторення",
+"First, a repeat"
+],
+[
+"Потім — підйом",
+"Then, a rise"
+],
+[
+"Потім — спуск",
+"Then, a descent"
+],
+[
+"Лади й гами",
+"Modes and scales"
+],
+[
+"Впізнавай лад за співвідношенням ступенів.",
+"Recognise a mode by the relations of its degrees."
+],
+[
+"Порівнюй звуки — це відносний слух, не абсолютна висота.",
+"Compare notes: this is relative hearing, not absolute pitch."
+],
+[
+"Кілька навичок в одній незалежній сесії.",
+"Several skills in one independent session."
+],
+[
+"Поділ навпіл",
+"Splitting in half"
+],
+[
+"Перевір налаштування тренування.",
+"Check the practice settings."
+],
+[
+"Коротке слухове орієнтування",
+"A short listening orientation"
+],
+[
+"Щоденна місія",
+"Daily mission"
+],
+[
+"Персональне повторення",
+"Personal review"
+],
+[
+"Тижневий виклик",
+"Weekly challenge"
+],
+[
+"Самостійна практика у твоєму темпі.",
+"Independent practice at your own pace."
+],
+[
+"${value.position.toFixed(1)} / ${story.score.duration.toFixed(1)} с",
+"{1} / {2} s"
+],
+[
+"${frame.elapsed.toFixed(1)} / ${story.score.duration.toFixed(1)} с",
+"{1} / {2} s"
+],
+[
+"Повторити теорію",
+"Review the theory"
+],
+[
+"Слухати історію",
+"Listen to the story"
+],
+[
+"Субтитри",
+"Subtitles"
+],
+[
+"Часова шкала музичної історії",
+"Timeline of the musical story"
+],
+[
+"Тепер досліди звуки самостійно.",
+"Now explore the sounds on your own."
+],
+[
+"Послухай усі частини, перш ніж продовжити.",
+"Listen to all the parts before continuing."
+],
+[
+"Поточне завдання збережено.",
+"The current task is saved."
+],
+[
+"XP за це проходження",
+"XP for this attempt"
+],
+[
+"Власні навчальні фрагменти · синтезоване виконання",
+"Our own study fragments · synthesised performance"
+],
+[
+"Не вдалося запустити звук. Спробуй ще раз.",
+"Could not start the sound. Try again."
+],
+[
+"Музичне відкриття завершено",
+"The musical discovery is complete"
+],
+[
+"Незавершена спроба",
+"Unfinished attempt"
+],
+[
+"Доступно",
+"Available"
+],
+[
+"Теорію можна прослухати спочатку. Результати вправ збережені.",
+"You can listen to the theory from the beginning. The exercise results are saved."
+],
+[
+"Часова послідовність:",
+"Time sequence:"
+],
+[
+"позначок.",
+"marks."
+],
+[
+"Музичний приклад:",
+"Musical example:"
+],
+[
+"Висота — це те, наскільки звук високий або низький. Гучність не визначає висоту.",
+"Pitch is how high or low a sound is. Loudness does not decide pitch."
+],
+[
+"Почуй три напрями.",
+"Hear three directions."
+],
+[
+"Збережи перший звук. Порівняй із ним наступний: вище, нижче або так само.",
+"Keep the first note. Compare the next one with it: higher, lower or the same."
+],
+[
+"Рівні музичні кроки.",
+"Even musical steps."
+],
+[
+"Пульс — рівномірні долі в часі. Проміжки між ними однакові.",
+"The pulse is even beats in time. The gaps between them are the same."
+],
+[
+"Швидкість може змінюватися.",
+"The speed can change."
+],
+[
+"Темп визначає швидкість пульсу. Тут він швидший, але проміжки знову рівні.",
+"Tempo sets the speed of the pulse. Here it is faster, but the gaps are even again."
+],
+[
+"Музика стихає — пульс триває.",
+"The music fades, the pulse goes on."
+],
+[
+"Після чотирьох звукових ударів уяви наступні чотири. У самостійній вправі рухомої підказки вже не буде.",
+"After four sounding strikes imagine the next four. In the independent exercise there will be no moving hint."
+],
+[
+"Три ноти — одне співзвуччя.",
+"Three notes, one chord."
+],
+[
+"Послухай до, мі та соль: спочатку по черзі, потім разом. Це мажорний тризвук.",
+"Listen to C, E and G: first in turn, then together. This is a major triad."
+],
+[
+"Склад той самий. Бас змінюється.",
+"The same notes. The bass changes."
+],
+[
+"До–мі–соль, мі–соль–до, соль–до–мі. Назви нот зберігаються; змінюються найнижча нота й розташування.",
+"C–E–G, E–G–C, G–C–E. The note names stay; the lowest note and the arrangement change."
+],
+[
+"Слухай нижній край акорду.",
+"Listen to the bottom edge of the chord."
+],
+[
+"Основний вигляд має внизу до, перше обернення — мі, друге — соль. Порівнюй бас і відстані між голосами.",
+"Root position has C at the bottom, the first inversion E, the second G. Compare the bass and the distances between the voices."
+],
+[
+"Спочатку — опорна нота.",
+"First, the support note."
+],
+[
+"Послухай до-мажорний контекст і збережи до. Клавіша 1 відповідає цій опорі, наступні клавіші — ступеням гами.",
+"Listen to the C major context and keep C. Key 1 matches this support, the next keys the degrees of the scale."
+],
+[
+"Збережи музичну фразу.",
+"Keep the musical phrase."
+],
+[
+"Слухай спочатку весь рух. Потім подумки повтори короткими групами: до–мі–ре, мі–до.",
+"First listen to the whole movement. Then repeat it in your head in short groups: C–E–D, E–C."
+],
+[
+"Поверни звуки по одному.",
+"Bring the notes back one at a time."
+],
+[
+"На клавіатурі це ступені 1–3–2–3–1. Тут зразок видно; у перевірці відновлюватимеш нову фразу лише на слух.",
+"On the keyboard these are degrees 1–3–2–3–1. Here the model is visible; in the check you will restore a new phrase by ear alone."
+],
+[
+"Немає музичної історії для уроку.",
+"There is no musical story for the lesson."
+]
+]

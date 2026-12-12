@@ -1,0 +1,954 @@
+[
+[
+"Не кожна фраза закінчується тонікою.",
+"Not every phrase ends on the tonic."
+],
+[
+"Друга повертається до До.",
+"The second one returns to C."
+],
+[
+"До — тоніка до мажору.",
+"C is the tonic of C major."
+],
+[
+"Почуй повернення ще раз.",
+"Hear the return once more."
+],
+[
+"Тоніка допомагає відчути музичний центр.",
+"The tonic helps you feel the musical centre."
+],
+[
+"Не вдалося зберегти доступ до історії.",
+"Could not save access to the story."
+],
+[
+"Невидима траєкторія звуку",
+"The invisible path of sound"
+],
+[
+"Відкриття ·",
+"Explore ·"
+],
+[
+"Звук ${i+1}${i===0?', заданий':''}",
+"Note {1}{2}"
+],
+[
+"▶ Послухати фразу з твоїм вибором",
+"▶ Listen to the phrase with your choice"
+],
+[
+"▶ Послухати фразу з тонікою",
+"▶ Listen to the phrase with the tonic"
+],
+[
+"Доля ${Math.floor(i/2)+1}${i%2?', між долями':''}${on?', звук':', без удару'}",
+"Beat {1}{2}{3}"
+],
+[
+"Твої натискання поруч із рівними долями.",
+"Your taps next to the even beats."
+],
+[
+"Повторити з відліком",
+"Repeat with the count-in"
+],
+[
+"Клавіатура",
+"Keyboard"
+],
+[
+"Натисни Мі4",
+"Press E4"
+],
+[
+"Проміжки залишилися рівними.",
+"The gaps stayed even."
+],
+[
+"Спробуй зберігати однакові проміжки. Можна повторити або продовжити.",
+"Try to keep the gaps the same. You can repeat or carry on."
+],
+[
+"Не вдалося зберегти проходження історії.",
+"Could not save the story attempt."
+],
+[
+"Спробу перервано. Повтори той самий відлік.",
+"The attempt was interrupted. Repeat the same count-in."
+],
+[
+"${UI.yourTurn} · натискань: ${stamps.length} із 4",
+"{1} · taps: {2} of 4"
+],
+[
+"Спробуй натискати кнопку або пробіл під час своєї черги.",
+"Try pressing the button or the space bar during your turn."
+],
+[
+"Завершити",
+"Finish"
+],
+[
+"До4",
+"C4"
+],
+[
+"Ре4",
+"D4"
+],
+[
+"Мі4",
+"E4"
+],
+[
+"Фа4",
+"F4"
+],
+[
+"Соль4",
+"G4"
+],
+[
+"Ля4",
+"A4"
+],
+[
+"Сі4",
+"B4"
+],
+[
+"До5",
+"C5"
+],
+[
+"Твій результат",
+"Your result"
+],
+[
+"Музичне дослідження завершено",
+"The musical exploration is complete"
+],
+[
+"Наступний урок →",
+"Next lesson →"
+],
+[
+"Наступна фраза",
+"Next phrase"
+],
+[
+"Порівняти ще раз",
+"Compare again"
+],
+[
+"Перевірити мелодію",
+"Check the melody"
+],
+[
+"Спробувати ще раз",
+"Try again"
+],
+[
+"Виправити запис",
+"Correct what you wrote"
+],
+[
+"Скасувати останню зміну",
+"Undo the last change"
+],
+[
+"Послухати мій запис",
+"Listen to what I wrote"
+],
+[
+"Незаповнені місця мовчать.",
+"Empty places are silent."
+],
+[
+"Позиції звуків фрази",
+"Note positions of the phrase"
+],
+[
+"Музичний приклад",
+"Musical example"
+],
+[
+"Звучить приклад",
+"The example is playing"
+],
+[
+"Приготуйся",
+"Get ready"
+],
+[
+"Спочатку прозвучать чотири вступні удари. Потім натискай разом із чотирма рівними ударами.",
+"First four count-in strikes will sound. Then press together with four even strikes."
+],
+[
+"Після відліку відстукуй чотири рівні долі під свій ритм, а не кожен його звук.",
+"After the count-in, tap four even beats under your rhythm, not every note of it."
+],
+[
+"Послухай чотири вступні удари. Наступний удар — твій перший: натискай кнопку або пробіл.",
+"Listen to four count-in strikes. The next strike is your first: press the button or the space bar."
+],
+[
+"Чотири долі, у кожній дві клітинки. Заповнена клітинка звучить, порожня мовчить.",
+"Four beats, two cells in each. A filled cell sounds, an empty one is silent."
+],
+[
+"Послухати інтервал",
+"Listen to the interval"
+],
+[
+"Спочатку послухай чотири рівні удари. Наступний удар — твій перший. Не повторюй кожен звук мелодії: шукай рівні долі.",
+"First listen to four even strikes. The next strike is your first. Don't repeat every note of the melody: look for the even beats."
+],
+[
+"Відстукуй чотири рівні долі. Твій ритм може мати більше чи менше звуків, але долі залишаються рівними.",
+"Tap four even beats. Your rhythm can have more or fewer notes, but the beats stay even."
+],
+[
+"У малої терції звуки ближче, у великої — трохи далі. Послухай обидві від одного звуку.",
+"In a minor third the notes are closer, in a major one a little further apart. Listen to both from the same note."
+],
+[
+"Порівняй відстань між третім і четвертим звуком: мала терція ближча, велика — ширша.",
+"Compare the distance between the third and fourth notes: a minor third is closer, a major one wider."
+],
+[
+"Послухай контекст і подумки наспівай звук, до якого музика повертається. Це не обов’язково останній звук фрази.",
+"Listen to the context and hum in your head the note the music returns to. It is not necessarily the last note of the phrase."
+],
+[
+"У тісному мажорному тризвуку послухай два сусідні інтервали: кварта вгорі — перше обернення, внизу — друге, кварти немає — основний вид.",
+"In a close major triad listen to the two neighbouring intervals: a fourth on top is the first inversion, at the bottom the second, no fourth is root position."
+],
+[
+"Слухай лише найнижчий звук кожного акорду: де він робить менші кроки?",
+"Listen only to the lowest note of each chord: where does it take smaller steps?"
+],
+[
+"Спочатку визнач напрям руху, прослухай ще раз і знайди знайомий крок від опорної ноти.",
+"First find the direction of movement, listen again and find a familiar step from the support note."
+],
+[
+"малу терцію",
+"a minor third"
+],
+[
+"велику терцію",
+"a major third"
+],
+[
+"Не було натискань. Почни після чотирьох вступних ударів.",
+"There were no taps. Start after the four count-in strikes."
+],
+[
+"Пропущено ударів:",
+"Missed strikes:"
+],
+[
+"Зайвих натискань:",
+"Extra taps:"
+],
+[
+"Натискай один раз на кожну долю.",
+"Press once on every beat."
+],
+[
+"Натискання поступово сповільнювались. Подумки продовжуй вступні удари.",
+"The taps gradually slowed down. Continue the count-in strikes in your head."
+],
+[
+"Натискання поступово прискорювались. Пригадай темп вступних ударів.",
+"The taps gradually sped up. Remember the tempo of the count-in strikes."
+],
+[
+"Усі долі на місці, але проміжки між натисканнями нерівні. Тримай однаковий крок.",
+"All the beats are in place, but the gaps between the taps are uneven. Keep the same step."
+],
+[
+"Усі долі зараховано. Проміжки трохи коливались — спробуй ще рівніше.",
+"All the beats are counted. The gaps wavered a little: try even more evenly."
+],
+[
+"Пульс залишився рівним.",
+"The pulse stayed even."
+],
+[
+"Спробуй чотири рівні натискання. Перше — одразу після вступу.",
+"Try four even taps. The first right after the count-in."
+],
+[
+"Усі невідомі звуки збігаються.",
+"All the unknown notes match."
+],
+[
+"Окремі звуки відрізняються. Порівняй запис і зміни потрібні ноти.",
+"Some notes differ. Compare what you wrote and change the notes you need."
+],
+[
+"Саме так.",
+"Exactly."
+],
+[
+"Між третім і четвертим звуком —",
+"Between the third and fourth notes is"
+],
+[
+"Обраний звук утворює",
+"The note you chose makes"
+],
+[
+", а в початковій фразі була",
+", and in the original phrase it was"
+],
+[
+"Це",
+"This is"
+],
+[
+"Звуки ближче: три півтони.",
+"The notes are closer: three semitones."
+],
+[
+"Звуки далі: чотири півтони.",
+"The notes are further apart: four semitones."
+],
+[
+"Фраза завершилася тонікою",
+"The phrase ended on the tonic"
+],
+[
+"Це можливий музичний варіант, але він не завершується тонікою. Тоніка — «",
+"This is a possible musical version, but it does not end on the tonic. The tonic is “"
+],
+[
+"Останній звук фрази —",
+"The last note of the phrase is"
+],
+[
+", а тоніка —",
+", and the tonic is"
+],
+[
+"Тонікою закінчується «",
+"The ending on the tonic is “"
+],
+[
+"Це стійкий звук почутого контексту, не обов’язково остання нота.",
+"This is the stable note of the context you heard, not necessarily the last note."
+],
+[
+"Плавніший бас — «",
+"The smoother bass is “"
+],
+[
+"Він залишається поруч з опорою: рух на півтон і повернення замість великих стрибків.",
+"It stays close to the support: a semitone move and a return instead of big leaps."
+],
+[
+"Правильна відповідь:",
+"The correct answer:"
+],
+[
+"Дві терції між сусідніми звуками — основний вид.",
+"Two thirds between neighbouring notes: root position."
+],
+[
+"Чиста кварта між верхніми звуками — перше обернення.",
+"A perfect fourth between the upper notes: the first inversion."
+],
+[
+"Чиста кварта між нижніми звуками — друге обернення.",
+"A perfect fourth between the lower notes: the second inversion."
+],
+[
+"Мелодія рухалася інакше.",
+"The melody moved differently."
+],
+[
+"Контур: підйом → підйом → спуск.",
+"Contour: up → up → down."
+],
+[
+"Послухай фразу ще раз.",
+"Listen to the phrase again."
+],
+[
+"Третій звук — Мі4. Після нього фраза підіймається до Фа4.",
+"The third note is E4. After it the phrase rises to F4."
+],
+[
+"Рівномірна — «",
+"The even one is “"
+],
+[
+"Проміжки між її ударами однакові.",
+"The gaps between its strikes are the same."
+],
+[
+"Порівняй свій вибір із почутим.",
+"Compare your choice with what you heard."
+],
+[
+"Прелюдія До мажор BWV 846 · Й. С. Бах",
+"Prelude in C major BWV 846 · J. S. Bach"
+],
+[
+"У першому такті — До мажор.",
+"In the first bar, C major."
+],
+[
+"У тісному тризвуку дві терції.",
+"A close triad has two thirds."
+],
+[
+"Кварта вгорі — перше обернення; внизу — друге.",
+"A fourth on top is the first inversion; at the bottom, the second."
+],
+[
+"Не орієнтуйся на загальну висоту.",
+"Don't go by the overall pitch."
+],
+[
+"Порівняй розкладений і одночасний навчальний зразок.",
+"Compare the broken and the simultaneous study example."
+],
+[
+"Залишай однакові проміжки між натисканнями.",
+"Keep the gaps between taps the same."
+],
+[
+"Ти прискорюєшся: пригадай початкові удари.",
+"You are speeding up: remember the opening strikes."
+],
+[
+"Ти сповільнюєшся: подумки продовж метроном.",
+"You are slowing down: continue the metronome in your head."
+],
+[
+"Не повторюй кожен звук мелодії — шукай рівномірні долі.",
+"Don't repeat every note of the melody: look for the even beats."
+],
+[
+"Прослухай фразу цілком, потім маленькими частинами.",
+"Listen to the whole phrase, then in small parts."
+],
+[
+"Порівняй наступну ноту з попередньою.",
+"Compare the next note with the previous one."
+],
+[
+"Початкова нота вже відома — від неї відновлюй рух.",
+"The starting note is already known: restore the movement from it."
+],
+[
+"Послухай два фрагменти.",
+"Listen to two fragments."
+],
+[
+"Мала терція: Сі–Ре, До–Ля.",
+"A minor third: B–D, C–A."
+],
+[
+"Порівняй відстань, а не абсолютну висоту.",
+"Compare the distance, not the absolute pitch."
+],
+[
+"Почуй обидва еталони від спільної ноти.",
+"Hear both models from a shared note."
+],
+[
+"Не покладайся лише на веселий чи сумний характер.",
+"Don't rely only on a happy or sad character."
+],
+[
+"Мелодія віддаляється від тоніки.",
+"The melody moves away from the tonic."
+],
+[
+"І повертається до неї.",
+"And comes back to it."
+],
+[
+"Почуй контекст цілком, а не лише останню ноту.",
+"Hear the whole context, not only the last note."
+],
+[
+"Уяви звук, до якого музика прагне повернутися.",
+"Imagine the note the music wants to return to."
+],
+[
+"Тональний центр не завжди збігається з останнім звуком.",
+"The tonal centre does not always coincide with the last note."
+],
+[
+"Варіант на нотному стані",
+"A version on the staff"
+],
+[
+"Пульс — рівні долі, на які спирається музика.",
+"The pulse is the even beats the music rests on."
+],
+[
+"Темп — це тривалість однієї долі: що швидший темп, то коротша доля.",
+"Tempo is the length of one beat: the faster the tempo, the shorter the beat."
+],
+[
+"Ритм змінюється, а пульс під ним залишається рівним.",
+"The rhythm changes, and the pulse under it stays even."
+],
+[
+"Терція — відстань між двома конкретними звуками через один ступінь.",
+"A third is the distance between two particular notes across one degree."
+],
+[
+"Велика терція на півтон ширша за малу: слухай саме відстань між звуками.",
+"A major third is a semitone wider than a minor one: listen exactly to the distance between the notes."
+],
+[
+"Якість терції не залежить від висоти й від того, звучать звуки по черзі чи разом.",
+"The quality of a third does not depend on pitch or on whether the notes sound in turn or together."
+],
+[
+"Тоніка — найстійкіший звук тональності, до якого повертається фраза.",
+"The tonic is the most stable note of the key, the one the phrase returns to."
+],
+[
+"Тоніка — не обов’язково остання чи найнижча нота: її визначає музичний контекст.",
+"The tonic is not necessarily the last or the lowest note: the musical context defines it."
+],
+[
+"У новій тональності тоніка інша, а відчуття повернення — те саме.",
+"In a new key the tonic is different, and the feeling of return is the same."
+],
+[
+"Обернення — той самий акорд з іншим звуком у басі.",
+"An inversion is the same chord with a different note in the bass."
+],
+[
+"Основний вигляд звучить найстійкіше, секстакорд — легше й рухливіше, квартсекстакорд — найменш стійко.",
+"Root position sounds the most stable, the sixth chord lighter and more mobile, the six-four chord the least stable."
+],
+[
+"Бас — найнижчий реальний звук, а не завжди основний тон акорду.",
+"The bass is the lowest real note, not always the root of the chord."
+],
+[
+"Спершу слухай фразу цілком, потім її напрямок, потім кожен звук від попереднього.",
+"First listen to the whole phrase, then its direction, then each note from the one before."
+],
+[
+"Відома перша нота — опора для всіх наступних.",
+"A known first note is the support for all the following ones."
+],
+[
+"Перевіряй запис: програй його й порівняй із почутою мелодією.",
+"Check what you wrote: play it back and compare it with the melody you heard."
+],
+[
+"Що ти тепер чуєш",
+"What you hear now"
+],
+[
+"Відстукай 8 рівних долей разом зі звуком.",
+"Tap 8 even beats together with the sound."
+],
+[
+"Тримай пульс на слух — без світлової опори.",
+"Keep the pulse by ear, without the light support."
+],
+[
+"Після відліку продовж 4 долі в тиші, у тому самому темпі.",
+"After the count-in continue 4 beats in silence, at the same tempo."
+],
+[
+"Яке завершення закінчується тонікою?",
+"Which ending ends on the tonic?"
+],
+[
+"Послухати два завершення",
+"Listen to two endings"
+],
+[
+"Перше завершення",
+"First ending"
+],
+[
+"Друге завершення",
+"Second ending"
+],
+[
+"Уяви повернення до опори.",
+"Imagine the return to the support."
+],
+[
+"Послухати й подумки продовжити",
+"Listen and continue in your head"
+],
+[
+"Уяви наступний звук…",
+"Imagine the next note…"
+],
+[
+"Почути тоніку",
+"Hear the tonic"
+],
+[
+"Ре — тоніка цієї тональності: після неї фраза звучить завершено.",
+"D is the tonic of this key: after it the phrase sounds finished."
+],
+[
+"Який звук є тонікою?",
+"Which note is the tonic?"
+],
+[
+"Перший звук",
+"First note"
+],
+[
+"Другий звук",
+"Second note"
+],
+[
+"Послухати фразу й два звуки",
+"Listen to the phrase and two notes"
+],
+[
+"Почуй терцію і чисту кварту.",
+"Hear a third and a perfect fourth."
+],
+[
+"Послухати терцію й кварту",
+"Listen to the third and the fourth"
+],
+[
+"Терція До–Мі вужча, чиста кварта До–Фа ширша.",
+"The third C–E is narrower, the perfect fourth C–F wider."
+],
+[
+"Де чиста кварта між сусідніми звуками?",
+"Where is the perfect fourth between neighbouring notes?"
+],
+[
+"Кварти немає",
+"No fourth"
+],
+[
+"Між верхніми звуками",
+"Between the upper notes"
+],
+[
+"Між нижніми звуками",
+"Between the lower notes"
+],
+[
+"Порівняй: кварта переходить згори вниз.",
+"Compare: the fourth moves from top to bottom."
+],
+[
+"Послухати два обернення",
+"Listen to two inversions"
+],
+[
+"У першому оберненні кварта Соль–До вгорі, у другому — внизу.",
+"In the first inversion the fourth G–C is on top, in the second at the bottom."
+],
+[
+"Почуй ті самі звуки разом.",
+"Hear the same notes together."
+],
+[
+"Послухати розкладено й разом",
+"Listen broken and together"
+],
+[
+"Розкладені й одночасні звуки утворюють той самий акорд.",
+"Broken and simultaneous notes make the same chord."
+],
+[
+"Яке розташування чуєш?",
+"Which arrangement do you hear?"
+],
+[
+"Яким шляхом рухається мелодія?",
+"Which path does the melody take?"
+],
+[
+"Перший контур",
+"First contour"
+],
+[
+"Другий контур",
+"Second contour"
+],
+[
+"Який звук пропущено?",
+"Which note is missing?"
+],
+[
+"Місце пропуску",
+"The place of the gap"
+],
+[
+"Варіант A",
+"Option A"
+],
+[
+"Варіант B",
+"Option B"
+],
+[
+"Послухати мелодію й варіанти",
+"Listen to the melody and the options"
+],
+[
+"Вставити A",
+"Insert A"
+],
+[
+"Вставити B",
+"Insert B"
+],
+[
+"Віднови три звуки після заданого Ре4.",
+"Restore three notes after the given D4."
+],
+[
+"Яка послідовність рівномірна?",
+"Which sequence is even?"
+],
+[
+"Послухати обидві",
+"Listen to both"
+],
+[
+"Перша послідовність",
+"First sequence"
+],
+[
+"Друга послідовність",
+"Second sequence"
+],
+[
+"Відстукай 8 долей усередині музичної фрази.",
+"Tap 8 beats inside a musical phrase."
+],
+[
+"Почуй відлік і продовж пульс у тиші.",
+"Hear the count-in and continue the pulse in silence."
+],
+[
+"Яку терцію чуєш?",
+"Which third do you hear?"
+],
+[
+"Яке розташування тризвуку чуєш?",
+"Which arrangement of the triad do you hear?"
+],
+[
+"Послухай і віднови мелодію. Перший звук уже заданий.",
+"Listen and restore the melody. The first note is already given."
+],
+[
+"Створи ритм і відчуй під ним рівні долі.",
+"Create a rhythm and feel the even beats under it."
+],
+[
+"Віднови пропущений четвертий звук.",
+"Restore the missing fourth note."
+],
+[
+"Послухати фразу й варіанти",
+"Listen to the phrase and the options"
+],
+[
+"Заверши фразу тонікою.",
+"Finish the phrase on the tonic."
+],
+[
+"Послухати три завершення",
+"Listen to three endings"
+],
+[
+"Закінчення A",
+"Ending A"
+],
+[
+"Закінчення B",
+"Ending B"
+],
+[
+"Закінчення C",
+"Ending C"
+],
+[
+"У якому варіанті бас рухається плавніше?",
+"In which version does the bass move more smoothly?"
+],
+[
+"Послухати обидва варіанти",
+"Listen to both versions"
+],
+[
+"Віднови три звуки колискової після заданого Мі4.",
+"Restore three notes of the lullaby after the given E4."
+],
+[
+"Послухай чотири рівні удари.",
+"Listen to four even strikes."
+],
+[
+"Відстукай чотири удари разом.",
+"Tap four strikes together."
+],
+[
+"Зроби пульс швидшим.",
+"Make the pulse faster."
+],
+[
+"Швидше",
+"Faster"
+],
+[
+"Долі ближче одна до одної — відстукай разом.",
+"The beats are closer together: tap along."
+],
+[
+"А тепер — повільніше.",
+"And now slower."
+],
+[
+"Повільніше",
+"Slower"
+],
+[
+"Проміжки довші — відстукай чотири повільні долі.",
+"The gaps are longer: tap four slow beats."
+],
+[
+"До–Мі. Зміни лише верхній звук.",
+"C–E. Change only the top note."
+],
+[
+"Опустити Мі на півтон",
+"Lower E by a semitone"
+],
+[
+"До–Мі♭: відстань стала меншою.",
+"C–E♭: the distance became smaller."
+],
+[
+"Повернути Мі",
+"Bring back E"
+],
+[
+"Відстань зберігається в іншому місці.",
+"The distance is kept in another place."
+],
+[
+"Перенести обидва звуки",
+"Move both notes"
+],
+[
+"Фа–Ля. Послухай звуки разом.",
+"F–A. Listen to the notes together."
+],
+[
+"Поєднати звуки",
+"Join the notes"
+],
+[
+"Відстань та сама, звуки разом.",
+"The same distance, the notes together."
+],
+[
+"Почуй фразу, якій бракує завершення.",
+"Hear a phrase that lacks an ending."
+],
+[
+"До — тоніка цієї тональності.",
+"C is the tonic of this key."
+],
+[
+"Змінити тональність",
+"Change the key"
+],
+[
+"Мелодія змінилася за висотою, відчуття повернення збереглося.",
+"The melody changed in pitch; the feeling of return stayed."
+],
+[
+"Перенеси нижнє До на октаву вгору.",
+"Move the low C up an octave."
+],
+[
+"Перенести До",
+"Move C"
+],
+[
+"Кварта тепер угорі. Перенеси нижнє Мі.",
+"The fourth is now on top. Move the low E."
+],
+[
+"Перенести Мі",
+"Move E"
+],
+[
+"Кварта тепер унизу.",
+"The fourth is now at the bottom."
+],
+[
+"Послухай мелодію цілком.",
+"Listen to the whole melody."
+],
+[
+"Показати напрямок",
+"Show the direction"
+],
+[
+"Поміть рух між звуками.",
+"Notice the movement between notes."
+],
+[
+"Знайти першу ноту",
+"Find the first note"
+],
+[
+"Перший звук — До4. Натисни Мі4 для другого.",
+"The first note is C4. Press E4 for the second."
+],
+[
+"Кожна нота займає своє місце.",
+"Each note takes its own place."
+],
+[
+"Послухати запис",
+"Listen to what you wrote"
+],
+[
+"Мелодію можна відновлювати частинами.",
+"A melody can be restored in parts."
+],
+[
+"порожнє місце",
+"empty place"
+],
+[
+"Перша частина",
+"First part"
+],
+[
+"Друга частина",
+"Second part"
+],
+[
+"дві терції",
+"two thirds"
+]
+]

@@ -445,7 +445,7 @@ export const EN_EXACT = {
   'арпеджіо': 'arpeggio', 'бас': 'bass', 'супровід': 'accompaniment', 'розвиток': 'development', 'повтор': 'repetition', 'рух': 'motion', 'кроки': 'steps',
   'стрибки': 'leaps', 'шари': 'layers', 'хроматизм': 'chromaticism', 'пам\'ять': 'memory', 'тиша': 'silence', 'півтон': 'semitone', 'мала секунда': 'minor second',
   'самостійно': 'on your own', 'з метрономом': 'with the metronome', 'відлік': 'count-in', 'Тривалість': 'Duration', 'Довжина': 'Length',
-  'Висота й мелодія': 'Pitch and melody', 'Ритм і час': 'Rhythm and time', 'Відстані між звуками': 'Distances between notes', 'Дослідження': 'Research',
+  'Висота й мелодія': 'Pitch and melody', 'Ритм і час': 'Rhythm and time', 'Відстані між звуками': 'Distances between notes', 'Дослідження': 'Exploration',
   'Інтервал': 'Interval', 'Акорд': 'Chord', 'Октава': 'Octave', 'Мала секунда': 'Minor second', 'Велика секунда': 'Major second',
   'Мала терція': 'Minor third', 'Велика терція': 'Major third', 'Мажор чи ні?': 'Major or not?', 'Не мажор': 'Not major',
   'Основний вид': 'Root position', 'Перше обернення': 'First inversion', 'Друге обернення': 'Second inversion', 'Половинна': 'Half note',

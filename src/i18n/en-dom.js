@@ -101,37 +101,75 @@ const PATTERNS = [
 const content = new Map();
 const numeric = new Map();
 const templates = [];
+// Labels lower-cased in code («сопрано і альт») are found through their capitalised entries.
+const lowered = new Map();
 const squash = s => s.replace(/\s+/g, ' ').trim();
 const NUM = /\d+(?:[.,]\d+)?/g;
 const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+// «${f(x, {octave: false})} мажор»: a placeholder may hold its own braces, so they are counted.
+function templateParts(uk) {
+  const parts = []; let cur = '', i = 0;
+  while (i < uk.length) {
+    if (uk[i] === '$' && uk[i + 1] === '{') {
+      let level = 1, j = i + 2;
+      while (j < uk.length && level) { if (uk[j] === '{') level++; else if (uk[j] === '}') level--; j++; }
+      parts.push(cur); cur = ''; i = j; continue;
+    }
+    cur += uk[i++];
+  }
+  parts.push(cur);
+  return parts;
+}
 export function addContent(entries) {
   for (const [ukRaw, en] of entries) {
     const uk = squash(ukRaw);
     if (!uk || typeof en !== 'string') continue;
     if (uk.includes('${')) {
-      const parts = uk.split(/\$\{[^}]*\}/);
-      if (parts.length < 2) continue;
-      const re = new RegExp('^' + parts.map(p => escapeRe(p).replace(/ /g, '\\s*')).join('(.+?)') + '$', 's');
-      templates.push({re, en, weight: parts.join('').length});
+      const parts = templateParts(uk);
+      // A template must carry its own words: «${a} ${b}» would match any text at all.
+      if (parts.length < 2 || !CYR.test(parts.join(''))) continue;
+      const re = new RegExp('^' + parts.map(p => escapeRe(p).replace(/ /g, '\\s+')).join('(.+?)') + '$', 's');
+      // A greedy twin for neighbouring placeholders: «${назва} ${напрям}» splits «мала терція вгору» right.
+      const greedy = new RegExp('^' + parts.map(p => escapeRe(p).replace(/ /g, '\\s+')).join('(.+)') + '$', 's');
+      templates.push({re, greedy, en, weight: parts.join('').length});
       continue;
     }
     if (!content.has(uk)) content.set(uk, en);
+    const low = uk.toLocaleLowerCase('uk');
+    if (!lowered.has(low)) lowered.set(low, en);
     if (NUM.test(uk)) { NUM.lastIndex = 0; numeric.set(uk.replace(NUM, '#'), en); }
     NUM.lastIndex = 0;
   }
   templates.sort((a, b) => b.weight - a.weight);
 }
+let depth = 0;
 function fromContent(s) {
   if (content.has(s)) return content.get(s);
+  if (s[0] !== s[0].toLocaleUpperCase('uk') && lowered.has(s)) {
+    const en = lowered.get(s);
+    return /^[A-Z][a-z]/.test(en) ? en[0].toLowerCase() + en.slice(1) : en;
+  }
+  const low = s.toLocaleLowerCase('uk');
+  if (low !== s && lowered.has(low)) { const en = lowered.get(low); return en[0].toUpperCase() + en.slice(1); }
   const nums = s.match(NUM);
   if (nums) {
     const en = numeric.get(s.replace(NUM, '#'));
     if (en) { let k = 0; return en.replace(NUM, () => nums[k++] ?? ''); }
   }
+  // A template counts only when every Ukrainian piece it captured can itself be translated:
+  // «${a} від ${b}» must not swallow «Мелодичне відлуння».
   for (const t of templates) {
-    const m = s.match(t.re);
-    if (!m) continue;
-    return t.en.replace(/\{(\d)\}/g, (x, i) => { const v = m[Number(i)] ?? ''; return translate(v)?.trim() ?? v; });
+    if (depth > 4) break;
+    for (const re of [t.re, t.greedy]) {
+      const m = s.match(re);
+      if (!m) break;
+      depth++;
+      try {
+        const caps = m.slice(1).map(v => (v === s ? null : CYR.test(v) ? translate(v)?.trim() ?? null : v));
+        if (!caps.some(v => v === null)) return t.en.replace(/\{(\d)\}/g, (x, i) => caps[Number(i) - 1] ?? '');
+      } finally { depth--; }
+      if (m.length < 3) break;
+    }
   }
   return null;
 }
@@ -151,19 +189,57 @@ export function translate(raw) {
   if (n !== null) return wrap(n);
   if (s.includes(' · ')) {
     const parts = s.split(' · ');
-    const out = parts.map(p => (exact.has(p) ? exact.get(p) : translate(p)?.trim() ?? null));
+    const out = parts.map(p => (!CYR.test(p) ? p : exact.has(p) ? exact.get(p) : translate(p)?.trim() ?? null));
     if (out.every(Boolean)) return wrap(out.join(' · '));
   }
-  // A text of several sentences that is not known whole is translated sentence by sentence.
+  // A text of several sentences that is not known whole: a known head and a known rest
+  // («До мажор.» + «Каденція, зворот 1–3–5–8, потім звук. Сходинки видно.»).
   const sentences = s.match(/[^.!?…]+[.!?…]+["»”]?|[^.!?…]+$/g);
-  if (sentences && sentences.length > 1) {
-    const out = sentences.map(x => { const t = x.trim(); return CYR.test(t) ? (exact.get(t) ?? fromContent(t)) : t; });
-    if (out.every(x => x !== null && x !== undefined)) return wrap(out.join(' '));
+  if (sentences && sentences.length > 1 && depth < 4) {
+    depth++;
+    try {
+      for (let k = 1; k < sentences.length; k++) {
+        const head = sentences.slice(0, k).join('').trim(), rest = sentences.slice(k).join('').trim();
+        const a = CYR.test(head) ? translate(head)?.trim() : head;
+        if (!a) continue;
+        const b = CYR.test(rest) ? translate(rest)?.trim() : rest;
+        if (b) return wrap(a + ' ' + b);
+      }
+    } finally { depth--; }
   }
+  // A known phrase with its final full stop or question mark: «До мажор.»
+  const end = s.match(/^(.+?)([.?!:])$/);
+  if (end && sentences?.length === 1 && depth < 6) {
+    depth++;
+    try { const t = translate(end[1]); if (t) return wrap(t.trim().replace(/[.?!:]$/, '') + end[2]); } finally { depth--; }
+  }
+  // Separators in front of a phrase: «· Послухай і спробуй», «+ Додати звук».
+  const lead2 = s.match(/^([·+] )(.+)$/);
+  if (lead2) { const t = translate(lead2[2]); if (t) return wrap(lead2[1] + t.trim()); }
   if (/^[▶↺←→✓] /.test(s)) { const t = translate(s.slice(2)); if (t) return wrap(s.slice(0, 2) + t.trim()); }
   if (/^« ?(.+?) ?»$/.test(s)) { const t = translate(s.slice(1, -1)); if (t) return wrap('“' + t.trim() + '”'); }
   const colon = s.match(/^([^:]{2,60}): (.+)$/);
-  if (colon) { const a = translate(colon[1]), b = translate(colon[2]); if (a && b) return wrap(`${a.trim()}: ${b.trim()}`); }
+  if (colon) {
+    // A part without Ukrainian (note names such as «C4, E4, G4») stays as it is.
+    const side = x => (CYR.test(x) ? translate(x)?.trim() ?? null : x);
+    const a = side(colon[1]), b = side(colon[2]);
+    if (a && b) return wrap(`${a}: ${b}`);
+  }
+  // A numbered label («2. Почуй нові голоси — зараз») keeps its number.
+  const numbered = s.match(/^(\d+)\. (.+)$/);
+  if (numbered) { const t = translate(numbered[2]); if (t) return wrap(`${numbered[1]}. ${t.trim()}`); }
+  // Parts joined by a dash or by «і» are translated part by part when each one is known.
+  for (const [sep, enSep] of [[' — ', ' — '], [' і ', ' and ']]) {
+    if (!s.includes(sep) || depth >= 4) continue;
+    const out = s.split(sep).map(x => (CYR.test(x) ? translate(x)?.trim() ?? null : x));
+    if (out.every(x => x !== null)) return wrap(out.join(enSep));
+  }
+  // A list joined by commas («порожнє місце, Мі4, …») is translated item by item.
+  if (s.includes(', ') && depth < 4) {
+    const items = s.split(', ');
+    const out = items.map(x => (CYR.test(x) ? translate(x)?.trim() ?? null : x));
+    if (out.every(x => x !== null)) return wrap(out.join(', '));
+  }
   return null;
 }
 
@@ -189,10 +265,17 @@ function write(node, value, from) {
  * and they are not all translated one by one, the joined sentence is translated and written into
  * the first node (the others are emptied); the sources stay remembered for the next update.
  */
-function translateJoined(el) {
+function translateJoined(el, node) {
   if (!el || el.nodeType !== 1 || el.childNodes.length < 2 || el.closest('script,style,[data-no-translate]')) return false;
-  const nodes = [...el.childNodes];
-  if (!nodes.every(n => n.nodeType === 3)) return false;
+  // React splits «Мета дня: {goal} хв музики <b>…</b>» into neighbouring text nodes; the run of
+  // text nodes around this one is translated as one phrase, the elements beside it on their own.
+  const all = [...el.childNodes];
+  let from = all.indexOf(node), to = from;
+  if (from < 0) { if (!all.every(n => n.nodeType === 3)) return false; from = 0; to = all.length - 1; }
+  while (from > 0 && all[from - 1].nodeType === 3) from--;
+  while (to < all.length - 1 && all[to + 1].nodeType === 3) to++;
+  const nodes = all.slice(from, to + 1);
+  if (nodes.length < 2) return false;
   const parts = nodes.map(sourceOf);
   const joined = parts.join('');
   if (!CYR.test(joined)) return false;
@@ -202,10 +285,20 @@ function translateJoined(el) {
   return true;
 }
 
+// Syllables of a sung rhyme keep their rhythm: one syllable per cell, so they are spelled in
+// Latin letters (the Ukrainian national transliteration) instead of being translated.
+const LATIN = {а: 'a', б: 'b', в: 'v', г: 'h', ґ: 'g', д: 'd', е: 'e', є: 'ie', ж: 'zh', з: 'z', и: 'y', і: 'i', ї: 'i', й: 'i', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'kh', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ь: '', ю: 'iu', я: 'ia', '’': '', "'": ''};
+export function transliterate(text) {
+  return text.replace(/[А-Яа-яЇїІіЄєҐґ’']/g, ch => {
+    const low = ch.toLocaleLowerCase('uk'), v = LATIN[low] ?? ch;
+    return ch !== low && v ? v[0].toUpperCase() + v.slice(1) : v;
+  });
+}
 function translateText(node) {
   const p = node.parentElement;
+  if (p?.closest?.('.v5-syllable')) { const from = sourceOf(node); if (CYR.test(from)) write(node, transliterate(from), from); return; }
   if (!p || p.closest('script,style,[data-no-translate]')) return;
-  if (p.childNodes.length > 1 && translateJoined(p)) return;
+  if (p.childNodes.length > 1 && translateJoined(p, node)) return;
   const from = sourceOf(node);
   const v = translate(from);
   if (v !== null) write(node, v, from);

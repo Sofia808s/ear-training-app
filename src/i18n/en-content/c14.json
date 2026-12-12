@@ -1,0 +1,350 @@
+[
+[
+"кварта",
+"fourth"
+],
+[
+"Дерев’яний метроном і паперова стрічка з долями",
+"A wooden metronome and a paper strip with beats"
+],
+[
+"${name(i - 1)}–${name(i)} · ${THIRD_NAME[size(i)] || (size(i) <= 2 ? 'секунда' : 'інший інтервал')}",
+"{1}–{2} · {3}"
+],
+[
+"Мелодія на нотному стані; ${describe(target)}",
+"A melody on the staff; {1}"
+],
+[
+"Мелодія і опорна смуга: ${noteName(tonic, {octave: false})}",
+"The melody and the support band: {1}"
+],
+[
+"Натискання не збіглися зі звуками ритму. Тримай пульс і спробуй ще раз.",
+"The taps did not match the notes of the rhythm. Keep the pulse and try again."
+],
+[
+"Натискання не збіглися з пульсом. Спробуй рівніше.",
+"The taps did not match the pulse. Try more evenly."
+],
+[
+"${r.rhythm ? 'Пропущено звуків' : 'Пропущено долей'}: ${r.missed}.",
+"{1}: {2}."
+],
+[
+"Зайвих натискань: ${r.extras}.",
+"Extra taps: {1}."
+],
+[
+"Натискай один раз на кожен звук, паузи пропускай.",
+"Press once on every note; skip the rests."
+],
+[
+"Ритм повторено: кожне натискання збіглося зі звуком.",
+"The rhythm is repeated: every tap matched a note."
+],
+[
+"Натискання поступово сповільнювались.",
+"The taps gradually slowed down."
+],
+[
+"Натискання поступово прискорювались.",
+"The taps gradually sped up."
+],
+[
+"Усі долі на місці, але проміжки між натисканнями нерівні.",
+"All the beats are in place, but the gaps between the taps are uneven."
+],
+[
+"Усі долі зараховано, хоча проміжки трохи коливались.",
+"All the beats are counted, though the gaps wavered a little."
+],
+[
+"Пульс залишився рівним: кожне натискання збіглося з долею.",
+"The pulse stayed even: every tap matched a beat."
+],
+[
+"${r.rhythm ? 'Збіглося звуків' : 'Збіглося долей'}: ${r.matched?.length ?? 0} із ${r.expected?.length ?? 0}",
+"{1}: {2} of {3}"
+],
+[
+"пропущено: ${r.missed}",
+"missed: {1}"
+],
+[
+"зайвих: ${r.extras}",
+"extra: {1}"
+],
+[
+"Приклад",
+"Example"
+],
+[
+"Слухай:",
+"Listen:"
+],
+[
+"Послухай кожен приклад — у будь-якому порядку і скільки потрібно.",
+"Listen to each example, in any order and as often as you need."
+],
+[
+"♪ восьма",
+"♪ eighth"
+],
+[
+"♩ чверть",
+"♩ quarter"
+],
+[
+"♩. з крапкою",
+"♩. dotted"
+],
+[
+"𝅗𝅥 половинна",
+"𝅗𝅥 half"
+],
+[
+"𝅗𝅥. з крапкою",
+"𝅗𝅥. dotted"
+],
+[
+"𝅝 ціла",
+"𝅝 whole"
+],
+[
+"Не вдалося зберегти. Фраза лишається тут — спробуй ще раз.",
+"Could not save. The phrase stays here: try again."
+],
+[
+"Одне натискання впало на паузу. Пауза — теж подія: її витримують, а не відстукують.",
+"One tap fell on a rest. A rest is an event too: you hold it, you don't tap it."
+],
+[
+"Натискання поступово випереджали пульс. Тримай пульс рівним до кінця.",
+"The taps gradually ran ahead of the pulse. Keep the pulse even to the end."
+],
+[
+"Один зі звуків лишився без натискання. Послухай ритм ще раз і рахуй долі.",
+"One of the notes was left without a tap. Listen to the rhythm again and count the beats."
+],
+[
+"Звуки на місцях, паузи витримано.",
+"The notes are in place, the rests are held."
+],
+[
+"Сітка схована: тримай пульс і відстукуй звуки",
+"The grid is hidden: keep the pulse and tap the notes"
+],
+[
+"Відлік…",
+"Count-in…"
+],
+[
+"Натискання не збіглися",
+"The taps did not match"
+],
+[
+"Пропущено звуків: ${result.missed}.",
+"Missed notes: {1}."
+],
+[
+"Зайвих натискань: ${result.extras}.",
+"Extra taps: {1}."
+],
+[
+"інше",
+"other"
+],
+[
+"Перевірити",
+"Check"
+],
+[
+"Усе позначено правильно.",
+"Everything is marked correctly."
+],
+[
+"Правильно ${l.result.right} із ${l.result.total}.",
+"{1} of {2} correct."
+],
+[
+"Що звучить першим?",
+"What sounds first?"
+],
+[
+"Що звучить далі?",
+"What sounds next?"
+],
+[
+"Порядок складено — перевір його.",
+"The order is put together: check it."
+],
+[
+"▶ Мій запис",
+"▶ What I wrote"
+],
+[
+"Відновити",
+"Restore"
+],
+[
+"Ритм записано правильно.",
+"The rhythm is written correctly."
+],
+[
+"Правильно ${l.result.right} із ${l.result.total} клітинок. Послухай ще раз і виправ позначені.",
+"{1} of {2} cells correct. Listen again and fix the marked ones."
+],
+[
+"▶ Прослухати різницю",
+"▶ Listen to the difference"
+],
+[
+"Місця мелодії",
+"Places of the melody"
+],
+[
+"Обери місце й натисни клавішу. Кожна клавіша звучить окремо.",
+"Choose a place and press a key. Each key sounds on its own."
+],
+[
+"Твій запис",
+"What you wrote"
+],
+[
+"Неповний запис",
+"Incomplete notes"
+],
+[
+"Твій звук",
+"Your note"
+],
+[
+"½ долі",
+"½ beat"
+],
+[
+"1 доля",
+"1 beat"
+],
+[
+"2 долі",
+"2 beats"
+],
+[
+"Порівняй «Було» і «Стало». Можна змінити ще один звук.",
+"Compare “Before” and “After”. You can change one more note."
+],
+[
+"Усе розкладено правильно.",
+"Everything is sorted correctly."
+],
+[
+"▶ Почути тільки бас",
+"▶ Hear only the bass"
+],
+[
+"Змінити розташування",
+"Change the arrangement"
+],
+[
+"До третього акорду",
+"To the third chord"
+],
+[
+"Послухати результат",
+"Listen to the result"
+],
+[
+"До другого акорду",
+"To the second chord"
+],
+[
+"Ре♭",
+"D♭"
+],
+[
+"Послухай короткий мотив.",
+"Listen to a short motif."
+],
+[
+"Нічого не треба записувати — лише слухати. Скільки звуків у мотиві?",
+"There is nothing to write down: just listen. How many notes are in the motif?"
+],
+[
+"У мотиві чотири звуки. Далі відновимо їх по одному.",
+"The motif has four notes. Next we will restore them one at a time."
+],
+[
+"Почни від Ре. Куди рухається наступний звук?",
+"Start from D. Where does the next note go?"
+],
+[
+"Перший звук — Ре — уже записано.",
+"The first note, D, is already written."
+],
+[
+"Послухати Ре і наступний звук",
+"Listen to D and the next note"
+],
+[
+"↗ Угору",
+"↗ Up"
+],
+[
+"↘ Униз",
+"↘ Down"
+],
+[
+"Так, угору: другий звук вищий за Ре.",
+"Yes, up: the second note is higher than D."
+],
+[
+"Послухай ще раз: другий звук вищий за Ре — мелодія йде вгору.",
+"Listen again: the second note is higher than D, the melody goes up."
+],
+[
+"Знайди наступну ноту.",
+"Find the next note."
+],
+[
+"Від Ре вгору. Натисни клавішу, яка звучить другою.",
+"Up from D. Press the key that sounds second."
+],
+[
+"Ре–Мі: велика секунда, сусідній звук угору.",
+"D–E: a major second, the neighbouring note up."
+],
+[
+"Твій звук — ${name(r.answer[1])}. Послухай Ре та свій звук і виправ запис.",
+"Your note is {1}. Listen to D and your note and correct what you wrote."
+],
+[
+"Перевір, як звучить твій запис.",
+"Check how what you wrote sounds."
+],
+[
+"Запиши ще два звуки.",
+"Write down two more notes."
+],
+[
+"Рядки «Твій запис» і «Мелодія» стоять на тих самих місцях.",
+"The rows “What you wrote” and “Melody” stand in the same places."
+],
+[
+"Ре і Мі вже записано. Послухай групу з другого звуку.",
+"D and E are already written. Listen to the group from the second note."
+],
+[
+"Група Мі–?–?",
+"The group E–?–?"
+],
+[
+"Ре–Мі–Фа–Мі: запис збігається з мелодією.",
+"D–E–F–E: what you wrote matches the melody."
+],
+[
+"Правильно ${r.right} із ${r.total}. Виправ запис і перевір ще раз.",
+"{1} of {2} correct. Correct what you wrote and check again."
+]
+]

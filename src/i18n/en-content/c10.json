@@ -1,0 +1,1138 @@
+[
+[
+"Обидва звуки мають однакову висоту.",
+"Both notes have the same pitch."
+],
+[
+"Підказка до переходу",
+"A hint for the step"
+],
+[
+"Підказка до завдання",
+"A hint for the task"
+],
+[
+"Новий приклад для закріплення",
+"A new example for reinforcement"
+],
+[
+"Послухай та порівняй.",
+"Listen and compare."
+],
+[
+"Напрям висоти",
+"Direction of pitch"
+],
+[
+"Правильно.",
+"Correct."
+],
+[
+"Тепер правильно.",
+"Now it is correct."
+],
+[
+"Другий звук —",
+"The second note is"
+],
+[
+"Не зовсім. Обери інший напрям або послухай ще.",
+"Not quite. Choose another direction or listen again."
+],
+[
+"<p>Порівнюй висоту, а не гучність.</p>",
+"<p>Compare pitch, not loudness.</p>"
+],
+[
+"Наступний приклад →",
+"Next example →"
+],
+[
+"Звук ${i+1} із 13${midi===creationReference()?', початковий':''}",
+"Note {1} of 13{2}"
+],
+[
+"Потрібний напрям створено.",
+"The direction you needed is created."
+],
+[
+"Не той напрям. ${relation(pair)} Спробуй інший звук.",
+"Not that direction. {1} Try another note."
+],
+[
+"Послухай ще або продовжуй.",
+"Listen again or carry on."
+],
+[
+"Обери інший звук і послухай пару.",
+"Choose another note and listen to the pair."
+],
+[
+"Відповідь показано",
+"Answer shown"
+],
+[
+"Обери інший напрям",
+"Choose another direction"
+],
+[
+"Обери напрям",
+"Choose a direction"
+],
+[
+"Перехід ${active+1} → ${active+2}: обери інший напрям або послухай ще.",
+"Step {1} → {2}: choose another direction or listen again."
+],
+[
+"Переходи перевірено.",
+"The steps are checked."
+],
+[
+"Звук зупинено.",
+"Sound stopped."
+],
+[
+"Не вдалося відновити незавершене проходження. Попередні результати залишилися збереженими.",
+"Could not restore the unfinished attempt. Previous results are kept."
+],
+[
+"Альт",
+"Alto"
+],
+[
+"Тенор",
+"Tenor"
+],
+[
+"Упізнай чотири звуки",
+"Recognise four notes"
+],
+[
+"Послухай, як сопрано повторює той самий рисунок.",
+"Listen to how the soprano repeats the same figure."
+],
+[
+"Почути мотив",
+"Hear the motif"
+],
+[
+"Сі-бемоль — ля — сі-бемоль — соль: той самий мотив із чотирьох звуків звучить чотири рази поспіль.",
+"B-flat, A, B-flat, G: the same four-note motif sounds four times in a row."
+],
+[
+"Почуй нові голоси",
+"Hear the new voices"
+],
+[
+"Стеж за вступами альта, тенора й баса. Їхні звуки інші, ніж у сопрано.",
+"Follow the entries of the alto, tenor and bass. Their notes differ from the soprano's."
+],
+[
+"Почути вступи",
+"Hear the entries"
+],
+[
+"Голоси вступають по черзі: альт у 5-му такті, тенор у 9-му, бас у 13-му. З 13-го такту всі чотири голоси звучать у ритмі мотиву.",
+"The voices enter in turn: the alto in bar 5, the tenor in bar 9, the bass in bar 13. From bar 13 all four voices sound in the rhythm of the motif."
+],
+[
+"Поверни інші партії",
+"Bring back the other parts"
+],
+[
+"Поки звучить сопрано, додай інші голоси та порівняй фактуру.",
+"While the soprano sounds, add the other voices and compare the texture."
+],
+[
+"Додати голоси",
+"Add voices"
+],
+[
+"Той самий мотив звучить інакше, коли під ним з’являються інші голоси.",
+"The same motif sounds different when other voices appear under it."
+],
+[
+"Досліджуй самостійно",
+"Explore on your own"
+],
+[
+"Змінюй поєднання голосів, повторюй і порівнюй.",
+"Change the combination of voices, repeat and compare."
+],
+[
+"Досліджувати",
+"Explore"
+],
+[
+"Рух і звукова опора",
+"Movement and a sound support"
+],
+[
+"Як музика може одночасно рухатися й залишатися нерухомою?",
+"How can music move and stand still at the same time?"
+],
+[
+"Чотири короткі кроки: опора, рух і те, як вони звучать разом. Без оцінок і без поспіху.",
+"Four short steps: the support, the movement and how they sound together. No scores and no hurry."
+],
+[
+"Обробка української народної пісні для мішаного хору. Тут чотири хорові голоси — сопрано, альт, тенор і бас — звучать як фортепіанна адаптація.",
+"An arrangement of a Ukrainian folk song for mixed choir. Here the four choir voices, soprano, alto, tenor and bass, sound as a piano adaptation."
+],
+[
+"Послухай опору",
+"Listen to the support"
+],
+[
+"Послухай нижні голоси. Зверни увагу, як довго вони залишаються на одній висоті.",
+"Listen to the lower voices. Notice how long they stay on one pitch."
+],
+[
+"Почути опору",
+"Hear the support"
+],
+[
+"Нижні голоси створюють тривалу звукову опору.",
+"The lower voices create a long sound support."
+],
+[
+"Послухай рух",
+"Listen to the movement"
+],
+[
+"Тепер простеж, як змінюється висота звуків верхніх голосів.",
+"Now follow how the pitch of the upper voices changes."
+],
+[
+"Верхні голоси повторюють рухливий мелодичний рисунок.",
+"The upper voices repeat a moving melodic figure."
+],
+[
+"Поєднай голоси",
+"Join the voices"
+],
+[
+"Поверни тенор і бас під час звучання верхніх голосів.",
+"Bring back the tenor and bass while the upper voices are sounding."
+],
+[
+"Поєднати голоси",
+"Join the voices"
+],
+[
+"Рухливі верхні голоси та нижня опора утворюють цілісну музичну фактуру.",
+"The moving upper voices and the low support make one whole musical texture."
+],
+[
+"Залишай окремі голоси, поєднуй їх і слухай, як змінюється музика.",
+"Keep single voices, combine them and listen to how the music changes."
+],
+[
+"Та сама мелодія — інша фактура",
+"The same melody, a different texture"
+],
+[
+"Чи впізнаєш мелодію, коли навколо неї змінюється фактура?",
+"Will you recognise a melody when the texture around it changes?"
+],
+[
+"Чотири короткі кроки: два верхні голоси, та сама мелодія в другому куплеті і нова фактура. Без оцінок і без поспіху.",
+"Four short steps: two upper voices, the same melody in the second verse, and a new texture. No scores and no hurry."
+],
+[
+"Обробка української народної пісні-гри для мішаного хору. Тут чотири хорові голоси — сопрано, альт, тенор і бас — звучать як фортепіанна адаптація.",
+"An arrangement of a Ukrainian folk game song for mixed choir. Here the four choir voices, soprano, alto, tenor and bass, sound as a piano adaptation."
+],
+[
+"Два верхні голоси",
+"Two upper voices"
+],
+[
+"Послухай початок: сопрано й альт утворюють легку рухливу фактуру.",
+"Listen to the beginning: the soprano and alto make a light, moving texture."
+],
+[
+"Почути початок",
+"Hear the beginning"
+],
+[
+"Перший куплет звучить лише у двох верхніх голосах — і це вже багатоголосся.",
+"The first verse sounds only in the two upper voices, and that is already polyphony."
+],
+[
+"Упізнай мелодію",
+"Recognise the melody"
+],
+[
+"Послухай сопрано на початку першого і другого куплетів — кожен фрагмент окремою кнопкою. Чи впізнаєш той самий рисунок?",
+"Listen to the soprano at the start of the first and second verses, each fragment with its own button. Do you recognise the same figure?"
+],
+[
+"Порівняти",
+"Compare"
+],
+[
+"Висоти, ритм і початки звуків сопрано в обох фрагментах збігаються: це та сама мелодія.",
+"The pitches, rhythm and note onsets of the soprano match in both fragments: it is the same melody."
+],
+[
+"Куплет 1",
+"Verse 1"
+],
+[
+"Куплет 2",
+"Verse 2"
+],
+[
+"Додай нижні голоси",
+"Add the lower voices"
+],
+[
+"Під час звучання верхніх голосів увімкни тенор і бас.",
+"While the upper voices sound, turn on the tenor and bass."
+],
+[
+"У другому куплеті до сопрано й альта приєднуються тенор і бас: мелодія та сама, а фактура стає чотириголосною.",
+"In the second verse the tenor and bass join the soprano and alto: the melody is the same, and the texture becomes four-part."
+],
+[
+"Мелодія та прихований середній голос",
+"The melody and a hidden middle voice"
+],
+[
+"Що відбувається під мелодією, коли один звук продовжує звучати?",
+"What happens under the melody when one note keeps sounding?"
+],
+[
+"Елегія op.41 №3 — Микола Лисенко. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+"Elegy, Op. 41 No. 3, by Mykola Lysenko. An exploration of V6 digital music material in piano playback."
+],
+[
+"Витриманий середній голос",
+"A held middle voice"
+],
+[
+"Середній голос",
+"Middle voice"
+],
+[
+"Почуй мелодичну фразу",
+"Hear the melodic phrase"
+],
+[
+"Послухай початкові довгі й короткі звуки мелодії.",
+"Listen to the opening long and short notes of the melody."
+],
+[
+"Мелодія має власний рисунок і тривалості.",
+"The melody has its own figure and durations."
+],
+[
+"Знайди витриманий звук",
+"Find the held note"
+],
+[
+"Послухай супровід та середній голос. На долі 15 з’являється витримане фа.",
+"Listen to the accompaniment and the middle voice. On beat 15 a held F appears."
+],
+[
+"Фа середнього голосу триває три чверті, навіть коли верхній голос рухається.",
+"The F of the middle voice lasts three quarters, even while the upper voice moves."
+],
+[
+"Поверни мелодію",
+"Bring back the melody"
+],
+[
+"Додай мелодію до супроводу під час звучання.",
+"Add the melody to the accompaniment while it plays."
+],
+[
+"Поєднати",
+"Combine"
+],
+[
+"Середній голос і рухлива мелодія можуть накладатися.",
+"A middle voice and a moving melody can overlap."
+],
+[
+"Змінюй поєднання та повторюй фрагмент за бажанням.",
+"Change the combination and repeat the fragment as you like."
+],
+[
+"Погойдування у двох великих долях",
+"Rocking in two big beats"
+],
+[
+"Чому шість восьмих можна відчути як два великі кроки?",
+"Why can six eighths be felt as two big steps?"
+],
+[
+"Баркарола op.15 — Микола Лисенко. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+"Barcarolle, Op. 15, by Mykola Lysenko. An exploration of V6 digital music material in piano playback."
+],
+[
+"Рух акомпанементу",
+"Movement of the accompaniment"
+],
+[
+"Рух супроводу",
+"Movement of the accompaniment"
+],
+[
+"Внутрішній голос",
+"Inner voice"
+],
+[
+"Почуй погойдування",
+"Hear the rocking"
+],
+[
+"Послухай вступ без мелодії.",
+"Listen to the introduction without the melody."
+],
+[
+"Вступ має повторювану опору, але не всі атаки однакові.",
+"The introduction has a repeating support, but not all the attacks are the same."
+],
+[
+"Відчуй дві великі долі",
+"Feel two big beats"
+],
+[
+"Відстукуй дві пунктирні чверті в кожному такті 6/8.",
+"Tap two dotted quarters in every bar of 6/8."
+],
+[
+"Відчути пульс",
+"Feel the pulse"
+],
+[
+"Кожна велика доля об’єднує три восьмі.",
+"Each big beat joins three eighths."
+],
+[
+"Збережи пульс під мелодією",
+"Keep the pulse under the melody"
+],
+[
+"Тепер мелодія вже вступила. Продовжуй відчувати два великі кроки.",
+"Now the melody has come in. Keep feeling two big steps."
+],
+[
+"Мелодичний ритм змінюється, а метрична опора зберігається.",
+"The melodic rhythm changes, and the metric support stays."
+],
+[
+"Перемикай шари, пульс і швидкість; порівнюй рух супроводу.",
+"Switch layers, the pulse and the speed; compare the movement of the accompaniment."
+],
+[
+"Колискова: мелодія й м’яка опора",
+"A lullaby: a melody and a soft support"
+],
+[
+"Як супровід підтримує спокійну мелодію?",
+"How does the accompaniment support a calm melody?"
+],
+[
+"Метр у цьому MIDI-джерелі не позначено, тому номерів тактів немає.",
+"The metre is not marked in this MIDI source, so there are no bar numbers."
+],
+[
+"Ой ходить сон коло вікон — Традиційна. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+"Oi khodyt son kolo vikon (Sleep walks by the windows), traditional. An exploration of V6 digital music material in piano playback."
+],
+[
+"Доріжка 3 не має нот у вибраних вікнах; поза дослідженням canonical повністю збережено.",
+"Track 3 has no notes in the selected windows; outside the exploration the canonical source is kept in full."
+],
+[
+"Доріжка 1",
+"Track 1"
+],
+[
+"Верхня мелодія",
+"Upper melody"
+],
+[
+"Доріжка 2",
+"Track 2"
+],
+[
+"Внутрішні звуки",
+"Inner notes"
+],
+[
+"Доріжка 4",
+"Track 4"
+],
+[
+"Почуй колискову",
+"Hear the lullaby"
+],
+[
+"Послухай першу коротку фразу без нижніх звуків.",
+"Listen to the first short phrase without the lower notes."
+],
+[
+"Повторені звуки переходять у довший звук і паузу.",
+"Repeated notes turn into a longer note and a rest."
+],
+[
+"Почуй нижні звуки",
+"Hear the lower notes"
+],
+[
+"Послухай внутрішні співзвуччя та бас другої фрази.",
+"Listen to the inner chords and the bass of the second phrase."
+],
+[
+"Нижні звуки змінюються разом із фразою.",
+"The lower notes change together with the phrase."
+],
+[
+"Поверни м’яку опору",
+"Bring back the soft support"
+],
+[
+"Додай внутрішні співзвуччя й бас до мелодії.",
+"Add the inner chords and the bass to the melody."
+],
+[
+"Мелодія зберігається, але звучання стає повнішим.",
+"The melody stays, but the sound becomes fuller."
+],
+[
+"Порівняй обидві фрази з опорою й без неї.",
+"Compare both phrases with the support and without it."
+],
+[
+"Рух мелодії над співзвуччями",
+"A melody moving over chords"
+],
+[
+"Чи мусять усі голоси змінюватися одночасно?",
+"Must all the voices change at the same time?"
+],
+[
+"Нова радість стала — Традиційна. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+"Nova radist stala (A new joy has come), traditional. An exploration of V6 digital music material in piano playback."
+],
+[
+"Почуй короткі звуки",
+"Hear the short notes"
+],
+[
+"Послухай, як мелодія рухається короткими звуками.",
+"Listen to how the melody moves in short notes."
+],
+[
+"На початку кілька мелодичних атак відбуваються за час одного співзвуччя.",
+"At the start several melodic attacks happen during one chord."
+],
+[
+"Почуй гармонічний ритм",
+"Hear the harmonic rhythm"
+],
+[
+"Послухай нижні партії: їхні співзвуччя змінюються рідше.",
+"Listen to the lower parts: their chords change less often."
+],
+[
+"Гармонічний ритм не тотожний ритму мелодії.",
+"The harmonic rhythm is not the same as the rhythm of the melody."
+],
+[
+"З’єднай два ритми",
+"Join the two rhythms"
+],
+[
+"Поверни супровід, не перериваючи мелодію.",
+"Bring back the accompaniment without interrupting the melody."
+],
+[
+"Один шар може рухатися швидше, ніж інший.",
+"One layer can move faster than another."
+],
+[
+"Досліди співвідношення атак мелодії й супроводу.",
+"Explore how the attacks of the melody and the accompaniment relate."
+],
+[
+"Ручне",
+"Manual"
+],
+[
+"Повернення музичної фрази",
+"The return of a musical phrase"
+],
+[
+"Як помітити, що музична думка вже звучала?",
+"How do you notice that a musical thought has already sounded?"
+],
+[
+"Добрий вечір тобі — Традиційна. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+"Dobryi vechir tobi (Good evening to you), traditional. An exploration of V6 digital music material in piano playback."
+],
+[
+"Вступ",
+"Introduction"
+],
+[
+"Почуй початок",
+"Hear the beginning"
+],
+[
+"Послухай перші чотири долі.",
+"Listen to the first four beats."
+],
+[
+"Початкова фраза звучить без нижнього голосу.",
+"The opening phrase sounds without the lower voice."
+],
+[
+"Упізнай повернення",
+"Recognise the return"
+],
+[
+"Порівняй два фрагменти. Чи чуєш ту саму мелодичну думку?",
+"Compare two fragments. Do you hear the same melodic thought?"
+],
+[
+"Обидва голоси повторюють той самий рисунок.",
+"Both voices repeat the same figure."
+],
+[
+"Перше проведення",
+"First statement"
+],
+[
+"Повернення",
+"Return"
+],
+[
+"Почуй завершення",
+"Hear the ending"
+],
+[
+"Порівняй повторювану фразу з останніми чотирма долями.",
+"Compare the repeated phrase with the last four beats."
+],
+[
+"Після повтору з’являється коротке завершення.",
+"After the repeat a short ending appears."
+],
+[
+"Слухай повтор і завершення; вибирай блоки форми.",
+"Listen to the repeat and the ending; choose blocks of the form."
+],
+[
+"Пульс і короткі звуки",
+"The pulse and short notes"
+],
+[
+"Чим рівний пульс відрізняється від ритму мелодії?",
+"How is an even pulse different from the rhythm of a melody?"
+],
+[
+"Подоляночка — Традиційна. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+"Podolianochka, traditional. An exploration of V6 digital music material in piano playback."
+],
+[
+"Другий голос",
+"Second voice"
+],
+[
+"Почуй рисунок",
+"Hear the figure"
+],
+[
+"Послухай мелодію: два короткі звуки змінюються довшими.",
+"Listen to the melody: two short notes alternate with longer ones."
+],
+[
+"За одну чверть можуть прозвучати дві восьмі.",
+"Two eighths can sound in one quarter."
+],
+[
+"Відстукай рівні долі",
+"Tap the even beats"
+],
+[
+"Тримай рівні чверті, не повторюючи кожну атаку мелодії.",
+"Keep even quarters without repeating every attack of the melody."
+],
+[
+"Пульс рівний, навіть коли нот більше.",
+"The pulse is even, even when there are more notes."
+],
+[
+"Пульс у повторенні",
+"The pulse in the repeat"
+],
+[
+"У наступному проведенні відстукуй пульс без підказки.",
+"In the next statement tap the pulse without a hint."
+],
+[
+"Той самий ритмічний рисунок повторюється на стабільному пульсі.",
+"The same rhythmic figure repeats over a steady pulse."
+],
+[
+"Вмикай і вимикай метроном, змінюй голоси та відстукуй пульс.",
+"Turn the metronome on and off, change the voices and tap the pulse."
+],
+[
+"Одна мелодія — різне звучання",
+"One melody, a different sound"
+],
+[
+"Чи змінюється мелодія, коли під нею з'являється гармонія?",
+"Does a melody change when harmony appears under it?"
+],
+[
+"Чотири короткі кроки: народна мелодія сама, нижні голоси окремо, мелодія з опорою і завершення пісні. Без оцінок і без поспіху.",
+"Four short steps: the folk melody alone, the lower voices separately, the melody with its support and the end of the song. No scores and no hurry."
+],
+[
+"Українська народна пісня. Нижні голоси тут — нова навчальна гармонізація, підготовлена для застосунку, а не історична авторська обробка. Звучить фортепіанна адаптація.",
+"A Ukrainian folk song. The lower voices here are a new study harmonisation prepared for the app, not a historical composer's arrangement. A piano adaptation sounds."
+],
+[
+"Верхній голос гармонії",
+"Upper voice of the harmony"
+],
+[
+"Середній голос гармонії",
+"Middle voice of the harmony"
+],
+[
+"Знайома мелодія",
+"A familiar melody"
+],
+[
+"Послухай народну мелодію без супроводу.",
+"Listen to the folk melody without accompaniment."
+],
+[
+"Мелодія впізнавана й сама, без гармонізації.",
+"The melody is recognisable on its own, without harmonisation."
+],
+[
+"Почуй гармонічну опору",
+"Hear the harmonic support"
+],
+[
+"Послухай бас і два внутрішні голоси нової гармонізації. Риски показують, де змінюється співзвуччя.",
+"Listen to the bass and the two inner voices of the new harmonisation. The marks show where the chord changes."
+],
+[
+"Навіть без мелодії нижні голоси переходять від співзвуччя до співзвуччя — це гармонічний рух.",
+"Even without the melody the lower voices move from chord to chord: this is harmonic movement."
+],
+[
+"Поверни мелодії опору",
+"Give the melody back its support"
+],
+[
+"Під час звучання мелодії додай нижні голоси, не зупиняючи її.",
+"While the melody sounds, add the lower voices without stopping it."
+],
+[
+"Мелодія та сама, а під нею з'явилися співзвуччя: змінилася фактура, а не народна мелодія.",
+"The melody is the same, and chords have appeared under it: the texture changed, not the folk melody."
+],
+[
+"Послухай останню фразу з усіма голосами, а потім — лише мелодію (кнопка «Лише»). Повтор вмикається за бажанням.",
+"Listen to the last phrase with all the voices, then only the melody (the “Only” button). Repeat turns on if you like."
+],
+[
+"Останнє співзвуччя спирається на фа: воно звучить і в басі, і в мелодії.",
+"The last chord rests on F: it sounds both in the bass and in the melody."
+],
+[
+"Власна навчальна гармонізація R8; правовий статус мелодичного варіанта не змінювати.",
+"Our own study harmonisation R8; the legal status of the melodic variant is not to be changed."
+],
+[
+"Схожий рисунок — інша висота",
+"A similar figure, a different pitch"
+],
+[
+"Як фрази можуть бути схожими без точного повторення нот?",
+"How can phrases be similar without repeating the notes exactly?"
+],
+[
+"Несе Галя воду — Традиційна. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+"Nese Halia vodu (Halia carries water), traditional. An exploration of V6 digital music material in piano playback."
+],
+[
+"Послухай першу фразу: короткі повторені звуки та довший кінець.",
+"Listen to the first phrase: short repeated notes and a longer end."
+],
+[
+"У фразі є повторення висоти й довший останній звук.",
+"The phrase has a repeated pitch and a longer last note."
+],
+[
+"Порівняй форму руху",
+"Compare the shape of the movement"
+],
+[
+"Послухай дві фрази: висоти різні, але напрямок і ритм схожі.",
+"Listen to two phrases: the pitches differ, but the direction and rhythm are similar."
+],
+[
+"Обидві фрази мають однаковий ритм і контур, але різні інтервали.",
+"Both phrases have the same rhythm and contour, but different intervals."
+],
+[
+"Знайди точний повтор",
+"Find the exact repeat"
+],
+[
+"Порівняй два пізніші проведення.",
+"Compare two later statements."
+],
+[
+"Ці дві фрази збігаються за висотою та ритмом.",
+"These two phrases match in pitch and rhythm."
+],
+[
+"Вибирай фрази та порівнюй їхні контури; тут одна мелодична партія.",
+"Choose phrases and compare their contours; there is one melodic part here."
+],
+[
+"Бас під знайомою мелодією",
+"The bass under a familiar melody"
+],
+[
+"Як нижній звук змінює відчуття тієї самої фрази?",
+"How does the lowest note change the feeling of the same phrase?"
+],
+[
+"Їхав козак за Дунай — Традиційна, пов’язана із Семеном Климовським. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+"Ikhav kozak za Dunai (A Cossack rode beyond the Danube), traditional, associated with Semen Klymovskyi. An exploration of V6 digital music material in piano playback."
+],
+[
+"Почуй повтор",
+"Hear the repeat"
+],
+[
+"Послухай верхню партію: короткі повернення до попередньої висоти.",
+"Listen to the upper part: short returns to the previous pitch."
+],
+[
+"На початку повторюється пара соль — фа-дієз.",
+"At the start the pair G, F-sharp repeats."
+],
+[
+"Простеж бас",
+"Follow the bass"
+],
+[
+"Послухай лише бас першої та наступної фрази.",
+"Listen only to the bass of the first and the next phrase."
+],
+[
+"Бас рухається інакше, ніж верхня партія.",
+"The bass moves differently from the upper part."
+],
+[
+"Поверни гармонію",
+"Bring back the harmony"
+],
+[
+"Під час мелодії додай бас і внутрішні співзвуччя.",
+"While the melody sounds, add the bass and the inner chords."
+],
+[
+"Нижні звуки формують різне гармонічне оточення мелодії.",
+"The lower notes shape a different harmonic setting for the melody."
+],
+[
+"Вільно порівнюй мелодію, бас і внутрішні звуки.",
+"Compare the melody, the bass and the inner notes freely."
+],
+[
+"До Елізи WoO 59 — Людвіг ван Бетховен. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+"Für Elise, WoO 59, by Ludwig van Beethoven. An exploration of V6 digital music material in piano playback."
+],
+[
+"Упізнай початок",
+"Recognise the beginning"
+],
+[
+"Послухай перші вісім коротких нот. Зверни увагу на чергування мі й ре-дієза.",
+"Listen to the first eight short notes. Notice how E and D-sharp alternate."
+],
+[
+"Перші п’ять атак чергують мі та ре-дієз.",
+"The first five attacks alternate E and D-sharp."
+],
+[
+"Знайди повтор мотиву",
+"Find the repeat of the motif"
+],
+[
+"Порівняй початковий мотив і його наступний вступ.",
+"Compare the opening motif and its next entry."
+],
+[
+"Вісім нот збігаються за висотою, ритмом і відносним початком.",
+"Eight notes match in pitch, rhythm and relative onset."
+],
+[
+"Послухай різні продовження",
+"Listen to different continuations"
+],
+[
+"Порівняй два фрагменти з однаковим початком.",
+"Compare two fragments with the same beginning."
+],
+[
+"Початки однакові, а продовження відрізняється.",
+"The beginnings are the same, and the continuation differs."
+],
+[
+"Повертайся до мотиву та обох фраз.",
+"Come back to the motif and both phrases."
+],
+[
+"Повтор і різні завершення",
+"A repeat and different endings"
+],
+[
+"Як однаковий початок може привести до іншого завершення?",
+"How can the same beginning lead to a different ending?"
+],
+[
+"Ода до радості — Людвіг ван Бетховен. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+"Ode to Joy, by Ludwig van Beethoven. An exploration of V6 digital music material in piano playback."
+],
+[
+"Верхня партія",
+"Upper part"
+],
+[
+"Нижня партія",
+"Lower part"
+],
+[
+"A: початок",
+"A: beginning"
+],
+[
+"A: кінець",
+"A: end"
+],
+[
+"A′: початок",
+"A′: beginning"
+],
+[
+"A′: кінець",
+"A′: end"
+],
+[
+"Почуй початок теми",
+"Hear the beginning of the theme"
+],
+[
+"Послухай перші вісім долей верхньої партії.",
+"Listen to the first eight beats of the upper part."
+],
+[
+"Початкова музична думка має впізнаваний рисунок.",
+"The opening musical thought has a recognisable figure."
+],
+[
+"Упізнай той самий початок",
+"Recognise the same beginning"
+],
+[
+"Порівняй початки двох фраз.",
+"Compare the beginnings of two phrases."
+],
+[
+"Початки повторюються.",
+"The beginnings repeat."
+],
+[
+"Початок 1",
+"Beginning 1"
+],
+[
+"Початок 2",
+"Beginning 2"
+],
+[
+"Почуй різні кінці",
+"Hear the different ends"
+],
+[
+"Порівняй продовження двох фраз.",
+"Compare the continuations of two phrases."
+],
+[
+"У кінці другої фрази верхня партія приходить до іншого звука.",
+"At the end of the second phrase the upper part arrives on a different note."
+],
+[
+"Завершення 1",
+"Ending 1"
+],
+[
+"Завершення 2",
+"Ending 2"
+],
+[
+"Вибирай початок або завершення кожної фрази.",
+"Choose the beginning or the ending of each phrase."
+],
+[
+"Мелодія над хвилями супроводу",
+"A melody over waves of accompaniment"
+],
+[
+"Що в музиці співає, а що створює рух і опору?",
+"What in music sings, and what creates movement and support?"
+],
+[
+"Такти 1–8. Ролі визначено за нотами, а не за руками піаніста.",
+"Bars 1–8. The roles are defined by the notes, not by the pianist's hands."
+],
+[
+"Ролі визначено за нотами, а не за руками піаніста. Дужки під арпеджіо — групи з трьох звуків.",
+"The roles are defined by the notes, not by the pianist's hands. The brackets under the arpeggio are groups of three notes."
+],
+[
+"Чотири короткі кроки: хвиля супроводу, мелодія, мелодія з супроводом і вільне дослідження трьох ролей. Без оцінок і без поспіху.",
+"Four short steps: the wave of the accompaniment, the melody, the melody with accompaniment and free exploration of the three roles. No scores and no hurry."
+],
+[
+"Перша частина сонати op. 27 № 2 Людвіга ван Бетховена. Тут досліджуємо перші вісім тактів: верхню мелодію, триольне арпеджіо й басово-гармонічну опору. Звучить фортепіано застосунку.",
+"The first movement of Ludwig van Beethoven's Sonata Op. 27 No. 2. Here we explore the first eight bars: the upper melody, the triplet arpeggio and the bass-and-harmony support. The app's piano sounds."
+],
+[
+"Басово-гармонічна опора",
+"Bass-and-harmony support"
+],
+[
+"Почуй хвилю",
+"Hear the wave"
+],
+[
+"Послухай супровід: звуки акорду йдуть один за одним, групами по три.",
+"Listen to the accompaniment: the notes of the chord come one after another, in groups of three."
+],
+[
+"Звуки акорду звучать не разом, а по черзі, групами по три: так акорд стає безперервною хвилею.",
+"The notes of the chord sound not together but in turn, in groups of three: this is how a chord becomes a continuous wave."
+],
+[
+"Знайди мелодію",
+"Find the melody"
+],
+[
+"Послухай лише мелодію: довгі верхні звуки, перед деякими — короткий пунктирний затакт.",
+"Listen only to the melody: long upper notes, some with a short dotted upbeat before them."
+],
+[
+"Мелодія рухається повільно, довгими звуками — зовсім інакше, ніж рухливе арпеджіо. Це різні музичні ролі.",
+"The melody moves slowly, in long notes: quite unlike the moving arpeggio. These are different musical roles."
+],
+[
+"Як з'являється мелодія",
+"How the melody appears"
+],
+[
+"Поверни супровід",
+"Bring back the accompaniment"
+],
+[
+"Під час звучання мелодії додай арпеджіо й басову опору.",
+"While the melody sounds, add the arpeggio and the bass support."
+],
+[
+"Додати супровід",
+"Add the accompaniment"
+],
+[
+"Мелодія співає зверху, арпеджіо дає рух, а басова опора — гармонічний ґрунт: три ролі звучать разом.",
+"The melody sings above, the arpeggio gives movement, and the bass support the harmonic ground: three roles sound together."
+],
+[
+"Вмикай і вимикай ролі, повторюй і порівнюй.",
+"Turn the roles on and off, repeat and compare."
+],
+[
+"Опора, такти 7–8",
+"Support, bars 7–8"
+],
+[
+"Акорд, що розгортається",
+"A chord that unfolds"
+],
+[
+"Як одна гармонія звучить, коли її звуки з’являються по черзі?",
+"How does one harmony sound when its notes appear in turn?"
+],
+[
+"Верхні звуки тут — розкладені співзвуччя, а не окрема мелодія.",
+"The upper notes here are broken chords, not a separate melody."
+],
+[
+"Прелюдія BWV 846 — Йоганн Себастьян Бах. Дослідження цифрового музичного матеріалу V6 у фортепіанному відтворенні.",
+"Prelude BWV 846, by Johann Sebastian Bach. An exploration of V6 digital music material in piano playback."
+],
+[
+"Нижні звуки",
+"Lower notes"
+],
+[
+"Нижні витримані звуки",
+"Lower held notes"
+],
+[
+"Верхні звуки",
+"Upper notes"
+],
+[
+"Верхній рисунок",
+"Upper figure"
+],
+[
+"Не виділяти вигадану співучу мелодію: це розкладені співзвуччя.",
+"Do not single out an invented singing melody: these are broken chords."
+],
+[
+"Послухай верхні звуки першого такту: група повторюється.",
+"Listen to the upper notes of the first bar: the group repeats."
+],
+[
+"Одна група послідовних звуків повторюється.",
+"One group of notes in a row repeats."
+],
+[
+"Знайди опору",
+"Find the support"
+],
+[
+"Послухай нижні звуки перших трьох тактів.",
+"Listen to the lower notes of the first three bars."
+],
+[
+"Нижні звуки утримуються довше за верхні.",
+"The lower notes are held longer than the upper ones."
+],
+[
+"Порівняй гармонії",
+"Compare the harmonies"
+],
+[
+"Послухай два такти окремо. Рисунок схожий, але набір висот змінюється.",
+"Listen to two bars separately. The figure is similar, but the set of pitches changes."
+]
+]

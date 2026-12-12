@@ -1,0 +1,2058 @@
+[
+[
+"Зміни лише висоту: зроби, щоб мелодія піднялася.",
+"Change only the pitch: make the melody rise."
+],
+[
+"Мелодія спускається. Зміни два звуки по черзі — і щоразу послухай.",
+"The melody goes down. Change two notes in turn, and listen each time."
+],
+[
+"Почни з останнього звуку: підніми його.",
+"Start with the last note: raise it."
+],
+[
+"Кінець піднявся: мелодія тепер ніби запитує.",
+"The end has risen: the melody now seems to ask."
+],
+[
+"Зміни лише ритм: зроби малюнок цікавішим.",
+"Change only the rhythm: make the pattern more interesting."
+],
+[
+"Усі звуки рівні. Зміни тривалість двох звуків, по одному.",
+"All the notes are equal. Change the duration of two notes, one at a time."
+],
+[
+"Спробуй зробити два звуки по ½ долі.",
+"Try making two notes ½ beat each."
+],
+[
+"Створи власне запитання і відповідь.",
+"Create your own question and answer."
+],
+[
+"Перші чотири звуки — запитання, наступні — відповідь. Зміни щонайменше два звуки.",
+"The first four notes are the question, the next ones the answer. Change at least two notes."
+],
+[
+"Подумай, на якому звуці має спочити відповідь.",
+"Think about which note the answer should rest on."
+],
+[
+"Відповідь спочиває на До — фраза завершена. Фразу збережено в профілі.",
+"The answer rests on C: the phrase is complete. The phrase is saved in your profile."
+],
+[
+"Відповідь закінчується на ${nameOf(end)} і ще ніби питає. Можеш так залишити або спробувати До. Фразу збережено в профілі.",
+"The answer ends on {1} and still seems to ask. You can keep it that way or try C. The phrase is saved in your profile."
+],
+[
+"Фразу створено",
+"Phrase created"
+],
+[
+"Змінювати один елемент і порівнювати на слух.",
+"Change one element and compare by ear."
+],
+[
+"Змінювати лише висоту, потім лише ритм.",
+"Change only the pitch, then only the rhythm."
+],
+[
+"Створити власну фразу «запитання → відповідь».",
+"Create your own “question → answer” phrase."
+],
+[
+"Почути, як одна зміна створює відповідь.",
+"Hear how one change creates an answer."
+],
+[
+"Зміни тільки один звук і послухай ще раз.",
+"Change only one note and listen again."
+],
+[
+"Натисни на один звук і зміни його висоту або тривалість, потім порівняй «До» і «Після».",
+"Press one note and change its pitch or duration, then compare “Before” and “After”."
+],
+[
+"Тут немає правильної відповіді: зміни один звук, послухай і залиш варіант, який тобі подобається.",
+"There is no right answer here: change one note, listen and keep the version you like."
+],
+[
+"Повертайся сюди будь-коли: одна зміна за раз — найкоротший шлях до власної мелодії.",
+"Come back here any time: one change at a time is the shortest way to your own melody."
+],
+[
+"вгору",
+"up"
+],
+[
+"вниз",
+"down"
+],
+[
+"Чотири звуки — чотири точки.",
+"Four notes, four points."
+],
+[
+"Разом вони малюють *шлях* мелодії.",
+"Together they draw the *path* of the melody."
+],
+[
+"Нотний стан показує той самий шлях.",
+"The staff shows the same path."
+],
+[
+"Вгору, трохи вниз і знову *вгору*.",
+"Up, a little down and *up* again."
+],
+[
+"Зміни одну ноту — і зміниться весь малюнок.",
+"Change one note, and the whole drawing changes."
+],
+[
+"Слухай кожен звук відносно *попереднього*.",
+"Listen to each note in relation to the *previous* one."
+],
+[
+"Послухай мотив «Щедрика».",
+"Listen to the motif of “Shchedryk”."
+],
+[
+"Мотив кружляє довкола першого звуку: *вниз, угору, вниз*.",
+"The motif circles around its first note: *down, up, down*."
+],
+[
+"Чотири звуки повторюються знову й знову",
+"Four notes repeat again and again"
+],
+[
+"Почуй, як цей короткий шлях повторюється.",
+"Hear how this short path repeats."
+],
+[
+"Третя нота — як була",
+"Third note as it was"
+],
+[
+"Вгору, крок униз і знову вгору — хвиляста лінія.",
+"Up, a step down and up again: a wavy line."
+],
+[
+"Третю ноту вище",
+"Third note higher"
+],
+[
+"Третя нота вище: лінія двічі йде вгору і лише в кінці спускається.",
+"Third note higher: the line goes up twice and only goes down at the end."
+],
+[
+"Третю ноту нижче",
+"Third note lower"
+],
+[
+"Третя нота нижче: лінія падає глибше, а потім стрибає вгору.",
+"Third note lower: the line falls deeper and then leaps up."
+],
+[
+"Перенеси третю ноту.",
+"Move the third note."
+],
+[
+"Обери положення третьої ноти й послухай, як зміниться лінія.",
+"Choose the position of the third note and listen to how the line changes."
+],
+[
+"Почни з мелодії як вона є, потім перенеси третю ноту.",
+"Start with the melody as it is, then move the third note."
+],
+[
+"Мелодія: вгору, потім униз. Контур А.",
+"The melody: up, then down. Contour A."
+],
+[
+"Мелодія двічі йде вгору. Контур Б.",
+"The melody goes up twice. Contour B."
+],
+[
+"Який контур ти чуєш?",
+"Which contour do you hear?"
+],
+[
+"Послухай мелодію й обери малюнок, що її повторює.",
+"Listen to the melody and choose the drawing that follows it."
+],
+[
+"Контур А",
+"Contour A"
+],
+[
+"Контур Б",
+"Contour B"
+],
+[
+"Під кожним малюнком підписано напрями.",
+"The directions are labelled under each drawing."
+],
+[
+"Підписів немає: дивись на лінію.",
+"No labels: look at the line."
+],
+[
+"Лише ноти. Лінія з’явиться після відповіді.",
+"Only the notes. The line will appear after the answer."
+],
+[
+"${it.notes.length} звуки. Перший і останній однакові — слухай середину.",
+"{1} notes. The first and last are the same: listen to the middle."
+],
+[
+"Мелодія звучить так: ${describe(it.notes)}.",
+"The melody sounds like this: {1}."
+],
+[
+"${base} В іншому контурі звук ${it.changed + 1} ${it.wrong[it.changed] > it.notes[it.changed] ? 'вищий' : 'нижчий'}.",
+"{1} In the other contour note {2} is {3}."
+],
+[
+"на крок",
+"by a step"
+],
+[
+"на терцію",
+"by a third"
+],
+[
+"на кварту",
+"by a fourth"
+],
+[
+"на квінту",
+"by a fifth"
+],
+[
+"Ще одна фраза: заверши її хвилею.",
+"One more phrase: finish it with a wave."
+],
+[
+"Продовж мелодію вгору й назад.",
+"Continue the melody up and back."
+],
+[
+"Фраза закінчується на ${nameOf(last)}. Додай один звук вище — і мелодія повернеться.",
+"The phrase ends on {1}. Add one note higher, and the melody will come back."
+],
+[
+"Обери висоту нового звуку. Спробуй щонайменше два варіанти.",
+"Choose the pitch of the new note. Try at least two options."
+],
+[
+"Спробуй іншу висоту й порівняй хвилі.",
+"Try another pitch and compare the waves."
+],
+[
+"${nameOf(x)} — ${STEP_NAME[x - last] ?? 'вище'} вище",
+"{1}: {2} higher"
+],
+[
+"Твій варіант: ${nameOf(last)} → ${nameOf(x)} → ${nameOf(last)}. Чим вищий новий звук, тим більша хвиля контуру.",
+"Your version: {1} → {2} → {3}. The higher the new note, the bigger the wave of the contour."
+],
+[
+"Твій звук стане між двома останніми",
+"Your note will stand between the last two"
+],
+[
+"Контур продовжено",
+"Contour continued"
+],
+[
+"Почути, як одна нота змінює шлях мелодії.",
+"Hear how one note changes the path of a melody."
+],
+[
+"Обирати контур, коли підказки поступово зникають.",
+"Choose a contour as the hints gradually disappear."
+],
+[
+"Шість мелодій. Зараховується перша відповідь.",
+"Six melodies. The first answer counts."
+],
+[
+"Додати до фрази хвилю вгору й назад.",
+"Add an up-and-back wave to a phrase."
+],
+[
+"Почути контур у справжній музиці.",
+"Hear a contour in real music."
+],
+[
+"Слухай кожен наступний звук відносно попереднього: вище чи нижче?",
+"Listen to each next note in relation to the previous one: higher or lower?"
+],
+[
+"Слухай кожен наступний звук відносно попереднього. Перший і останній звуки в обох контурах однакові.",
+"Listen to each next note in relation to the previous one. The first and last notes are the same in both contours."
+],
+[
+"Новий звук має бути вищим за останній: тоді мелодія піде вгору й повернеться.",
+"The new note has to be higher than the last one: then the melody goes up and comes back."
+],
+[
+"Порада: після кожного звуку скажи про себе «вище» чи «нижче» — так складається весь контур.",
+"Tip: after each note say to yourself “higher” or “lower”: this is how the whole contour builds up."
+],
+[
+"крок",
+"a step"
+],
+[
+"через одну",
+"skipping one"
+],
+[
+"через ${n - 1}",
+"skipping {1}"
+],
+[
+"${target.map(m => nameOf(m)).join(' – ')}: запис збігається з мелодією.",
+"{1}: what you wrote matches the melody."
+],
+[
+"Звук ${i + 1}: напрям правильний, а відстань інша. Від ${nameOf(prev)} треба ${steps(Math.abs(WHITE.indexOf(want) - WHITE.indexOf(prev)))} ${want > prev ? 'вгору' : 'вниз'}.",
+"Note {1}: the direction is right, but the distance is different. From {2} you need to go {3} {4}."
+],
+[
+"Правильно ${r.right} із ${r.total}. Звук ${i + 1} іде ${want > prev ? 'вгору' : 'вниз'} від попереднього — послухай різницю й виправ запис.",
+"Correct: {1} of {2}. Note {3} goes {4} from the previous one: listen to the difference and correct what you wrote."
+],
+[
+"Три звуки: До, Ре, Мі.",
+"Three notes: C, D, E."
+],
+[
+"Перша нота — *опора*. Від неї рахуємо шлях.",
+"The first note is the *home*. We count the path from it."
+],
+[
+"Ре — крок угору, Мі — ще один крок.",
+"D is a step up, E one more step."
+],
+[
+"Запам’ятай порядок і повтори його на *клавішах*.",
+"Remember the order and repeat it on the *keys*."
+],
+[
+"Дощова лічилка",
+"A rain counting rhyme"
+],
+[
+"Послухай лічилку цілком.",
+"Listen to the whole counting rhyme."
+],
+[
+"Вона стоїть на двох звуках — *Соль і Мі* — і лише наприкінці спускається до До.",
+"It stands on two notes, *G and E*, and only at the end goes down to C."
+],
+[
+"Соль – Мі: стрибок через одну ноту",
+"G – E: a leap over one note"
+],
+[
+"Почуй ще раз і стеж за опорами.",
+"Hear it again and follow the home notes."
+],
+[
+"Повтори три звуки. Стрілки підказують напрям.",
+"Repeat three notes. The arrows show the direction."
+],
+[
+"До задано. Послухай і натисни дві наступні клавіші.",
+"C is given. Listen and press the next two keys."
+],
+[
+"А тепер без стрілок.",
+"And now without arrows."
+],
+[
+"До задано. Куди йде другий звук, а куди третій?",
+"C is given. Where does the second note go, and where the third?"
+],
+[
+"Відтвори три звуки.",
+"Reproduce three notes."
+],
+[
+"Стрілки показують обидва напрями.",
+"The arrows show both directions."
+],
+[
+"Стрілка лише для першого переходу.",
+"An arrow only for the first step."
+],
+[
+"Без стрілок. Контур покаже перевірка.",
+"No arrows. The check will show the contour."
+],
+[
+"Послухай і відтвори мелодію.",
+"Listen and reproduce the melody."
+],
+[
+"Перший звук задано: ${nameOf(t[0])}. Зараховується перша перевірка.",
+"The first note is given: {1}. The first check counts."
+],
+[
+"Запиши кінець лічилки.",
+"Write down the end of the counting rhyme."
+],
+[
+"Перший звук — Ля — задано. Запиши решту й порівняй після перевірки.",
+"The first note, A, is given. Write down the rest and compare after the check."
+],
+[
+"Звуки 1–4",
+"Notes 1–4"
+],
+[
+"Звуки 4–7",
+"Notes 4–7"
+],
+[
+"${r.missionCorrect} із ${r.missionTotal}",
+"{1} of {2}"
+],
+[
+"Повторити три звуки на клавішах і порівняти із зразком.",
+"Repeat three notes on the keys and compare with the model."
+],
+[
+"Відтворювати мелодію, коли стрілки напряму зникають.",
+"Reproduce a melody as the direction arrows disappear."
+],
+[
+"Три мелодії. Зараховується перша перевірка.",
+"Three melodies. The first check counts."
+],
+[
+"Записати кінець лічилки.",
+"Write down the end of the counting rhyme."
+],
+[
+"Почути, як мелодія тримається своїх опор.",
+"Hear how a melody holds on to its home notes."
+],
+[
+"Перша клавіша вже правильна. Куди йде другий звук — вгору чи вниз, кроком чи стрибком?",
+"The first key is already right. Where does the second note go: up or down, by a step or a leap?"
+],
+[
+"Слухай частинами: спершу звуки 1–4, потім 4–7.",
+"Listen in parts: first notes 1–4, then 4–7."
+],
+[
+"Порада: спершу визнач напрям кожного переходу, а потім — крок це чи стрибок.",
+"Tip: first find the direction of each step, then whether it is a step or a leap."
+],
+[
+"${n} долі",
+"{1} beats"
+],
+[
+"${n} долей",
+"{1} beats"
+],
+[
+"Одна фраза — кілька ознак.",
+"One phrase, several features."
+],
+[
+"Висота: найвищий звук — *Соль*.",
+"Pitch: the highest note is *G*."
+],
+[
+"Тривалість: найдовший — *Мі*, чотири долі.",
+"Duration: the longest is *E*, four beats."
+],
+[
+"Ритм: сильна доля — на початку кожного такту.",
+"Rhythm: the strong beat is at the start of every bar."
+],
+[
+"Дослідник щоразу питає: яку *ознаку* шукаємо зараз?",
+"An explorer always asks: which *feature* are we looking for now?"
+],
+[
+"Послухай «Щедрик» уважно, як дослідник.",
+"Listen to “Shchedryk” carefully, like an explorer."
+],
+[
+"Найвищий звук — *Сі♭*, сильна доля — перша з трьох у кожному такті.",
+"The highest note is *B♭*; the strong beat is the first of three in every bar."
+],
+[
+"Висота, ритм і повтор в одному мотиві",
+"Pitch, rhythm and repetition in one motif"
+],
+[
+"Почуй ще раз: усі ознаки звучать разом.",
+"Hear it again: all the features sound together."
+],
+[
+"Шар висоти",
+"Pitch layer"
+],
+[
+"Висота: шлях іде вгору до Соль, потім спускається до Мі.",
+"Pitch: the path goes up to G, then down to E."
+],
+[
+"Шар тривалості",
+"Duration layer"
+],
+[
+"Тривалість: 1, 1, 2 і 4 долі — останній звук найдовший.",
+"Duration: 1, 1, 2 and 4 beats; the last note is the longest."
+],
+[
+"Шар ритму",
+"Rhythm layer"
+],
+[
+"Ритм: звуки на 1, 2 і 3 долі, далі довгий звук через сильну долю.",
+"Rhythm: notes on beats 1, 2 and 3, then a long note across the strong beat."
+],
+[
+"Розбери фразу на шари.",
+"Take the phrase apart into layers."
+],
+[
+"Та сама фраза — три погляди. Обери шар і послухай.",
+"The same phrase, three views. Choose a layer and listen."
+],
+[
+"Почни з висоти, потім подивись на тривалість і ритм.",
+"Start with pitch, then look at duration and rhythm."
+],
+[
+"Висота: де найвищий звук?",
+"Pitch: where is the highest note?"
+],
+[
+"Слухай лише висоту: після якого звуку мелодія починає спускатися? Тривалість тут не важлива.",
+"Listen only to pitch: after which note does the melody start going down? Duration does not matter here."
+],
+[
+"Питаємо лише про висоту.",
+"We are asking only about pitch."
+],
+[
+"Послухати фразу",
+"Listen to the phrase"
+],
+[
+"Найвищий — звук ${at + 1}, ${nameOf(p.notes[at])}.",
+"The highest is note {1}, {2}."
+],
+[
+"Тривалість: де найдовший звук?",
+"Duration: where is the longest note?"
+],
+[
+"Не зважай на висоту: порахуй про себе, скільки триває кожен звук, і знайди той, що тягнеться найдовше.",
+"Ignore the pitch: count to yourself how long each note lasts, and find the one that lasts longest."
+],
+[
+"Питаємо лише про тривалість, не про висоту.",
+"We are asking only about duration, not pitch."
+],
+[
+"Найдовший — звук ${at + 1}: ${word(p.beats[at])}.",
+"The longest is note {1}: {2}."
+],
+[
+"Ритм: по скільки ударів у групі?",
+"Rhythm: how many strikes in a group?"
+],
+[
+"Знайди сильний, гучніший удар і порахуй удари до наступного сильного: раз-два, раз-два-три чи раз-два-три-чотири.",
+"Find the strong, louder strike and count the strikes to the next strong one: one-two, one-two-three or one-two-three-four."
+],
+[
+"Питаємо про акценти, не про висоту.",
+"We are asking about accents, not pitch."
+],
+[
+"По ${x}",
+"In {1}"
+],
+[
+"По ${g}: сильний удар повертається на кожен ${g === 2 ? 'другий' : g === 3 ? 'третій' : 'четвертий'}.",
+"In {1}: the strong strike returns on every {2} one."
+],
+[
+"Пам’ять: на якому місці звук змінився?",
+"Memory: in which place did a note change?"
+],
+[
+"Порахуй звуки «Було» на пальцях, потім послухай «Стало» й зупинись на тому, що прозвучав інакше.",
+"Count the notes of “Before” on your fingers, then listen to “After” and stop at the one that sounded different."
+],
+[
+"Порівняй «Було» і «Стало».",
+"Compare “Before” and “After”."
+],
+[
+"Змінився звук ${p.changed + 1}: ${nameOf(was[p.changed])} → ${nameOf(now[p.changed])}.",
+"Note {1} changed: {2} → {3}."
+],
+[
+"Відстань: крок чи стрибок?",
+"Distance: a step or a leap?"
+],
+[
+"Крок — сусідня нота, як сходинка поруч. Стрибок перескакує щонайменше одну ноту. Напрям не важливий.",
+"A step is a neighbouring note, like the next stair. A leap skips at least one note. Direction does not matter."
+],
+[
+"Питаємо про відстань, не про напрям.",
+"We are asking about distance, not direction."
+],
+[
+"${nameOf(p.a)} → ${nameOf(p.b)}: ${leap ? 'між ними є пропущені ноти, стрибок' : 'сусідні ноти, крок'}.",
+"{1} → {2}: {3}."
+],
+[
+"Два звуки",
+"Two notes"
+],
+[
+"Шар висоти видно.",
+"The pitch layer is visible."
+],
+[
+"Шар тривалості з’явиться після відповіді.",
+"The duration layer will appear after the answer."
+],
+[
+"Лише слухом: знайди сильний удар.",
+"By ear only: find the strong strike."
+],
+[
+"Паспорт фрази · висота: який звук найвищий?",
+"Phrase passport · pitch: which note is the highest?"
+],
+[
+"Тема «Оди до радості». Питаємо про найвищий звук.",
+"The theme of the “Ode to Joy”. We are asking about the highest note."
+],
+[
+"Найвищий звук — Ля: мелодія піднімається до нього двічі поспіль.",
+"The highest note is A: the melody rises to it twice in a row."
+],
+[
+"Паспорт фрази · тривалість: де найдовший звук?",
+"Phrase passport · duration: where is the longest note?"
+],
+[
+"Питаємо лише про тривалість.",
+"We are asking only about duration."
+],
+[
+"На початку",
+"At the beginning"
+],
+[
+"Посередині",
+"In the middle"
+],
+[
+"Наприкінці",
+"At the end"
+],
+[
+"Найдовший звук — останній: дві долі, фраза на ньому спочиває.",
+"The longest note is the last: two beats; the phrase rests on it."
+],
+[
+"Паспорт фрази · ритм: по скільки долей у такті?",
+"Phrase passport · rhythm: how many beats in a bar?"
+],
+[
+"Рахуй від сильної долі до наступної сильної.",
+"Count from one strong beat to the next."
+],
+[
+"По 3",
+"In 3"
+],
+[
+"По 4",
+"In 4"
+],
+[
+"По 4: тема крокує тактами на чотири долі.",
+"In 4: the theme walks in bars of four beats."
+],
+[
+"Побачити, що одна фраза має шар висоти, тривалості й ритму.",
+"See that one phrase has a layer of pitch, of duration and of rhythm."
+],
+[
+"Розглядати по одному шару за раз.",
+"Look at one layer at a time."
+],
+[
+"Шість змішаних завдань. Зараховується перша відповідь.",
+"Six mixed tasks. The first answer counts."
+],
+[
+"Скласти паспорт справжньої фрази.",
+"Make a passport of a real phrase."
+],
+[
+"Почути всі ознаки разом.",
+"Hear all the features together."
+],
+[
+"Яку саме ознаку питають зараз — висоту, тривалість, ритм чи пам’ять?",
+"Which feature is being asked about now: pitch, duration, rhythm or memory?"
+],
+[
+"Порада: перед відповіддю прочитай, яку ознаку питають, і слухай лише її.",
+"Tip: before answering, read which feature is asked about and listen only to it."
+],
+[
+"Опора — ${keyName}: на ній фраза спочиває",
+"The home note is {1}: the phrase rests on it"
+],
+[
+"Фраза: До, Мі, Соль… і Ре.",
+"The phrase: C, E, G… and D."
+],
+[
+"Хочеться *продовження*: фраза ніби питає.",
+"You want it to *go on*: the phrase seems to ask."
+],
+[
+"Зупинка поза опорою",
+"A stop away from home"
+],
+[
+"А ця повертається *додому*, до До.",
+"And this one returns *home*, to C."
+],
+[
+"Опора — звук, на якому фраза спочиває, а не будь-яка остання нота.",
+"The home note is the note a phrase rests on, not just any last note."
+],
+[
+"Відповідь спочиває на опорі",
+"The answer rests at home"
+],
+[
+"Слухай: чи хочеться після кінця ще продовження?",
+"Listen: after the end, do you want it to go on?"
+],
+[
+"Послухай два речення: запитання і відповідь.",
+"Listen to two sentences: a question and an answer."
+],
+[
+"Перше речення зупиняється на *Ре*, друге спочиває на *До*.",
+"The first sentence stops on *D*, the second rests on *C*."
+],
+[
+"відповідь",
+"answer"
+],
+[
+"Почуй ще раз: однаковий початок, різні кінці.",
+"Hear it again: the same beginning, different endings."
+],
+[
+"Закінчити на До",
+"End on C"
+],
+[
+"До над домашнім акордом: фраза спочиває. Це відповідь.",
+"C over the home chord: the phrase rests. This is an answer."
+],
+[
+"Закінчити на Ре",
+"End on D"
+],
+[
+"Ре: фраза зупинилась, але не вдома. Хочеться продовження — це запитання.",
+"D: the phrase stopped, but not at home. You want it to go on: this is a question."
+],
+[
+"Закінчити на Сі",
+"End on B"
+],
+[
+"Сі тягнеться вгору до До. Фраза відкрита.",
+"B pulls up towards C. The phrase is open."
+],
+[
+"Обери останню ноту фрази.",
+"Choose the last note of the phrase."
+],
+[
+"Початок однаковий. Змінюється лише кінець.",
+"The beginning is the same. Only the end changes."
+],
+[
+"Спробуй кожну кінцівку й послухай, чи фраза спочиває.",
+"Try each ending and listen to whether the phrase rests."
+],
+[
+"Яка фраза завершена?",
+"Which phrase is complete?"
+],
+[
+"Послухай кожну фразу окремо.",
+"Listen to each phrase separately."
+],
+[
+"Фраза А",
+"Phrase A"
+],
+[
+"Фраза Б",
+"Phrase B"
+],
+[
+"Фраза Б повертається до До й спочиває. Фраза А зупиняється на Соль — це запитання.",
+"Phrase B returns to C and rests. Phrase A stops on G: this is a question."
+],
+[
+"Передбач кінцівку.",
+"Predict the ending."
+],
+[
+"Фраза обірвалась перед останнім звуком. Чим її закрити?",
+"The phrase broke off before the last note. How will you close it?"
+],
+[
+"Послухати початок",
+"Listen to the beginning"
+],
+[
+"Повернутися на До",
+"Return to C"
+],
+[
+"Зупинитися на Ре",
+"Stop on D"
+],
+[
+"На До фраза спочиває — це відповідь. Ре залишило б її відкритою.",
+"On C the phrase rests: this is an answer. D would leave it open."
+],
+[
+"Послухати з кінцівкою До",
+"Listen with the ending C"
+],
+[
+"З кінцівкою Ре",
+"With the ending D"
+],
+[
+"Фраза без кінця",
+"The phrase without an end"
+],
+[
+"Яка фраза — відповідь?",
+"Which phrase is the answer?"
+],
+[
+"Відповідь — фраза ${answer === 'A' ? 'А' : 'Б'}: вона спочиває на опорі ${key.name}.",
+"The answer is phrase {1}: it rests on the home note {2}."
+],
+[
+"Дві фрази",
+"Two phrases"
+],
+[
+"Опору позначено на обох фразах.",
+"The home note is marked on both phrases."
+],
+[
+"Ноти видно, опору — ні.",
+"The notes are visible, the home note is not."
+],
+[
+"Лише слухом. Опору покажемо після відповіді.",
+"By ear only. We will show the home note after the answer."
+],
+[
+"Запитання чи відповідь?",
+"Question or answer?"
+],
+[
+"Нова тональність. Зараховується перша відповідь.",
+"A new key. The first answer counts."
+],
+[
+"Відповідь: фраза спочиває на опорі ${key.name}.",
+"Answer: the phrase rests on the home note {1}."
+],
+[
+"Запитання: фраза зупиняється на ${nameOf(melodyOf(sc).at(-1).notes[0])}, а опора тут — ${key.name}.",
+"Question: the phrase stops on {1}, and the home note here is {2}."
+],
+[
+"Допиши відповідь із трьох звуків.",
+"Write an answer of three notes."
+],
+[
+"Запитання задано. Обери три звуки — єдиної правильної відповіді немає.",
+"The question is given. Choose three notes: there is no single right answer."
+],
+[
+"Такти 1–4: запитання · такти 5–6: твоя відповідь",
+"Bars 1–4: the question · bars 5–6: your answer"
+],
+[
+"Твоя відповідь спочиває на До — фраза завершена.",
+"Your answer rests on C: the phrase is complete."
+],
+[
+"Твоя відповідь закінчується на ${nameOf(notes.at(-1))}: фраза лишилась трохи відкритою. Це теж може бути задумом.",
+"Your answer ends on {1}: the phrase stays a little open. That can be an idea too."
+],
+[
+"Відповідь створено",
+"Answer created"
+],
+[
+"Почути, як кінцівка відкриває чи закриває фразу.",
+"Hear how an ending opens or closes a phrase."
+],
+[
+"Відрізняти відповідь від запитання, коли позначка опори зникає.",
+"Tell an answer from a question as the home-note mark disappears."
+],
+[
+"Шість фраз у нових тональностях. Зараховується перша відповідь.",
+"Six phrases in new keys. The first answer counts."
+],
+[
+"Дописати власну відповідь до запитання.",
+"Write your own answer to a question."
+],
+[
+"Почути запитання й відповідь у музичному періоді.",
+"Hear a question and an answer in a musical period."
+],
+[
+"Чи хочеться після цього кінця ще продовження? Якщо так — це запитання.",
+"After this ending, do you want it to go on? If so, it is a question."
+],
+[
+"Спробуй закінчити на До, а потім на іншому звуці — і порівняй.",
+"Try ending on C, then on another note, and compare."
+],
+[
+"Порада: після останнього звуку зачекай секунду. Якщо хочеться продовження — фраза відкрита, навіть коли останній звук знайомий.",
+"Tip: after the last note wait a second. If you want it to go on, the phrase is open, even when the last note is familiar."
+],
+[
+"Пульс крокує рівно: раз, два, три, чотири.",
+"The pulse walks evenly: one, two, three, four."
+],
+[
+"Ритм — це *місця* звуків на цих кроках.",
+"Rhythm is the *places* of the notes on these steps."
+],
+[
+"Звуки: на «раз», на «два», на «і» та на «чотири».",
+"Notes: on “one”, on “two”, on “and” and on “four”."
+],
+[
+"Чотири звуки на чотирьох долях",
+"Four notes on four beats"
+],
+[
+"На третю долю — тиша. Пауза теж *подія*.",
+"On the third beat, silence. A rest is an *event* too."
+],
+[
+"Третя доля — пауза",
+"The third beat is a rest"
+],
+[
+"Пульс тримай про себе, відстукуй тільки звуки.",
+"Keep the pulse to yourself and tap only the notes."
+],
+[
+"Послухай ритм мотиву «Щедрика».",
+"Listen to the rhythm of the “Shchedryk” motif."
+],
+[
+"Кожен такт: *довгий, два короткі, довгий*.",
+"Every bar: *long, two short, long*."
+],
+[
+"Чверть, дві восьмі, чверть — у кожному такті",
+"A quarter, two eighths, a quarter: in every bar"
+],
+[
+"Почуй, як ця ритмічна формула повторюється.",
+"Hear how this rhythmic formula repeats."
+],
+[
+"Зміни ритм на одну клітинку.",
+"Change the rhythm by one cell."
+],
+[
+"Пульс лишається тим самим. Торкнися клітинки, потім послухай.",
+"The pulse stays the same. Touch a cell, then listen."
+],
+[
+"Увімкни або вимкни одну клітинку. Звук не пролунає, доки ти не натиснеш «Послухати».",
+"Turn one cell on or off. No sound plays until you press “Listen”."
+],
+[
+"Пульс не змінився, змінився малюнок: ${eighths ?",
+"The pulse did not change, the pattern did: {1}"
+],
+[
+"Кожна доля має дві клітинки: «раз» та «і»",
+"Every beat has two cells: “one” and “and”"
+],
+[
+"Повтори ритм із сіткою.",
+"Repeat the rhythm with the grid."
+],
+[
+"Послухай ритм, потім після відліку відстукай кожен звук.",
+"Listen to the rhythm, then after the count-in tap every note."
+],
+[
+"Той самий ритм — без сітки.",
+"The same rhythm, without the grid."
+],
+[
+"Сітка з’явиться після спроби разом із твоїми натисканнями.",
+"The grid will appear after the attempt, together with your taps."
+],
+[
+"Сітка видна весь час.",
+"The grid is visible all the time."
+],
+[
+"Сітка зникне після відліку.",
+"The grid will disappear after the count-in."
+],
+[
+"Без сітки. Вона з’явиться після спроби.",
+"No grid. It will appear after the attempt."
+],
+[
+"Повтори ритм на два такти.",
+"Repeat a two-bar rhythm."
+],
+[
+"Послухай скільки потрібно. Зараховується перша спроба відстукати.",
+"Listen as often as you need. The first tapping attempt counts."
+],
+[
+"«Ладки, ладки, де були?»",
+"“Pat-a-cake, pat-a-cake, where have you been?”"
+],
+[
+"«У бабусі. Що їли?»",
+"“At Granny's. What did you eat?”"
+],
+[
+"Відстукай ритм слів ${r.title}",
+"Tap the rhythm of the words {1}"
+],
+[
+"Читай склади про себе під пульс: кожен склад — один удар, порожні клітинки — тиша.",
+"Read the syllables to yourself with the pulse: each syllable is one strike, empty cells are silence."
+],
+[
+"Почути, що ритм — це місця звуків на незмінному пульсі.",
+"Hear that rhythm is the places of notes on an unchanging pulse."
+],
+[
+"Повторювати ритм, коли сітка поступово зникає.",
+"Repeat a rhythm as the grid gradually disappears."
+],
+[
+"Три ритми на два такти. Зараховується перша спроба.",
+"Three two-bar rhythms. The first attempt counts."
+],
+[
+"Відстукати ритм слів забавлянки.",
+"Tap the rhythm of the words of a nursery rhyme."
+],
+[
+"Почути ритмічну формулу у справжній музиці.",
+"Hear a rhythmic formula in real music."
+],
+[
+"Тримай пульс ногою, а відстукуй тільки звуки.",
+"Keep the pulse with your foot and tap only the notes."
+],
+[
+"Тримай пульс ногою, а відстукуй тільки звуки. На паузі не натискай.",
+"Keep the pulse with your foot and tap only the notes. Don't tap on a rest."
+],
+[
+"Кожен склад — одне натискання. Порожня клітинка — тиша, пульс іде далі.",
+"Each syllable is one tap. An empty cell is silence; the pulse goes on."
+],
+[
+"Порада: тримай пульс ногою або кивком голови, а рукою відстукуй лише звуки — паузи витримуй.",
+"Tip: keep the pulse with your foot or a nod, and tap only the notes with your hand; hold the rests."
+],
+[
+"Один звук у залі одразу згасає.",
+"One sound in a hall dies away at once."
+],
+[
+"Інший — *зависає* в повітрі.",
+"Another *hangs* in the air."
+],
+[
+"Тривалість міряємо *долями* пульсу.",
+"We measure duration in *beats* of the pulse."
+],
+[
+"Довгий звук займає більше кроків пульсу.",
+"A long note takes more steps of the pulse."
+],
+[
+"Гучніший звук не означає довший.",
+"A louder note does not mean a longer one."
+],
+[
+"перший гучніший, другий довший",
+"the first louder, the second longer"
+],
+[
+"Спробуй розтягнути звук самостійно.",
+"Try stretching a note yourself."
+],
+[
+"Довгі звуки над рухом",
+"Long notes over movement"
+],
+[
+"Послухай: мелодія тягнеться, а супровід рухається.",
+"Listen: the melody is held while the accompaniment moves."
+],
+[
+"Найдовші звуки мелодії тривають *чотири долі*.",
+"The longest notes of the melody last *four beats*."
+],
+[
+"4 долі",
+"4 beats"
+],
+[
+"Почуй, як довгі звуки тримаються над рухливим супроводом.",
+"Hear how the long notes hold over the moving accompaniment."
+],
+[
+"Розтягни стрічку звуку.",
+"Stretch the sound ribbon."
+],
+[
+"Обери довжину — і почуй, скільки ударів пульсу триває звук.",
+"Choose a length, and hear how many pulse beats the note lasts."
+],
+[
+"Почни з однієї долі, потім розтягни звук.",
+"Start with one beat, then stretch the note."
+],
+[
+"${word(n)} — ${n === 1 ? 'один крок' : n + ' кроки'} пульсу.",
+"{1}: {2} of the pulse."
+],
+[
+"Який звук довший?",
+"Which note is longer?"
+],
+[
+"Дві стрічки на шкалі пульсу.",
+"Two ribbons on the pulse scale."
+],
+[
+"Другий звук триває 3 долі, перший — 1. Довгий звук займає більше ударів.",
+"The second note lasts 3 beats, the first 1. A long note takes more strikes."
+],
+[
+"А тепер без шкали.",
+"And now without the scale."
+],
+[
+"Порахуй удари про себе, поки звучить кожен звук.",
+"Count the strikes to yourself while each note sounds."
+],
+[
+"Перший звук — 4 долі, другий — 2.",
+"The first note is 4 beats, the second 2."
+],
+[
+"Шкала пульсу видна під час звучання.",
+"The pulse scale is visible while it sounds."
+],
+[
+"Шкала з’явиться після відповіді.",
+"The scale will appear after the answer."
+],
+[
+"Без шкали: тримай пульс про себе.",
+"No scale: keep the pulse to yourself."
+],
+[
+"${answer === 'first' ? 'Перший' : 'Другий'} звук довший: він триває ${acc(Math.max(it.a, it.b))}, а ${answer === 'first' ? 'другий' : 'перший'} — ${acc(Math.min(it.a, it.b))}.",
+"The {1} note is longer: it lasts {2}, and the {3} {4}."
+],
+[
+"Гучніший звук був коротшим.",
+"The louder note was shorter."
+],
+[
+"Послухати з пульсом",
+"Listen with the pulse"
+],
+[
+"Ще одна фраза: де найдовший звук?",
+"One more phrase: where is the longest note?"
+],
+[
+"Познач найдовший звук фрази.",
+"Mark the longest note of the phrase."
+],
+[
+"Чотири звуки — чотири місця.",
+"Four notes, four places."
+],
+[
+"Найдовший — звук ${longest + 1}: ${word(ph.beats[longest])}.",
+"The longest is note {1}: {2}."
+],
+[
+"Почути, що довгий звук займає більше ударів пульсу.",
+"Hear that a long note takes more strikes of the pulse."
+],
+[
+"Порівнювати тривалість, коли шкала поступово зникає.",
+"Compare duration as the scale gradually disappears."
+],
+[
+"Шість пар. Зараховується перша відповідь.",
+"Six pairs. The first answer counts."
+],
+[
+"Знайти найдовший звук у фразі.",
+"Find the longest note in a phrase."
+],
+[
+"Почути довгі звуки у музиці.",
+"Hear long notes in music."
+],
+[
+"Слухай, скільки ударів пульсу звучить під кожною стрічкою.",
+"Listen to how many pulse strikes sound under each ribbon."
+],
+[
+"Порахуй удари пульсу, поки звучить кожен звук.",
+"Count the pulse strikes while each note sounds."
+],
+[
+"Порахуй удари пульсу, поки звучить кожен звук. Гучність не важлива.",
+"Count the pulse strikes while each note sounds. Loudness does not matter."
+],
+[
+"Слухай кожен звук до кінця: найдовший займає найбільше долей.",
+"Listen to each note to the end: the longest takes the most beats."
+],
+[
+"Порада: рахуй про себе «раз-два-три» від початку звуку до його кінця і не зважай на гучність.",
+"Tip: count “one-two-three” to yourself from the start of a note to its end, and ignore loudness."
+],
+[
+"на півтон",
+"by a semitone"
+],
+[
+"на тон",
+"by a tone"
+],
+[
+"вищим${size}",
+"higher{1}"
+],
+[
+"нижчим${size}",
+"lower{1}"
+],
+[
+"Чотири місця — на якому звук інший?",
+"Four places: in which one is the note different?"
+],
+[
+"Рядок «Стало» схований",
+"The “After” row is hidden"
+],
+[
+"Послухай чотири звуки.",
+"Listen to four notes."
+],
+[
+"А тепер — *майже* те саме.",
+"And now *almost* the same."
+],
+[
+"Змінився лише третій звук: він став вищим.",
+"Only the third note changed: it became higher."
+],
+[
+"Пам’ять тримає *порядок* і напрям звуків.",
+"Memory holds the *order* and direction of the notes."
+],
+[
+"Порівнюй звук за звуком: де шлях пішов інакше?",
+"Compare note by note: where did the path go differently?"
+],
+[
+"Тема варіацій K. 265",
+"Theme of the variations K. 265"
+],
+[
+"В. А. Моцарт",
+"W. A. Mozart"
+],
+[
+"Послухай тему, яку Моцарт узяв для варіацій.",
+"Listen to the theme Mozart took for his variations."
+],
+[
+"Кожен звук повторюється *двічі* — пам’ять легко тримає таку мелодію.",
+"Every note repeats *twice*: memory holds such a melody easily."
+],
+[
+"Пари однакових звуків",
+"Pairs of the same notes"
+],
+[
+"Почуй тему ще раз і стеж за парами.",
+"Hear the theme again and follow the pairs."
+],
+[
+"▶ Було",
+"▶ Before"
+],
+[
+"Це рядок «Було». Тепер зміни один звук.",
+"This is the “Before” row. Now change one note."
+],
+[
+"Другий звук вище",
+"Second note higher"
+],
+[
+"Другий звук вищий: мелодія злітає, на мить спускається і знову йде вгору.",
+"The second note is higher: the melody flies up, dips for a moment and goes up again."
+],
+[
+"Третій звук вище",
+"Third note higher"
+],
+[
+"Третій звук вищий: лінія піднімається раніше.",
+"The third note is higher: the line rises earlier."
+],
+[
+"Четвертий звук нижче",
+"Fourth note lower"
+],
+[
+"Четвертий звук нижчий: наприкінці мелодія повертається вниз.",
+"The fourth note is lower: at the end the melody comes back down."
+],
+[
+"Зміни один звук у рядку «Стало».",
+"Change one note in the “After” row."
+],
+[
+"Обери зміну, послухай і подивись, де лінії розходяться.",
+"Choose a change, listen and see where the lines part."
+],
+[
+"Почни з рядка «Було», потім зміни один звук.",
+"Start with the “Before” row, then change one note."
+],
+[
+"На якому місці звук інший?",
+"In which place is the note different?"
+],
+[
+"Обидва рядки видно: порівнюй звук за звуком.",
+"Both rows are visible: compare note by note."
+],
+[
+"Тепер лише номери місць.",
+"Now only the numbers of the places."
+],
+[
+"Змінився звук ${at + 1}: у рядку «Стало» він став ${how(was[at], now[at])}.",
+"Note {1} changed: in the “After” row it became {2}."
+],
+[
+"Рядок «Було» видно. «Стало» — лише слухом.",
+"The “Before” row is visible. “After” is by ear only."
+],
+[
+"Тепер обидва рядки сховано: лише номери місць.",
+"Now both rows are hidden: only the numbers of the places."
+],
+[
+"Без нот. Відповідь розкриє обидва рядки.",
+"No notes. The answer will reveal both rows."
+],
+[
+"На якому місці звук змінився?",
+"In which place did the note change?"
+],
+[
+"${was.length} звуків. Послухай «Було» і «Стало» — у будь-якому порядку.",
+"{1} notes. Listen to “Before” and “After”, in any order."
+],
+[
+"Змінився звук ${at + 1}: він став ${how(was[at], now[at])}.",
+"Note {1} changed: it became {2}."
+],
+[
+"«Ода до радості»",
+"“Ode to Joy”"
+],
+[
+"Тема K. 265",
+"Theme K. 265"
+],
+[
+"Як звучить",
+"How it sounds"
+],
+[
+"Як переписано",
+"How it was copied"
+],
+[
+"рукопис переписувача",
+"the copyist's manuscript"
+],
+[
+"Ще один рукопис: де помилка?",
+"One more manuscript: where is the mistake?"
+],
+[
+"Знайди помилку переписувача.",
+"Find the copyist's mistake."
+],
+[
+"${m.title}: послухай, як мелодія звучить і як її переписано.",
+"{1}: listen to how the melody sounds and how it was copied."
+],
+[
+"Помилка — у звуці ${m.wrong + 1}: у рукописі записано звук ${m.to > right ? 'вищий' : 'нижчий'}, ніж має бути.",
+"The mistake is in note {1}: the manuscript has a note {2} than it should be."
+],
+[
+"Рукопис: номери звуків — під кнопками відповіді",
+"Manuscript: the note numbers are under the answer buttons"
+],
+[
+"Як виправити цю ноту?",
+"How should this note be corrected?"
+],
+[
+"Звук ${m.wrong + 1} у рукописі неправильний. Він має бути вищим чи нижчим?",
+"Note {1} in the manuscript is wrong. Should it be higher or lower?"
+],
+[
+"Вищим",
+"Higher"
+],
+[
+"Нижчим",
+"Lower"
+],
+[
+"Правильно — ${nameOf(right)}: ${right > m.to ? 'вище' : 'нижче'} за записану ноту. Рукопис виправлено.",
+"Correct: {1}, {2} than the written note. The manuscript is corrected."
+],
+[
+"Послухати виправлений рукопис",
+"Listen to the corrected manuscript"
+],
+[
+"Побачити й почути, як один змінений звук змінює шлях мелодії.",
+"See and hear how one changed note changes the path of a melody."
+],
+[
+"Знаходити місце зміни, коли ноти поступово зникають.",
+"Find the place of a change as the notes gradually disappear."
+],
+[
+"Знайти й виправити помилку переписувача.",
+"Find and correct the copyist's mistake."
+],
+[
+"Почути, як пам’ять тримає мелодію.",
+"Hear how memory holds a melody."
+],
+[
+"Порівнюй звук за звуком: на якому місці шлях пішов інакше?",
+"Compare note by note: in which place did the path go differently?"
+],
+[
+"Порівнюй звук за звуком: на якому місці шлях пішов інакше? Зміна може бути й наприкінці.",
+"Compare note by note: in which place did the path go differently? The change can also be at the end."
+],
+[
+"Слухай рукопис і оригінал по черзі. Рахуй звуки на пальцях, щоб не загубити місце.",
+"Listen to the manuscript and the original in turn. Count the notes on your fingers so as not to lose your place."
+],
+[
+"Порада: слухаючи «Стало», рахуй звуки про себе — так легше назвати місце зміни.",
+"Tip: while listening to “After”, count the notes to yourself: then it is easier to name the place of the change."
+],
+[
+"пропущено ${n} ноти",
+"{1} notes skipped"
+],
+[
+"пропущено ${n} нот",
+"{1} notes skipped"
+],
+[
+"стрибок: ${skipText(between(a, b).length)}",
+"a leap: {1}"
+],
+[
+"До і Ре — сусіди. Це *крок*.",
+"C and D are neighbours. This is a *step*."
+],
+[
+"До і Фа: між ними є інші ноти. Це *стрибок*.",
+"C and F: there are other notes between them. This is a *leap*."
+],
+[
+"Крок на нотному стані — з лінії на сусідній проміжок.",
+"A step on the staff goes from a line to the neighbouring space."
+],
+[
+"Стрибок пропускає ноти: Ре і Мі залишились позаду.",
+"A leap skips notes: D and E are left behind."
+],
+[
+"Слухай: чи можна заспівати ці звуки без проміжного?",
+"Listen: can you sing these notes without one in between?"
+],
+[
+"Послухай тему «Оди до радості».",
+"Listen to the theme of the “Ode to Joy”."
+],
+[
+"Тема рухається майже лише *кроками* — від ноти до сусідньої.",
+"The theme moves almost only by *steps*, from a note to its neighbour."
+],
+[
+"к — крок; між однаковими нотами — повтор",
+"s is a step; between equal notes, a repeat"
+],
+[
+"Почуй ще раз: жодного стрибка в цих тактах.",
+"Hear it again: not a single leap in these bars."
+],
+[
+"Сусідня клавіша: До → Ре",
+"Neighbouring key: C → D"
+],
+[
+"До → Ре: сусідні клавіші й сусідні місця на стані. Крок.",
+"C → D: neighbouring keys and neighbouring places on the staff. A step."
+],
+[
+"Через одну: До → Мі",
+"Skipping one: C → E"
+],
+[
+"До → Мі: Ре пропущено. Це вже стрибок.",
+"C → E: D is skipped. This is already a leap."
+],
+[
+"Через три: До → Соль",
+"Skipping three: C → G"
+],
+[
+"До → Соль: пропущено три ноти. Великий стрибок.",
+"C → G: three notes skipped. A big leap."
+],
+[
+"Мі → Фа (без чорної між ними)",
+"E → F (no black key between)"
+],
+[
+"Мі → Фа: між ними немає жодної клавіші. Теж крок, і навіть найменший.",
+"E → F: there is no key between them. Also a step, and the smallest one."
+],
+[
+"Переступи по клавішах.",
+"Step across the keys."
+],
+[
+"Обери хід і подивись, що пропущено на клавіатурі й на стані.",
+"Choose a move and see what is skipped on the keyboard and on the staff."
+],
+[
+"Почни із сусідньої клавіші, потім перестрибни.",
+"Start with a neighbouring key, then leap."
+],
+[
+"Соль → Ля: сусідні ноти. Крок.",
+"G → A: neighbouring notes. A step."
+],
+[
+"Фа → Соль високо — все одно сусіди. Високий крок лише здається ширшим.",
+"F → G high up are still neighbours. A high step only seems wider."
+],
+[
+"Тепер високо. Не дай реєстру тебе обдурити.",
+"Now high up. Don't let the register fool you."
+],
+[
+"Послухай два звуки.",
+"Listen to two notes."
+],
+[
+"Ноти видно, дужка показує відстань.",
+"The notes are visible; the bracket shows the distance."
+],
+[
+"Ноти видно, дужки вже немає.",
+"The notes are visible; the bracket is gone."
+],
+[
+"Лише слухом. Ноти з’являться після відповіді.",
+"By ear only. The notes will appear after the answer."
+],
+[
+"${nameOf(a)} → ${nameOf(b)}: ${answer === 'step' ? 'сусідні ноти, крок' :",
+"{1} → {2}: {3}"
+],
+[
+"Ще одна фраза: де стрибок?",
+"One more phrase: where is the leap?"
+],
+[
+"Познач єдиний стрибок у фразі.",
+"Mark the only leap in the phrase."
+],
+[
+"П’ять звуків — чотири переходи. Лише один із них стрибок.",
+"Five notes, four steps between them. Only one of them is a leap."
+],
+[
+"Стрибок між звуками ${at + 1} і ${at + 2}: ${nameOf(notes[at])} → ${nameOf(notes[at + 1])}, ${skipText(between(notes[at], notes[at + 1]).length)}. Решта — кроки.",
+"The leap is between notes {1} and {2}: {3} → {4}, {5}. The rest are steps."
+],
+[
+"стрибок",
+"leap"
+],
+[
+"Почути різницю між сусідніми звуками і пропуском.",
+"Hear the difference between neighbouring notes and a skip."
+],
+[
+"Розрізняти крок і стрибок, коли підказки зникають.",
+"Tell a step from a leap as the hints disappear."
+],
+[
+"Шість пар у різних регістрах. Зараховується перша відповідь.",
+"Six pairs in different registers. The first answer counts."
+],
+[
+"Знайти єдиний стрибок у фразі.",
+"Find the only leap in a phrase."
+],
+[
+"Почути мелодію, що рухається кроками.",
+"Hear a melody that moves by steps."
+],
+[
+"Чи можна заспівати ці два звуки без проміжного? Якщо між ними хочеться вставити ще один — це стрибок.",
+"Can you sing these two notes without one in between? If you want to insert another one between them, it is a leap."
+],
+[
+"Слухай перехід за переходом. Стрибок той, де «бракує» проміжного звуку.",
+"Listen step by step. The leap is where a note in between is “missing”."
+],
+[
+"Порада: подумки заповни відстань між звуками. Якщо поміщається ще один звук — це стрибок, навіть високо.",
+"Tip: fill in the distance between the notes in your head. If another note fits in, it is a leap, even high up."
+],
+[
+"Вісім рівних ударів.",
+"Eight even strikes."
+],
+[
+"Тепер кожен другий — *сильніший*.",
+"Now every second one is *stronger*."
+],
+[
+"Сильний удар повертається — так виникає *група*: раз-два.",
+"The strong strike returns, and a *group* appears: one-two."
+],
+[
+"А через три — раз-два-три. Так звучить вальс.",
+"And every three: one-two-three. This is how a waltz sounds."
+],
+[
+"Рахуй від сильного удару до наступного сильного.",
+"Count from one strong strike to the next."
+],
+[
+"Маленький вальс",
+"A little waltz"
+],
+[
+"Послухай вальс: бас звучить на першу долю, акорди — на другу й третю.",
+"Listen to the waltz: the bass sounds on the first beat, the chords on the second and third."
+],
+[
+"Сильна доля — *перша* в кожному такті: раз-два-три.",
+"The strong beat is the *first* in every bar: one-two-three."
+],
+[
+"Виділено ноти сильних доль",
+"The notes of the strong beats are highlighted"
+],
+[
+"Почуй вальс ще раз і рахуй: раз-два-три.",
+"Hear the waltz again and count: one-two-three."
+],
+[
+"Акцент через два — марш",
+"An accent every two: a march"
+],
+[
+"Раз-два, раз-два: група з двох. Так крокує марш.",
+"One-two, one-two: a group of two. This is how a march walks."
+],
+[
+"Акцент через три — вальс",
+"An accent every three: a waltz"
+],
+[
+"Раз-два-три: група з трьох. Так кружляє вальс.",
+"One-two-three: a group of three. This is how a waltz turns."
+],
+[
+"Акцент через чотири",
+"An accent every four"
+],
+[
+"Раз-два-три-чотири: довша група. Сильний удар приходить рідше.",
+"One-two-three-four: a longer group. The strong strike comes less often."
+],
+[
+"Постав акцент і послухай.",
+"Set an accent and listen."
+],
+[
+"Обери, через скільки ударів повертається сильний.",
+"Choose after how many strikes the strong one returns."
+],
+[
+"Почни з маршу, потім спробуй вальс.",
+"Start with a march, then try a waltz."
+],
+[
+"Відстукай лише сильні удари.",
+"Tap only the strong strikes."
+],
+[
+"Перші чотири удари — відлік. Далі натискай тільки разом із сильним.",
+"The first four strikes are the count-in. Then tap only together with the strong one."
+],
+[
+"По скільки ударів у групі?",
+"How many strikes in a group?"
+],
+[
+"Тепер без світла: лише слух.",
+"Now without the light: by ear only."
+],
+[
+"По ${g}",
+"In {1}"
+],
+[
+"По три: сильний удар повертається на кожен третій. Це вальс.",
+"In three: the strong strike returns on every third. This is a waltz."
+],
+[
+"Відлік: чотири удари",
+"Count-in: four strikes"
+],
+[
+"Тактові риски видно.",
+"The barlines are visible."
+],
+[
+"Рисок немає: лише слухай.",
+"No barlines: just listen."
+],
+[
+"Без підказок. Групи покажемо після відповіді.",
+"No hints. We will show the groups after the answer."
+],
+[
+"Новий тембр і темп. Зараховується перша відповідь.",
+"A new timbre and tempo. The first answer counts."
+],
+[
+"По ${it.group}: сильний удар повертається на кожен ${it.group === 2 ? 'другий' : it.group === 3 ? 'третій' : 'четвертий'}.",
+"In {1}: the strong strike returns on every {2} one."
+],
+[
+"${base} Між двома сильними ${it.group === 4 ? 'три' : 'один'} слабкі удари — рахуй їх.",
+"{1} Between two strong ones there {2} weak strikes: count them."
+],
+[
+"Дванадцять ударів",
+"Twelve strikes"
+],
+[
+"вальсу",
+"of the waltz"
+],
+[
+"маршу",
+"of the march"
+],
+[
+"Відстукай сильні долі ${p.title}.",
+"Tap the strong beats {1}."
+],
+[
+"Перші два такти слухай. Далі натискай лише на «раз» кожного такту.",
+"Listen to the first two bars. Then tap only on the “one” of every bar."
+],
+[
+"Маленький марш",
+"A little march"
+],
+[
+"Почути, як повторюваний акцент створює групу.",
+"Hear how a repeated accent creates a group."
+],
+[
+"Визначати групу, коли тактові риски зникають.",
+"Find the group as the barlines disappear."
+],
+[
+"Шість фрагментів у різних тембрах і темпах. Зараховується перша відповідь.",
+"Six fragments in different timbres and tempos. The first answer counts."
+],
+[
+"Відстукати сильні долі вальсу і маршу.",
+"Tap the strong beats of a waltz and a march."
+],
+[
+"Почути сильну долю у вальсі.",
+"Hear the strong beat in a waltz."
+],
+[
+"Рахуй від найсильнішого удару до наступного такого самого.",
+"Count from the strongest strike to the next one like it."
+],
+[
+"Рахуй від найсильнішого удару до наступного такого самого. Між двома сильними: один слабкий — по 2, три слабкі — по 4.",
+"Count from the strongest strike to the next one like it. Between two strong ones: one weak means in 2, three weak means in 4."
+],
+[
+"Слухай бас: він звучить на сильну долю.",
+"Listen to the bass: it sounds on the strong beat."
+],
+[
+"Порада: знайди найгучніший удар і рахуй «раз, два…» до наступного такого самого — так видно групу.",
+"Tip: find the loudest strike and count “one, two…” to the next one like it: that shows the group."
+],
+[
+"На реставраційному столі — стара мелодія: До, Мі, Фа, Соль.",
+"On the restoration table lies an old melody: C, E, F, G."
+],
+[
+"Між звуками — відстані: терція, секунда, секунда.",
+"Between the notes are distances: a third, a second, a second."
+],
+[
+"Один звук стерся. Відстань від сусідів допоможе його знайти.",
+"One note has faded. The distance from its neighbours will help find it."
+],
+[
+"Третій звук стерся",
+"The third note has faded"
+],
+[
+"А ритм — окрема сторона зразка. Його відновлюють окремо.",
+"And the rhythm is a separate side of the model. It is restored separately."
+],
+[
+"Л. ван Бетховен, WoO 59",
+"L. van Beethoven, WoO 59"
+],
+[
+"Послухай знайомий початок «До Елізи».",
+"Listen to the familiar beginning of “Für Elise”."
+],
+[
+"Тепер ти чуєш його складники: секунди на початку, далі терції.",
+"Now you hear its parts: seconds at the start, then thirds."
+],
+[
+"Мі–Ре♯ — мала секунда; Сі–Ре, До–Ля — малі терції; До–Мі — велика.",
+"E–D♯ is a minor second; B–D and C–A are minor thirds; C–E is a major one."
+],
+[
+"Почуй цілком: відстані, порядок і ритм разом.",
+"Hear it whole: distances, order and rhythm together."
+],
+[
+"Відновлено: ${target.map((m, i) => (given.includes(i) ? null : i + 1)).filter(Boolean).join(' і ')} — правильно. Дужки показують відстані.",
+"Restored: {1}, correct. The brackets show the distances."
+],
+[
+"Не все збіглося. Порівняй відстань від сусіднього звука — дужка підкаже.",
+"Not everything matched. Compare the distance from the neighbouring note: the bracket will help."
+],
+[
+"Яка відстань між першими звуками?",
+"What is the distance between the first notes?"
+],
+[
+"До → Мі. Вибери інтервал.",
+"C → E. Choose the interval."
+],
+[
+"Послухати пару",
+"Listen to the pair"
+],
+[
+"Секунда",
+"Second"
+],
+[
+"Терція",
+"Third"
+],
+[
+"Кварта",
+"Fourth"
+],
+[
+"До–Мі: велика терція. Між ними поміщається Ре.",
+"C–E: a major third. D fits between them."
+],
+[
+"Віднови стертий звук.",
+"Restore the faded note."
+],
+[
+"Третій звук стерся. Він на крок вище за Мі.",
+"The third note has faded. It is a step above E."
+],
+[
+"Тепер перевір ритм окремо.",
+"Now check the rhythm separately."
+],
+[
+"Ритм тієї самої мелодії. Послухай і відстукай.",
+"The rhythm of the same melody. Listen and tap."
+],
+[
+"Віднови один звук.",
+"Restore one note."
+],
+[
+"Пропущено звук ${t.hole + 1}. ${t.hint}",
+"Note {1} is missing. {2}"
+],
+[
+"Пропущено звук ${t.hole + 1}. Слухай відстань від сусіда.",
+"Note {1} is missing. Listen to the distance from its neighbour."
+],
+[
+"Пропущено звук ${t.hole + 1}.",
+"Note {1} is missing."
+],
+[
+"Віднови два стерті звуки.",
+"Restore two faded notes."
+],
+[
+"Зараховується перша перевірка.",
+"The first check counts."
+],
+[
+"Реставрація: два стерті звуки.",
+"Restoration: two faded notes."
+],
+[
+"Нова фраза зі знайомих інтервалів. Віднови обидва пропуски.",
+"A new phrase of familiar intervals. Restore both gaps."
+],
+[
+"Реставрація: ритм другої половини.",
+"Restoration: the rhythm of the second half."
+],
+[
+"Перша половина такту збереглася. Віднови другу.",
+"The first half of the bar has survived. Restore the second."
+],
+[
+"Заповни клітинки, де звучить звук, у другій половині такту.",
+"Fill the cells where a note sounds in the second half of the bar."
+],
+[
+"Відновлений ритм",
+"Restored rhythm"
+],
+[
+"Друга половина стерлася",
+"The second half has faded"
+],
+[
+"секунду",
+"a second"
+],
+[
+"терцію",
+"a third"
+],
+[
+"кварту",
+"a fourth"
+],
+[
+"квінту",
+"a fifth"
+],
+[
+"Від попереднього звука — ${NAMES[d] ?? 'знайома відстань'} ${notes[hole] > notes[hole - 1] ? 'вгору' : 'вниз'}.",
+"From the previous note: {1} {2}."
+]
+]

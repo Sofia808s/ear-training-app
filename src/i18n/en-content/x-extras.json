@@ -1,0 +1,1990 @@
+[
+[
+"Нота поза діапазоном фортепіано.",
+"The note is outside the piano range."
+],
+[
+"Некоректна динаміка.",
+"Invalid dynamics."
+],
+[
+"Як почути",
+"How to hear it"
+],
+[
+"Будова",
+"Structure"
+],
+[
+"Слухова опора",
+"Listening support"
+],
+[
+"Звучання прикладу",
+"The example sounding"
+],
+[
+"Два звуки прикладу",
+"Two notes of the example"
+],
+[
+"▶ Послухати",
+"▶ Listen"
+],
+[
+"Звук",
+"Note"
+],
+[
+"Частина",
+"Part"
+],
+[
+"Закрити панель",
+"Close the panel"
+],
+[
+"Частину напрямів уже вдалося розпізнати. Повтори урок і зосередься на порівнянні другого звука з першим.",
+"You already recognised some of the directions. Repeat the lesson and focus on comparing the second note with the first."
+],
+[
+"Почни з контрастних пар: послухай, тихо наспівай обидва звуки й порівняй їхню висоту. Повтори урок у зручному темпі.",
+"Start with contrasting pairs: listen, hum both notes quietly and compare their pitch. Repeat the lesson at a comfortable pace."
+],
+[
+"Клавіші піаніно: звучна нота підсвічується",
+"Piano keys: the sounding note lights up"
+],
+[
+"Світлова лінія піднімається й опускається разом із висотою звуку",
+"A line of light rises and falls together with the pitch"
+],
+[
+"Маятник гойдається в темпі пульсу",
+"The pendulum swings in the tempo of the pulse"
+],
+[
+"Нотний стан: звучна нота підсвічується",
+"The staff: the sounding note lights up"
+],
+[
+"Немає вільних початкових нот.",
+"There are no free starting notes."
+],
+[
+"Некоректна музична послідовність.",
+"Invalid musical sequence."
+],
+[
+"Щедрик",
+"Shchedryk"
+],
+[
+"відлік",
+"count-in"
+],
+[
+"з метрономом",
+"with the metronome"
+],
+[
+"самостійно",
+"on your own"
+],
+[
+"ВІЛЬНА ПРАКТИКА",
+"FREE PRACTICE"
+],
+[
+"Почати слухати",
+"Start listening"
+],
+[
+"Почати з практики",
+"Start with the practice"
+],
+[
+"? Потрібна допомога?",
+"? Need help?"
+],
+[
+"Закріплення ·",
+"Reinforcement ·"
+],
+[
+"Прогрес уроку",
+"Lesson progress"
+],
+[
+"ТРЕНУВАННЯ ЗАВЕРШЕНО",
+"PRACTICE COMPLETE"
+],
+[
+"Почуте стало досвідом.",
+"What you heard has become experience."
+],
+[
+"Рівень пройдено — попереду нові звуки.",
+"The level is complete: new sounds lie ahead."
+],
+[
+"Твій слух має новий досвід.",
+"Your ear has a new experience."
+],
+[
+"Творче дослідження",
+"Creative exploration"
+],
+[
+"Виконано",
+"Done"
+],
+[
+"Власні малюнки створено й прослухано. Ця діяльність без балів.",
+"Your own patterns have been created and heard. This activity has no points."
+],
+[
+"Спробуй коротке тренування з тими елементами, які ще складно розрізняти.",
+"Try a short practice with the elements that are still hard to tell apart."
+],
+[
+"Можна повернутися до прикладів і повторити урок у зручному темпі.",
+"You can go back to the examples and repeat the lesson at a comfortable pace."
+],
+[
+"Спробуй помічати ці зв’язки у знайомій музиці.",
+"Try noticing these connections in familiar music."
+],
+[
+"До рекомендації",
+"To the recommendation"
+],
+[
+"До налаштувань",
+"To the settings"
+],
+[
+"Повторити тренування",
+"Repeat the practice"
+],
+[
+"ОРІЄНТУВАННЯ ЗАВЕРШЕНО",
+"ORIENTATION COMPLETE"
+],
+[
+"Перші відповіді без допомоги",
+"First answers without help"
+],
+[
+"Виконано з навчальними опорами",
+"Done with learning supports"
+],
+[
+"Це мала вибірка для рекомендації, а не визначення рівня. Уроки не зараховуються автоматично.",
+"This is a small sample for a recommendation, not a level assessment. Lessons are not counted automatically."
+],
+[
+"Окремих самостійних відповідей ще немає. Можна спокійно продовжити навчання.",
+"There are no separate independent answers yet. You can calmly carry on learning."
+],
+[
+"Доля",
+"Beat"
+],
+[
+"Тривалість",
+"Duration"
+],
+[
+"вибраного звука",
+"of the selected note"
+],
+[
+"нового звука",
+"of the new note"
+],
+[
+"Далі вводити",
+"Enter next"
+],
+[
+"Тут з’являться твої звуки",
+"Your notes will appear here"
+],
+[
+"Твоя послідовність",
+"Your sequence"
+],
+[
+"Клавіші від опорного звука",
+"Keys from the support note"
+],
+[
+", опорний звук",
+", support note"
+],
+[
+"Очистити",
+"Clear"
+],
+[
+"Порівняння ритму",
+"Rhythm comparison"
+],
+[
+"Твої удари",
+"Your strikes"
+],
+[
+"Послухати клавішу",
+"Listen to the key"
+],
+[
+"Варіанти відповіді",
+"Answer options"
+],
+[
+"Перевірити ритм",
+"Check the rhythm"
+],
+[
+"Перевірити закінчення",
+"Check the ending"
+],
+[
+"Відстукуй",
+"Tap"
+],
+[
+"Кнопка або пробіл",
+"Button or space bar"
+],
+[
+"Відстукувати ритм",
+"Tap the rhythm"
+],
+[
+"Повторити ритм",
+"Repeat the rhythm"
+],
+[
+"Повторити спробу",
+"Try again"
+],
+[
+"Заповнена клітинка — удар, порожня — пауза.",
+"A filled cell is a strike, an empty one a rest."
+],
+[
+"Створи, послухай та за бажанням зміни свій задум.",
+"Create, listen and, if you like, change your idea."
+],
+[
+"Звучить…",
+"Playing…"
+],
+[
+"▶ Послухати свій задум",
+"▶ Listen to your idea"
+],
+[
+"СЛУХАЄМО Й ДОСЛІДЖУЄМО",
+"LISTENING AND EXPLORING"
+],
+[
+"ПРАКТИКА З ПІДТРИМКОЮ",
+"PRACTICE WITH SUPPORT"
+],
+[
+"СЛУХАЄМО САМОСТІЙНО",
+"LISTENING ON YOUR OWN"
+],
+[
+"ЗАСТОСОВУЄМО",
+"APPLYING IT"
+],
+[
+"с",
+"s"
+],
+[
+"Другий звук вищий.",
+"The second note is higher."
+],
+[
+"Другий звук нижчий.",
+"The second note is lower."
+],
+[
+"Висота однакова.",
+"The pitch is the same."
+],
+[
+"Перший і другий звук.",
+"The first and second note."
+],
+[
+"Чотири звуки: підйом, повернення та повторення",
+"Four notes: a rise, a return and a repeat"
+],
+[
+"звуки лише на долях",
+"notes only on the beats"
+],
+[
+"1 долю",
+"1 beat"
+],
+[
+"пропущено одну ноту",
+"one note missed"
+],
+[
+"мажор",
+"major"
+],
+[
+"не на тоніці",
+"not on the tonic"
+],
+[
+"Слухай",
+"Listen"
+],
+[
+"Музична ілюстрація",
+"Musical illustration"
+],
+[
+"Готуйся слухати…",
+"Get ready to listen…"
+],
+[
+"РІВЕНЬ 1 · УРОК 2",
+"LEVEL 1 · LESSON 2"
+],
+[
+"Відчуй пульс",
+"Feel the pulse"
+],
+[
+"Пульс — це рівномірні удари, схожі на рівні кроки. Спробуй почути їх, відстукати та продовжити без звукової опори.",
+"The pulse is even strikes, like even steps. Try to hear them, tap them and continue without sound support."
+],
+[
+"ВІД СЛУХАННЯ ДО ДІЇ",
+"FROM LISTENING TO ACTION"
+],
+[
+"Тепер відчуй пульс самостійно",
+"Now feel the pulse on your own"
+],
+[
+"Спочатку порівняй два приклади, потім відстукуй разом і продовжуй без звука.",
+"First compare two examples, then tap along and continue without sound."
+],
+[
+"◇ Правило «Музичний пульс» — у скарбничці.",
+"◇ The rule “Musical pulse” is in the treasury."
+],
+[
+"Послухай повільний пульс.",
+"Listen to a slow pulse."
+],
+[
+"Послухай швидший пульс.",
+"Listen to a faster pulse."
+],
+[
+"Проміжки між ударами залишаються рівними.",
+"The gaps between strikes stay even."
+],
+[
+"Де удари рівномірні?",
+"Where are the strikes even?"
+],
+[
+"У першому",
+"In the first"
+],
+[
+"У другому",
+"In the second"
+],
+[
+"Рівномірний приклад",
+"The even example"
+],
+[
+"Відстукуй разом із пульсом.",
+"Tap together with the pulse."
+],
+[
+"Продовж пульс без звука.",
+"Continue the pulse without sound."
+],
+[
+"Послухай чотири удари. Почни з наступного й натискай у такт.",
+"Listen to four strikes. Start from the next one and press in time."
+],
+[
+"Послухай чотири удари. Після останнього продовжуй у тому самому темпі.",
+"Listen to four strikes. After the last one keep going at the same tempo."
+],
+[
+"Пульс — досліджено!",
+"Pulse explored!"
+],
+[
+"У цьому уроці — порівняння проміжків, відстукування разом і самостійне продовження пульсу.",
+"In this lesson: comparing gaps, tapping along and continuing the pulse on your own."
+],
+[
+"Розпізнавання рівномірності",
+"Recognising evenness"
+],
+[
+"із 2",
+"of 2"
+],
+[
+"Перші відповіді на звукові порівняння.",
+"First answers to listening comparisons."
+],
+[
+"Відстукування разом",
+"Tapping along"
+],
+[
+"із",
+"of"
+],
+[
+"темпів",
+"tempos"
+],
+[
+"Рівномірний пульс у перших завершених спробах.",
+"An even pulse in the first finished attempts."
+],
+[
+"Свій ритм",
+"Your own rhythm"
+],
+[
+"Досліджено",
+"Explored"
+],
+[
+"Спробуй помічати рівні кроки пульсу в знайомій музиці.",
+"Try noticing the even steps of the pulse in familiar music."
+],
+[
+"Порівняй рівні й нерівні проміжки ще раз. Потім обери повільний темп і відстукуй разом.",
+"Compare even and uneven gaps again. Then choose a slow tempo and tap along."
+],
+[
+"Почни з повільного темпу. Уявляй наступний удар ще до того, як натиснути.",
+"Start with a slow tempo. Imagine the next strike before you press."
+],
+[
+"Малюнок",
+"Pattern"
+],
+[
+"Порівняння малюнка й натискань",
+"Comparison of the pattern and the taps"
+],
+[
+"натискання близько до удару",
+"a tap close to the strike"
+],
+[
+"додаткове натискання",
+"an extra tap"
+],
+[
+"без натискання",
+"no tap"
+],
+[
+", також додаткове натискання",
+", also an extra tap"
+],
+[
+"✓ близько до удару · + додаткове натискання",
+"✓ close to the strike · + extra tap"
+],
+[
+"8 клітинок — рівні проміжки часу. Заповнена — удар, порожня — нового удару немає.",
+"8 cells are equal stretches of time. Filled is a strike, empty is no new strike."
+],
+[
+"Чотири основні долі, по дві позиції",
+"Four main beats, two positions each"
+],
+[
+"на долю",
+"on the beat"
+],
+[
+"між долями",
+"between beats"
+],
+[
+"Після чотирьох ударів відліку відстукай свій малюнок без звукової опори.",
+"After four count-in strikes tap your pattern without sound support."
+],
+[
+"Повторити самому",
+"Repeat on my own"
+],
+[
+"ВІД НАВЧАННЯ ДО ПРАКТИКИ",
+"FROM LEARNING TO PRACTICE"
+],
+[
+"Шість нових пар. Послухай та обери напрям.",
+"Six new pairs. Listen and choose the direction."
+],
+[
+"◇ Правило «Висота звуку» додано до скарбнички.",
+"◇ The rule “Pitch” has been added to the treasury."
+],
+[
+"Потрібна допомога?",
+"Need help?"
+],
+[
+"Тут можна відкрити підказку.",
+"You can open a hint here."
+],
+[
+"Спробуй підказку, якщо складно.",
+"Try a hint if it is hard."
+],
+[
+"Закріплення",
+"Reinforcement"
+],
+[
+"Знайомство зі звуками",
+"Meeting the sounds"
+],
+[
+"Основна слухова практика",
+"Main listening practice"
+],
+[
+"Новий приклад",
+"New example"
+],
+[
+"До мелодії →",
+"To the melody →"
+],
+[
+"До власних звуків →",
+"To your own sounds →"
+],
+[
+"Далі →",
+"Next →"
+],
+[
+"Створи власну пару",
+"Create your own pair"
+],
+[
+"Зроби другий звук",
+"Make the second note"
+],
+[
+"Послухай опорний звук і вибери другий на шкалі.",
+"Listen to the support note and choose the second on the scale."
+],
+[
+"▶ Початковий звук",
+"▶ Starting note"
+],
+[
+"вищим",
+"higher"
+],
+[
+"нижчим",
+"lower"
+],
+[
+"таким самим",
+"the same"
+],
+[
+"Шкала висоти",
+"Pitch scale"
+],
+[
+"Звуковисотна шкала від нижчих до вищих звуків",
+"A pitch scale from lower to higher notes"
+],
+[
+"← Нижчі",
+"← Lower"
+],
+[
+"● початковий",
+"● starting"
+],
+[
+"Вищі →",
+"Higher →"
+],
+[
+"▶ Послухати свою пару",
+"▶ Listen to your pair"
+],
+[
+"Обери другий звук.",
+"Choose the second note."
+],
+[
+"Вибрано початковий звук.",
+"The starting note is selected."
+],
+[
+"Можна обрати інший звук.",
+"You can choose another note."
+],
+[
+"До мелодичної місії →",
+"To the melodic mission →"
+],
+[
+"Порівняй сусідні звуки мелодії.",
+"Compare the neighbouring notes of the melody."
+],
+[
+"Перша мелодична місія",
+"First melodic mission"
+],
+[
+"Напрям:",
+"Direction:"
+],
+[
+"Чотири звуки мелодії.",
+"Four notes of the melody."
+],
+[
+"Правильно",
+"Correct"
+],
+[
+"Наступний звук —",
+"The next note is"
+],
+[
+"Не зовсім. Обери інший напрям.",
+"Not quite. Choose another direction."
+],
+[
+"і",
+"and"
+],
+[
+"однакових висот",
+"of equal pitches"
+],
+[
+"тоніка",
+"tonic"
+],
+[
+"до неї",
+"to it"
+],
+[
+"Знайомство з поняттями",
+"Meeting the ideas"
+],
+[
+"ПОЧУЙ · ЗРОЗУМІЙ · УЯВИ",
+"HEAR · UNDERSTAND · IMAGINE"
+],
+[
+"Навчальний вступ",
+"Learning introduction"
+],
+[
+"Висоти й послідовність прикладу",
+"Pitches and order of the example"
+],
+[
+"До4 · опора",
+"C4 · support"
+],
+[
+"слухаємо",
+"listening"
+],
+[
+"Демонстрація запису — у практиці клавіші натискаєш ти",
+"Demonstration of writing: in the practice you press the keys"
+],
+[
+"Соль, не Фа",
+"G, not F"
+],
+[
+"графіт — запис · бузковий — мелодія",
+"graphite: what you wrote · lilac: the melody"
+],
+[
+"запис з однією помилкою",
+"notes with one mistake"
+],
+[
+"бас",
+"bass"
+],
+[
+"октава вгору",
+"octave up"
+],
+[
+"рухається плавно, сусідніми звуками",
+"moves smoothly, by neighbouring notes"
+],
+[
+"стрибає",
+"leaps"
+],
+[
+"т.",
+"bar"
+],
+[
+"тісна редукція (навчальна)",
+"close reduction (study)"
+],
+[
+"Ліва рука спрощено: два нижні звуки половинними, без затриманого входу Мі й ліг. Звучить авторська фігурація.",
+"Left hand simplified: the two lower notes as halves, without the delayed entry of E and the ties. The composer's figuration sounds."
+],
+[
+"ударів за хвилину",
+"beats per minute"
+],
+[
+"80 ударів за хвилину",
+"80 beats per minute"
+],
+[
+"0,75 с",
+"0.75 s"
+],
+[
+"ДОЛІ",
+"BEATS"
+],
+[
+"одна доля",
+"one beat"
+],
+[
+"відновлений звук",
+"restored note"
+],
+[
+"До–Мі і До–Мі♭",
+"C–E and C–E♭"
+],
+[
+"· тоніка",
+"· tonic"
+],
+[
+"цифри — ступені ладу;",
+"numbers are scale degrees;"
+],
+[
+"смуга тоніки",
+"tonic band"
+],
+[
+"фраза зупиняється на Соль",
+"the phrase stops on G"
+],
+[
+"фраза повертається на До",
+"the phrase returns to C"
+],
+[
+"Незавершена спроба почнеться заново. Попередні результати й досягнення залишаться.",
+"The unfinished attempt will start again. Previous results and achievements will stay."
+],
+[
+"Почати спочатку",
+"Start over"
+],
+[
+"Залишити проходження",
+"Keep the attempt"
+],
+[
+"Пауза уроку",
+"Pause the lesson"
+],
+[
+"Відкриття",
+"Explore"
+],
+[
+"Виконано завдань",
+"Tasks done"
+],
+[
+"Слухові зразки",
+"Listening models"
+],
+[
+"Запис мелодії",
+"Writing the melody"
+],
+[
+"Клавіатура До4–До5",
+"Keyboard C4–C5"
+],
+[
+"Відповідь",
+"Answer"
+],
+[
+"· опора",
+"· support"
+],
+[
+"▶ Бас",
+"▶ Bass"
+],
+[
+"Порівняння очікуваних долей і натискань",
+"Comparison of the expected beats and the taps"
+],
+[
+"Відстукай",
+"Tap"
+],
+[
+"пробіл або натискання",
+"space bar or tap"
+],
+[
+"Слухай…",
+"Listen…"
+],
+[
+"Почати відлік",
+"Start the count-in"
+],
+[
+"Відстукати долю",
+"Tap the beat"
+],
+[
+"Чотири долі, вісім позицій",
+"Four beats, eight positions"
+],
+[
+"↗ Додай звук у другу клітинку.",
+"↗ Add a note in the second cell."
+],
+[
+"▶ Послухати малюнок",
+"▶ Listen to the pattern"
+],
+[
+"Завершити місію",
+"Finish the mission"
+],
+[
+"Урок завершено",
+"Lesson complete"
+],
+[
+"Правильно з першої самостійної спроби, без допомоги.",
+"Correct on the first independent attempt, without help."
+],
+[
+"незалежних завдань.",
+"independent tasks."
+],
+[
+"Творче дослідження без оцінки.",
+"Creative exploration without a score."
+],
+[
+"Окремий результат застосування у музиці.",
+"A separate result of applying it in music."
+],
+[
+"за це проходження",
+"for this attempt"
+],
+[
+"Помічай цю навичку в музиці, яку любиш.",
+"Notice this skill in the music you love."
+],
+[
+"Повернися до слухових опор і спробуй нові приклади.",
+"Go back to the listening supports and try new examples."
+],
+[
+"Спробувати зберегти ще",
+"Try saving again"
+],
+[
+"із 7",
+"of 7"
+],
+[
+"Відстукай чотири рівні долі.",
+"Tap four even beats."
+],
+[
+"Музична взаємодія",
+"Musical interaction"
+],
+[
+"Музика уроку",
+"Music of the lesson"
+],
+[
+"послухати в «Відкритті»",
+"listen in Explore"
+],
+[
+"Медальйон уроку",
+"Lesson medallion"
+],
+[
+"Він тепер у твоїй колекції в профілі.",
+"It is now in your collection in the profile."
+],
+[
+"задано",
+"given"
+],
+[
+"Мелодія",
+"Melody"
+],
+[
+"Дві частини мелодії",
+"Two parts of the melody"
+],
+[
+"тримай крок самостійно",
+"keep the step on your own"
+],
+[
+"натискань не було",
+"there were no taps"
+],
+[
+"Твій ритм: чотири долі по дві клітинки",
+"Your rhythm: four beats of two cells"
+],
+[
+"звук",
+"note"
+],
+[
+"тиша",
+"silence"
+],
+[
+"контекст",
+"context"
+],
+[
+"Незавершена спроба почнеться заново з новими прикладами. Попередні результати й досягнення залишаться.",
+"The unfinished attempt will start again with new examples. Previous results and achievements will stay."
+],
+[
+"Твій хід",
+"Your turn"
+],
+[
+"Послухай і дій",
+"Listen and act"
+],
+[
+"Урок оновлено",
+"The lesson has been updated"
+],
+[
+"У цьому уроці тепер нові вправи. Твоя незавершена спроба зі старої версії збережена.",
+"This lesson now has new exercises. Your unfinished attempt from the old version is saved."
+],
+[
+"Почати оновлений урок",
+"Start the updated lesson"
+],
+[
+"Продовжити стару спробу",
+"Continue the old attempt"
+],
+[
+"правильна відповідь",
+"correct answer"
+],
+[
+"твій вибір",
+"your choice"
+],
+[
+"Приклади для прослуховування",
+"Examples to listen to"
+],
+[
+"Послухати",
+"Listen"
+],
+[
+"порожнє",
+"empty"
+],
+[
+"Місце",
+"Place"
+],
+[
+"Лише мої звуки",
+"Only my notes"
+],
+[
+"Тривалість вибраного звука",
+"Duration of the selected note"
+],
+[
+"Назва",
+"Name"
+],
+[
+"Зберегти ще раз",
+"Save again"
+],
+[
+"Зберегти в «Мої мелодії»",
+"Save to “My melodies”"
+],
+[
+"▶ Послухати мою фразу",
+"▶ Listen to my phrase"
+],
+[
+"Змінити звуки",
+"Change the notes"
+],
+[
+"Скасувати",
+"Undo"
+],
+[
+"Місця для твоїх звуків",
+"Places for your notes"
+],
+[
+"Доступні звуки",
+"Available notes"
+],
+[
+"Заповни всі місця, потім послухай свою фразу.",
+"Fill all the places, then listen to your phrase."
+],
+[
+"Якщо фраза звучить так, як задумано, натисни «Завершити». Можна ще змінити звуки.",
+"If the phrase sounds as you intended, press “Finish”. You can still change the notes."
+],
+[
+"Послухати ще раз",
+"Listen again"
+],
+[
+"Послухати ритм",
+"Listen to the rhythm"
+],
+[
+"натискай тут або пробіл",
+"press here or the space bar"
+],
+[
+"Спробу завершено",
+"Attempt finished"
+],
+[
+"Поле для натискань",
+"Tapping field"
+],
+[
+"Спочатку послухай ритм",
+"First listen to the rhythm"
+],
+[
+"Поле для натискань. Натискай на кожен звук ритму або клавішу пробіл.",
+"Tapping field. Press on every note of the rhythm or the space bar."
+],
+[
+"Зараховано першу спробу",
+"First attempt counted"
+],
+[
+". Повторення — для тренування.",
+". Repeats are for practice."
+],
+[
+"ритм повторено",
+"rhythm repeated"
+],
+[
+"Дії лабораторії",
+"Lab actions"
+],
+[
+"Спробуй інший варіант.",
+"Try another option."
+],
+[
+"Послухати мою послідовність",
+"Listen to my sequence"
+],
+[
+"Спершу послухай мелодію.",
+"First listen to the melody."
+],
+[
+"Обери картку для кожного місця. Кожна картка звучить одразу.",
+"Choose a card for each place. Each card sounds straight away."
+],
+[
+"Послідовність змінилася. Послухай її повністю.",
+"The sequence has changed. Listen to it in full."
+],
+[
+"Послухай фрагмент, потім познач такти.",
+"Listen to the fragment, then mark the bars."
+],
+[
+"Уся мелодія ще раз",
+"The whole melody again"
+],
+[
+"зібрану мелодію",
+"the assembled melody"
+],
+[
+"свій порядок",
+"your order"
+],
+[
+"Перевірити порядок",
+"Check the order"
+],
+[
+"Частини",
+"Parts"
+],
+[
+"✓ Спершу частина",
+"✓ First part"
+],
+[
+"потім",
+"then"
+],
+[
+". Тепер видно ноти обох частин.",
+". Now the notes of both parts are visible."
+],
+[
+"Мелодія починається з частини",
+"The melody starts with part"
+],
+[
+"потім звучить",
+"then comes"
+],
+[
+". Послухай свій порядок — фраза в ньому звучить інакше.",
+". Listen to your order: the phrase sounds different in it."
+],
+[
+", доля",
+", beat"
+],
+[
+"Клітинка",
+"Cell"
+],
+[
+"▶ Послухати ритм",
+"▶ Listen to the rhythm"
+],
+[
+"Ритмічні клітинки",
+"Rhythm cells"
+],
+[
+"Увімкни клітинки, де звучить звук. Пульс підкаже долі.",
+"Turn on the cells where a note sounds. The pulse will show the beats."
+],
+[
+"Торкнися клітинки, щоб додати або прибрати звук.",
+"Touch a cell to add or remove a note."
+],
+[
+"Клавіатура: До4–До5",
+"Keyboard: C4–C5"
+],
+[
+"Усі звуки на своїх місцях.",
+"All the notes are in their places."
+],
+[
+"Запис змінено. Перевір ще раз — перший результат уже збережено.",
+"What you wrote has changed. Check again: the first result is already saved."
+],
+[
+"Спершу послухай свій запис, потім перевір мелодію.",
+"First listen to what you wrote, then check the melody."
+],
+[
+"Відстукати ще раз",
+"Tap again"
+],
+[
+"Відстукати пульс",
+"Tap the pulse"
+],
+[
+"Змінити ритм",
+"Change the rhythm"
+],
+[
+"Поле для натискань. Натискай на кожну долю або пробіл.",
+"Tapping field. Press on every beat or the space bar."
+],
+[
+"Торкнися клітинки, щоб додати звук.",
+"Touch a cell to add a note."
+],
+[
+"Тепер відстукай рівні долі під свій ритм.",
+"Now tap even beats under your rhythm."
+],
+[
+"Власний ритм створено.",
+"Your own rhythm is created."
+],
+[
+"▶ Стало",
+"▶ After"
+],
+[
+"Порівняння до і після",
+"Comparison of before and after"
+],
+[
+"Вище ↑",
+"Higher ↑"
+],
+[
+"Нижче ↓",
+"Lower ↓"
+],
+[
+"Звуки мелодії",
+"Notes of the melody"
+],
+[
+"Тепер послухай «Стало» — і лише потім змінюй наступний звук.",
+"Now listen to “After”, and only then change the next note."
+],
+[
+"Обери один звук і зміни його.",
+"Choose one note and change it."
+],
+[
+"правильно",
+"correct"
+],
+[
+"неправильно",
+"incorrect"
+],
+[
+"Послухай кожен фрагмент, потім розклади їх по групах.",
+"Listen to each fragment, then sort them into groups."
+],
+[
+"Поле для натискань. Натискай на кожну долю або клавішу пробіл.",
+"Tapping field. Press on every beat or the space bar."
+],
+[
+"пульс рівний",
+"the pulse is even"
+],
+[
+"Послухати чотири акорди",
+"Listen to four chords"
+],
+[
+"Акорд",
+"Chord"
+],
+[
+"із 4: обери розташування",
+"of 4: choose the arrangement"
+],
+[
+"▶ Послухати мою послідовність",
+"▶ Listen to my sequence"
+],
+[
+"▶ Порівняти з початковим",
+"▶ Compare with the original"
+],
+[
+"Бас стрибає: До, Фа, Соль, До. Спробуй зробити його рух меншим.",
+"The bass leaps: C, F, G, C. Try to make its movement smaller."
+],
+[
+"Обирай форму — і почуєш цей акорд. Назва акорду не змінюється, змінюється лише розташування.",
+"Choose a form and you will hear this chord. The name of the chord does not change, only the arrangement."
+],
+[
+"Твій крок",
+"Your step"
+],
+[
+"Микола Леонтович · обробка народної щедрівки",
+"Mykola Leontovych · arrangement of a folk shchedrivka"
+],
+[
+"Нове знання",
+"New knowledge"
+],
+[
+"у Скарбничці знань",
+"in the Treasury of knowledge"
+],
+[
+"Музична місія",
+"Musical mission"
+],
+[
+"Створено",
+"Created"
+],
+[
+"Потренувати цю навичку",
+"Practise this skill"
+],
+[
+"Усі шість курсів пройдено",
+"All six courses are complete"
+],
+[
+"Далі — повторення в тренажері й нова музика у «Відкритті».",
+"Next: review in the trainer and new music in Explore."
+],
+[
+"Колекція медальйонів",
+"Medallion collection"
+],
+[
+"Тренажер",
+"Trainer"
+],
+[
+"Курс",
+"Course"
+],
+[
+"завершено",
+"complete"
+],
+[
+"Відкрити твір у «Відкритті»",
+"Open the piece in Explore"
+],
+[
+"До курсу",
+"To the course"
+],
+[
+"Звучить музичний приклад",
+"A musical example is playing"
+],
+[
+"Поточне незавершене проходження почнеться заново. Попередні результати й досягнення залишаться.",
+"The current unfinished attempt will start again. Previous results and achievements will stay."
+],
+[
+"Навчальна історія",
+"Learning story"
+],
+[
+"Куди рухається звук?",
+"Where does the sound go?"
+],
+[
+"Початковий звук — опора",
+"The starting note is the support"
+],
+[
+"Готуємо / слухаємо…",
+"Preparing / listening…"
+],
+[
+"Напрям другого звуку",
+"Direction of the second note"
+],
+[
+"▶ Початковий",
+"▶ Starting"
+],
+[
+"▶ Моя пара",
+"▶ My pair"
+],
+[
+"такої самої висоти",
+"of the same pitch"
+],
+[
+"Послухати початковий звук",
+"Listen to the starting note"
+],
+[
+"Послухати свою пару",
+"Listen to your pair"
+],
+[
+"Клавіші від нижчих до вищих звуків",
+"Keys from lower to higher notes"
+],
+[
+"Нижчі",
+"Lower"
+],
+[
+"Вищі",
+"Higher"
+],
+[
+"Почуй рух мелодії.",
+"Hear the movement of the melody."
+],
+[
+"Уся мелодія",
+"The whole melody"
+],
+[
+"Звуки",
+"Notes"
+],
+[
+"Спершу послухай всю мелодію.",
+"First listen to the whole melody."
+],
+[
+"Що слухаємо",
+"What we listen to"
+],
+[
+"Вибрано",
+"Selected"
+],
+[
+"✓ Урок завершено",
+"✓ Lesson complete"
+],
+[
+"Тренувалися: порівняння висоти",
+"Practised: comparing pitch"
+],
+[
+"та рух у мелодії.",
+"and movement in a melody."
+],
+[
+"Слухова перевірка",
+"Listening check"
+],
+[
+"Правильно з першої самостійної спроби",
+"Correct on the first independent attempt"
+],
+[
+"Виконано завдань перевірки",
+"Check tasks done"
+],
+[
+"Правильні переходи · окремий результат",
+"Correct steps · a separate result"
+],
+[
+"Повернутися до курсу",
+"Back to the course"
+],
+[
+", створення звукових пар",
+", creating sound pairs"
+],
+[
+"Спробуй помічати ці рухи у музиці, яку любиш.",
+"Try noticing these movements in the music you love."
+],
+[
+"Повтори пари, порівнюючи другий звук із першим.",
+"Repeat the pairs, comparing the second note with the first."
+],
+[
+"Переходи мелодії",
+"Steps of the melody"
+],
+[
+"Залишилося",
+"Left"
+],
+[
+"Продовжити",
+"Continue"
+],
+[
+"Почати урок спочатку",
+"Start the lesson over"
+],
+[
+"Навчальні історії",
+"Learning stories"
+],
+[
+"Після музичної місії",
+"After the musical mission"
+],
+[
+"Звуки для слухового порівняння",
+"Notes for listening comparison"
+],
+[
+"Траєкторія висоти звуків",
+"The pitch path of the notes"
+],
+[
+"Звуки ще не прослухано",
+"The notes have not been heard yet"
+],
+[
+"Позиція в історії",
+"Position in the story"
+],
+[
+"До завдання →",
+"To the task →"
+],
+[
+"Музика зблизька",
+"Music up close"
+],
+[
+"Пауза історії",
+"Pause the story"
+],
+[
+"Просто послухай.",
+"Just listen."
+],
+[
+"Слухаємо цілісний музичний фрагмент",
+"Listening to a whole musical fragment"
+],
+[
+"Послідовність музичних звуків",
+"A sequence of musical notes"
+],
+[
+"вищий",
+"higher"
+],
+[
+"нижчий",
+"lower"
+],
+[
+"вище",
+"higher"
+],
+[
+"нижче",
+"lower"
+],
+[
+"верхній",
+"upper"
+],
+[
+"нижній",
+"lower"
+],
+[
+"вгору",
+"up"
+],
+[
+"вниз",
+"down"
+],
+[
+"угору",
+"up"
+],
+[
+"униз",
+"down"
+],
+[
+"довший",
+"longer"
+],
+[
+"коротший",
+"shorter"
+],
+[
+"перший",
+"first"
+],
+[
+"другий",
+"second"
+],
+[
+"третій",
+"third"
+],
+[
+"четвертий",
+"fourth"
+],
+[
+"разом",
+"together"
+],
+[
+"по черзі",
+"in turn"
+],
+[
+"дві",
+"two"
+],
+[
+"три",
+"three"
+],
+[
+"чотири",
+"four"
+],
+[
+"двічі",
+"twice"
+],
+[
+"тричі",
+"three times"
+],
+[
+"мажорний",
+"major"
+],
+[
+"мінорний",
+"minor"
+],
+[
+"велика",
+"major"
+],
+[
+"мала",
+"minor"
+],
+[
+"перша",
+"first"
+],
+[
+"друга",
+"second"
+],
+[
+"мінор",
+"minor"
+],
+[
+"основний вид",
+"root position"
+],
+[
+"стійкий",
+"stable"
+],
+[
+"нестійкий",
+"unstable"
+],
+[
+"Разом",
+"Together"
+],
+[
+"По черзі",
+"In turn"
+],
+[
+"початковий",
+"starting"
+],
+[
+"Невидима траєкторія звуку",
+"The invisible path of sound"
+],
+[
+"Мелодія змінюється. Як саме?",
+"The melody changes. How exactly?"
+],
+[
+"Нотний зошит",
+"Notebook"
+],
+[
+"11 грудня — 7 січня · три тижні концертів,",
+"11 December – 7 January · three weeks of concerts,"
+],
+[
+"музичних номерів.",
+"musical numbers."
+],
+[
+"Зіграно номерів:",
+"Numbers played:"
+],
+[
+". Кожен зіграний номер запалює зірку мандрівки; коли зіграно всі, нагорода переходить у профіль.",
+". Each number you play lights a star of the journey; when all are played, the award goes to your profile."
+],
+[
+"Арпеджіо",
+"Arpeggio"
+],
+[
+"Бас",
+"Bass"
+],
+[
+"Сопрано",
+"Soprano"
+],
+[
+"Спробувати почути",
+"Try to hear it"
+],
+[
+"Супровід",
+"Accompaniment"
+],
+[
+"Тема",
+"Theme"
+],
+[
+"Почути",
+"Hear"
+],
+[
+"Відстукуй пульс. Натискай тут або клавішу пробіл, поки звучить музика. Натискання не оцінюються.",
+"Tap the pulse. Press here or the space bar while the music plays. Taps are not scored."
+],
+[
+"Відстукуй пульс.",
+"Tap the pulse."
+],
+[
+"Натискай тут або клавішу пробіл, поки звучить музика.",
+"Press here or the space bar while the music plays."
+],
+[
+"Натискання не оцінюються.",
+"Taps are not scored."
+],
+[
+"Додати звук",
+"Add a note"
+],
+[
+"А",
+"A"
+],
+[
+"Б",
+"B"
+],
+[
+"В",
+"C"
+],
+[
+"Г",
+"D"
+],
+[
+"Запис ${a}",
+"Recording {1}"
+],
+[
+"Фрагмент ${a}",
+"Fragment {1}"
+],
+[
+"Звук ${a}",
+"Note {1}"
+],
+[
+"${a} мінор",
+"{1} minor"
+],
+[
+"Тепер у ${a} мажорі.",
+"Now in {1} major."
+],
+[
+"Тепер у ${a} мінорі.",
+"Now in {1} minor."
+],
+[
+"верхнім",
+"upper"
+],
+[
+"нижнім",
+"lower"
+],
+[
+"сьомому",
+"seventh"
+],
+[
+"шостому",
+"sixth"
+],
+[
+"стеж за ${a}",
+"follow the {1} voice"
+],
+[
+"Чотири такти",
+"Four bars"
+],
+[
+"вступ ${a}",
+"count-in {1}"
+],
+[
+"м.2",
+"m2"
+],
+[
+"в.2",
+"M2"
+],
+[
+"м.3",
+"m3"
+],
+[
+"в.3",
+"M3"
+],
+[
+"ч.4",
+"P4"
+],
+[
+"ч.5",
+"P5"
+],
+[
+"ч.8",
+"P8"
+],
+[
+"м.6",
+"m6"
+],
+[
+"в.6",
+"M6"
+],
+[
+"м.7",
+"m7"
+],
+[
+"в.7",
+"M7"
+],
+[
+"зб.4",
+"A4"
+],
+[
+"зм.5",
+"d5"
+],
+[
+"Клітинка 1",
+"Cell 1"
+],
+[
+"доля 1",
+"beat 1"
+],
+[
+"Гармонічна карта",
+"Harmony map"
+],
+[
+"Клавіша 1",
+"Key 1"
+],
+[
+"опорний звук",
+"support note"
+],
+[
+"Мета дня: 5 хв музики",
+"Daily goal: 5 min of music"
+],
+[
+"Лад",
+"Mode"
+],
+[
+"знайома відстань",
+"a familiar distance"
+]
+]

@@ -1,0 +1,2086 @@
+[
+[
+"Назвати відстань, відновити звук і окремо перевірити ритм.",
+"Name a distance, restore a note and check the rhythm separately."
+],
+[
+"Відновлювати по одному звуку за відстанню від сусіда.",
+"Restore one note at a time from its distance to a neighbour."
+],
+[
+"Три фрази з двома пропусками. Зараховується перша перевірка.",
+"Three phrases with two gaps. The first check counts."
+],
+[
+"Відреставрувати нову фразу: два звуки й ритм.",
+"Restore a new phrase: two notes and the rhythm."
+],
+[
+"Почути секунди й терції в «До Елізи».",
+"Hear seconds and thirds in “Für Elise”."
+],
+[
+"Яка дужка тут найширша? Порівнюй відстань від сусіднього звука, а не саму висоту.",
+"Which bracket here is the widest? Compare the distance from the neighbouring note, not the pitch itself."
+],
+[
+"Спершу дослухай до кінця. Потім відновлюй по одному пропуску.",
+"First listen to the end. Then restore one gap at a time."
+],
+[
+"Порада: перед відповіддю дослухай фразу до кінця й заспівай пропущене місце.",
+"Tip: before answering, listen to the phrase to the end and sing the missing place."
+],
+[
+"Квінта",
+"Fifth"
+],
+[
+"терція",
+"third"
+],
+[
+"квінта",
+"fifth"
+],
+[
+"До і Фа: прозорий, тісніший інтервал. Це *кварта*.",
+"C and F: a clear, tighter interval. This is a *fourth*."
+],
+[
+"До і Соль: ширший і «порожній». Це *квінта*.",
+"C and G: wider and “hollow”. This is a *fifth*."
+],
+[
+"Квінта ділиться на дві терції: До–Мі–Соль.",
+"A fifth divides into two thirds: C–E–G."
+],
+[
+"Кварта на дві терції не ділиться: між До і Фа поміщається лише одна.",
+"A fourth does not divide into two thirds: only one fits between C and F."
+],
+[
+"Разом обидва звучать чисто, без напруги.",
+"Together both sound pure, without tension."
+],
+[
+"тема K. 265, В. А. Моцарт",
+"theme K. 265, W. A. Mozart"
+],
+[
+"Послухай тему, на яку Моцарт написав варіації.",
+"Listen to the theme Mozart wrote variations on."
+],
+[
+"Тема відкривається квінтою: До → Соль.",
+"The theme opens with a fifth: C → G."
+],
+[
+"Між До і Соль поміщається Мі: квінта ділиться на дві терції.",
+"E fits between C and G: the fifth divides into two thirds."
+],
+[
+"Почуй тему ще раз: широкий прозорий стрибок на початку.",
+"Hear the theme again: a wide, clear leap at the start."
+],
+[
+"Кварта: До–Фа",
+"Fourth: C–F"
+],
+[
+"До–Фа: кварта. Між ними — Ре і Мі, але дві терції не поміщаються.",
+"C–F: a fourth. D and E lie between, but two thirds do not fit."
+],
+[
+"Квінта: До–Соль",
+"Fifth: C–G"
+],
+[
+"До–Соль: квінта. Дужка ширша, звук відкритіший.",
+"C–G: a fifth. The bracket is wider, the sound more open."
+],
+[
+"Заповни: До–Мі–Соль",
+"Fill in: C–E–G"
+],
+[
+"До–Мі і Мі–Соль: дві терції складають квінту.",
+"C–E and E–G: two thirds make a fifth."
+],
+[
+"Фа–Сі♭ по черзі",
+"F–B♭ in turn"
+],
+[
+"Фа–До по черзі",
+"F–C in turn"
+],
+[
+"Фа і Сі♭ разом",
+"F and B♭ together"
+],
+[
+"Фа і До разом",
+"F and C together"
+],
+[
+"До ↑ Фа",
+"C ↑ F"
+],
+[
+"Від До вгору до Фа — кварта.",
+"From C up to F: a fourth."
+],
+[
+"До ↓ Фа",
+"C ↓ F"
+],
+[
+"Від До вниз до Фа — вже квінта. Кварта і квінта разом складають октаву.",
+"From C down to F is already a fifth. A fourth and a fifth together make an octave."
+],
+[
+"Збудуй кварту й квінту від До.",
+"Build a fourth and a fifth from C."
+],
+[
+"Обери дію. Дужка покаже різницю.",
+"Choose an action. The bracket will show the difference."
+],
+[
+"Почни з кварти.",
+"Start with the fourth."
+],
+[
+"Тепер від Фа: по черзі й разом.",
+"Now from F: in turn and together."
+],
+[
+"Порівняй кварту й квінту від іншої ноти. Разом вони звучать як одне ціле.",
+"Compare a fourth and a fifth from another note. Together they sound as one whole."
+],
+[
+"Почни з Фа–Сі♭.",
+"Start with F–B♭."
+],
+[
+"${pairName(o.a, o.b)}${o.harmonic ? ' разом' : ''}: ${IV[o.b - o.a].name.replace('чиста ', '')}. ${o.b - o.a === 7 ? 'Ширше, відкритіше.' : 'Тісніше, «закличніше».'}",
+"{1}{2}: {3}. {4}"
+],
+[
+"Напрям змінює інтервал.",
+"Direction changes the interval."
+],
+[
+"Та сама пара назв — До і Фа. Порівняй рух угору й униз.",
+"The same pair of names: C and F. Compare moving up and down."
+],
+[
+"Почни з руху вгору.",
+"Start with moving up."
+],
+[
+"Дужка без підпису.",
+"A bracket without a label."
+],
+[
+"Разом: кварта чи квінта?",
+"Together: a fourth or a fifth?"
+],
+[
+"Кварта чи квінта?",
+"A fourth or a fifth?"
+],
+[
+"${pairName(a, b)}${harmonic ? ' разом' : b > a ? ' вгору' : ' вниз'}: ${IV[d].name}. ${d === 7 ? 'Посередині поміщається терція й ще одна.' : 'Дві терції не поміщаються.'}",
+"{1}{2}: {3}. {4}"
+],
+[
+"Два звуки разом",
+"Two notes together"
+],
+[
+"До → Соль: квінта. Між ними поміщаються дві терції.",
+"C → G: a fifth. Two thirds fit between them."
+],
+[
+"Frère Jacques, кінець",
+"Frère Jacques, the end"
+],
+[
+"До → Соль униз: кварта. І назад угору — та сама кварта.",
+"C → G down: a fourth. And back up: the same fourth."
+],
+[
+"Канон, бас",
+"Canon, bass"
+],
+[
+"Й. Пахельбель",
+"J. Pachelbel"
+],
+[
+"Ре → Ля униз: кварта. Бас канону починається кроком на кварту вниз.",
+"D → A down: a fourth. The canon's bass begins with a step of a fourth down."
+],
+[
+"${t.title}: який перший стрибок?",
+"{1}: what is the first leap?"
+],
+[
+"Знайома музика. Почуй перший стрибок — кварта чи квінта?",
+"Familiar music. Hear the first leap: a fourth or a fifth?"
+],
+[
+"В. А. Моцарт, тема K. 265",
+"W. A. Mozart, theme K. 265"
+],
+[
+"Збудувати кварту й квінту та почути, як напрям змінює інтервал.",
+"Build a fourth and a fifth and hear how direction changes the interval."
+],
+[
+"Розрізняти кварту й квінту по черзі й разом.",
+"Tell a fourth from a fifth, in turn and together."
+],
+[
+"Шість інтервалів у різних регістрах. Зараховується перша відповідь.",
+"Six intervals in different registers. The first answer counts."
+],
+[
+"Впізнати перший стрибок у знайомій музиці.",
+"Recognise the first leap in familiar music."
+],
+[
+"Почути квінту на початку теми Моцарта.",
+"Hear the fifth at the start of Mozart's theme."
+],
+[
+"Уяви звук посередині. Чи ділиться інтервал на дві терції, як До–Мі–Соль? Тоді це квінта.",
+"Imagine a note in the middle. Does the interval divide into two thirds, like C–E–G? Then it is a fifth."
+],
+[
+"Заспівай перші два звуки й заповни відстань: одна терція й ще трохи — кварта, дві терції — квінта.",
+"Sing the first two notes and fill in the distance: one third and a bit more is a fourth, two thirds a fifth."
+],
+[
+"Порада: заспівай До–Мі–Соль, а потім До–Фа. Квінта спирається на дві терції, кварта — ні.",
+"Tip: sing C–E–G, then C–F. A fifth rests on two thirds, a fourth does not."
+],
+[
+"дві білі клавіші",
+"two white keys"
+],
+[
+"три білі клавіші",
+"three white keys"
+],
+[
+"чотири білі клавіші",
+"four white keys"
+],
+[
+"п’ять білих клавіш",
+"five white keys"
+],
+[
+"шість білих клавіш",
+"six white keys"
+],
+[
+"сім білих клавіш",
+"seven white keys"
+],
+[
+"Два звуки: До і Ре. Відстань між ними маленька.",
+"Two notes: C and D. The distance between them is small."
+],
+[
+"До і Соль: відстань набагато більша.",
+"C and G: the distance is much larger."
+],
+[
+"Відстань між двома нотами — це *інтервал*. Дужка з’єднує саме ці ноти.",
+"The distance between two notes is an *interval*. The bracket joins exactly these notes."
+],
+[
+"інтервал",
+"interval"
+],
+[
+"Ширша дужка — ширший інтервал. Порівняй обидві.",
+"A wider bracket means a wider interval. Compare both."
+],
+[
+"вузько",
+"narrow"
+],
+[
+"широко",
+"wide"
+],
+[
+"Слухай відстань, а не висоту першого звука.",
+"Listen to the distance, not the pitch of the first note."
+],
+[
+"ширше",
+"wider"
+],
+[
+"Послухай пісню «Frère Jacques» до кінця.",
+"Listen to the song “Frère Jacques” to the end."
+],
+[
+"Найширші переходи — у самому кінці: До → Соль униз і назад.",
+"The widest steps are at the very end: C → G down and back."
+],
+[
+"найширше",
+"widest"
+],
+[
+"Решта переходів вужчі: сусідні звуки або через одну ноту.",
+"The other steps are narrower: neighbouring notes or skipping one."
+],
+[
+"Почуй, як широкі «дзвони» завершують пісню.",
+"Hear how the wide “bells” finish the song."
+],
+[
+"Верхня нота: Ре",
+"Top note: D"
+],
+[
+"Вище: Мі",
+"Higher: E"
+],
+[
+"Ще вище: Соль",
+"Higher still: G"
+],
+[
+"Найвище: Ля",
+"Highest: A"
+],
+[
+"Розтягни інтервал.",
+"Stretch the interval."
+],
+[
+"Нижня нота — До. Піднімай верхню й дивись, як розтягується дужка.",
+"The bottom note is C. Raise the top one and watch the bracket stretch."
+],
+[
+"Почни з Ре, потім піднімай верхню ноту.",
+"Start with D, then raise the top note."
+],
+[
+"До–${nameOf(o.b)}: дужка охоплює ${WORDS[whiteSpan(60, o.b)]}. ${o.b > 64 ? 'Відстань широка.' : 'Відстань невелика.'}",
+"C–{1}: the bracket spans {2}. {3}"
+],
+[
+"Яка пара ширша?",
+"Which pair is wider?"
+],
+[
+"Дужки показують обидві відстані. Послухай пару А і пару Б.",
+"The brackets show both distances. Listen to pair A and pair B."
+],
+[
+"Пара Б ширша: від Ре до Ля дужка охоплює набагато більше клавіш.",
+"Pair B is wider: from D to A the bracket spans many more keys."
+],
+[
+"А тепер без дужок.",
+"And now without brackets."
+],
+[
+"Пара А звучить вище. Але чи вона ширша?",
+"Pair A sounds higher. But is it wider?"
+],
+[
+"Ширша пара Б: До–Фа. Пара А вища, але її звуки — сусіди.",
+"The wider pair is B: C–F. Pair A is higher, but its notes are neighbours."
+],
+[
+"Пара А",
+"Pair A"
+],
+[
+"Пара Б",
+"Pair B"
+],
+[
+"Ширша пара А",
+"Pair A is wider"
+],
+[
+"Ширша пара Б",
+"Pair B is wider"
+],
+[
+"Обидві дужки видно.",
+"Both brackets are visible."
+],
+[
+"Ноти видно, дужок немає.",
+"The notes are visible, the brackets are not."
+],
+[
+"Лише слухом. Ноти й дужки з’являться після відповіді.",
+"By ear only. The notes and brackets will appear after the answer."
+],
+[
+"Ширша пара ${answer === 'A' ? 'А' : 'Б'}: ${spanText(...wide)}. ${higherNarrow ?",
+"The wider pair is {1}: {2}. {3}"
+],
+[
+"Дві пари звуків",
+"Two pairs of notes"
+],
+[
+"Нова фраза: де найширший перехід?",
+"A new phrase: where is the widest step?"
+],
+[
+"Знайди найширший перехід у фразі.",
+"Find the widest step in the phrase."
+],
+[
+"П’ять звуків — чотири переходи. Який із них найширший?",
+"Five notes, four steps between them. Which is the widest?"
+],
+[
+"Найширший перехід — між звуками ${at + 1} і ${at + 2}: ${spanText(notes[at], notes[at + 1])}.",
+"The widest step is between notes {1} and {2}: {3}."
+],
+[
+"Побачити й почути, як інтервал розтягується.",
+"See and hear how an interval stretches."
+],
+[
+"Порівнювати дві відстані, коли дужки зникають.",
+"Compare two distances as the brackets disappear."
+],
+[
+"Шість порівнянь із різних висот. Зараховується перша відповідь.",
+"Six comparisons from different pitches. The first answer counts."
+],
+[
+"Знайти найширший перехід у фразі.",
+"Find the widest step in a phrase."
+],
+[
+"Почути найширші переходи в знайомій пісні.",
+"Hear the widest steps in a familiar song."
+],
+[
+"Слухай відстань, а не висоту першого звука. Чи далеко другий звук від першого?",
+"Listen to the distance, not the pitch of the first note. Is the second note far from the first?"
+],
+[
+"Порівнюй кожен перехід із попереднім: де другий звук «відлітає» найдалі?",
+"Compare each step with the previous one: where does the second note “fly away” furthest?"
+],
+[
+"Порада: подумки заспівай звуки між двома нотами. Чим більше їх поміщається, тим ширший інтервал.",
+"Tip: sing the notes between the two in your head. The more fit, the wider the interval."
+],
+[
+"${n} ${n === 1 ? 'момент' : n < 5 ? 'моменти' : 'моментів'}",
+"{1} {2}"
+],
+[
+"По черзі",
+"In turn"
+],
+[
+"По черзі: рядок",
+"In turn: a row"
+],
+[
+"Разом: вертикаль",
+"Together: a column"
+],
+[
+"${pairName(a, b)}: ті самі ноти, різний спосіб",
+"{1}: the same notes, a different way"
+],
+[
+"До, потім Мі: звуки ідуть *по черзі*. На стані — рядок.",
+"C, then E: the notes come *in turn*. On the staff: a row."
+],
+[
+"До і Мі *разом*: на стані ноти стоять одна над одною.",
+"C and E *together*: on the staff the notes stand one above the other."
+],
+[
+"Ті самі дві ноти — рядком або вертикаллю.",
+"The same two notes: as a row or as a column."
+],
+[
+"Слухай, скільки початків звука: один чи два?",
+"Listen to how many starts of sound there are: one or two?"
+],
+[
+"Позначено ноти, що починаються разом в обох голосах.",
+"The notes that start together in both voices are marked."
+],
+[
+"Послухай початок інвенції Баха: два голоси.",
+"Listen to the beginning of Bach's invention: two voices."
+],
+[
+"Спершу верхній голос сам. Потім вступає нижній — і звуки йдуть разом.",
+"First the upper voice alone. Then the lower one enters, and the notes sound together."
+],
+[
+"Почуй ще раз: рядок кожного голосу й вертикалі між ними.",
+"Hear it again: the row of each voice and the columns between them."
+],
+[
+"До–Мі по черзі",
+"C–E in turn"
+],
+[
+"По черзі: два початки звука, на стані — рядок.",
+"In turn: two starts of sound; on the staff, a row."
+],
+[
+"До–Мі разом",
+"C–E together"
+],
+[
+"Разом: один початок, ноти одна над одною.",
+"Together: one start, the notes one above the other."
+],
+[
+"До–Соль по черзі",
+"C–G in turn"
+],
+[
+"Ширша пара, той самий принцип: рядок.",
+"A wider pair, the same principle: a row."
+],
+[
+"До–Соль разом",
+"C–G together"
+],
+[
+"До і Соль разом: вертикаль.",
+"C and G together: a column."
+],
+[
+"Перемкни спосіб виконання.",
+"Switch the way of playing."
+],
+[
+"Та сама пара — по черзі або разом. Дивись на стан.",
+"The same pair, in turn or together. Look at the staff."
+],
+[
+"Почни з До–Мі по черзі.",
+"Start with C–E in turn."
+],
+[
+"Тепер без картинки. Як звучать Ре і Фа?",
+"Now without the picture. How do D and F sound?"
+],
+[
+"Один початок: Ре і Фа разом.",
+"One start: D and F together."
+],
+[
+"Дуже швидко. Скільки початків звука?",
+"Very fast. How many starts of sound?"
+],
+[
+"Два початки, хоч і дуже близько: Соль вступає пізніше. Це швидке розкладене звучання — по черзі.",
+"Two starts, though very close: G comes in later. This is a fast broken sound: in turn."
+],
+[
+"По черзі чи разом?",
+"In turn or together?"
+],
+[
+"Дві ноти",
+"Two notes"
+],
+[
+"Ноти з’являються разом зі звуком.",
+"The notes appear together with the sound."
+],
+[
+"Світяться лише клавіші.",
+"Only the keys light up."
+],
+[
+"Лише слухом.",
+"By ear only."
+],
+[
+"${pairName(it.a, it.b)} (${IV[d].name}): ${answer === 'harmonic' ? 'один початок — разом' : it.spread ? 'два близькі початки — по черзі' : 'два початки — по черзі'}.",
+"{1} ({2}): {3}."
+],
+[
+"Такт 2: де голоси вступають разом?",
+"Bar 2: where do the voices enter together?"
+],
+[
+"Інвенція Баха, такт 1: де два звуки разом?",
+"Bach's invention, bar 1: where are two notes together?"
+],
+[
+"Клітинка — пів долі. Увімкни ті, де верхній і нижній голоси починають звук одночасно.",
+"A cell is half a beat. Turn on those where the upper and lower voices start a note at the same time."
+],
+[
+"Послухати такт ${n + 1}",
+"Listen to bar {1}"
+],
+[
+"Слухай два голоси: де разом із верхнім звуком вступає й нижній?",
+"Listen to two voices: where does the lower one enter together with the upper note?"
+],
+[
+"Так: ${moments(count)}, де обидва голоси починають разом.",
+"Yes: {1} where both voices start together."
+],
+[
+"Разом починаються ${moments(count)} — послухай ще раз і порівняй із нотами.",
+"{1} start together: listen again and compare with the notes."
+],
+[
+"Й. С. Бах, Інвенція №1 · такт ${n + 1}",
+"J. S. Bach, Invention No. 1 · bar {1}"
+],
+[
+"Інвенція №1, BWV 772",
+"Invention No. 1, BWV 772"
+],
+[
+"Й. С. Бах",
+"J. S. Bach"
+],
+[
+"Перемикати спосіб виконання тієї самої пари й бачити рядок або вертикаль.",
+"Switch the way of playing one pair and see a row or a column."
+],
+[
+"Розрізняти по черзі й разом, коли нотація зникає.",
+"Tell in turn from together as the notation disappears."
+],
+[
+"Шість пар із різними інтервалами. Зараховується перша відповідь.",
+"Six pairs with different intervals. The first answer counts."
+],
+[
+"Позначити в інвенції Баха моменти, де два голоси вступають разом.",
+"Mark the moments in Bach's invention where two voices enter together."
+],
+[
+"Почути два голоси інвенції.",
+"Hear the two voices of the invention."
+],
+[
+"Скільки початків звука ти чуєш — один чи два?",
+"How many starts of sound do you hear: one or two?"
+],
+[
+"Слухай нижній голос: коли він вступає, чи починає разом із ним і верхній?",
+"Listen to the lower voice: when it enters, does the upper one start together with it?"
+],
+[
+"Порада: рахуй початки звука, а не довжину. Навіть дуже близькі два початки — це «по черзі».",
+"Tip: count the starts of sound, not the length. Even two very close starts are “in turn”."
+],
+[
+"Ритмічний малюнок на одну тактову стрічку.",
+"A rhythm pattern on one bar strip."
+],
+[
+"Малюнок повторюється в другому такті — слух уже знає, чого чекати.",
+"The pattern repeats in the second bar: your ear already knows what to expect."
+],
+[
+"А тепер кінець змінено. Почуй, де саме.",
+"And now the end is changed. Hear where exactly."
+],
+[
+"Тримай пульс від першого такту — і кінець легко відновити.",
+"Keep the pulse from the first bar, and the end is easy to restore."
+],
+[
+"Другий такт починається так само, а закінчується по-іншому",
+"The second bar starts the same way and ends differently"
+],
+[
+"С. Джоплін, 1902",
+"S. Joplin, 1902"
+],
+[
+"Послухай вступ до регтайму «The Entertainer».",
+"Listen to the introduction of the ragtime “The Entertainer”."
+],
+[
+"Другий такт повторює ритм першого — лише на октаву нижче.",
+"The second bar repeats the rhythm of the first, only an octave lower."
+],
+[
+"Ля звучить між долями й тягнеться через долю — це синкопа.",
+"A sounds between the beats and lasts across a beat: this is syncopation."
+],
+[
+"Почуй ще раз: повтор ритму робить вступ упізнаваним.",
+"Hear it again: the repeated rhythm makes the introduction recognisable."
+],
+[
+"Як у першому такті",
+"As in the first bar"
+],
+[
+"Другий такт повторює перший. Спокійно й передбачувано.",
+"The second bar repeats the first. Calm and predictable."
+],
+[
+"Дві восьмі в кінці",
+"Two eighths at the end"
+],
+[
+"Остання доля поділилася на два звуки — кінець ніби підштовхує вперед.",
+"The last beat has split into two notes: the end seems to push forward."
+],
+[
+"Тиша в кінці",
+"Silence at the end"
+],
+[
+"Остання доля мовчить: малюнок обривається, як крапка.",
+"The last beat is silent: the pattern breaks off like a full stop."
+],
+[
+"Інша група",
+"A different group"
+],
+[
+"Другий такт пішов іншою групою: тепер дві восьмі на початку.",
+"The second bar went with a different group: now two eighths at the start."
+],
+[
+"Зміни кінець другого такту.",
+"Change the end of the second bar."
+],
+[
+"Перший такт сталий. Обери закінчення й порівняй.",
+"The first bar is fixed. Choose an ending and compare."
+],
+[
+"Почни з повтору, потім зміни кінець.",
+"Start with the repeat, then change the end."
+],
+[
+"Перший такт — сталий; другий — твій вибір",
+"The first bar is fixed; the second is your choice"
+],
+[
+"Склади своє закінчення.",
+"Compose your own ending."
+],
+[
+"Змінюй лише останні дві долі другого такту, потім послухай.",
+"Change only the last two beats of the second bar, then listen."
+],
+[
+"Торкнися клітинок у кінці другого такту.",
+"Touch the cells at the end of the second bar."
+],
+[
+"Кінець такий самий, як у першому такті. Спробуй змінити його.",
+"The end is the same as in the first bar. Try changing it."
+],
+[
+"Новий кінець! Перший такт той самий, тому зміну чути одразу.",
+"A new ending! The first bar is the same, so you hear the change at once."
+],
+[
+"Останні дві долі — місце для варіації",
+"The last two beats are a place for variation"
+],
+[
+"Тепер відстукай обидва такти.",
+"Now tap both bars."
+],
+[
+"Послухай, потім після відліку відстукай кожен звук.",
+"Listen, then after the count-in tap every note."
+],
+[
+"Віднови кінець малюнка.",
+"Restore the end of the pattern."
+],
+[
+"Допиши кінець другого такту.",
+"Complete the end of the second bar."
+],
+[
+"Почуй обидва такти. Зараховується перша перевірка.",
+"Hear both bars. The first check counts."
+],
+[
+"Перший такт і початок другого вже записано. Заповни останні дві долі.",
+"The first bar and the start of the second are already written. Fill the last two beats."
+],
+[
+"Кінець відновлено точно.",
+"The end is restored exactly."
+],
+[
+"Не всі клітинки в кінці збіглися. Послухай ще раз і порівняй із першим тактом.",
+"Not all the cells at the end matched. Listen again and compare with the first bar."
+],
+[
+"Правильний малюнок",
+"The correct pattern"
+],
+[
+"Порожні клітинки — закінчення, яке треба відновити",
+"Empty cells are the ending to restore"
+],
+[
+"Повтори два такти із сіткою.",
+"Repeat two bars with the grid."
+],
+[
+"Почни рахувати з першого такту. Сітка видна весь час.",
+"Start counting from the first bar. The grid is visible all the time."
+],
+[
+"Пульс звучить разом із ритмом. Рахуй від першого такту.",
+"The pulse sounds together with the rhythm. Count from the first bar."
+],
+[
+"Тепер без звукового пульсу — тримай його самостійно.",
+"Now without the sounding pulse: keep it yourself."
+],
+[
+"Дай ритм інтервальній мелодії.",
+"Give a rhythm to an interval melody."
+],
+[
+"Висоти лишаються: терції, кварти, квінта. Зміни тривалість щонайменше двох звуків.",
+"The pitches stay: thirds, fourths, a fifth. Change the duration of at least two notes."
+],
+[
+"Спробуй дві восьмі там, де мелодія крокує, і довгий звук у кінці.",
+"Try two eighths where the melody walks, and a long note at the end."
+],
+[
+"Мелодія рівними долями",
+"The melody in even beats"
+],
+[
+"Твій ритм",
+"Your rhythm"
+],
+[
+"Довгий останній звук ставить крапку. Ритм збережено в профілі.",
+"A long last note puts a full stop. The rhythm is saved in your profile."
+],
+[
+"Ритм змінено. Спробуй подовжити останній звук — фраза завершиться. Ритм збережено в профілі.",
+"The rhythm is changed. Try lengthening the last note, and the phrase will end. The rhythm is saved in your profile."
+],
+[
+"Ритм для мелодії",
+"A rhythm for the melody"
+],
+[
+"С. Джоплін",
+"S. Joplin"
+],
+[
+"Змінювати кінець малюнка й чути різницю.",
+"Change the end of a pattern and hear the difference."
+],
+[
+"Відновлювати закінчення: спершу з пульсом, потім без нього.",
+"Restore an ending: first with the pulse, then without it."
+],
+[
+"Три нові малюнки на два такти. Зараховується перша перевірка.",
+"Three new two-bar patterns. The first check counts."
+],
+[
+"Дати власний ритм мелодії з інтервалів.",
+"Give your own rhythm to a melody of intervals."
+],
+[
+"Почути, як повтор ритму будує вступ регтайму.",
+"Hear how a repeated rhythm builds the introduction of a ragtime."
+],
+[
+"Почни рахувати з першого такту. Другий такт починається так само — слухай, де він змінюється.",
+"Start counting from the first bar. The second bar starts the same way: listen to where it changes."
+],
+[
+"Висоти не змінюються. Слухай, де хочеться поспішити, а де зупинитися.",
+"The pitches do not change. Listen to where you want to hurry and where to stop."
+],
+[
+"Порада: відстукуй пульс ногою весь час, навіть у паузах. Так кінець такту не загубиться.",
+"Tip: tap the pulse with your foot all the time, even in the rests. Then the end of the bar won't get lost."
+],
+[
+"сусідні клавіші, між ними нічого немає",
+"neighbouring keys, nothing between them"
+],
+[
+"між клавішами є ще одна",
+"there is one more key between them"
+],
+[
+"До і Ре♭: звуки майже злипаються. Це *мала секунда*.",
+"C and D♭: the notes almost stick together. This is a *minor second*."
+],
+[
+"До і Ре: звичайний крок гами. Це *велика секунда*.",
+"C and D: an ordinary step of the scale. This is a *major second*."
+],
+[
+"Мі і Фа — теж мала секунда: між цими білими клавішами немає чорної.",
+"E and F are also a minor second: there is no black key between these white keys."
+],
+[
+"Фа і Соль — велика: між ними чорна клавіша.",
+"F and G are a major second: there is a black key between them."
+],
+[
+"На клавішах мала — півтон, велика — тон. Але слухай саму тісноту.",
+"On the keys, minor is a semitone, major a tone. But listen to the tightness itself."
+],
+[
+"Тема крокує секундами: великі знизу, малі зверху.",
+"The theme walks in seconds: major ones below, minor ones above."
+],
+[
+"м.2: Фа♯–Соль. Усі інші кроки — великі секунди.",
+"m2: F♯–G. All the other steps are major seconds."
+],
+[
+"Почуй ще раз: малі кроки звучать тісніше.",
+"Hear it again: the small steps sound tighter."
+],
+[
+"До → Ре",
+"C → D"
+],
+[
+"Стисни: До → Ре♭",
+"Squeeze: C → D♭"
+],
+[
+"Мі → Фа",
+"E → F"
+],
+[
+"Фа → Соль",
+"F → G"
+],
+[
+"♯ — Фа → Фа♯",
+"♯: F → F♯"
+],
+[
+"Дієз ♯ піднімає ноту на півтон: Фа → Фа♯, сусідня чорна клавіша.",
+"A sharp ♯ raises a note by a semitone: F → F♯, the neighbouring black key."
+],
+[
+"♭ — Сі → Сі♭",
+"♭: B → B♭"
+],
+[
+"Бемоль ♭ опускає ноту на півтон: Сі → Сі♭.",
+"A flat ♭ lowers a note by a semitone: B → B♭."
+],
+[
+"♮ — Фа♯ → Фа",
+"♮: F♯ → F"
+],
+[
+"Бекар ♮ скасовує знак: Фа♯ знову стає Фа.",
+"A natural ♮ cancels the sign: F♯ becomes F again."
+],
+[
+"Стисни крок до півтону.",
+"Squeeze the step to a semitone."
+],
+[
+"Обери пару й подивись на клавіші: чи є щось між ними?",
+"Choose a pair and look at the keys: is there anything between them?"
+],
+[
+"Почни з До → Ре, потім стисни.",
+"Start with C → D, then squeeze."
+],
+[
+"Знаки ♯ ♭ ♮.",
+"The signs ♯ ♭ ♮."
+],
+[
+"Знак біля ноти зсуває її на півтон. Послухай кожен.",
+"A sign by a note moves it by a semitone. Listen to each."
+],
+[
+"Почни з дієза.",
+"Start with the sharp."
+],
+[
+"Тісно чи звичайно?",
+"Tight or ordinary?"
+],
+[
+"Тепер від іншої опори й униз. Послухай.",
+"Now from another note and downwards. Listen."
+],
+[
+"Сі♭ → Ля: сусідні клавіші. Мала секунда — і вниз вона така ж тісна.",
+"B♭ → A: neighbouring keys. A minor second, just as tight going down."
+],
+[
+"Два сусідні звуки",
+"Two neighbouring notes"
+],
+[
+"Дужка є, підпису немає.",
+"There is a bracket, but no label."
+],
+[
+"Мала чи велика секунда?",
+"Minor or major second?"
+],
+[
+"${pairName(a, b)} ${b > a ? 'вгору' : 'вниз'}: ${keyText(a, b)}. ${IV[d].name[0].toUpperCase() + IV[d].name.slice(1)}.",
+"{1} {2}: {3}. {4}."
+],
+[
+"«До Елізи»: яка секунда коливається?",
+"“Für Elise”: which second sways?"
+],
+[
+"Початок: два звуки чергуються. Тісно чи звичайно?",
+"The beginning: two notes alternate. Tight or ordinary?"
+],
+[
+"Мі–Ре♯: мала секунда. Звуки майже злипаються, тому мелодія ніби вагається.",
+"E–D♯: a minor second. The notes almost stick together, so the melody seems to hesitate."
+],
+[
+"Далі в «До Елізи»: де ще секунда?",
+"Further in “Für Elise”: where is another second?"
+],
+[
+"Після коливання мелодія спускається. Лише один перехід — секунда.",
+"After the swaying the melody goes down. Only one step is a second."
+],
+[
+"Ре–До: велика секунда. Інші переходи ширші: Мі–Сі, Сі–Ре, До–Ля.",
+"D–C: a major second. The other steps are wider: E–B, B–D, C–A."
+],
+[
+"Стиснути крок до півтону й познайомитися зі знаками ♯ ♭ ♮.",
+"Squeeze a step to a semitone and meet the signs ♯ ♭ ♮."
+],
+[
+"Розрізняти малу й велику секунду, коли підпис зникає.",
+"Tell a minor second from a major second as the label disappears."
+],
+[
+"Шість секунд угору й униз від нових звуків. Зараховується перша відповідь.",
+"Six seconds up and down from new notes. The first answer counts."
+],
+[
+"Знайти секунди в «До Елізи».",
+"Find the seconds in “Für Elise”."
+],
+[
+"Почути великі й малі кроки в «Оді до радості».",
+"Hear the big and small steps in the “Ode to Joy”."
+],
+[
+"Звуки майже злипаються? Це мала секунда. Звичайний крок гами — велика.",
+"Do the notes almost stick together? That is a minor second. An ordinary step of the scale is major."
+],
+[
+"Секунда — це сусідні звуки. Шукай перехід, де мелодія не стрибає.",
+"A second is neighbouring notes. Look for the step where the melody does not leap."
+],
+[
+"Порада: заспівай До–Ре–Мі–Фа. Мі–Фа — тісніший крок за інші. Порівнюй із ним.",
+"Tip: sing C–D–E–F. E–F is a tighter step than the others. Compare with it."
+],
+[
+"Секста",
+"Sixth"
+],
+[
+"Септима",
+"Seventh"
+],
+[
+"До і Ля: широко, але м’яко. Це *секста*.",
+"C and A: wide, but soft. This is a *sixth*."
+],
+[
+"До і Сі: майже октава, і звук тягнеться далі. Це *септима*.",
+"C and B: almost an octave, and the sound reaches further. This is a *seventh*."
+],
+[
+"Кожна буває малою й великою: До–Ля♭ і До–Ля.",
+"Each can be minor or major: C–A♭ and C–A."
+],
+[
+"До–Сі♭ — мала септима, До–Сі — велика.",
+"C–B♭ is a minor seventh, C–B a major one."
+],
+[
+"Слухай: чи бракує до октави зовсім трохи?",
+"Listen: is the octave just a little short?"
+],
+[
+"Широка пісня",
+"A wide song"
+],
+[
+"Послухай широку пісню.",
+"Listen to a wide song."
+],
+[
+"Пісня злітає на сексту, а у відповідь — на септиму.",
+"The song flies up a sixth, and in answer a seventh."
+],
+[
+"Соль–Мі — велика секста; Ре–До — мала септима.",
+"G–E is a major sixth; D–C a minor seventh."
+],
+[
+"Почуй ще раз обидва широкі стрибки.",
+"Hear both wide leaps again."
+],
+[
+"Опускай верхню ноту від октави.",
+"Lower the top note from the octave."
+],
+[
+"Нижня нота — До. Кожен крок знижує верхню на півтон.",
+"The bottom note is C. Each step lowers the top one by a semitone."
+],
+[
+"Почни з октави До–До.",
+"Start with the octave C–C."
+],
+[
+"Октава: До–До",
+"Octave: C–C"
+],
+[
+"Октава: та сама назва, звук спокійний.",
+"Octave: the same name, the sound is calm."
+],
+[
+"Велика септима: майже октава, звук тягнеться вгору.",
+"Major seventh: almost an octave, the sound reaches upward."
+],
+[
+"Мала септима: ще напружена, але м’якша.",
+"Minor seventh: still tense, but softer."
+],
+[
+"Велика секста: широка й світла.",
+"Major sixth: wide and bright."
+],
+[
+"Мала секста: широка й трохи сумна.",
+"Minor sixth: wide and a little sad."
+],
+[
+"Секста чи септима?",
+"A sixth or a seventh?"
+],
+[
+"Порівняй з октавою: вона окремою кнопкою.",
+"Compare with the octave: it has its own button."
+],
+[
+"Октава від Фа",
+"Octave from F"
+],
+[
+"Фа–Мі: велика септима. До октави бракує лише півтону.",
+"F–E: a major seventh. Only a semitone short of the octave."
+],
+[
+"Широкий інтервал",
+"A wide interval"
+],
+[
+"${pairName(a, b)}: ${IV[d].name}. ${d >= 10 ? 'Майже октава, тягнеться далі.' : 'Широко, але м’яко.'}",
+"{1}: {2}. {3}"
+],
+[
+"Який це інтервал?",
+"Which interval is it?"
+],
+[
+"Мала чи велика секста?",
+"A minor or a major sixth?"
+],
+[
+"Мала чи велика септима?",
+"A minor or a major seventh?"
+],
+[
+"${pairName(a, b)} ${b > a ? 'вгору' : 'вниз'}: ${IV[d].name}.",
+"{1} {2}: {3}."
+],
+[
+"Ноти видно, дужка без підпису.",
+"The notes are visible, the bracket has no label."
+],
+[
+"Чи бракує до октави зовсім трохи?",
+"Is the octave just a little short?"
+],
+[
+"Тепер усередині родини: мала чи велика?",
+"Now inside the family: minor or major?"
+],
+[
+"Познач широкий стрибок у фразі.",
+"Mark the wide leap in the phrase."
+],
+[
+"Фраза рухається кроками, і лише раз стрибає далеко.",
+"The phrase moves by steps and leaps far only once."
+],
+[
+"Стрибок між звуками ${ph.at + 1} і ${ph.at + 2}: ${pairName(x, y)}.",
+"The leap is between notes {1} and {2}: {3}."
+],
+[
+"Який це стрибок?",
+"Which leap is it?"
+],
+[
+"Той самий стрибок, звуки ${ph.at + 1} і ${ph.at + 2}. Визнач його вид.",
+"The same leap, notes {1} and {2}. Name its kind."
+],
+[
+"Лише стрибок",
+"Only the leap"
+],
+[
+"Опускати верхню ноту від октави й чути, як змінюється інтервал.",
+"Lower the top note from the octave and hear how the interval changes."
+],
+[
+"Спершу секста проти септими, потім мала проти великої.",
+"First a sixth against a seventh, then minor against major."
+],
+[
+"Шість широких інтервалів. Зараховується перша відповідь.",
+"Six wide intervals. The first answer counts."
+],
+[
+"Знайти широкий стрибок у фразі й визначити його вид.",
+"Find the wide leap in a phrase and name its kind."
+],
+[
+"Почути сексту й септиму в пісні.",
+"Hear a sixth and a seventh in a song."
+],
+[
+"Чи бракує до октави зовсім трохи? Тоді це септима. Широко, але спокійно — секста.",
+"Is the octave just a little short? Then it is a seventh. Wide but calm: a sixth."
+],
+[
+"Шукай місце, де мелодія злітає далеко, а потім порівняй цей стрибок з октавою.",
+"Look for the place where the melody flies far, then compare this leap with the octave."
+],
+[
+"Порада: заспівай октаву, а потім опусти верхній звук на крок. Так знаходиться септима, ще крок — секста.",
+"Tip: sing an octave, then lower the top note by a step. That is how you find a seventh; one more step, a sixth."
+],
+[
+"До і Фа — кварта. До і Соль — квінта. Обидві звучать спокійно.",
+"C and F are a fourth. C and G are a fifth. Both sound calm."
+],
+[
+"А посередині — До і Фа♯. Це *тритон*.",
+"And in the middle: C and F♯. This is a *tritone*."
+],
+[
+"Він ширший за кварту, але вужчий за квінту.",
+"It is wider than a fourth but narrower than a fifth."
+],
+[
+"Разом тритон звучить нестійко — йому хочеться рухатися далі.",
+"Together a tritone sounds unstable: it wants to move on."
+],
+[
+"Крок кожного звука — і напруга знімається.",
+"A step for each note, and the tension is released."
+],
+[
+"спокій",
+"calm"
+],
+[
+"Північ на вежі",
+"Midnight on the tower"
+],
+[
+"Послухай нічний вальс годинникової вежі.",
+"Listen to the night waltz of the clock tower."
+],
+[
+"Двічі звучить тритон — і щоразу розв’язується в спокійний інтервал.",
+"The tritone sounds twice, and each time it resolves into a calm interval."
+],
+[
+"Фа–Сі → Мі–До; Сі–Фа → До–Мі.",
+"F–B → E–C; B–F → C–E."
+],
+[
+"Почуй ще раз: напруга — і відповідь.",
+"Hear it again: tension, and an answer."
+],
+[
+"Верхня: Фа",
+"Top: F"
+],
+[
+"До–Фа: кварта. Стійко й прозоро.",
+"C–F: a fourth. Stable and clear."
+],
+[
+"Вище на півтон: Фа♯",
+"A semitone higher: F♯"
+],
+[
+"До–Фа♯: тритон. Звук ніби завис і чекає.",
+"C–F♯: a tritone. The sound seems to hang and wait."
+],
+[
+"Ще на півтон: Соль",
+"Another semitone: G"
+],
+[
+"До–Соль: квінта. Напруга зникла.",
+"C–G: a fifth. The tension is gone."
+],
+[
+"Фа і Сі разом",
+"F and B together"
+],
+[
+"Фа і Сі разом: нестійко. Хочеться, щоб звуки рушили.",
+"F and B together: unstable. You want the notes to move."
+],
+[
+"Фа–Сі → Мі–До",
+"F–B → E–C"
+],
+[
+"Звуки розійшлися на крок: Фа → Мі, Сі → До. Вийшла секста — спокій.",
+"The notes moved apart by a step: F → E, B → C. The result is a sixth: calm."
+],
+[
+"Сі–Фа → До–Мі",
+"B–F → C–E"
+],
+[
+"Звуки зійшлися на крок: Сі → До, Фа → Мі. Вийшла терція — спокій.",
+"The notes moved together by a step: B → C, F → E. The result is a third: calm."
+],
+[
+"Пересунь верхній звук.",
+"Move the top note."
+],
+[
+"Нижній звук — До. Пересувай верхній на півтон і слухай.",
+"The bottom note is C. Move the top one by a semitone and listen."
+],
+[
+"Почни з кварти До–Фа.",
+"Start with the fourth C–F."
+],
+[
+"Розв’яжи тритон.",
+"Resolve the tritone."
+],
+[
+"Послухай тритон разом, а потім його розв’язання.",
+"Listen to the tritone together, then its resolution."
+],
+[
+"Почни з тритону без розв’язання.",
+"Start with the tritone without resolution."
+],
+[
+"Кварта, тритон чи квінта?",
+"A fourth, a tritone or a fifth?"
+],
+[
+"${pairName(a, b)}${harmonic ? ' разом' : ''}: ${IV[d].name}.${d === 6 ? ' Ширше за кварту, вужче за квінту.' : ''}",
+"{1}{2}: {3}.{4}"
+],
+[
+"Ще один фрагмент: де напруга?",
+"One more fragment: where is the tension?"
+],
+[
+"Знайди нестійкий інтервал.",
+"Find the unstable interval."
+],
+[
+"Чотири співзвуччя. Одне з них — тритон.",
+"Four chords. One of them is a tritone."
+],
+[
+"Співзвуччя ${fr.at + 1}: ${pairName(...fr.list[fr.at])} — тритон. Послухай, як він може розв’язатися.",
+"Chord {1}: {2} is a tritone. Listen to how it can resolve."
+],
+[
+"Почути розв’язання",
+"Hear the resolution"
+],
+[
+"Ноти з’являться після відповіді",
+"The notes will appear after the answer"
+],
+[
+"Знайти тритон між квартою й квінтою та розв’язати його.",
+"Find the tritone between the fourth and the fifth and resolve it."
+],
+[
+"Розрізняти кварту, тритон і квінту, коли дужка зникає.",
+"Tell a fourth, a tritone and a fifth apart as the bracket disappears."
+],
+[
+"Шість інтервалів від нових звуків. Зараховується перша відповідь.",
+"Six intervals from new notes. The first answer counts."
+],
+[
+"Знайти нестійке співзвуччя у фрагменті.",
+"Find the unstable chord in a fragment."
+],
+[
+"Почути, як тритон розв’язується у вальсі.",
+"Hear how the tritone resolves in a waltz."
+],
+[
+"Він ширший за кварту, але вужчий за квінту. Порівнюй ширину, а не настрій.",
+"It is wider than a fourth but narrower than a fifth. Compare the width, not the mood."
+],
+[
+"Шукай співзвуччя, після якого хочеться почути ще один крок.",
+"Look for the chord after which you want to hear one more step."
+],
+[
+"Порада: заспівай До–Фа, потім До–Соль. Тритон лежить точно посередині між ними.",
+"Tip: sing C–F, then C–G. The tritone lies exactly in the middle between them."
+],
+[
+"Той самий звук",
+"The same sound"
+],
+[
+"Інша відстань",
+"A different distance"
+],
+[
+"До і ще раз той самий До. Однаковий звук — це *прима*.",
+"C and the same C again. The same sound is a *unison*."
+],
+[
+"До і До вище. Назва та сама, але звук вищий. Це *октава*.",
+"C and a higher C. The name is the same, but the sound is higher. This is an *octave*."
+],
+[
+"На клавіатурі між ними сім білих клавіш. На стані — інше місце.",
+"On the keyboard there are seven white keys between them. On the staff, a different place."
+],
+[
+"октава",
+"octave"
+],
+[
+"Разом октава зливається майже в один звук.",
+"Together an octave blends almost into one sound."
+],
+[
+"октава разом",
+"octave together"
+],
+[
+"Слухай: чи звучать обидві ноти як одна назва?",
+"Listen: do both notes sound like one name?"
+],
+[
+"Вечірні дзвони",
+"Evening bells"
+],
+[
+"Послухай вечірні дзвони.",
+"Listen to the evening bells."
+],
+[
+"Тричі дзвін відповідає тією самою нотою на октаву нижче або вище.",
+"Three times a bell answers with the same note an octave lower or higher."
+],
+[
+"До–До, Соль–Соль, Фа–Фа: назва повторюється.",
+"C–C, G–G, F–F: the name repeats."
+],
+[
+"Почуй дзвони ще раз: октави звучать як луна.",
+"Hear the bells again: the octaves sound like an echo."
+],
+[
+"Повтори До4",
+"Repeat C4"
+],
+[
+"До4 і До4: той самий звук, та сама клавіша. Прима.",
+"C4 and C4: the same sound, the same key. A unison."
+],
+[
+"Перенеси До на октаву вгору",
+"Move C up an octave"
+],
+[
+"До4 → До5: та сама назва, сім білих клавіш вище. Октава.",
+"C4 → C5: the same name, seven white keys higher. An octave."
+],
+[
+"Перенеси Соль на октаву вниз",
+"Move G down an octave"
+],
+[
+"Соль4 → Соль3: звук нижчий, але це знову Соль. Октава вниз.",
+"G4 → G3: the sound is lower, but it is G again. An octave down."
+],
+[
+"Зіграй До4 і До5 разом",
+"Play C4 and C5 together"
+],
+[
+"Разом октава зливається: здається, що звучить один До, тільки повніший.",
+"Together the octave blends: it seems one C is sounding, only fuller."
+],
+[
+"Перенеси ноту в іншу октаву.",
+"Move a note to another octave."
+],
+[
+"Обери дію. Подивись, де нота на стані й на клавіатурі.",
+"Choose an action. See where the note is on the staff and on the keyboard."
+],
+[
+"Почни з повтору До, потім переносити.",
+"Start by repeating C, then move it."
+],
+[
+"прима",
+"unison"
+],
+[
+"Низько звучить порожньо, як октава. Але це До і Соль — різні назви. Це квінта.",
+"Low down it sounds hollow, like an octave. But these are C and G: different names. This is a fifth."
+],
+[
+"Низький регістр. Октава чи ні?",
+"Low register. An octave or not?"
+],
+[
+"До3 і До4: та сама назва. Це октава — у низькому регістрі вона звучить густо.",
+"C3 and C4: the same name. This is an octave; in the low register it sounds thick."
+],
+[
+"А ця пара?",
+"And this pair?"
+],
+[
+"Що ти чуєш?",
+"What do you hear?"
+],
+[
+"не октава",
+"not an octave"
+],
+[
+"Ноти видно разом із назвами.",
+"The notes are visible together with their names."
+],
+[
+"Ноти видно, назв немає.",
+"The notes are visible, without names."
+],
+[
+"${withOctave(a)} і ${withOctave(b)}: той самий звук. Прима.",
+"{1} and {2}: the same sound. A unison."
+],
+[
+"${withOctave(a)} і ${withOctave(b)}: назва та сама, звук на октаву ${b > a ? 'вищий' : 'нижчий'}. Октава.",
+"{1} and {2}: the same name, the sound an octave {3}. An octave."
+],
+[
+"${withOctave(a)} і ${withOctave(b)}: різні назви. Це не октава.",
+"{1} and {2}: different names. This is not an octave."
+],
+[
+"Два звуки разом: що це?",
+"Two notes together: what is it?"
+],
+[
+"Два звуки один за одним: що це?",
+"Two notes one after another: what is it?"
+],
+[
+"Ще одна фраза: де октава?",
+"One more phrase: where is the octave?"
+],
+[
+"Познач октавний перехід у фразі.",
+"Mark the octave step in the phrase."
+],
+[
+"Один із переходів — стрибок на ту саму ноту вище або нижче.",
+"One of the steps is a leap to the same note higher or lower."
+],
+[
+"Октава між звуками ${at + 1} і ${at + 2}: ${withOctave(notes[at])} → ${withOctave(notes[at + 1])}.",
+"The octave is between notes {1} and {2}: {3} → {4}."
+],
+[
+"Перенести ноту в іншу октаву й почути, що назва та сама.",
+"Move a note to another octave and hear that the name is the same."
+],
+[
+"Розрізняти приму, октаву й іншу відстань.",
+"Tell a unison, an octave and another distance apart."
+],
+[
+"Шість пар у різних регістрах: разом і по черзі. Зараховується перша відповідь.",
+"Six pairs in different registers: together and in turn. The first answer counts."
+],
+[
+"Знайти октавний стрибок у фразі.",
+"Find the octave leap in a phrase."
+],
+[
+"Почути, як октави звучать мов луна.",
+"Hear how octaves sound like an echo."
+],
+[
+"Чи звучать обидві ноти як одна назва? Якщо так, але одна вища, — це октава.",
+"Do both notes sound like one name? If so, but one is higher, it is an octave."
+],
+[
+"Шукай перехід, після якого звучить «та сама нота», тільки вище або нижче.",
+"Look for the step after which “the same note” sounds, only higher or lower."
+],
+[
+"Порада: заспівай перший звук, а потім той самий звук вище. Октава звучить як луна, квінта — як інша нота.",
+"Tip: sing the first note, then the same note higher. An octave sounds like an echo, a fifth like a different note."
+],
+[
+"Каденція Соль мажор. Тоніка — Соль.",
+"A cadence in G major. The tonic is G."
+],
+[
+"Далі вгору: До — IV, Ре — V, Мі — VI, Фа♯ — VII.",
+"Further up: C is IV, D is V, E is VI, F♯ is VII."
+],
+[
+"VII тягнеться вгору до тоніки, IV — вниз до III.",
+"VII pulls up to the tonic, IV down to III."
+],
+[
+"V стоїть міцно. VI хоче спуститися до V.",
+"V stands firm. VI wants to go down to V."
+],
+[
+"Дорога додому",
+"The way home"
+],
+[
+"Послухай фразу в Ре мажорі.",
+"Listen to a phrase in D major."
+],
+[
+"Перед кінцем звучить До♯ — VII. Він тягнеться на півтон угору до тоніки Ре.",
+"Before the end C♯ sounds: VII. It pulls a semitone up to the tonic D."
+],
+[
+"Вступний тон До♯ → тоніка Ре",
+"Leading tone C♯ → tonic D"
+],
+[
+"Почуй фразу ще раз і чекай на вступний тон.",
+"Hear the phrase again and wait for the leading tone."
+],
+[
+"До → Сі: IV спускається на півтон до III.",
+"C → B: IV goes down a semitone to III."
+],
+[
+"Фа♯ → Соль: VII піднімається на півтон до тоніки. Це вступний тон.",
+"F♯ → G: VII rises a semitone to the tonic. This is the leading tone."
+],
+[
+"Мі → Ре: VI спускається до V.",
+"E → D: VI goes down to V."
+],
+[
+"Ре → Соль: V стійкий, він не мусить рухатися, але охоче йде до тоніки.",
+"D → G: V is stable; it does not have to move, but goes gladly to the tonic."
+],
+[
+"Куди хоче рухатися звук?",
+"Where does the note want to move?"
+],
+[
+"Соль мажор. Кожна кнопка — каденція, нестійкий звук і його розв’язання.",
+"G major. Each button is a cadence, an unstable note and its resolution."
+],
+[
+"Почни з IV → III.",
+"Start with IV → III."
+],
+[
+"Тепер назви сходинку, не лише напрям.",
+"Now name the degree, not only the direction."
+],
+[
+"Каденція, потім IV, V, VI чи VII.",
+"A cadence, then IV, V, VI or VII."
+],
+[
+"Почни з IV.",
+"Start with IV."
+],
+[
+"IV — над III, хоче вниз.",
+"IV is above III and wants to go down."
+],
+[
+"V — стійка опора посередині.",
+"V is a stable support in the middle."
+],
+[
+"VI — на крок вище за V, тягнеться до нього.",
+"VI is a step above V and pulls towards it."
+],
+[
+"VII — під верхньою тонікою, тягнеться вгору.",
+"VII is just below the upper tonic and pulls up."
+],
+[
+"V чи VI?",
+"V or VI?"
+],
+[
+"До мажор. Каденція, потім один звук.",
+"C major. A cadence, then one note."
+],
+[
+"Ля — VI. Звук не спочиває, як V, а тягнеться вниз до Соль.",
+"A is VI. The note does not rest like V, it pulls down to G."
+],
+[
+"Почути VI → V",
+"Hear VI → V"
+],
+[
+"Каденція, потім звук",
+"A cadence, then a note"
+],
+[
+"Каденція, зворот 1–3–5–8, потім звук. Сходинки видно.",
+"A cadence, the turn 1–3–5–8, then a note. The degrees are visible."
+],
+[
+"Каденція й зворот. Сходинки сховано.",
+"A cadence and the turn. The degrees are hidden."
+],
+[
+"Лише каденція й звук.",
+"Only the cadence and the note."
+],
+[
+"тягнеться вниз до III",
+"pulls down to III"
+],
+[
+"стійка опора",
+"a stable support"
+],
+[
+"тягнеться вниз до V",
+"pulls down to V"
+],
+[
+"тягнеться вгору до тоніки",
+"pulls up to the tonic"
+],
+[
+"Яка сходинка: IV, V, VI чи VII?",
+"Which degree: IV, V, VI or VII?"
+],
+[
+"${keyName(it.tonic)}. Зараховується перша відповідь.",
+"{1}. The first answer counts."
+],
+[
+"Тоніка ${tonicName(it.tonic)}, звук — ${spell(it.tonic, it.degree)}: ${ROMAN[it.degree]}, ${lean}.",
+"The tonic is {1}, the note is {2}: {3}, {4}."
+],
+[
+"Каденція, зворот, звук",
+"A cadence, a turn, a note"
+],
+[
+"Ще одна фраза: де вступний тон?",
+"One more phrase: where is the leading tone?"
+],
+[
+"Знайди вступний тон.",
+"Find the leading tone."
+],
+[
+"${keyName(tonic)}. Фраза зупиняється перед останнім звуком. Який звук — VII?",
+"{1}. The phrase stops before the last note. Which note is VII?"
+],
+[
+"Каденція",
+"Cadence"
+],
+[
+"Звук ${at + 1} — ${spell(tonic, ph.body[at])}, VII. Послухай, як фраза завершується на тоніці.",
+"Note {1} is {2}, VII. Listen to how the phrase ends on the tonic."
+],
+[
+"Почути завершення",
+"Hear the ending"
+],
+[
+"Почути, куди тягнуться IV, VI і VII, а потім назвати сходинку.",
+"Hear where IV, VI and VII pull, then name the degree."
+],
+[
+"Визначати IV–VII, коли зворот і сходинки зникають.",
+"Name IV–VII as the turn and the degrees disappear."
+],
+[
+"Шість звуків у нових тональностях. Зараховується перша відповідь.",
+"Six notes in new keys. The first answer counts."
+],
+[
+"Знайти вступний тон перед кінцем фрази.",
+"Find the leading tone before the end of a phrase."
+],
+[
+"Почути VII → I у завершенні фрази.",
+"Hear VII → I at the end of a phrase."
+],
+[
+"Куди хоче рухатися цей звук? Вгору до тоніки — VII; вниз до V — VI; спочиває — V; вниз до III — IV.",
+"Where does this note want to move? Up to the tonic: VII; down to V: VI; it rests: V; down to III: IV."
+],
+[
+"Вступний тон — звук на півтон нижче тоніки. Після нього хочеться почути тоніку.",
+"The leading tone is the note a semitone below the tonic. After it you want to hear the tonic."
+],
+[
+"Порада: після каденції заспівай гаму вгору від V: V, VI, VII, I. Так V і VI легше розрізнити.",
+"Tip: after the cadence sing the scale up from V: V, VI, VII, I. Then V and VI are easier to tell apart."
+],
+[
+"Каденція До мажор ставить тоніку До.",
+"A cadence in C major sets the tonic C."
+],
+[
+"Від тоніки рахуємо сходинки: До — I, Ре — II, Мі — III.",
+"We count the degrees from the tonic: C is I, D is II, E is III."
+],
+[
+"Номер сходинки — це місце від тоніки.",
+"The number of a degree is its place from the tonic."
+],
+[
+"Соль мажор: Соль — I, Ля — II, Сі — III",
+"G major: G is I, A is II, B is III"
+],
+[
+"У новій тональності ті самі номери стоять на інших нотах.",
+"In a new key the same numbers stand on other notes."
+],
+[
+"Л. ван Бетховен, ре мажор",
+"L. van Beethoven, D major"
+],
+[
+"Послухай початок «Оди до радості».",
+"Listen to the beginning of the “Ode to Joy”."
+],
+[
+"Тема починається з III, піднімається до V і спускається до I.",
+"The theme starts on III, rises to V and goes down to I."
+],
+[
+"Тепер почуй тему й слідкуй за номерами сходинок.",
+"Now hear the theme and follow the degree numbers."
+],
+[
+"Зіграй сходинки I, II, III.",
+"Play degrees I, II, III."
+],
+[
+"Тоніка — До. Кожна кнопка грає каденцію, потім сходинку.",
+"The tonic is C. Each button plays a cadence, then a degree."
+],
+[
+"Почни з I.",
+"Start with I."
+],
+[
+"I — сама тоніка: звук спочинку.",
+"I is the tonic itself: the note of rest."
+],
+[
+"II — на крок вище тоніки: хоче повернутися вниз.",
+"II is a step above the tonic: it wants to go back down."
+],
+[
+"III — на дві сходинки вище: стійка, але не кінець.",
+"III is two degrees higher: stable, but not the end."
+],
+[
+"Ті самі сходинки в Соль мажорі — без підписів нот.",
+"The same degrees in G major, without note labels."
+],
+[
+"Порівнюй з тонікою, а не з висотою.",
+"Compare with the tonic, not with the pitch."
+],
+[
+"${ROMAN[d]} у Соль мажорі — ${noteName(67, d)}. ${d === 3 ? 'Вище, ніж Мі в До мажорі, але сходинка та сама.' : 'Місце від тоніки те саме.'}",
+"{1} in G major is {2}. {3}"
+],
+[
+"Низький звук — яка сходинка?",
+"A low note: which degree?"
+],
+[
+"Каденція Ре мажор, потім один звук.",
+"A cadence in D major, then one note."
+],
+[
+"Тоніка Ре, звук — Фа♯: дві сходинки вгору, III. Він нижчий за Соль, але номер рахуємо від тоніки.",
+"The tonic is D, the note is F♯: two degrees up, III. It is lower than G, but we count the number from the tonic."
+],
+[
+"Каденція, опорний зворот 1–3–5–1, потім звук. Сходинки видно.",
+"A cadence, the reference turn 1–3–5–1, then a note. The degrees are visible."
+],
+[
+"Каденція й опорний зворот. Сходинки сховано.",
+"A cadence and the reference turn. The degrees are hidden."
+],
+[
+"Яка сходинка: I, II чи III?",
+"Which degree: I, II or III?"
+],
+[
+"Тоніка ${tonicName(it.tonic)}, звук — ${noteName(it.tonic, it.degree)}: ${ROMAN[it.degree]} сходинка.",
+"The tonic is {1}, the note is {2}: degree {3}."
+],
+[
+"французька народна пісня, у Соль мажорі",
+"French folk song, in G major"
+],
+[
+"Тема «Сходи»",
+"Theme “Stairs”"
+],
+[
+"Тема «Відповідь»",
+"Theme “Answer”"
+],
+[
+"Тема «Повернення»",
+"Theme “Return”"
+],
+[
+"Звук 1",
+"Note 1"
+],
+[
+"Звук 2",
+"Note 2"
+],
+[
+"Звук 3",
+"Note 3"
+],
+[
+"${t.title}: перші три звуки.",
+"{1}: the first three notes."
+],
+[
+"Кожна кнопка грає каденцію й тему до цього звуку. Постав звук на I, II чи III, тоді перевір.",
+"Each button plays a cadence and the theme up to this note. Place the note on I, II or III, then check."
+],
+[
+"Тема росте звук за звуком",
+"The theme grows note by note"
+],
+[
+"Почути I, II, III від тоніки в двох тональностях.",
+"Hear I, II, III from the tonic in two keys."
+],
+[
+"Визначати сходинку, коли опорний зворот і сходинки зникають.",
+"Name the degree as the reference turn and the degrees disappear."
+],
+[
+"Розставити перші три звуки теми по сходинках.",
+"Place the first three notes of a theme on the degrees."
+],
+[
+"Простежити сходинки в «Оді до радості».",
+"Follow the degrees in the “Ode to Joy”."
+],
+[
+"Проспівай подумки від тоніки вгору: I, II, III. На якій сходинці зупинився звук?",
+"Sing up from the tonic in your head: I, II, III. On which degree did the note stop?"
+],
+[
+"Перший звук часто — тоніка або III. Порівняй кожен звук із тонікою каденції.",
+"The first note is often the tonic or III. Compare each note with the tonic of the cadence."
+],
+[
+"Порада: після каденції проспівай До–Ре–Мі від тоніки й зупинись на почутому звуці.",
+"Tip: after the cadence sing C–D–E from the tonic and stop on the note you heard."
+],
+[
+"Гама До мажор: вісім сходинок від До до До.",
+"The C major scale: eight degrees from C to C."
+],
+[
+"Головне — третя сходинка. Від До до Мі — велика терція.",
+"The main thing is the third degree. From C to E is a major third."
+]
+]

@@ -1,0 +1,2050 @@
+[
+[
+"Саме вона робить лад *мажорним* — не темп і не настрій.",
+"It is what makes the mode *major*: not the tempo and not the mood."
+],
+[
+"Порівняй: До–Мі♭–Соль. Третя сходинка нижча — це вже не мажор.",
+"Compare: C–E♭–G. The third degree is lower: this is no longer major."
+],
+[
+"Послухай перше речення «Оди до радості».",
+"Listen to the first sentence of the “Ode to Joy”."
+],
+[
+"Тема починається з третьої сходинки — Фа♯ над тонікою Ре. Мажор.",
+"The theme starts on the third degree, F♯ above the tonic D. Major."
+],
+[
+"Ре–Фа♯ — велика терція: саме вона робить лад мажорним.",
+"D–F♯ is a major third: that is what makes the mode major."
+],
+[
+"Почуй ще раз, як мелодія тримається мажорної III.",
+"Hear again how the melody holds on to the major III."
+],
+[
+"Гама До мажор",
+"C major scale"
+],
+[
+"Сходинки до третьої: тон, тон. Від До до Мі — велика терція.",
+"The degrees up to the third: tone, tone. From C to E is a major third."
+],
+[
+"Тризвук До–Мі–Соль",
+"Triad C–E–G"
+],
+[
+"До–Мі–Соль: велика терція внизу. Мажорний тризвук.",
+"C–E–G: a major third at the bottom. A major triad."
+],
+[
+"Опусти III: До–Мі♭–Соль",
+"Lower III: C–E♭–G"
+],
+[
+"Мі♭ нижче на півтон: терція мала. Це вже не мажор.",
+"E♭ is a semitone lower: the third is minor. This is no longer major."
+],
+[
+"Фраза з Мі♭",
+"A phrase with E♭"
+],
+[
+"Та сама фраза, лише III нижча — і лад змінився.",
+"The same phrase, only III is lower, and the mode has changed."
+],
+[
+"Зміни третю сходинку.",
+"Change the third degree."
+],
+[
+"Тоніка — До. Послухай мажор, потім опусти III.",
+"The tonic is C. Listen to major, then lower III."
+],
+[
+"Почни з гами До мажор.",
+"Start with the C major scale."
+],
+[
+"Повільно й тихо. Мажор чи ні?",
+"Slow and quiet. Major or not?"
+],
+[
+"Не поспішай із відповіддю за настроєм. Послухай третю сходинку.",
+"Don't rush to answer by the mood. Listen to the third degree."
+],
+[
+"Повільно й ніжно, але III — Ля над тонікою Фа: велика терція. Це мажор.",
+"Slow and gentle, but III is A above the tonic F: a major third. This is major."
+],
+[
+"Ноти й сходинки видно.",
+"The notes and degrees are visible."
+],
+[
+"Лише сходинки: III позначено.",
+"Only the degrees: III is marked."
+],
+[
+"Тоніка — ${tonicName(t, it.mode)}. Зараховується перша відповідь.",
+"The tonic is {1}. The first answer counts."
+],
+[
+"Тоніка — ${tonicName(t, it.mode)}. ${m.lead}",
+"The tonic is {1}. {2}"
+],
+[
+"III — ${third(t, it.mode)}: ${it.mode === 'major' ? 'велика терція над тонікою. Мажор' : 'мала терція над тонікою. Не мажор'}${it.bpm < 60 && it.mode === 'major' ? ', хоч і повільно' : it.bpm > 90 && it.mode !== 'major' ? ', хоч і швидко' : ''}.",
+"III is {1}: {2}{3}."
+],
+[
+"Тоніка Ре, III — Фа♯: велика терція. Мажор.",
+"The tonic is D, III is F♯: a major third. Major."
+],
+[
+"Тоніка До, мелодія спирається на До–Мі–Соль. Мажор.",
+"The tonic is C; the melody rests on C–E–G. Major."
+],
+[
+"народна пісня",
+"folk song"
+],
+[
+"До–Ре–Мі–До: III — Мі, велика терція. Мажор.",
+"C–D–E–C: III is E, a major third. Major."
+],
+[
+"Тоніка Соль, а над нею Сі♭ — мала терція. Це не мажор.",
+"The tonic is G, and above it B♭: a minor third. This is not major."
+],
+[
+"${t.title}: мажор чи ні?",
+"{1}: major or not?"
+],
+[
+"Справжня тема без акордів. Знайди тоніку й послухай третю сходинку.",
+"A real theme without chords. Find the tonic and listen to the third degree."
+],
+[
+"Послухати тему",
+"Listen to the theme"
+],
+[
+"Змінити третю сходинку й почути, як змінюється лад.",
+"Change the third degree and hear how the mode changes."
+],
+[
+"Чути мажор, коли ноти й сходинки зникають.",
+"Hear major as the notes and degrees disappear."
+],
+[
+"Шість фраз від різних тонік, повільних і швидких. Зараховується перша відповідь.",
+"Six phrases from different tonics, slow and fast. The first answer counts."
+],
+[
+"Визначити лад справжніх тем.",
+"Find the mode of real themes."
+],
+[
+"Почути мажорну III в «Оді до радості».",
+"Hear the major III in the “Ode to Joy”."
+],
+[
+"Послухай третій звук від тоніки. Велика терція — мажор, хоч би яким був темп.",
+"Listen to the third note from the tonic. A major third means major, whatever the tempo."
+],
+[
+"Знайди звук, на якому тема спочиває, і заспівай від нього три сходинки вгору.",
+"Find the note the theme rests on, and sing three degrees up from it."
+],
+[
+"Порада: перед відповіддю заспівай тоніку й третю сходинку. Настрій і темп не визначають лад.",
+"Tip: before answering, sing the tonic and the third degree. Mood and tempo do not define the mode."
+],
+[
+"Третя як перша (2/4)",
+"The third like the first (2/4)"
+],
+[
+"Раз-два, раз-два: перша й третя рівні. Це дві групи по дві — 2/4.",
+"One-two, one-two: the first and third are equal. These are two groups of two: 2/4."
+],
+[
+"Третя слабша за першу (4/4)",
+"The third weaker than the first (4/4)"
+],
+[
+"Раз-два-три-чотири: третя — друга опора, але слабша. Одна група з чотирьох — 4/4.",
+"One-two-three-four: the third is a second support, but weaker. One group of four: 4/4."
+],
+[
+"Третя зовсім слабка",
+"The third quite weak"
+],
+[
+"Лише один сильний удар на чотири: група з чотирьох, але без середньої опори вона звучить непевно.",
+"Only one strong strike in four: a group of four, but without the middle support it sounds uncertain."
+],
+[
+"Перша й третя долі рівні: раз-два, раз-два.",
+"The first and third beats are equal: one-two, one-two."
+],
+[
+"Тепер третя слабша за першу: раз-два-*три*-чотири.",
+"Now the third is weaker than the first: one-two-*three*-four."
+],
+[
+"У 4/4 акорд тримається цілий такт — чотири чверті.",
+"In 4/4 a chord lasts a whole bar: four quarters."
+],
+[
+"У 2/4 він змінюється вдвічі частіше.",
+"In 2/4 it changes twice as often."
+],
+[
+"Л. ван Бетховен, 4/4",
+"L. van Beethoven, 4/4"
+],
+[
+"Послухай тему «Оди до радості» цілком.",
+"Listen to the whole theme of the “Ode to Joy”."
+],
+[
+"Чотири чверті в такті. Речення закінчуються довгим звуком на третій долі.",
+"Four quarters in a bar. The sentences end with a long note on the third beat."
+],
+[
+"Позначено першу долю кожного такту",
+"The first beat of every bar is marked"
+],
+[
+"Почуй ще раз і рахуй: раз-два-три-чотири.",
+"Hear it again and count: one-two-three-four."
+],
+[
+"Посилюй і послаблюй третю долю.",
+"Strengthen and weaken the third beat."
+],
+[
+"Дванадцять ударів. Змінюється лише сила третьої долі.",
+"Twelve strikes. Only the strength of the third beat changes."
+],
+[
+"Почни з рівних першої й третьої.",
+"Start with the first and third equal."
+],
+[
+"Покажи такти: 4/4 чи 2/4?",
+"Show the bars: 4/4 or 2/4?"
+],
+[
+"Та сама мелодія. Змінюється, як часто приходить новий акорд.",
+"The same melody. What changes is how often a new chord comes."
+],
+[
+"Почни з 4/4.",
+"Start with 4/4."
+],
+[
+"Такти по чотири",
+"Bars of four"
+],
+[
+"Такти по дві",
+"Bars of two"
+],
+[
+"4/4: бас на першу й тихіше на третю, акорд — на цілий такт.",
+"4/4: the bass on the first and, quieter, on the third; the chord lasts a whole bar."
+],
+[
+"2/4: новий акорд кожні дві чверті, кожна непарна доля — «раз».",
+"2/4: a new chord every two quarters, every odd beat is “one”."
+],
+[
+"Удари рівні. Який розмір?",
+"The strikes are even. Which metre?"
+],
+[
+"Акцентів майже немає. Слухай, коли змінюється акорд.",
+"There are almost no accents. Listen to when the chord changes."
+],
+[
+"Акорд тримається чотири чверті, а фраза закінчується цілим тактом. Це 4/4: розмір чути не лише з акцентів.",
+"The chord lasts four quarters, and the phrase ends with a whole bar. This is 4/4: you hear the metre not only from accents."
+],
+[
+"Рисок немає: лише рівні чверті.",
+"No barlines: only even quarters."
+],
+[
+"Лише слух. Такти покажемо після відповіді.",
+"Only by ear. We will show the bars after the answer."
+],
+[
+"2/4 чи 4/4?",
+"2/4 or 4/4?"
+],
+[
+"Новий фрагмент. Зараховується перша відповідь.",
+"A new fragment. The first answer counts."
+],
+[
+"4/4: акорд тримається чотири чверті, на третій долі — слабша опора.",
+"4/4: the chord lasts four quarters; on the third beat, a weaker support."
+],
+[
+"2/4: новий акорд кожні дві чверті; кожна непарна доля — «раз».",
+"2/4: a new chord every two quarters; every odd beat is “one”."
+],
+[
+"Мелодія із супроводом",
+"A melody with accompaniment"
+],
+[
+"Вечірній хорал",
+"Evening chorale"
+],
+[
+"Польова полька",
+"Field polka"
+],
+[
+"Ще одна фраза: який запис правильний?",
+"One more phrase: which notation is right?"
+],
+[
+"Який запис відповідає звучанню?",
+"Which notation matches the sound?"
+],
+[
+"Ноти однакові. Різняться лише тактові риски.",
+"The notes are the same. Only the barlines differ."
+],
+[
+"Запис ${LETTERS[i]} · ${b}/4",
+"Notation {1} · {2}/4"
+],
+[
+"«${ph.title}» — ${ph.beats}/4: ${ph.beats === 4 ? 'акорд тримається цілий такт із чотирьох чвертей' : 'новий акорд кожні дві чверті'}.",
+"“{1}” is {2}/4: {3}."
+],
+[
+"Посилити й послабити третю долю й почути різницю між 4/4 і 2/4.",
+"Strengthen and weaken the third beat and hear the difference between 4/4 and 2/4."
+],
+[
+"Визначати розмір, коли риски зникають.",
+"Find the metre as the barlines disappear."
+],
+[
+"Шість нових фрагментів. Зараховується перша відповідь.",
+"Six new fragments. The first answer counts."
+],
+[
+"Обрати запис, тактові риски якого відповідають звучанню.",
+"Choose the notation whose barlines match the sound."
+],
+[
+"Почути 4/4 в «Оді до радості».",
+"Hear 4/4 in the “Ode to Joy”."
+],
+[
+"Чи є відчутний підсилений удар посередині групи? І як часто змінюється акорд: кожні дві чверті чи кожні чотири?",
+"Is there a noticeably stronger strike in the middle of the group? And how often does the chord change: every two quarters or every four?"
+],
+[
+"Слухай, де змінюється акорд, і порівняй з тактовими рисками в записах.",
+"Listen to where the chord changes and compare with the barlines in the notations."
+],
+[
+"Порада: рахуй «раз-два-три-чотири» і стеж, чи новий акорд приходить на «три». Якщо так — це 2/4.",
+"Tip: count “one-two-three-four” and watch whether a new chord comes on “three”. If so, it is 2/4."
+],
+[
+"2/4 · по дві",
+"2/4 · in two"
+],
+[
+"3/4 · по три",
+"3/4 · in three"
+],
+[
+"раз-два",
+"one-two"
+],
+[
+"раз-два-три",
+"one-two-three"
+],
+[
+"Дванадцять рівних звуків. Бас приходить через два: раз-два.",
+"Twelve even notes. The bass comes every two: one-two."
+],
+[
+"Ті самі звуки, але бас — через три: раз-два-три.",
+"The same notes, but the bass comes every three: one-two-three."
+],
+[
+"Розмір записує групу: 2/4 — по дві чверті, 3/4 — по три.",
+"The time signature writes down the group: 2/4 is two quarters, 3/4 three."
+],
+[
+"3/4: три чверті в такті · 2/4: дві",
+"3/4: three quarters in a bar · 2/4: two"
+],
+[
+"«Щедрик» · 3/4",
+"“Shchedryk” · 3/4"
+],
+[
+"Моцарт, K. 265 · 2/4",
+"Mozart, K. 265 · 2/4"
+],
+[
+"«Щедрик» Леонтовича: мотив кружляє по три чверті.",
+"Leontovych's “Shchedryk”: the motif circles in threes of quarters."
+],
+[
+"Тема Моцарта K. 265 крокує по дві.",
+"Mozart's theme K. 265 walks in twos."
+],
+[
+"В. А. Моцарт, K. 265",
+"W. A. Mozart, K. 265"
+],
+[
+"Перші долі тактів: у «Щедрику» — раз-два-три, у Моцарта — раз-два.",
+"The first beats of the bars: in “Shchedryk” one-two-three, in Mozart one-two."
+],
+[
+"3/4 і 2/4: позначено першу долю кожного такту",
+"3/4 and 2/4: the first beat of every bar is marked"
+],
+[
+"Тепер обидва поспіль. Рахуй про себе.",
+"Now both in a row. Count to yourself."
+],
+[
+"Постав тактові риски.",
+"Place the barlines."
+],
+[
+"Мелодія однакова: дванадцять рівних чвертей. Змінюються риски й супровід.",
+"The melody is the same: twelve even quarters. The barlines and the accompaniment change."
+],
+[
+"Почни з рисок через дві чверті.",
+"Start with barlines every two quarters."
+],
+[
+"Риски через 2 — марш",
+"Barlines every 2: a march"
+],
+[
+"Риски через 3 — вальс",
+"Barlines every 3: a waltz"
+],
+[
+"2/4: бас на кожну другу чверть, шість тактів. Раз-два, як крок.",
+"2/4: the bass on every second quarter, six bars. One-two, like a step."
+],
+[
+"3/4: бас на кожну третю чверть, чотири такти. Раз-два-три, як вальс.",
+"3/4: the bass on every third quarter, four bars. One-two-three, like a waltz."
+],
+[
+"Подиригуй вальсом: торкайся на «раз».",
+"Conduct the waltz: touch on “one”."
+],
+[
+"Перші два такти слухай. Далі натискай на першу долю кожного такту.",
+"Listen to the first two bars. Then press on the first beat of every bar."
+],
+[
+"Так: бас і нова гармонія приходять разом із «раз».",
+"Yes: the bass and a new harmony arrive together with “one”."
+],
+[
+"Слухай бас: він звучить саме на «раз». Між ним — два легкі акорди.",
+"Listen to the bass: it sounds exactly on “one”. Between, two light chords."
+],
+[
+"Гучні звуки — ще не такт.",
+"Loud notes are not yet a bar."
+],
+[
+"У мелодії гучна кожна друга нота. Порахуй бас.",
+"In the melody every second note is loud. Count the bass."
+],
+[
+"Бас і акорди групують по три: це 3/4. Гучні ноти мелодії через дві — це акценти всередині тактів, а не такти.",
+"The bass and chords group in threes: this is 3/4. The loud melody notes every two are accents inside the bars, not bars."
+],
+[
+"Рисок немає: видно лише рівні чверті.",
+"No barlines: only even quarters are visible."
+],
+[
+"По дві чи по три?",
+"In two or in three?"
+],
+[
+"${it.beats}/4: бас і новий акорд приходять кожні ${it.beats === 2 ? 'дві' : 'три'} чверті — ${WORD[it.beats]}.",
+"{1}/4: the bass and a new chord arrive every {2} quarters: {3}."
+],
+[
+"Подиригуй: «${pc.title}».",
+"Conduct: “{1}”."
+],
+[
+"Перші два такти слухай і знайди групу. Далі торкайся на «раз» кожного такту.",
+"Listen to the first two bars and find the group. Then touch on the “one” of every bar."
+],
+[
+"Ноти з’являться після спроби",
+"The notes will appear after the attempt"
+],
+[
+"Щедрик і K. 265",
+"Shchedryk and K. 265"
+],
+[
+"М. Леонтович, В. А. Моцарт",
+"M. Leontovych, W. A. Mozart"
+],
+[
+"Переставити тактові риски й почути марш або вальс.",
+"Move the barlines and hear a march or a waltz."
+],
+[
+"Визначати групу, коли риски зникають.",
+"Find the group as the barlines disappear."
+],
+[
+"Подиригувати справжніми творами в 3/4 і 2/4.",
+"Conduct real works in 3/4 and 2/4."
+],
+[
+"Почути 3/4 у «Щедрику» і 2/4 у темі Моцарта.",
+"Hear 3/4 in “Shchedryk” and 2/4 in Mozart's theme."
+],
+[
+"Скільки кроків від одного сильного до наступного? Слухай бас і зміну акорду, а не гучну ноту мелодії.",
+"How many steps from one strong beat to the next? Listen to the bass and the change of chord, not a loud melody note."
+],
+[
+"Знайди, де мотив починається знову: це «раз».",
+"Find where the motif starts again: that is “one”."
+],
+[
+"Порада: рахуй уголос «раз-два» і «раз-два-три» під музику. Той рахунок, що збігається з басом, і є розмір.",
+"Tip: count “one-two” and “one-two-three” aloud with the music. The count that matches the bass is the metre."
+],
+[
+"Гама до мінор: та сама тоніка До, інші сходинки.",
+"The C minor scale: the same tonic C, different degrees."
+],
+[
+"Третя сходинка — Мі♭: від тоніки мала терція.",
+"The third degree is E♭: a minor third from the tonic."
+],
+[
+"Нижчі ще VI і VII: Ля♭ і Сі♭. Це *натуральний мінор*.",
+"VI and VII are lower too: A♭ and B♭. This is *natural minor*."
+],
+[
+"Мажор і мінор від До: спільна тоніка, різна III.",
+"Major and minor from C: a shared tonic, a different III."
+],
+[
+"До мажор: До–Мі–Соль · до мінор: До–Мі♭–Соль",
+"C major: C–E–G · C minor: C–E♭–G"
+],
+[
+"Мотив кружляє навколо Сі♭ і спускається на Соль. Над тонікою — мала терція.",
+"The motif circles around B♭ and goes down to G. Above the tonic, a minor third."
+],
+[
+"Соль–Сі♭: мала терція над тонікою — мінорна III.",
+"G–B♭: a minor third above the tonic, the minor III."
+],
+[
+"Почуй мотив ще раз: мінор без жодного «сумного» ярлика.",
+"Hear the motif again: minor without any “sad” label."
+],
+[
+"Гама до мінор",
+"C minor scale"
+],
+[
+"Тризвук мажор",
+"Major triad"
+],
+[
+"Тризвук мінор",
+"Minor triad"
+],
+[
+"Мажор: III — Мі, VI — Ля, VII — Сі.",
+"Major: III is E, VI is A, VII is B."
+],
+[
+"Мінор: III — Мі♭, VI — Ля♭, VII — Сі♭. Тоніка та сама.",
+"Minor: III is E♭, VI is A♭, VII is B♭. The tonic is the same."
+],
+[
+"До–Мі–Соль: велика терція внизу.",
+"C–E–G: a major third at the bottom."
+],
+[
+"До–Мі♭–Соль: мала терція внизу. Квінта До–Соль не змінилася.",
+"C–E♭–G: a minor third at the bottom. The fifth C–G has not changed."
+],
+[
+"Перемкни мажор і мінор.",
+"Switch between major and minor."
+],
+[
+"Тоніка — До. Слухай сходинки, а не настрій.",
+"The tonic is C. Listen to the degrees, not the mood."
+],
+[
+"Та сама фраза — дві III.",
+"The same phrase, two IIIs."
+],
+[
+"Змінюється лише третя сходинка (і нижні VI, VII).",
+"Only the third degree changes (and the lowered VI, VII)."
+],
+[
+"Почни з мажорного варіанта.",
+"Start with the major version."
+],
+[
+"Фраза в мажорі",
+"The phrase in major"
+],
+[
+"Мажор: Мі, Ля, Сі.",
+"Major: E, A, B."
+],
+[
+"Фраза в мінорі",
+"The phrase in minor"
+],
+[
+"Мінор: Мі♭, Ля♭, Сі♭. Контур той самий, лад інший.",
+"Minor: E♭, A♭, B♭. The contour is the same, the mode is different."
+],
+[
+"Третю сходинку позначено: слухай її.",
+"The third degree is marked: listen to it."
+],
+[
+"Позначено лише тоніку.",
+"Only the tonic is marked."
+],
+[
+"Мажор чи мінор?",
+"Major or minor?"
+],
+[
+"III — ${third(t, it.mode)}: ${it.mode === 'major' ? 'велика терція над тонікою, мажор' : 'мала терція над тонікою, мінор'}${it.bpm < 60 && it.mode === 'major' ? ' — хоч і повільно' : it.bpm > 90 && it.mode === 'minor' ? ' — хоч і швидко' : ''}.",
+"III is {1}: {2}{3}."
+],
+[
+"оригінал у мажорі",
+"the original in major"
+],
+[
+"мінорна зміна: Мі♭ замість Мі",
+"a minor change: E♭ instead of E"
+],
+[
+"змінено ритм, лад той самий — мажор",
+"the rhythm changed, the mode is the same: major"
+],
+[
+"Варіант А",
+"Version A"
+],
+[
+"Варіант Б",
+"Version B"
+],
+[
+"Варіант В",
+"Version C"
+],
+[
+"Frère Jacques: який варіант мінорний?",
+"Frère Jacques: which version is minor?"
+],
+[
+"Три варіанти пісні. Лише в одному змінено лад.",
+"Three versions of the song. The mode is changed in only one."
+],
+[
+"народна пісня · навчальні варіанти",
+"folk song · study versions"
+],
+[
+"Три варіанти",
+"Three versions"
+],
+[
+"Перемикати мажор і мінор від однієї тоніки.",
+"Switch between major and minor from one tonic."
+],
+[
+"Розрізняти лад, коли позначки сходинок зникають.",
+"Tell the mode as the degree marks disappear."
+],
+[
+"Шість фраз від різних тонік і в різних темпах. Зараховується перша відповідь.",
+"Six phrases from different tonics and at different tempos. The first answer counts."
+],
+[
+"Знайти мінорний варіант знайомої пісні.",
+"Find the minor version of a familiar song."
+],
+[
+"Почути мінорну III у «Щедрику».",
+"Hear the minor III in “Shchedryk”."
+],
+[
+"Порівняй третій ступінь з мажорним варіантом: він нижчий на півтон — це мінор.",
+"Compare the third degree with the major version: it is a semitone lower, so it is minor."
+],
+[
+"Слухай третій звук пісні: Мі чи Мі♭? Ритм не змінює лад.",
+"Listen to the third note of the song: E or E♭? The rhythm does not change the mode."
+],
+[
+"Порада: заспівай тоніку і третю сходинку в мажорі, потім опусти її на півтон. Так звучить мінор.",
+"Tip: sing the tonic and the third degree in major, then lower it by a semitone. That is how minor sounds."
+],
+[
+"Ре мажор: тоніка Ре, над нею Фа♯.",
+"D major: the tonic D, F♯ above it."
+],
+[
+"Ре мінор: тоніка та сама, над нею Фа.",
+"D minor: the same tonic, F above it."
+],
+[
+"Соль мажор і соль мінор: інша висота, ті самі два маршрути.",
+"G major and G minor: a different pitch, the same two routes."
+],
+[
+"Лад — це відстані від тоніки, а не висота звуків.",
+"A mode is distances from the tonic, not the pitch of the notes."
+],
+[
+"Мажор: велика терція над тонікою · мінор: мала",
+"Major: a major third above the tonic · minor: a minor one"
+],
+[
+"Моцарт, тема K. 265 · До мажор",
+"Mozart, theme K. 265 · C major"
+],
+[
+"Бетховен, «До Елізи» · ля мінор",
+"Beethoven, “Für Elise” · A minor"
+],
+[
+"Тема Моцарта K. 265 спирається на До–Мі–Соль.",
+"Mozart's theme K. 265 rests on C–E–G."
+],
+[
+"«До Елізи» Бетховена спочиває на Ля, з До над ним.",
+"Beethoven's “Für Elise” rests on A, with C above it."
+],
+[
+"До–Мі — велика терція, мажор. Ля–До — мала терція, мінор.",
+"C–E is a major third: major. A–C is a minor third: minor."
+],
+[
+"Над тонікою До — Мі (в.3) · над тонікою Ля — До (м.3)",
+"Above the tonic C, E (M3) · above the tonic A, C (m3)"
+],
+[
+"Тепер обидва фрагменти поспіль: два лади, дві тоніки.",
+"Now both fragments in a row: two modes, two tonics."
+],
+[
+"Від До",
+"From C"
+],
+[
+"Від Соль",
+"From G"
+],
+[
+"Від Ре",
+"From D"
+],
+[
+"Від Ля",
+"From A"
+],
+[
+"Перенеси фразу на іншу тоніку.",
+"Move the phrase to another tonic."
+],
+[
+"Та сама мажорна фраза від різних звуків.",
+"The same major phrase from different notes."
+],
+[
+"Почни від До.",
+"Start from C."
+],
+[
+"${keyName(o.tonic, 'major')}: над тонікою ${third(o.tonic, 'major')} — велика терція. Висота інша, лад той самий.",
+"{1}: above the tonic, {2}: a major third. The pitch is different, the mode is the same."
+],
+[
+"Два маршрути від однієї тоніки.",
+"Two routes from one tonic."
+],
+[
+"Ре мажор і ре мінор, соль мажор і соль мінор.",
+"D major and D minor, G major and G minor."
+],
+[
+"Почни з ре мажору.",
+"Start with D major."
+],
+[
+"${keyName(t, m)}: III — ${third(t, m)}, ${m === 'major' ? 'велика' : 'мала'} терція над тонікою.",
+"{1}: III is {2}, a {3} third above the tonic."
+],
+[
+"Без нот: та сама фраза, нова тоніка.",
+"No notes: the same phrase, a new tonic."
+],
+[
+"Знайди тоніку, потім III ступінь.",
+"Find the tonic, then degree III."
+],
+[
+"Тоніка Фа, над нею ${third(65, 'minor')} — мала терція. Мінор, хоч темп швидкий.",
+"The tonic is F, above it {1}: a minor third. Minor, though the tempo is fast."
+],
+[
+"Фраза без нот",
+"A phrase without notes"
+],
+[
+"Спершу звучить тоніка. Сходинки видно.",
+"First the tonic sounds. The degrees are visible."
+],
+[
+"Спершу звучить тоніка. Сходинки сховано.",
+"First the tonic sounds. The degrees are hidden."
+],
+[
+"Лише фраза. Знайди тоніку самостійно.",
+"Only the phrase. Find the tonic yourself."
+],
+[
+"${keyName(t, it.mode)}: над тонікою ${tonicName(t, it.mode)} звучить ${third(t, it.mode)} — ${it.mode === 'major' ? 'велика' : 'мала'} терція.",
+"{1}: above the tonic {2} sounds {3}: a {4} third."
+],
+[
+"Тоніка, потім фраза",
+"The tonic, then the phrase"
+],
+[
+"ре мажор: Ре–Фа♯",
+"D major: D–F♯"
+],
+[
+"до мажор: До–Мі",
+"C major: C–E"
+],
+[
+"ля мінор: Ля–До",
+"A minor: A–C"
+],
+[
+"мінор: Соль–Сі♭",
+"minor: G–B♭"
+],
+[
+"Фрагмент ${LETTERS[i]}",
+"Fragment {1}"
+],
+[
+"Розклади справжні фрагменти за ладом.",
+"Sort the real fragments by mode."
+],
+[
+"Послухай кожен фрагмент і поклади його до мажору чи мінору. Тоді перевір.",
+"Listen to each fragment and put it into major or minor. Then check."
+],
+[
+"Слухай тоніку і III",
+"Listen to the tonic and III"
+],
+[
+"Чотири фрагменти",
+"Four fragments"
+],
+[
+"усе розкладено правильно",
+"everything is sorted correctly"
+],
+[
+"є помилки в розкладі",
+"there are mistakes in the sorting"
+],
+[
+"K. 265 і «До Елізи»",
+"K. 265 and “Für Elise”"
+],
+[
+"В. А. Моцарт, Л. ван Бетховен",
+"W. A. Mozart, L. van Beethoven"
+],
+[
+"Перенести фразу на іншу тоніку й почути, що лад зберігається.",
+"Move a phrase to another tonic and hear that the mode stays."
+],
+[
+"Визначати лад спершу від почутої тоніки, потім без неї.",
+"Find the mode first from a tonic you hear, then without it."
+],
+[
+"Розкласти справжні фрагменти за ладом.",
+"Sort real fragments by mode."
+],
+[
+"Почути мажор і мінор у двох справжніх творах.",
+"Hear major and minor in two real works."
+],
+[
+"Знайди тоніку, звук спочинку фрази. Потім III ступінь: велика терція над тонікою — мажор, мала — мінор.",
+"Find the tonic, the note the phrase rests on. Then degree III: a major third above the tonic means major, a minor one minor."
+],
+[
+"Для кожного фрагмента: на якому звуці він спочиває, і який звук звучить на терцію вище?",
+"For each fragment: which note does it rest on, and which note sounds a third higher?"
+],
+[
+"Порада: не визначай лад за настроєм. Заспівай тоніку й третю сходинку над нею.",
+"Tip: don't judge the mode by the mood. Sing the tonic and the third degree above it."
+],
+[
+"Спокій: стійкий",
+"Rest: stable"
+],
+[
+"Очікування: нестійкий",
+"Expectation: unstable"
+],
+[
+"Спершу акорди називають тоніку: До.",
+"First the chords name the tonic: C."
+],
+[
+"До, Мі, Соль — звуки, на яких можна спочити. Вони *стійкі*.",
+"C, E, G are notes you can rest on. They are *stable*."
+],
+[
+"Ре, Фа, Сі — *нестійкі*: після них хочеться продовження.",
+"D, F, B are *unstable*: after them you want to go on."
+],
+[
+"Сі тягнеться до До — і напруга знімається.",
+"B pulls to C, and the tension is released."
+],
+[
+"Стійкість — це не «остання нота», а спокій після неї.",
+"Stability is not “the last note”, but the calm after it."
+],
+[
+"Послухай тему «Оди до радості» до кінця.",
+"Listen to the theme of the “Ode to Joy” to the end."
+],
+[
+"Перше речення зупиняється на Мі — нестійко. Друге — на тоніці Ре.",
+"The first sentence stops on E: unstable. The second on the tonic D."
+],
+[
+"II — чекає",
+"II: waiting"
+],
+[
+"I — спокій",
+"I: rest"
+],
+[
+"Тому після першого речення мелодія мусить продовжитися.",
+"So after the first sentence the melody has to go on."
+],
+[
+"Почуй ще раз: питання — і спокійна відповідь.",
+"Hear it again: a question, and a calm answer."
+],
+[
+"Зупини на До (I)",
+"Stop on C (I)"
+],
+[
+"На До фраза спочиває. Це тоніка — найстійкіший звук.",
+"On C the phrase rests. This is the tonic, the most stable note."
+],
+[
+"Зупини на Ре (II)",
+"Stop on D (II)"
+],
+[
+"На Ре фраза ніби питає: хочеться ще одного кроку вниз.",
+"On D the phrase seems to ask: you want one more step down."
+],
+[
+"Зупини на Соль (V)",
+"Stop on G (V)"
+],
+[
+"Соль теж стійкий: зупинка спокійна, хоч і не така остаточна.",
+"G is stable too: the stop is calm, though not as final."
+],
+[
+"Зупини на Сі (VII)",
+"Stop on B (VII)"
+],
+[
+"Сі гостро тягнеться вгору до До. Нестійкий.",
+"B pulls sharply up to C. Unstable."
+],
+[
+"Сі → До",
+"B → C"
+],
+[
+"Сі → До: найсильніше тяжіння, на пів тону вгору.",
+"B → C: the strongest pull, a semitone up."
+],
+[
+"Ре → До",
+"D → C"
+],
+[
+"Ре → До: крок униз, і настає спокій.",
+"D → C: a step down, and calm arrives."
+],
+[
+"Фа → Мі",
+"F → E"
+],
+[
+"Фа → Мі: нестійкий звук сходить на стійкий сусідній.",
+"F → E: an unstable note goes down to a stable neighbour."
+],
+[
+"Зупини фразу на різних звуках.",
+"Stop the phrase on different notes."
+],
+[
+"Тоніка — До. Обери, де зупинитися, і послухай.",
+"The tonic is C. Choose where to stop, and listen."
+],
+[
+"Почни із зупинки на До.",
+"Start with a stop on C."
+],
+[
+"Почуй, куди тягнуться нестійкі.",
+"Hear where the unstable notes pull."
+],
+[
+"Кожен нестійкий звук має свою стійку сусідку.",
+"Each unstable note has its own stable neighbour."
+],
+[
+"Почни із Сі → До.",
+"Start with B → C."
+],
+[
+"Тоніку позначено на драбині, звуки світяться.",
+"The tonic is marked on the ladder; the notes light up."
+],
+[
+"Тоніку позначено, номерів немає.",
+"The tonic is marked, without numbers."
+],
+[
+"Лише слухом. Драбина з’явиться після відповіді.",
+"By ear only. The ladder will appear after the answer."
+],
+[
+"Фраза зупинилася стійко чи нестійко?",
+"Did the phrase stop stably or unstably?"
+],
+[
+"${keyName(t)}. Зараховується перша відповідь.",
+"{1}. The first answer counts."
+],
+[
+"Кінець на ${endName}: ${['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][(it.end - 1) % 7]} ступінь — ${answer === 'stable' ? 'стійкий, фраза спочиває' : 'нестійкий, хочеться продовження'}.",
+"The end on {1}: degree {2}, {3}."
+],
+[
+"«Ода до радості»: яке речення закінчується спокійно?",
+"“Ode to Joy”: which sentence ends calmly?"
+],
+[
+"Два речення теми. Послухай кожне окремо.",
+"Two sentences of the theme. Listen to each separately."
+],
+[
+"Речення 1",
+"Sentence 1"
+],
+[
+"Речення 2",
+"Sentence 2"
+],
+[
+"Перше",
+"The first"
+],
+[
+"Друге",
+"The second"
+],
+[
+"Друге речення приходить на тоніку Ре — спокій. Перше зупиняється на Мі й чекає продовження.",
+"The second sentence arrives on the tonic D: rest. The first stops on E and waits to go on."
+],
+[
+"Два речення",
+"Two sentences"
+],
+[
+"На якому звуці зупиняється перше речення?",
+"On which note does the first sentence stop?"
+],
+[
+"Тоніка — Ре. Можна спершу почути її окремо.",
+"The tonic is D. You can hear it on its own first."
+],
+[
+"Послухати речення 1",
+"Listen to sentence 1"
+],
+[
+"Тоніка Ре",
+"Tonic D"
+],
+[
+"Ре — I",
+"D: I"
+],
+[
+"Мі — II",
+"E: II"
+],
+[
+"Фа♯ — III",
+"F♯: III"
+],
+[
+"На Мі, II ступені: на крок вище тоніки. Тому речення звучить як питання.",
+"On E, degree II: a step above the tonic. That is why the sentence sounds like a question."
+],
+[
+"Зупиняти фразу на різних ступенях і чути спокій чи очікування.",
+"Stop a phrase on different degrees and hear rest or expectation."
+],
+[
+"Визначати стійкість, коли позначки зникають.",
+"Tell stability as the marks disappear."
+],
+[
+"Шість фраз у різних тональностях. Зараховується перша відповідь.",
+"Six phrases in different keys. The first answer counts."
+],
+[
+"Почути, як закінчуються речення «Оди до радості».",
+"Hear how the sentences of the “Ode to Joy” end."
+],
+[
+"Почути питання й відповідь у темі Бетховена.",
+"Hear a question and an answer in Beethoven's theme."
+],
+[
+"Послухай тонічну опору й порівняй: чи можна на цьому звуці спочити?",
+"Listen to the tonic support and compare: can you rest on this note?"
+],
+[
+"Заспівай тоніку Ре після речення. Якщо речення вже на ній — воно завершене.",
+"Sing the tonic D after the sentence. If the sentence is already on it, it is complete."
+],
+[
+"Порада: після кожної фрази заспівай тоніку. Якщо до неї ще треба йти — кінець був нестійкий.",
+"Tip: after each phrase sing the tonic. If you still have to go to it, the end was unstable."
+],
+[
+"Розмір",
+"Metre"
+],
+[
+"Завершення",
+"Ending"
+],
+[
+"Незавершена",
+"Unfinished"
+],
+[
+"${keyName(ph.tonic, ph.mode)} · ${ph.beats}/4 · ${closed(ph) ? 'завершена' : 'незавершена'}",
+"{1} · {2}/4 · {3}"
+],
+[
+"Паспорт фрази",
+"Phrase passport"
+],
+[
+"Тоніка: на якому звуці фраза спочиває?",
+"Tonic: which note does the phrase rest on?"
+],
+[
+"Послухай фразу, потім три звуки. Обери той, що звучить як дім.",
+"Listen to the phrase, then three notes. Choose the one that sounds like home."
+],
+[
+"Звук ${LETTERS[i]}",
+"Note {1}"
+],
+[
+"Звук ${l}",
+"Note {1}"
+],
+[
+"Звук ${LETTERS[answer]} — ${tonicName(ph.tonic, ph.mode)}: на ньому фраза закінчується й спочиває. Інші — V і III сходинки.",
+"Note {1} is {2}: the phrase ends and rests on it. The others are degrees V and III."
+],
+[
+"Фраза, потім три звуки",
+"A phrase, then three notes"
+],
+[
+"Лад: мажор чи мінор?",
+"Mode: major or minor?"
+],
+[
+"Знайди тоніку й послухай третю сходинку над нею.",
+"Find the tonic and listen to the third degree above it."
+],
+[
+"${keyName(ph.tonic, ph.mode)}: над тонікою ${ph.mode === 'major' ? 'велика' : 'мала'} терція.",
+"{1}: a {2} third above the tonic."
+],
+[
+"Фраза із супроводом",
+"A phrase with accompaniment"
+],
+[
+"Розмір: по скільки чвертей у такті?",
+"Metre: how many quarters in a bar?"
+],
+[
+"Скільки кроків від одного сильного до наступного? Слухай бас і зміну акорду.",
+"How many steps from one strong beat to the next? Listen to the bass and the change of chord."
+],
+[
+"${ph.beats}/4: бас і новий акорд приходять кожні ${{2: 'дві', 3: 'три', 4: 'чотири'}[ph.beats]} чверті${ph.beats === 4 ? ', на третій долі — слабша опора' : ''}.",
+"{1}/4: the bass and a new chord come every {2} quarters{3}."
+],
+[
+"Завершення: фраза закінчилась?",
+"Ending: has the phrase ended?"
+],
+[
+"Послухай останній звук. Він на тоніці чи ще чекає продовження?",
+"Listen to the last note. Is it on the tonic, or does it still wait to go on?"
+],
+[
+"Фраза закінчується на тоніці ${tonicName(ph.tonic, ph.mode)} після V: завершено.",
+"The phrase ends on the tonic {1} after V: complete."
+],
+[
+"Фраза зупиняється на ${ph.end === 5 ? 'V' : ph.end === 2 ? 'II' : 'VII'} сходинці над акордом V: звук чекає продовження.",
+"The phrase stops on degree {1} over the chord V: the note waits to go on."
+],
+[
+"Почути тоніку після фрази",
+"Hear the tonic after the phrase"
+],
+[
+"Слухай кінець фрази",
+"Listen to the end of the phrase"
+],
+[
+"Нова фраза. Слухай цілком.",
+"A new phrase. Listen to it whole."
+],
+[
+"Опора — Соль: тут фраза спочиває.",
+"The home note is G: the phrase rests here."
+],
+[
+"Тоніка: Соль",
+"Tonic: G"
+],
+[
+"Над Соль — Сі: велика терція. Лад — мажор. Розмір — 3/4.",
+"Above G, B: a major third. The mode is major. The metre is 3/4."
+],
+[
+"Кожну ознаку перевіряємо окремо — так складається паспорт.",
+"We check each feature separately: this is how the passport is made."
+],
+[
+"народна пісня-канон",
+"folk round"
+],
+[
+"Послухай «Frère Jacques» цілком: паспорт складемо разом.",
+"Listen to the whole of “Frère Jacques”: we will make its passport together."
+],
+[
+"Тоніка До, лад мажор, розмір 4/4. Пісня завершується на тоніці.",
+"Tonic C, mode major, metre 4/4. The song ends on the tonic."
+],
+[
+"Паспорт: До мажор · 4/4 · завершена",
+"Passport: C major · 4/4 · complete"
+],
+[
+"Почуй пісню ще раз і перевір кожну ознаку самостійно.",
+"Hear the song again and check each feature yourself."
+],
+[
+"Розбери фразу: опора → лад → розмір.",
+"Take the phrase apart: home → mode → metre."
+],
+[
+"Кожна кнопка показує одну ознаку тієї самої фрази.",
+"Each button shows one feature of the same phrase."
+],
+[
+"Почни з усієї фрази.",
+"Start with the whole phrase."
+],
+[
+"Уся фраза",
+"The whole phrase"
+],
+[
+"Фраза в Соль мажорі, 3/4, закінчується на Соль.",
+"A phrase in G major, 3/4, ending on G."
+],
+[
+"Опора",
+"Home"
+],
+[
+"Тоніка — Соль: після фрази цей звук звучить як дім.",
+"The tonic is G: after the phrase this note sounds like home."
+],
+[
+"Соль–Ля–Сі: III — Сі, велика терція над тонікою. Мажор.",
+"G–A–B: III is B, a major third above the tonic. Major."
+],
+[
+"Лише супровід: бас кожні три чверті — 3/4.",
+"Only the accompaniment: the bass every three quarters, 3/4."
+],
+[
+"Завершення: та сама фраза, інший кінець.",
+"Ending: the same phrase, a different end."
+],
+[
+"Порівняй закінчення на тоніці й на V.",
+"Compare an ending on the tonic and on V."
+],
+[
+"Почни із завершеної фрази.",
+"Start with the complete phrase."
+],
+[
+"Кінець на тоніці",
+"End on the tonic"
+],
+[
+"V → I: фраза завершена.",
+"V → I: the phrase is complete."
+],
+[
+"Кінець на V",
+"End on V"
+],
+[
+"Фраза зупинилась на Ре над акордом V: хочеться продовження.",
+"The phrase stopped on D over the chord V: you want it to go on."
+],
+[
+"Зараз визначаємо лише тоніку. Фраза закінчується на ній.",
+"Now we find only the tonic. The phrase ends on it."
+],
+[
+"Тепер лише лад. Тоніку вже знайдено: слухай III над нею.",
+"Now only the mode. The tonic is already found: listen to III above it."
+],
+[
+"Тепер лише розмір: рахуй від баса до баса.",
+"Now only the metre: count from bass to bass."
+],
+[
+"Тепер лише завершення: слухай останній звук.",
+"Now only the ending: listen to the last note."
+],
+[
+"Паспорт фрази ${n + 1}. ${FEATURE[f]} — лише ця ознака.",
+"Passport of phrase {1}. {2}: only this feature."
+],
+[
+"${explain(api, r)} Паспорт: ${passportText(ph)}.",
+"{1} Passport: {2}."
+],
+[
+"${r.missionCorrect} із ${r.missionTotal} ознак",
+"{1} of {2} features"
+],
+[
+"Розібрати фразу по ознаках: опора, лад, розмір, завершення.",
+"Take a phrase apart by features: home, mode, metre, ending."
+],
+[
+"Визначати по одній ознаці.",
+"Identify one feature at a time."
+],
+[
+"Шість змішаних запитань. Зараховується перша відповідь.",
+"Six mixed questions. The first answer counts."
+],
+[
+"Скласти паспорт двох нових фраз: тоніка, лад, розмір, завершення.",
+"Make passports of two new phrases: tonic, mode, metre, ending."
+],
+[
+"Скласти паспорт пісні «Frère Jacques».",
+"Make a passport of the song “Frère Jacques”."
+],
+[
+"Яку ознаку ти зараз визначаєш? Тоніка — звук спочинку; лад — терція над тонікою; розмір — відстань між басами; завершення — останній звук.",
+"Which feature are you identifying now? The tonic is the note of rest; the mode is the third above the tonic; the metre is the distance between basses; the ending is the last note."
+],
+[
+"Одна ознака за раз. Перечитай назву завдання: що саме треба визначити?",
+"One feature at a time. Reread the name of the task: what exactly do you need to identify?"
+],
+[
+"Порада: перед кожною відповіддю скажи собі, яку ознаку визначаєш, і слухай лише її.",
+"Tip: before each answer tell yourself which feature you are identifying, and listen only to it."
+],
+[
+"Соль♭",
+"G♭"
+],
+[
+"зм.3",
+"d3"
+],
+[
+"До–Мі–Соль: велика й мала терції, квінта чиста.",
+"C–E–G: a major and a minor third, a perfect fifth."
+],
+[
+"До–Мі♭–Соль♭: дві малі терції. Квінта зменшена.",
+"C–E♭–G♭: two minor thirds. The fifth is diminished."
+],
+[
+"До–Мі–Соль♯: дві великі терції. Квінта збільшена.",
+"C–E–G♯: two major thirds. The fifth is augmented."
+],
+[
+"Рамка-квінта змінилася, а терції стали *однаковими*.",
+"The frame of the fifth has changed, and the thirds have become *equal*."
+],
+[
+"Навчальний каданс",
+"A study cadence"
+],
+[
+"Каданс у До мажорі: перед тонікою — зменшений тризвук.",
+"A cadence in C major: before the tonic, a diminished triad."
+],
+[
+"Тепер Соль піднімається через Соль♯ до Ля: збільшений тризвук.",
+"Now G rises through G♯ to A: an augmented triad."
+],
+[
+"Сі–Ре–Фа: дві малі терції. До–Мі–Соль♯: дві великі.",
+"B–D–F: two minor thirds. C–E–G♯: two major ones."
+],
+[
+"зменшений (VII)",
+"diminished (VII)"
+],
+[
+"Зменшена квінта Сі–Фа · збільшена квінта До–Соль♯",
+"Diminished fifth B–F · augmented fifth C–G♯"
+],
+[
+"Почуй обидва фрагменти ще раз.",
+"Hear both fragments again."
+],
+[
+"Ре–Фа–Ля",
+"D–F–A"
+],
+[
+"Мінорний тризвук: мала терція внизу, велика вгорі, квінта чиста.",
+"A minor triad: a minor third below, a major one above, a perfect fifth."
+],
+[
+"Опусти Ля: Ре–Фа–Ля♭",
+"Lower A: D–F–A♭"
+],
+[
+"Тепер обидві терції малі, а квінта Ре–Ля♭ зменшена. Це зменшений тризвук.",
+"Now both thirds are minor, and the fifth D–A♭ is diminished. This is a diminished triad."
+],
+[
+"До–Мі–Соль",
+"C–E–G"
+],
+[
+"Мажорний тризвук: велика терція внизу, мала вгорі.",
+"A major triad: a major third below, a minor one above."
+],
+[
+"Підніми Соль: До–Мі–Соль♯",
+"Raise G: C–E–G♯"
+],
+[
+"Обидві терції великі, квінта До–Соль♯ збільшена. Пишемо Соль♯, бо третя нота — через терцію від Мі.",
+"Both thirds are major, the fifth C–G♯ is augmented. We write G♯ because the third note is a third above E."
+],
+[
+"Опусти Соль: До–Мі–Соль♭",
+"Lower G: C–E–G♭"
+],
+[
+"Нижня терція лишилася великою: це не зменшений тризвук. Зменшений будуємо з мінорного.",
+"The lower third stayed major: this is not a diminished triad. A diminished one is built from a minor triad."
+],
+[
+"Крок 1: з мінорного — зменшений.",
+"Step 1: from minor to diminished."
+],
+[
+"Опусти квінту мінорного тризвуку на півтон.",
+"Lower the fifth of a minor triad by a semitone."
+],
+[
+"Почни з Ре–Фа–Ля.",
+"Start with D–F–A."
+],
+[
+"Крок 2: з мажорного — збільшений.",
+"Step 2: from major to augmented."
+],
+[
+"Підніми квінту мажорного тризвуку. І перевір, що буде, якщо її опустити.",
+"Raise the fifth of a major triad. And check what happens if you lower it."
+],
+[
+"Почни з До–Мі–Соль.",
+"Start with C–E–G."
+],
+[
+"Напружено. Але чи зменшений?",
+"Tense. But is it diminished?"
+],
+[
+"Чи однакові обидві терції?",
+"Are both thirds equal?"
+],
+[
+"Зменшений тризвук",
+"Diminished triad"
+],
+[
+"Інший акорд",
+"Another chord"
+],
+[
+"Соль–Сі–Ре–Фа: чотири звуки, а внизу велика терція. Напружений, але не зменшений тризвук.",
+"G–B–D–F: four notes, with a major third at the bottom. Tense, but not a diminished triad."
+],
+[
+"Акорд розкладом і разом",
+"A chord broken and together"
+],
+[
+"Обидві терції підписано.",
+"Both thirds are labelled."
+],
+[
+"Видно лише рамку-квінту.",
+"Only the frame of the fifth is visible."
+],
+[
+"Лише слух. Будову покажемо після відповіді.",
+"Only by ear. We will show the structure after the answer."
+],
+[
+"Який тризвук?",
+"Which triad?"
+],
+[
+"Нова висота. Зараховується перша відповідь.",
+"A new pitch. The first answer counts."
+],
+[
+"${c.uk.join('–')}: ${c.gaps.join(' + ')}, квінта ${c.frame} — ${QUALITY_UK[it.quality]} тризвук.",
+"{1}: {2}, fifth {3}: a {4} triad."
+],
+[
+"До мажор",
+"C major"
+],
+[
+"VII ступінь мажору",
+"degree VII of major"
+],
+[
+"Соль мажор",
+"G major"
+],
+[
+"ля мінор",
+"A minor"
+],
+[
+"III ступінь гармонічного мінору",
+"degree III of harmonic minor"
+],
+[
+"ре мінор",
+"D minor"
+],
+[
+"${pr.title}: який акорд незвичний?",
+"{1}: which chord is unusual?"
+],
+[
+"Чотири акорди. Три — мажорні чи мінорні, один — змінений.",
+"Four chords. Three are major or minor, one is altered."
+],
+[
+"Акорд ${pr.at + 1}: ${odd.uk.join('–')}. Його терції однакові.",
+"Chord {1}: {2}. Its thirds are equal."
+],
+[
+"Розбери будову: який він?",
+"Take its structure apart: what is it?"
+],
+[
+"Послухай незвичний акорд окремо. Обидві терції малі чи великі?",
+"Listen to the unusual chord on its own. Are both thirds minor or major?"
+],
+[
+"Акорд ${pr.at + 1}",
+"Chord {1}"
+],
+[
+"${odd.uk.join('–')}: ${odd.gaps.join(' + ')}, квінта ${odd.frame}. ${odd.quality === 'dim' ? 'Зменшений' : 'Збільшений'} тризвук — ${pr.where}.",
+"{1}: {2}, fifth {3}. {4} triad: {5}."
+],
+[
+"Незвичний акорд",
+"An unusual chord"
+],
+[
+"Побудувати зменшений з мінорного, а збільшений — з мажорного.",
+"Build a diminished triad from a minor one, and an augmented one from a major one."
+],
+[
+"Розпізнавати змінений тризвук, коли підписи зникають.",
+"Recognise an altered triad as the labels disappear."
+],
+[
+"Шість тризвуків від нових звуків. Зараховується перша відповідь.",
+"Six triads from new notes. The first answer counts."
+],
+[
+"Знайти незвичний акорд у послідовності й розібрати його будову.",
+"Find an unusual chord in a progression and take its structure apart."
+],
+[
+"Почути зменшений і збільшений тризвуки в кадансі.",
+"Hear diminished and augmented triads in a cadence."
+],
+[
+"Чи однакові обидві терції? Дві малі — зменшений, дві великі — збільшений.",
+"Are both thirds equal? Two minor ones mean diminished, two major ones augmented."
+],
+[
+"Слухай, де акорд звучить напружено й незвично, а потім заспівай його терції.",
+"Listen to where the chord sounds tense and unusual, then sing its thirds."
+],
+[
+"Порада: заспівай тризвук знизу вгору й порівняй два кроки. Однакові кроки — змінений тризвук.",
+"Tip: sing the triad from the bottom up and compare the two steps. Equal steps mean an altered triad."
+],
+[
+"Той самий набір",
+"The same set"
+],
+[
+"Є інший звук",
+"There is a different note"
+],
+[
+"знизу вгору",
+"from the bottom up"
+],
+[
+"хвилею",
+"in a wave"
+],
+[
+"згори вниз",
+"from the top down"
+],
+[
+"з октавою",
+"with an octave"
+],
+[
+"склад акорду",
+"notes of the chord"
+],
+[
+"До, Мі, Соль — разом. Це акорд.",
+"C, E, G together. This is a chord."
+],
+[
+"Ті самі звуки по черзі: До — Мі — Соль — Мі. Це арпеджіо.",
+"The same notes in turn: C, E, G, E. This is an arpeggio."
+],
+[
+"Розклад не змінює складу: у ньому ті самі три звуки.",
+"Breaking it does not change the notes: it has the same three notes."
+],
+[
+"Набір той самий: До · Мі · Соль",
+"The set is the same: C · E · G"
+],
+[
+"Й. С. Бах, BWV 846",
+"J. S. Bach, BWV 846"
+],
+[
+"Бах, Прелюдія до мажор: такти 1 і 5. Послухай фігурацію.",
+"Bach, Prelude in C major: bars 1 and 5. Listen to the figuration."
+],
+[
+"Кожен такт — один акорд, розкладений на звуки: До мажор, потім ля мінор над До.",
+"Every bar is one chord broken into notes: C major, then A minor over C."
+],
+[
+"такт 1: До–Мі–Соль",
+"bar 1: C–E–G"
+],
+[
+"такт 5: Ля–До–Мі",
+"bar 5: A–C–E"
+],
+[
+"Почуй ще раз: фігура та сама, а набір звуків змінюється разом з акордом.",
+"Hear it again: the figure is the same, and the set of notes changes with the chord."
+],
+[
+"До–Мі–Соль–Мі",
+"C–E–G–E"
+],
+[
+"Розклад знизу вгору: ті самі звуки, що в акорді.",
+"Broken from the bottom up: the same notes as in the chord."
+],
+[
+"Соль–Мі–До–Мі",
+"G–E–C–E"
+],
+[
+"Порядок інший, а набір той самий. Порядок не змінює акорду.",
+"The order is different, the set is the same. The order does not change the chord."
+],
+[
+"До–Соль–Мі–Соль",
+"C–G–E–G"
+],
+[
+"Хвиля: знову До, Мі, Соль. Жодного нового звуку.",
+"A wave: again C, E, G. Not a single new note."
+],
+[
+"Заміни Мі на Фа",
+"Replace E with F"
+],
+[
+"До–Фа–Соль: з’явилося Фа, якого в акорді немає. Розклад уже не збігається.",
+"C–F–G: F has appeared, which is not in the chord. The broken chord no longer matches."
+],
+[
+"Заміни Соль на Ля",
+"Replace G with A"
+],
+[
+"До–Мі–Ля: Ля немає в До–Мі–Соль. Чути, що набір інший.",
+"C–E–A: A is not in C–E–G. You can hear the set is different."
+],
+[
+"Розклади акорд по-різному.",
+"Break the chord in different ways."
+],
+[
+"Акорд До–Мі–Соль, три різні порядки.",
+"The chord C–E–G, three different orders."
+],
+[
+"Обери порядок нот.",
+"Choose the order of the notes."
+],
+[
+"Зміни одну ноту арпеджіо.",
+"Change one note of the arpeggio."
+],
+[
+"Акорд той самий. В арпеджіо один звук інший.",
+"The chord is the same. In the arpeggio one note is different."
+],
+[
+"Обери, яку ноту замінити.",
+"Choose which note to replace."
+],
+[
+"в акорді: До · Мі · Соль",
+"in the chord: C · E · G"
+],
+[
+"Порядок інший. А набір?",
+"The order is different. And the set?"
+],
+[
+"Послухай акорд і арпеджіо окремо.",
+"Listen to the chord and the arpeggio separately."
+],
+[
+"Фа–До–Фа–Ля: порядок незвичний, але звуки ті самі — Фа, Ля, До.",
+"F–C–F–A: an unusual order, but the same notes: F, A, C."
+],
+[
+"Видно і акорд, і арпеджіо з нотами.",
+"Both the chord and the arpeggio are visible with notes."
+],
+[
+"Видно лише склад акорду. Арпеджіо — на слух.",
+"Only the notes of the chord are visible. The arpeggio is by ear."
+],
+[
+"Лише слух. Ноти покажемо після відповіді.",
+"Only by ear. We will show the notes after the answer."
+],
+[
+"Арпеджіо з тих самих звуків?",
+"An arpeggio from the same notes?"
+],
+[
+"Нові висоти. Зараховується перша відповідь.",
+"New pitches. The first answer counts."
+],
+[
+"В арпеджіо з’явилося ${odd}, якого немає в акорді ${c.uk.join('–')}.",
+"{1} has appeared in the arpeggio, which is not in the chord {2}."
+],
+[
+"Арпеджіо ${PATTERN_UK[it.pattern]}: ті самі звуки ${c.uk.join(', ')}. Порядок не змінює набору.",
+"Arpeggio {1}: the same notes {2}. The order does not change the set."
+],
+[
+"Який акорд схований у фігурації?",
+"Which chord is hidden in the figuration?"
+],
+[
+"Послухай фігурацію, потім кожен акорд окремо.",
+"Listen to the figuration, then to each chord separately."
+],
+[
+"Фігурація",
+"Figuration"
+],
+[
+"Акорд ${i + 1}",
+"Chord {1}"
+],
+[
+"Акорд ${answer}: ${real.uk.join('–')}. Усі звуки фігурації — з нього.",
+"Chord {1}: {2}. All the notes of the figuration come from it."
+],
+[
+"Фігурація і три акорди",
+"A figuration and three chords"
+],
+[
+"Прелюдія до мажор, такти 1 і 5",
+"Prelude in C major, bars 1 and 5"
+],
+[
+"Розкласти акорд у різному порядку й почути заміну однієї ноти.",
+"Break a chord in a different order and hear one note replaced."
+],
+[
+"Чути збіг і незбіг складу, коли ноти зникають.",
+"Hear whether the notes match as the notes disappear."
+],
+[
+"Шість пар акорд — арпеджіо на нових висотах. Зараховується перша відповідь.",
+"Six chord and arpeggio pairs on new pitches. The first answer counts."
+],
+[
+"Знайти акорд, схований у фігурації.",
+"Find the chord hidden in a figuration."
+],
+[
+"Почути, як у Баха кожен такт розкладає один акорд.",
+"Hear how in Bach every bar breaks one chord."
+],
+[
+"Чи з’явився звук, якого не було в акорді? Порядок нот значення не має.",
+"Has a note appeared that was not in the chord? The order of the notes does not matter."
+],
+[
+"Заспівай найнижчий звук фігурації й порівняй, у якому акорді він є разом з іншими.",
+"Sing the lowest note of the figuration and compare which chord has it together with the others."
+],
+[
+"Порада: після акорду заспівай його звуки, потім слухай арпеджіо й шукай чужий звук.",
+"Tip: after the chord sing its notes, then listen to the arpeggio and look for a foreign note."
+],
+[
+"Один звук",
+"One note"
+],
+[
+"Три звуки",
+"Three notes"
+],
+[
+"Один звук: До.",
+"One note: C."
+],
+[
+"Додаємо Мі — два звуки разом.",
+"Add E: two notes together."
+],
+[
+"Ще Соль — три звуки разом. Це *акорд*.",
+"And G: three notes together. This is a *chord*."
+],
+[
+"Ті самі звуки по черзі — *арпеджіо*.",
+"The same notes in turn: an *arpeggio*."
+],
+[
+"Акорд — разом, арпеджіо — по черзі. Висоти ті самі.",
+"A chord is together, an arpeggio in turn. The pitches are the same."
+],
+[
+"Ф. Шопен, op. 28 №20",
+"F. Chopin, Op. 28 No. 20"
+],
+[
+"Шопен, Прелюдія до мінор. Послухай два такти.",
+"Chopin, Prelude in C minor. Listen to two bars."
+],
+[
+"На кожну долю — новий акорд: у правій руці чотири звуки, у лівій — октава.",
+"A new chord on every beat: four notes in the right hand, an octave in the left."
+],
+[
+"Акорди звучать разом, не розкладом: це акордова фактура.",
+"The chords sound together, not broken: this is a chordal texture."
+],
+[
+"Такт 1: до мінор · фа мінор · соль мажор (D7) · до мінор",
+"Bar 1: C minor · F minor · G major (V7) · C minor"
+],
+[
+"Почуй ще раз: кожна доля — вертикаль із кількох звуків.",
+"Hear it again: every beat is a column of several notes."
+],
+[
+"Один звук: До. Ще не акорд.",
+"One note: C. Not yet a chord."
+],
+[
+"Додай Мі",
+"Add E"
+],
+[
+"До і Мі: два звуки, спершу по черзі, потім разом.",
+"C and E: two notes, first in turn, then together."
+],
+[
+"Додай Соль",
+"Add G"
+],
+[
+"До, Мі, Соль: три звуки разом — акорд. По черзі — арпеджіо.",
+"C, E, G: three notes together make a chord. In turn, an arpeggio."
+],
+[
+"Соль–Сі–Ре",
+"G–B–D"
+],
+[
+"Додавай по одному звуку.",
+"Add one note at a time."
+],
+[
+"Кожна кнопка грає звуки спершу по черзі, потім разом.",
+"Each button plays the notes first in turn, then together."
+],
+[
+"Почни з одного звуку.",
+"Start with one note."
+],
+[
+"Склади акорд на нотному стані.",
+"Build a chord on the staff."
+],
+[
+"Три ноти через одну: лінія над лінією або проміжок над проміжком.",
+"Three notes, skipping one: line over line or space over space."
+],
+[
+"${o.label}: три ноти одна над одною через терцію. Разом вони звучать як одна вертикаль.",
+"{1}: three notes one above the other by thirds. Together they sound as one column."
+],
+[
+"Скільки звуків разом?",
+"How many notes together?"
+],
+[
+"Звучить повно. Послухай, чи є звук посередині.",
+"It sounds full. Listen to whether there is a note in the middle."
+]
+]

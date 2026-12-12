@@ -1,0 +1,2018 @@
+[
+[
+"Новий мотив чи той самий?",
+"A new motif or the same one?"
+],
+[
+"Послухай мотив і другу фразу окремо.",
+"Listen to the motif and the second phrase separately."
+],
+[
+"Той самий, змінений",
+"The same, changed"
+],
+[
+"Висоти й напрям ті самі, змінився лише ритм. Це варіант мотиву, а не новий.",
+"The pitches and direction are the same, only the rhythm changed. This is a variant of the motif, not a new one."
+],
+[
+"Мотив і друга фраза",
+"The motif and the second phrase"
+],
+[
+"Вище чи нижче",
+"Higher or lower"
+],
+[
+"Змінено ритм",
+"Rhythm changed"
+],
+[
+"Обидві фрази видно нотами.",
+"Both phrases are visible in notation."
+],
+[
+"Видно лише мотив. Другу фразу — на слух.",
+"Only the motif is visible. The second phrase is by ear."
+],
+[
+"Точний повтор: ті самі звуки й ритм.",
+"An exact repeat: the same notes and rhythm."
+],
+[
+"Секвенція: та сама форма на крок ${it.change === 'up' ? 'вище' : 'нижче'}.",
+"A sequence: the same shape a step {1}."
+],
+[
+"Висоти ті самі, ритм інший. Мотив упізнається за напрямом.",
+"The pitches are the same, the rhythm is different. The motif is recognised by its direction."
+],
+[
+"Новий мотив: змінилися і висоти, і напрям, і ритм.",
+"A new motif: the pitches, the direction and the rhythm have all changed."
+],
+[
+"Що сталося з мотивом?",
+"What happened to the motif?"
+],
+[
+"Новий мотив. Зараховується перша відповідь.",
+"A new motif. The first answer counts."
+],
+[
+"інший мотив",
+"a different motif"
+],
+[
+"Збери варіацію мотиву",
+"Build a variation of the motif"
+],
+[
+"Мотив уже є. Для другої й третьої фрази обери одну зміну. Тут немає правильної відповіді.",
+"The motif is already there. For the second and third phrases choose one change. There is no right answer here."
+],
+[
+"Обери зміну для кожної фрази. Кожна картка одразу звучить.",
+"Choose a change for each phrase. Each card sounds at once."
+],
+[
+"Фраза 3",
+"Phrase 3"
+],
+[
+"Твоя варіація: мотив → ${T[picks[0]].short} → ${T[picks[1]].short}. ${same ? 'Без змін мотив лише повторюється — розвитку немає.' : 'Кожна фраза змінює одне, тому мотив лишається впізнаваним.'}",
+"Your variation: motif → {1} → {2}. {3}"
+],
+[
+"Твоя варіація",
+"Your variation"
+],
+[
+"Який фрагмент — варіація теми?",
+"Which fragment is a variation of the theme?"
+],
+[
+"Послухай тему, потім три фрагменти. Лише один виріс із теми.",
+"Listen to the theme, then three fragments. Only one grew from the theme."
+],
+[
+"Фрагмент ${i + 1}",
+"Fragment {1}"
+],
+[
+"Фрагмент ${answer}: ${T[it.change].short} теми. Інші два — нові мотиви з іншою формою.",
+"Fragment {1}: {2} of the theme. The other two are new motifs with a different shape."
+],
+[
+"Тема і фрагменти",
+"The theme and the fragments"
+],
+[
+"Тема і три фрагменти",
+"The theme and three fragments"
+],
+[
+"Застосувати до мотиву повтор, секвенцію, зміну ритму й обернення.",
+"Apply a repeat, a sequence, a change of rhythm and an inversion to a motif."
+],
+[
+"Розпізнавати зміну мотиву, коли нот уже не видно.",
+"Recognise a change of motif when the notes are no longer visible."
+],
+[
+"Шість нових мотивів. Зараховується перша відповідь.",
+"Six new motifs. The first answer counts."
+],
+[
+"Зібрати власну варіацію і впізнати варіацію теми серед нових мотивів.",
+"Build your own variation and recognise a variation of the theme among new motifs."
+],
+[
+"Почути, як у темі Моцарта ритм лишається, а напрям обертається.",
+"Hear how in Mozart's theme the rhythm stays and the direction turns over."
+],
+[
+"Що залишилося з оригіналу: ритм чи напрям? Якщо щось лишилося, це той самий мотив.",
+"What stayed from the original: the rhythm or the direction? If something stayed, it is the same motif."
+],
+[
+"Слухай ритм і напрям теми. Варіація зберігає хоча б одне з них.",
+"Listen to the rhythm and direction of the theme. A variation keeps at least one of them."
+],
+[
+"Порада: заспівай мотив, а потім другу фразу. Порівняй окремо ритм і напрям.",
+"Tip: sing the motif, then the second phrase. Compare the rhythm and the direction separately."
+],
+[
+"Фа мажор",
+"F major"
+],
+[
+"Ре мажор",
+"D major"
+],
+[
+"Ля мажор",
+"A major"
+],
+[
+"Музичний фрагмент",
+"A musical fragment"
+],
+[
+"До — Ре — Мі. Три звуки: це мотив, коротка цеглина.",
+"C, D, E. Three notes: this is a motif, a short brick."
+],
+[
+"А тепер з тієї ж цеглини виростає фраза — і приходить додому, на До.",
+"And now a phrase grows from the same brick, and comes home, to C."
+],
+[
+"Мотив — цеглина. Фраза — ціле речення з крапкою.",
+"A motif is a brick. A phrase is a whole sentence with a full stop."
+],
+[
+"Мотив, що росте",
+"A growing motif"
+],
+[
+"Навчальна п’єса. Послухай її цілком.",
+"A study piece. Listen to the whole."
+],
+[
+"Мотив «коротко-коротко-довго» звучить тричі, щоразу вище. Потім фраза спускається додому.",
+"The motif “short-short-long” sounds three times, higher each time. Then the phrase goes down home."
+],
+[
+"Три цеглини — одне речення",
+"Three bricks, one sentence"
+],
+[
+"Почуй ще раз: три мотиви і крапка на До.",
+"Hear it again: three motifs and a full stop on C."
+],
+[
+"До — Ре — Мі: мотив. Він короткий і ще нічого не завершує.",
+"C, D, E: a motif. It is short and does not complete anything yet."
+],
+[
+"Повтори мотив",
+"Repeat the motif"
+],
+[
+"Той самий мотив двічі: повтор робить його впізнаваним.",
+"The same motif twice: the repeat makes it recognisable."
+],
+[
+"Повтори вище",
+"Repeat it higher"
+],
+[
+"Мотив на крок вище: та сама форма на іншій висоті.",
+"The motif a step higher: the same shape at another pitch."
+],
+[
+"Виростити фразу",
+"Grow a phrase"
+],
+[
+"Три мотиви — і спуск на До. Тепер це фраза: думка закінчилася.",
+"Three motifs and a descent to C. Now it is a phrase: the thought has ended."
+],
+[
+"Обірви після Соль",
+"Break off after G"
+],
+[
+"Обірвано на Соль: мотив прозвучав, а думка не закінчилася.",
+"Broken off on G: the motif sounded, but the thought did not end."
+],
+[
+"Дослухай фразу",
+"Listen to the whole phrase"
+],
+[
+"Фраза дійшла до До — це її межа, як крапка в реченні.",
+"The phrase reached C: this is its boundary, like the full stop of a sentence."
+],
+[
+"Виростити фразу з мотиву.",
+"Grow a phrase from a motif."
+],
+[
+"Почни з мотиву, повторюй його й дивись, що виростає.",
+"Start with the motif, repeat it and see what grows."
+],
+[
+"Мотив чекає",
+"The motif is waiting"
+],
+[
+"Де межа фрази?",
+"Where is the boundary of the phrase?"
+],
+[
+"Обірви фразу посередині або дослухай до кінця.",
+"Break off the phrase in the middle or listen to the end."
+],
+[
+"Порівняй два варіанти.",
+"Compare the two versions."
+],
+[
+"Мотив чи фраза?",
+"A motif or a phrase?"
+],
+[
+"Послухай і подумай: думка закінчилася?",
+"Listen and think: has the thought ended?"
+],
+[
+"Три звуки без повернення додому: це мотив.",
+"Three notes without coming home: this is a motif."
+],
+[
+"Дужки показують мотиви над нотами.",
+"The brackets show the motifs above the notes."
+],
+[
+"Підписано лише перший мотив. Знайди решту на слух.",
+"Only the first motif is labelled. Find the rest by ear."
+],
+[
+"Лише слух. Дужки покажемо після відповіді.",
+"Only by ear. We will show the brackets after the answer."
+],
+[
+"${KEY_UK[it.key]}: мотив чи фраза?",
+"{1}: a motif or a phrase?"
+],
+[
+"Фраза: мотив звучить двічі, а потім мелодія приходить на тоніку — думка завершена.",
+"A phrase: the motif sounds twice, and then the melody arrives on the tonic: the thought is complete."
+],
+[
+"Мотив: лише ${motif.length} звуки, без повернення на тоніку.",
+"A motif: only {1} notes, without returning to the tonic."
+],
+[
+"${KEY_UK[it.key]}: скільки разів звучить мотив?",
+"{1}: how many times does the motif sound?"
+],
+[
+"Мотив може повторюватися вище. Зараховується перша відповідь.",
+"The motif can repeat higher. The first answer counts."
+],
+[
+"Один раз",
+"Once"
+],
+[
+"Тричі",
+"Three times"
+],
+[
+"Мотив звучить ${it.entries === 2 ? 'двічі' : 'тричі'}, щоразу на крок вище; потім фраза йде додому.",
+"The motif sounds {1}, a step higher each time; then the phrase goes home."
+],
+[
+"Такти ${r * perRow + 1}–${r * perRow + list.length}",
+"Bars {1}–{2}"
+],
+[
+"Познач такти, де звучить мотив",
+"Mark the bars where the motif sounds"
+],
+[
+"Frère Jacques: де звучить мотив?",
+"Frère Jacques: where does the motif sound?"
+],
+[
+"Спершу послухай мотив, потім пісню цілком. Познач такти з цим мотивом.",
+"First listen to the motif, then the whole song. Mark the bars with this motif."
+],
+[
+"Пісня цілком",
+"The whole song"
+],
+[
+"Такт ${b + 1}",
+"Bar {1}"
+],
+[
+"${r.correct ? 'Так: ' : ''}мотив Соль–Ля–Соль–Фа–Мі–До звучить у тактах 5 і 6. Інші такти будують інші мотиви пісні.",
+"{1}the motif G–A–G–F–E–C sounds in bars 5 and 6. The other bars build other motifs of the song."
+],
+[
+"Новий фрагмент: мотив на різній висоті",
+"A new fragment: the motif at different pitches"
+],
+[
+"Мотив — три кроки вгору. Він може звучати вище. Познач усі його входження.",
+"The motif is three steps up. It can sound higher. Mark all its appearances."
+],
+[
+"Фрагмент цілком",
+"The whole fragment"
+],
+[
+"Мотив звучить у тактах 1, 2 і 4 — щоразу вище. Такт 5 іде вниз: це вже інший мотив.",
+"The motif sounds in bars 1, 2 and 4, higher each time. Bar 5 goes down: this is a different motif."
+],
+[
+"Навчальний фрагмент",
+"A study fragment"
+],
+[
+"Повторити мотив і почути, як із нього виростає фраза.",
+"Repeat a motif and hear how a phrase grows from it."
+],
+[
+"Знаходити мотиви, коли дужки зникають.",
+"Find motifs as the brackets disappear."
+],
+[
+"Шість нових фрагментів: мотив чи фраза і скільки разів звучить мотив.",
+"Six new fragments: a motif or a phrase, and how many times the motif sounds."
+],
+[
+"Позначити входження мотиву в пісні та в новому фрагменті.",
+"Mark the appearances of a motif in a song and in a new fragment."
+],
+[
+"Почути, як один мотив будує цілу фразу.",
+"Hear how one motif builds a whole phrase."
+],
+[
+"Що повторюється найчастіше? Це і є мотив. Фраза закінчується на тоніці.",
+"What repeats most often? That is the motif. A phrase ends on the tonic."
+],
+[
+"Тримай мотив у голові й слухай такт за тактом: чи впізнаєш його форму?",
+"Keep the motif in your head and listen bar by bar: do you recognise its shape?"
+],
+[
+"Порада: заспівай мотив кілька разів, а потім шукай його у фразі — навіть вище чи нижче.",
+"Tip: sing the motif several times, then look for it in the phrase, even higher or lower."
+],
+[
+"Спершу пульс: чотири рівні кроки.",
+"First the pulse: four even steps."
+],
+[
+"Тепер — де починаються звуки: на «раз», на «два», на «і» й на «чотири».",
+"Now, where the notes begin: on “one”, on “two”, on “and” and on “four”."
+],
+[
+"Той самий ритм у знаках: чверть, дві восьмі, пауза, чверть.",
+"The same rhythm in symbols: a quarter, two eighths, a rest, a quarter."
+],
+[
+"Третя доля — пауза: її теж записують",
+"The third beat is a rest: it is written down too"
+],
+[
+"Пісня з остинато",
+"A song with an ostinato"
+],
+[
+"Остинато (повторюється)",
+"Ostinato (repeating)"
+],
+[
+"Навчальна пісня. Під мелодією весь час звучить один ритм.",
+"A study song. One rhythm sounds under the melody all the time."
+],
+[
+"Остинато — повторюваний ритм: чверть, дві восьмі, чверть, пауза.",
+"An ostinato is a repeating rhythm: a quarter, two eighths, a quarter, a rest."
+],
+[
+"Пауза на четвертій долі — частина ритму",
+"The rest on the fourth beat is part of the rhythm"
+],
+[
+"Почуй ще раз і порахуй, скільки разів повториться остинато.",
+"Hear it again and count how many times the ostinato repeats."
+],
+[
+"Збудуй ритм із клітинок.",
+"Build a rhythm from cells."
+],
+[
+"Додай звук на «і» й зроби одну долю тихою. Під клітинками з’являться знаки.",
+"Add a note on “and” and make one beat silent. The symbols will appear under the cells."
+],
+[
+"Торкнися клітинок, потім послухай.",
+"Touch the cells, then listen."
+],
+[
+"У знаках: ${items.map(([m, q]) => (m === null ? (q >= 1 ? 'пауза-чверть' : 'пауза-восьма') : q >= 1 ? 'чверть' : 'восьма')).join(', ')}.${rests ? '' : ' Пауз поки немає.'}",
+"In symbols: {1}.{2}"
+],
+[
+"Клітинки вгорі, ті самі звуки знаками внизу",
+"Cells above, the same notes in symbols below"
+],
+[
+"Перший диктант: чотири долі.",
+"The first dictation: four beats."
+],
+[
+"Послухай ритм, познач клітинки зі звуками. Спершу пульс, потім місця звуків.",
+"Listen to the rhythm, mark the cells with notes. First the pulse, then the places of the notes."
+],
+[
+"Так: звуки на 1, 2, «і» та 4, а третя доля — пауза.",
+"Yes: notes on 1, 2, “and” and 4, and the third beat is a rest."
+],
+[
+"Порахуй пульс уголос і познач лише ті місця, де звук починається.",
+"Count the pulse aloud and mark only the places where a note begins."
+],
+[
+"Знаки з’являться після перевірки",
+"The symbols will appear after the check"
+],
+[
+"Пульс звучить, пульсові риски видно. Запиши ритм.",
+"The pulse sounds, the pulse marks are visible. Write down the rhythm."
+],
+[
+"Пульс звучить тихо. Рахуй долі самостійно.",
+"The pulse sounds quietly. Count the beats yourself."
+],
+[
+"Без пульсу: тримай його про себе.",
+"No pulse: keep it to yourself."
+],
+[
+"Запиши ритм на два такти.",
+"Write down a two-bar rhythm."
+],
+[
+"Новий малюнок. Зараховується перша перевірка.",
+"A new pattern. The first check counts."
+],
+[
+"Скільки звуків на першу долю? Пауза — це клітинки без звуку.",
+"How many notes on the first beat? A rest is cells without a note."
+],
+[
+"Ритм записано правильно — разом із паузами.",
+"The rhythm is written correctly, including the rests."
+],
+[
+"Де пауза, клітинки мають лишитися порожніми. Позначені — виправ.",
+"Where there is a rest, the cells must stay empty. Correct the marked ones."
+],
+[
+"Правильно ${r.right} із ${r.total} клітинок. Позначені — послухай ще раз.",
+"Correct: {1} of {2} cells. Listen to the marked ones again."
+],
+[
+"Правильний запис",
+"The correct notation"
+],
+[
+"Остинато барабана",
+"Drum ostinato"
+],
+[
+"Остинато бубна",
+"Tambourine ostinato"
+],
+[
+"Остинато кроків",
+"Footstep ostinato"
+],
+[
+"Послухати пісню",
+"Listen to the song"
+],
+[
+"${o.title}: запиши ритм",
+"{1}: write down the rhythm"
+],
+[
+"Мелодія звучить зверху, а внизу повторюється ритм. Запиши два такти нижнього ритму.",
+"The melody sounds above, and below a rhythm repeats. Write down two bars of the lower rhythm."
+],
+[
+"Слухай низький звук: він повторює той самий такт двічі.",
+"Listen to the low sound: it repeats the same bar twice."
+],
+[
+"Так: один такт ритму, повторений двічі — це остинато.",
+"Yes: one bar of rhythm repeated twice: this is an ostinato."
+],
+[
+"Обидва такти однакові. Порівняй позначені клітинки й послухай ще раз.",
+"Both bars are the same. Compare the marked cells and listen again."
+],
+[
+"Два однакові такти",
+"Two identical bars"
+],
+[
+"Збудувати ритм із клітинок і побачити його в нотних знаках.",
+"Build a rhythm from cells and see it in musical symbols."
+],
+[
+"Записувати ритм, коли звучний пульс зникає.",
+"Write down a rhythm as the sounding pulse disappears."
+],
+[
+"Три нові ритми на два такти. Зараховується перша перевірка.",
+"Three new two-bar rhythms. The first check counts."
+],
+[
+"Записати ритм остинато під мелодією.",
+"Write down the rhythm of an ostinato under a melody."
+],
+[
+"Почути остинато — ритм, що повторюється під піснею.",
+"Hear an ostinato: a rhythm that repeats under a song."
+],
+[
+"Скільки звуків на першу долю? Спершу пульс, потім місця звуків.",
+"How many notes on the first beat? First the pulse, then the places of the notes."
+],
+[
+"Слухай лише низький звук і рахуй долі: такт повторюється.",
+"Listen only to the low sound and count the beats: the bar repeats."
+],
+[
+"Порада: рахуй долі вголос і познач спершу звуки на долях, потім — на «і».",
+"Tip: count the beats aloud and mark first the notes on the beats, then those on “and”."
+],
+[
+"Пульс рівний, звуки стоять на долях.",
+"The pulse is even, the notes stand on the beats."
+],
+[
+"А тепер звуки приходять *між* долями й тягнуться через крок пульсу.",
+"And now the notes come *between* the beats and last across a step of the pulse."
+],
+[
+"Наголос переходить на слабше місце. Це синкопа.",
+"The accent moves to a weaker place. This is syncopation."
+],
+[
+"Звук на «і» тягнеться через долю",
+"A note on “and” lasts across the beat"
+],
+[
+"Навчальний регтайм",
+"A study ragtime"
+],
+[
+"Ліва рука: крок пульсу",
+"Left hand: the step of the pulse"
+],
+[
+"Навчальний регтайм. Ліва рука крокує, права — грає.",
+"A study ragtime. The left hand walks, the right one plays."
+],
+[
+"Права рука вступає між кроками лівої й тягне звук через долю.",
+"The right hand enters between the steps of the left and holds the note across the beat."
+],
+[
+"Позначено синкопи",
+"The syncopations are marked"
+],
+[
+"Почуй ще раз: ліва рука тримає пульс, права з ним грається.",
+"Hear it again: the left hand keeps the pulse, the right hand plays with it."
+],
+[
+"Рівні звуки на долях",
+"Even notes on the beats"
+],
+[
+"Кожен звук збігається з кроком пульсу. Наголоси рівні.",
+"Every note coincides with a step of the pulse. The accents are even."
+],
+[
+"Звуки на «і» тягнуться через долю: наголос зсунувся між кроками.",
+"The notes on “and” last across the beat: the accent has moved between the steps."
+],
+[
+"Синкопу вирівняно",
+"Syncopation straightened"
+],
+[
+"Так звучить вирівняна синкопа: звуки знову на долях. Синкопи вже немає.",
+"This is how a straightened syncopation sounds: the notes are on the beats again. There is no syncopation any more."
+],
+[
+"Рівно чи з синкопою?",
+"Even or syncopated?"
+],
+[
+"Порівняй три варіанти під той самий пульс.",
+"Compare three versions over the same pulse."
+],
+[
+"Почни з рівних звуків.",
+"Start with the even notes."
+],
+[
+"Перенеси звук між долі.",
+"Move a note between the beats."
+],
+[
+"Вимкни звук на долі й увімкни його на «і» перед нею. Потім послухай.",
+"Turn off the note on a beat and turn it on at the “and” before it. Then listen."
+],
+[
+"Синкоп: ${n}. Звук на «і» тягнеться через долю — наголос між кроками пульсу.",
+"Syncopations: {1}. A note on “and” lasts across the beat: the accent is between the steps of the pulse."
+],
+[
+"Поки всі звуки стоять на долях або коротко на «і». Спробуй, щоб після звуку на «і» доля була порожня.",
+"So far all the notes stand on the beats or briefly on “and”. Try making the beat after a note on “and” empty."
+],
+[
+"Синкопа: звук на «і», а наступна доля — порожня",
+"Syncopation: a note on “and”, and the next beat is empty"
+],
+[
+"Повтори синкопу під пульс.",
+"Repeat a syncopation over the pulse."
+],
+[
+"Тримай пульс про себе, а удар став між кроками.",
+"Keep the pulse to yourself and put the strike between the steps."
+],
+[
+"Сітка з пульсом видна весь час.",
+"The grid with the pulse is visible all the time."
+],
+[
+"Послухай і повтори синкопований ритм.",
+"Listen and repeat a syncopated rhythm."
+],
+[
+"Тема з синкопами: відстукай пульс.",
+"A theme with syncopations: tap the pulse."
+],
+[
+"Після відліку мелодія звучить, а ти тримаєш рівний пульс — по одному натисканню на кожну долю.",
+"After the count-in the melody sounds, and you keep an even pulse: one tap on each beat."
+],
+[
+"Пульс рівний, хоча мелодія весь час вступає між долями.",
+"The pulse is even, although the melody keeps entering between the beats."
+],
+[
+"Не йди за мелодією: вона стрибає між долями, а пульс — рівний.",
+"Don't follow the melody: it jumps between the beats, but the pulse is even."
+],
+[
+"Твій пульс",
+"Your pulse"
+],
+[
+"Пульс: вісім рівних кроків",
+"Pulse: eight even steps"
+],
+[
+"Тепер — ритм самої теми.",
+"Now the rhythm of the theme itself."
+],
+[
+"Послухай ритм теми, потім відстукай кожен звук. Пульс тримай про себе.",
+"Listen to the rhythm of the theme, then tap every note. Keep the pulse to yourself."
+],
+[
+"Почути різницю між рівними звуками й синкопою та перенести звук між долі.",
+"Hear the difference between even notes and syncopation, and move a note between the beats."
+],
+[
+"Повторювати синкопи, коли сітка зникає.",
+"Repeat syncopations as the grid disappears."
+],
+[
+"Три нові ритми на два такти. Зараховується перша спроба.",
+"Three new two-bar rhythms. The first attempt counts."
+],
+[
+"Окремо утримати пульс під синкопованою темою і відстукати її ритм.",
+"Keep the pulse on its own under a syncopated theme, and tap its rhythm."
+],
+[
+"Почути синкопу в регтаймі: права рука між кроками лівої.",
+"Hear syncopation in a ragtime: the right hand between the steps of the left."
+],
+[
+"Тримай пульс, а удар став між кроками. Не вирівнюй звук на долю.",
+"Keep the pulse and put the strike between the steps. Don't straighten the note onto the beat."
+],
+[
+"Спершу пульс: рахуй «раз, два, три, чотири» рівно, хай мелодія стрибає.",
+"First the pulse: count “one, two, three, four” evenly, and let the melody jump."
+],
+[
+"Порада: рахуй уголос «раз-і-два-і» і плескай на «і» — так синкопа не з’їде на долю.",
+"Tip: count aloud “one-and-two-and” and clap on “and”: then the syncopation won't slip onto the beat."
+],
+[
+"Долю можна поділити на два: раз-і, раз-і.",
+"A beat can be divided in two: one-and, one-and."
+],
+[
+"А можна на три рівні кроки: раз-і-а, раз-і-а.",
+"Or into three equal steps: one-and-a, one-and-a."
+],
+[
+"Тріоль — три рівні звуки замість двох у тій самій долі.",
+"A triplet is three equal notes instead of two in the same beat."
+],
+[
+"Пульс той самий — усередині три кроки",
+"The same pulse, three steps inside"
+],
+[
+"Нічна пісня",
+"A night song"
+],
+[
+"Навчальний ноктюрн. Мелодія тягнеться, під нею щось рівно хитається.",
+"A study nocturne. The melody is held, and under it something rocks evenly."
+],
+[
+"Супровід — тріолі: три рівні звуки на кожну долю, весь час.",
+"The accompaniment is triplets: three equal notes on every beat, all the time."
+],
+[
+"Раз-і-а, раз-і-а — вісім доль",
+"One-and-a, one-and-a: eight beats"
+],
+[
+"Почуй ще раз і порахуй про себе «раз-і-а».",
+"Hear it again and count “one-and-a” to yourself."
+],
+[
+"2 на долю",
+"2 per beat"
+],
+[
+"Два рівні звуки на долю: раз-і.",
+"Two even notes per beat: one-and."
+],
+[
+"3 на долю",
+"3 per beat"
+],
+[
+"Три рівні звуки на ту саму долю: раз-і-а. Пульс не змінився.",
+"Three even notes on the same beat: one-and-a. The pulse has not changed."
+],
+[
+"Нерівні три",
+"Uneven three"
+],
+[
+"Нерівно: середній звук запізнюється. Тріоль — це три однакові кроки.",
+"Uneven: the middle note is late. A triplet is three identical steps."
+],
+[
+"Перемкни: 2 чи 3 на долю.",
+"Switch: 2 or 3 per beat."
+],
+[
+"Метроном той самий. Змінюється лише поділ долі.",
+"The metronome is the same. Only the division of the beat changes."
+],
+[
+"Почни з двох.",
+"Start with two."
+],
+[
+"Середній звук не на своєму місці",
+"The middle note is not in its place"
+],
+[
+"Відстукай тріолі з метрономом.",
+"Tap triplets with the metronome."
+],
+[
+"Рахуй «раз-і-а» рівно. На долях без тріолі — один удар.",
+"Count “one-and-a” evenly. On beats without a triplet, one strike."
+],
+[
+"Два чи три на долю?",
+"Two or three per beat?"
+],
+[
+"Слухай метроном і звуки між його ударами.",
+"Listen to the metronome and the notes between its strikes."
+],
+[
+"Три",
+"Three"
+],
+[
+"Три рівні звуки між ударами метронома: тріолі.",
+"Three even notes between the metronome's strikes: triplets."
+],
+[
+"Три клітинки на долю",
+"Three cells per beat"
+],
+[
+"Метроном і звуки між ударами",
+"The metronome and the notes between its strikes"
+],
+[
+"Повтори ритм із тріолями.",
+"Repeat a rhythm with triplets."
+],
+[
+"Зіграй тріольний супровід.",
+"Play a triplet accompaniment."
+],
+[
+"Після відліку звучать мелодія й бас. Ти — супровід: три рівні натискання на кожну долю, вісім доль.",
+"After the count-in the melody and the bass sound. You are the accompaniment: three even taps on every beat, eight beats."
+],
+[
+"Тріолі рівні й не збилися з пульсу — супровід тримав музику.",
+"The triplets were even and did not lose the pulse: the accompaniment held the music."
+],
+[
+"Рахуй «раз-і-а» на кожен тихий удар пульсу і не поспішай.",
+"Count “one-and-a” on every quiet strike of the pulse, and don't rush."
+],
+[
+"Твій супровід",
+"Your accompaniment"
+],
+[
+"Вісім доль по три звуки",
+"Eight beats of three notes"
+],
+[
+"Тепер — тріоль разом із «довгий-короткий».",
+"Now a triplet together with “long-short”."
+],
+[
+"Послухай і відстукай кожен звук. На другій долі — два звуки з трьох місць.",
+"Listen and tap every note. On the second beat, two notes in three places."
+],
+[
+"Перемикати поділ долі на два й на три та почути нерівну тріоль.",
+"Switch the division of the beat between two and three, and hear an uneven triplet."
+],
+[
+"Повторювати тріолі, коли сітка зникає.",
+"Repeat triplets as the grid disappears."
+],
+[
+"Утримати рівний тріольний супровід під мелодією.",
+"Keep an even triplet accompaniment under a melody."
+],
+[
+"Почути тріольний супровід у ноктюрні.",
+"Hear a triplet accompaniment in a nocturne."
+],
+[
+"Рахуй «раз-і-а» рівно: три однакові кроки на кожну долю.",
+"Count “one-and-a” evenly: three identical steps on every beat."
+],
+[
+"Слухай тихий пульс і вкладай у кожен удар рівно три натискання.",
+"Listen to the quiet pulse and put exactly three taps into each strike."
+],
+[
+"Порада: проговорюй «раз-і-а» під метроном, поки три склади не стануть однаковими.",
+"Tip: say “one-and-a” with the metronome until the three syllables become equal."
+],
+[
+"Верхній голос ▸",
+"Upper voice ▸"
+],
+[
+"Нижній голос ▸",
+"Lower voice ▸"
+],
+[
+"Два голоси звучать разом.",
+"Two voices sound together."
+],
+[
+"Верхній іде кроками: До — Ре — Мі — Ре.",
+"The upper one goes by steps: C, D, E, D."
+],
+[
+"А нижній стоїть, стрибає на Соль і повертається. У кожного голосу — свій шлях.",
+"And the lower one stays, leaps to G and comes back. Each voice has its own path."
+],
+[
+"Навчальна інвенція",
+"A study invention"
+],
+[
+"Навчальна інвенція на два голоси. Послухай.",
+"A study invention in two voices. Listen."
+],
+[
+"Верхній голос починає тему, нижній вступає пізніше й відповідає їй.",
+"The upper voice starts the theme; the lower one enters later and answers it."
+],
+[
+"Кожен голос — окрема лінія",
+"Each voice is a separate line"
+],
+[
+"Почуй ще раз і стеж лише за нижнім голосом.",
+"Hear it again and follow only the lower voice."
+],
+[
+"Лише верхній",
+"Only the upper one"
+],
+[
+"Верхній голос окремо: До — Ре — Мі — Ре, кроками.",
+"The upper voice on its own: C, D, E, D, by steps."
+],
+[
+"Лише нижній",
+"Only the lower one"
+],
+[
+"Нижній окремо: До, До, стрибок на Соль, назад до До.",
+"The lower one on its own: C, C, a leap to G, back to C."
+],
+[
+"Разом. Утримай у слуху верхній — нижній звучить, але не відволікає.",
+"Together. Keep the upper one in your ear: the lower sounds, but does not distract."
+],
+[
+"Разом, стеж за нижнім",
+"Together, follow the lower one"
+],
+[
+"Тепер тримай нижній: його стрибок чути крізь верхній голос.",
+"Now keep the lower one: you can hear its leap through the upper voice."
+],
+[
+"Приглуши один голос.",
+"Mute one voice."
+],
+[
+"Послухай голоси окремо, потім разом. Стеж за одним.",
+"Listen to the voices separately, then together. Follow one."
+],
+[
+"Почни з верхнього.",
+"Start with the upper one."
+],
+[
+"Верхній іде вгору. А нижній?",
+"The upper one goes up. And the lower one?"
+],
+[
+"Слухай лише нижній голос, наче верхнього немає.",
+"Listen only to the lower voice, as if the upper one were not there."
+],
+[
+"Вгору",
+"Up"
+],
+[
+"Вниз",
+"Down"
+],
+[
+"Нижній голос спускається, поки верхній піднімається. Голоси рухаються протилежно.",
+"The lower voice goes down while the upper one rises. The voices move in opposite directions."
+],
+[
+"Вгору, потім униз",
+"Up, then down"
+],
+[
+"Униз, потім угору",
+"Down, then up"
+],
+[
+"верхній",
+"upper"
+],
+[
+"нижній",
+"lower"
+],
+[
+"Як рухається ${VOICE_UK[it.voice]} голос?",
+"How does the {1} voice move?"
+],
+[
+"Новий дует. Зараховується перша відповідь.",
+"A new duet. The first answer counts."
+],
+[
+"${VOICE_UK[it.voice][0].toUpperCase() + VOICE_UK[it.voice].slice(1)} голос: ${SHAPE_UK[answer].toLowerCase()}. А ${it.voice === 'upper' ? 'нижній' : 'верхній'} — ${SHAPE_UK[other].toLowerCase()}: голоси йдуть своїми шляхами.",
+"{1} voice: {2}. And the {3}: {4}: the voices go their own ways."
+],
+[
+"Стеж за: ${VOICE_UK[it.voice]} голос",
+"Follow: the {1} voice"
+],
+[
+"Потрібний голос підсвічено лінією.",
+"The voice you need is highlighted with a line."
+],
+[
+"Обидва голоси без підсвічування.",
+"Both voices without highlighting."
+],
+[
+"Стеж за ${voice === 'upper' ? 'верхнім' : 'нижнім'} голосом",
+"Follow the {1} voice"
+],
+[
+"У кожному такті ${voice === 'upper' ? 'верхній' : 'нижній'} голос робить один рух. Познач такти, де він іде вгору.",
+"In each bar the {1} voice makes one movement. Mark the bars where it goes up."
+],
+[
+"Послухай дует, тримаючи один голос, потім познач такти.",
+"Listen to the duet, keeping one voice, then mark the bars."
+],
+[
+"Послухати дует",
+"Listen to the duet"
+],
+[
+"Такт ${b}",
+"Bar {1}"
+],
+[
+"не вгору",
+"not up"
+],
+[
+"${voice === 'upper' ? 'Верхній' : 'Нижній'} голос іде вгору в тактах ${answer.join(', ')}. В інших — униз або на місці.",
+"The {1} voice goes up in bars {2}. In the others, down or in place."
+],
+[
+"Навчальний дует",
+"A study duet"
+],
+[
+"Чотири такти · стеж за ${voice === 'upper' ? 'верхнім' : 'нижнім'}",
+"Four bars · follow the {1}"
+],
+[
+"Почути голоси окремо й утримати один у звучанні разом.",
+"Hear the voices separately and keep one in your ear when they sound together."
+],
+[
+"Стежити за потрібним голосом, коли підсвічування зникає.",
+"Follow the voice you need as the highlighting disappears."
+],
+[
+"Шість дуетів: рух верхнього чи нижнього голосу. Зараховується перша відповідь.",
+"Six duets: the movement of the upper or the lower voice. The first answer counts."
+],
+[
+"Простежити заданий голос у новому дуеті такт за тактом.",
+"Follow a given voice in a new duet bar by bar."
+],
+[
+"Почути, як у інвенції голоси відповідають один одному.",
+"Hear how the voices answer each other in an invention."
+],
+[
+"Слухай лише потрібний голос, наче іншого немає.",
+"Listen only to the voice you need, as if the other were not there."
+],
+[
+"Заспівай потрібний голос тихо разом із записом — так він не загубиться.",
+"Sing the voice you need quietly together with the recording: then it won't get lost."
+],
+[
+"Порада: спершу слухай дует, наспівуючи верхній голос, потім — нижній.",
+"Tip: first listen to the duet humming the upper voice, then the lower one."
+],
+[
+"Чотири звуки. Послухай мелодію цілком.",
+"Four notes. Listen to the whole melody."
+],
+[
+"Два шари ще порожні",
+"Two layers are still empty"
+],
+[
+"Шар висот: До, Мі, Ре, До — рівними кроками.",
+"The pitch layer: C, E, D, C, in even steps."
+],
+[
+"Шар часу: довгий, два короткі, дуже довгий. Разом — мелодія.",
+"The time layer: long, two short, very long. Together, a melody."
+],
+[
+"Висоти + тривалості",
+"Pitches + durations"
+],
+[
+"Такти ${r * 4 + 1}–${r * 4 + 4}",
+"Bars {1}–{2}"
+],
+[
+"Пісня, з якої був твій диктант. Послухай її цілком.",
+"The song your dictation came from. Listen to the whole."
+],
+[
+"Такти 5–6 — швидкі восьмі й повернення на До: висоти й ритм разом.",
+"Bars 5–6: quick eighths and a return to C: pitches and rhythm together."
+],
+[
+"Твій фрагмент — у другому рядку",
+"Your fragment is in the second row"
+],
+[
+"Почуй ще раз і впізнай свій фрагмент.",
+"Hear it again and recognise your fragment."
+],
+[
+"Зосередься на одному шарі: лише висоти. Ритм уже записано.",
+"Focus on one layer: only the pitches. The rhythm is already written."
+],
+[
+"Шар висот записано правильно.",
+"The pitch layer is written correctly."
+],
+[
+"Не всі висоти збіглися. Порівняй два рядки й послухай різницю.",
+"Not all the pitches matched. Compare the two rows and listen to the difference."
+],
+[
+"Зосередься на одному шарі: лише де починається кожен звук. Довгий звук — порожні клітинки після нього.",
+"Focus on one layer: only where each note begins. A long note means empty cells after it."
+],
+[
+"Шар часу записано правильно.",
+"The time layer is written correctly."
+],
+[
+"Правильно ${r.right} із ${r.total} клітинок. Рахуй долі й познач лише початки звуків.",
+"Correct: {1} of {2} cells. Count the beats and mark only the starts of the notes."
+],
+[
+"Висоти задано: допиши ритм",
+"The pitches are given: complete the rhythm"
+],
+[
+"Познач початки звуків",
+"Mark the starts of the notes"
+],
+[
+"Спершу висоти.",
+"First the pitches."
+],
+[
+"Мелодія звучить рівними кроками — лише висоти. Запиши їх.",
+"The melody sounds in even steps: only the pitches. Write them down."
+],
+[
+"До — Мі — Ре — До: шар висот готовий.",
+"C, E, D, C: the pitch layer is ready."
+],
+[
+"Після До — стрибок на терцію вгору, далі крок униз.",
+"After C, a leap of a third up, then a step down."
+],
+[
+"Тепер тривалості.",
+"Now the durations."
+],
+[
+"Та сама мелодія зі справжнім ритмом. Познач, де починається кожен звук.",
+"The same melody with its real rhythm. Mark where each note begins."
+],
+[
+"Об’єднай шари.",
+"Join the layers."
+],
+[
+"Послухай кожен шар окремо, а потім разом.",
+"Listen to each layer separately, then together."
+],
+[
+"Почни з висот.",
+"Start with the pitches."
+],
+[
+"Лише висоти",
+"Only the pitches"
+],
+[
+"До — Мі — Ре — До рівними кроками.",
+"C, E, D, C in even steps."
+],
+[
+"Лише ритм",
+"Only the rhythm"
+],
+[
+"Довгий — два короткі — дуже довгий, на одному звуці.",
+"Long, two short, very long, on one note."
+],
+[
+"Висоти + тривалості: це і є мелодія.",
+"Pitches + durations: this is the melody."
+],
+[
+"Висоти задано: лише ритм.",
+"The pitches are given: only the rhythm."
+],
+[
+"Ноти видно. Познач, де починається кожен звук.",
+"The notes are visible. Mark where each note begins."
+],
+[
+"Ритм задано: лише висоти.",
+"The rhythm is given: only the pitches."
+],
+[
+"Тривалості вже записано. Віднови висоти від першого звука.",
+"The durations are already written. Restore the pitches from the first note."
+],
+[
+"Ритм без опор.",
+"Rhythm without support."
+],
+[
+"Пульс не звучить, нот не видно. Тримай долю про себе.",
+"The pulse does not sound, the notes are not visible. Keep the beat to yourself."
+],
+[
+"Фрагмент ${i + 1}: шар часу.",
+"Fragment {1}: the time layer."
+],
+[
+"Новий фрагмент. Спершу ритм. Зараховується перша перевірка.",
+"A new fragment. First the rhythm. The first check counts."
+],
+[
+"Фрагмент ${i + 1}: шар висот.",
+"Fragment {1}: the pitch layer."
+],
+[
+"Той самий фрагмент: ритм уже на місці. Тепер висоти. Зараховується перша перевірка.",
+"The same fragment: the rhythm is already in place. Now the pitches. The first check counts."
+],
+[
+"Послухати два такти",
+"Listen to two bars"
+],
+[
+"${meta.title}, такти 5–6: шар часу.",
+"{1}, bars 5–6: the time layer."
+],
+[
+"Два такти народної пісні. Спершу запиши ритм — окрема оцінка.",
+"Two bars of a folk song. First write down the rhythm: a separate score."
+],
+[
+"Такт 5",
+"Bar 5"
+],
+[
+"Такт 6",
+"Bar 6"
+],
+[
+"${meta.title}, такти 5–6: шар висот.",
+"{1}, bars 5–6: the pitch layer."
+],
+[
+"Ритм уже записано. Тепер висоти — окрема оцінка. Такти можна слухати окремо.",
+"The rhythm is already written. Now the pitches: a separate score. You can listen to the bars separately."
+],
+[
+"Записати висоти, потім тривалості, і почути їх разом.",
+"Write down the pitches, then the durations, and hear them together."
+],
+[
+"Записувати один шар, коли другий задано.",
+"Write down one layer when the other is given."
+],
+[
+"Два нові фрагменти: окремо ритм і висоти.",
+"Two new fragments: the rhythm and the pitches separately."
+],
+[
+"Записати два такти народної пісні — обидва шари.",
+"Write down two bars of a folk song: both layers."
+],
+[
+"Почути пісню, з якої був диктант.",
+"Hear the song the dictation came from."
+],
+[
+"Зосередься на одному шарі: спершу висоти або ритм, не обидва разом.",
+"Focus on one layer: first the pitches or the rhythm, not both together."
+],
+[
+"Зосередься на одному шарі. Ритм — де починаються звуки; висоти — куди рухається мелодія.",
+"Focus on one layer. Rhythm is where the notes begin; pitch is where the melody moves."
+],
+[
+"Порада: слухай фрагмент двічі — раз заради висот, раз заради ритму.",
+"Tip: listen to the fragment twice: once for the pitches, once for the rhythm."
+],
+[
+"Чотиритактова фраза. Послухай її цілком.",
+"A four-bar phrase. Listen to the whole."
+],
+[
+"Мотив a, його варіант a′ на крок вище, контраст b — і повернення a.",
+"Motif a, its variant a′ a step higher, a contrast b, and a return of a."
+],
+[
+"Повернення першого мотиву ставить крапку: фраза завершена.",
+"The return of the first motif puts a full stop: the phrase is complete."
+],
+[
+"Повтор · контраст · повернення",
+"Repeat · contrast · return"
+],
+[
+"Моя фраза",
+"My phrase"
+],
+[
+"Фраза a a′ b a",
+"Phrase a a′ b a"
+],
+[
+"твоя фраза · «Мої мелодії»",
+"your phrase · “My melodies”"
+],
+[
+"Твоя фраза. Послухай її цілком.",
+"Your phrase. Listen to the whole."
+],
+[
+"Навчальна фраза. Послухай її цілком.",
+"A study phrase. Listen to the whole."
+],
+[
+"Вона збережена в «Моїх мелодіях»: її можна відкрити у «Відкритті».",
+"It is saved in “My melodies”: you can open it in Explore."
+],
+[
+"Повтор, контраст і повернення — три кроки до завершеної фрази.",
+"Repetition, contrast and return: three steps to a complete phrase."
+],
+[
+"Відкриття → Експерименти → Мої мелодії",
+"Explore → Experiments → My melodies"
+],
+[
+"Почуй ще раз.",
+"Hear it again."
+],
+[
+"Порожні місця — такт ${LABEL[key]}",
+"Empty places: bar {1}"
+],
+[
+"Фраза закінчується на ${UK[last]} — є крапка.",
+"The phrase ends on {1}: there is a full stop."
+],
+[
+"Фраза закінчується на ${UK[last]}: крапки ще немає.",
+"The phrase ends on {1}: there is no full stop yet."
+],
+[
+"Початок повертається наприкінці — це повернення.",
+"The beginning comes back at the end: this is a return."
+],
+[
+"Перший мотив повертається.",
+"The first motif returns."
+],
+[
+"a — мотив",
+"a: the motif"
+],
+[
+"Мі — Ре — До: мотив a.",
+"E, D, C: motif a."
+],
+[
+"a′ — варіант",
+"a′: the variant"
+],
+[
+"Той самий малюнок на крок вище: варіант a′.",
+"The same figure a step higher: variant a′."
+],
+[
+"b — контраст",
+"b: the contrast"
+],
+[
+"Соль — Ля — Соль — Фа: інший рух і рівні чверті — контраст.",
+"G, A, G, F: a different movement and even quarters: a contrast."
+],
+[
+"a — повернення",
+"a: the return"
+],
+[
+"Мотив a знову: повернення ставить крапку.",
+"Motif a again: the return puts a full stop."
+],
+[
+"Чотири частини фрази.",
+"Four parts of the phrase."
+],
+[
+"Послухай кожну частину окремо.",
+"Listen to each part separately."
+],
+[
+"Почни з мотиву a.",
+"Start with motif a."
+],
+[
+"Зміни один звук і одну тривалість.",
+"Change one note and one duration."
+],
+[
+"Тут стоїть a′. Обери місце, зміни звук або тривалість. Порівняй «Оригінал» і свою фразу.",
+"Here stands a′. Choose a place, change a note or a duration. Compare “Original” and your phrase."
+],
+[
+"Звуки ті самі, що в оригіналі. Порівняй тривалості на слух.",
+"The notes are the same as in the original. Compare the durations by ear."
+],
+[
+"Твій a′: ${notes.map(m => UK[m]).join(' — ')}. Порівняй з оригіналом: що змінилося в характері?",
+"Your a′: {1}. Compare with the original: what changed in the character?"
+],
+[
+"Поверни перший мотив.",
+"Bring back the first motif."
+],
+[
+"Останній такт порожній. Поверни мотив a: три звуки, крапка на До.",
+"The last bar is empty. Bring back motif a: three notes, a full stop on C."
+],
+[
+"Мотив a повернувся — фраза завершена.",
+"Motif a has returned: the phrase is complete."
+],
+[
+"Варіант мотиву.",
+"A variant of the motif."
+],
+[
+"Другий такт порожній. Напиши a′ — мотив a, але трохи інакше: вище, нижче чи з іншою тривалістю.",
+"The second bar is empty. Write a′: motif a, but a little different: higher, lower or with a different duration."
+],
+[
+"Це точний повтор a. Варіант змінює щось одне — спробуй зсунути на крок.",
+"This is an exact repeat of a. A variant changes one thing: try shifting it by a step."
+],
+[
+"Малюнок той самий, висота інша — це варіант a′.",
+"The figure is the same, the pitch different: this is variant a′."
+],
+[
+"Малюнок змінився сильніше: це вже майже новий мотив.",
+"The figure changed more: this is almost a new motif."
+],
+[
+"Контраст.",
+"Contrast."
+],
+[
+"Третій такт порожній. Напиши b — щось інше: інший напрям, інший ритм.",
+"The third bar is empty. Write b: something different: a different direction, a different rhythm."
+],
+[
+"Контраст: ${notes.map(m => UK[m]).join(' — ')}. Після нього повернення a звучить як дім.",
+"Contrast: {1}. After it, the return of a sounds like home."
+],
+[
+"Послухати шаблон",
+"Listen to the template"
+],
+[
+"Власний мотив ${i + 1}.",
+"Your own motif {1}."
+],
+[
+"Напиши мотив a з трьох звуків. З нього виросте ціла фраза a a′ b a. Тут немає правильної відповіді.",
+"Write motif a of three notes. A whole phrase a a′ b a will grow from it. There is no right answer here."
+],
+[
+"Твій мотив у формі a a′ b a",
+"Your motif in the form a a′ b a"
+],
+[
+"Мотив a",
+"Motif a"
+],
+[
+"Послухати зразок",
+"Listen to the example"
+],
+[
+"Фраза для «Відкриття».",
+"A phrase for Explore."
+],
+[
+"Створи фразу з восьми звуків (2–4 такти). Відредагуй звуки й тривалості, послухай, назви й збережи.",
+"Create a phrase of eight notes (2–4 bars). Edit the notes and durations, listen, name and save it."
+],
+[
+"Почни з мотиву",
+"Start with a motif"
+],
+[
+"${items.length} із 8 звуків · ${items.reduce((s, [, q]) => s + q, 0)} дол.",
+"{1} of 8 notes · {2} beats"
+],
+[
+"Твоя фраза",
+"Your phrase"
+],
+[
+"Почути частини фрази й відредагувати одну з них.",
+"Hear the parts of a phrase and edit one of them."
+],
+[
+"Заповнити шаблон a a′ b a: повернення, варіант, контраст.",
+"Fill the template a a′ b a: return, variant, contrast."
+],
+[
+"Власний мотив, з якого виростає ціла фраза.",
+"Your own motif, from which a whole phrase grows."
+],
+[
+"Створити, назвати й зберегти фразу для «Відкриття».",
+"Create, name and save a phrase for Explore."
+],
+[
+"Послухати свою фразу.",
+"Listen to your phrase."
+],
+[
+"Поверни перший мотив наприкінці — так фраза отримає крапку.",
+"Bring back the first motif at the end: then the phrase gets a full stop."
+],
+[
+"Поверни перший мотив наприкінці й закінчи на До.",
+"Bring back the first motif at the end and finish on C."
+],
+[
+"Твоя фраза чекає в «Моїх мелодіях» у «Відкритті».",
+"Your phrase is waiting in “My melodies” in Explore."
+],
+[
+"Порада: повтор, контраст, повернення — і крапка на До.",
+"Tip: repetition, contrast, return, and a full stop on C."
+],
+[
+"Перший інтервал",
+"First interval"
+],
+[
+"Завершене",
+"Complete"
+],
+[
+"Відкрите",
+"Open"
+],
+[
+"на тоніці",
+"on the tonic"
+],
+[
+"відкрите",
+"open"
+],
+[
+"Нова фраза — лише з того, що ти вже знаєш. Послухай її цілком.",
+"A new phrase made only of what you already know. Listen to the whole."
+],
+[
+"Тепер перевіряй по одній ознаці: лад, розмір, інтервал, закінчення.",
+"Now check one feature at a time: mode, metre, interval, ending."
+],
+[
+"Паспорт заповнюється по рядку",
+"The passport fills row by row"
+],
+[
+"Ля мінор, 3/4, закінчення на тоніці. Цілісне слухання — потім перевірка.",
+"A minor, 3/4, an ending on the tonic. Whole listening, then checking."
+],
+[
+"Фінальна галерея. «До Елізи»: ля мінор, 3/8, секунди й терції.",
+"The final gallery. “Für Elise”: A minor, 3/8, seconds and thirds."
+],
+[
+"Лад · розмір · інтервали",
+"Mode · metre · intervals"
+],
+[
+"Інвенція №1 Баха: до мажор, один мотив у двох голосах.",
+"Bach's Invention No. 1: C major, one motif in two voices."
+],
+[
+"Мотив · два голоси",
+"Motif · two voices"
+],
+[
+"Гімнопедія №1 Саті: 3/4, бас і акорди-септакорди під мелодією.",
+"Satie's Gymnopédie No. 1: 3/4, the bass and seventh chords under the melody."
+],
+[
+"Розмір · акорди · мелодія",
+"Metre · chords · melody"
+],
+[
+"Ти чуєш у музиці все це разом. Ще раз — «До Елізи».",
+"You hear all of this together in music. Once more, “Für Elise”."
+],
+[
+"Цілісне слухання",
+"Whole listening"
+],
+[
+"Тонічний тризвук і звукоряд: ля мінор — мала терція від тоніки.",
+"The tonic triad and the scale: A minor, a minor third from the tonic."
+],
+[
+"Лише акомпанемент: бас на першій долі, потім два легкі акорди — 3/4.",
+"Only the accompaniment: the bass on the first beat, then two light chords: 3/4."
+],
+[
+"Перші два звуки мелодії окремо: цю відстань ти вже вмієш назвати.",
+"The first two notes of the melody on their own: you can already name this distance."
+],
+[
+"Останні два такти: мелодія спочиває на тоніці.",
+"The last two bars: the melody rests on the tonic."
+],
+[
+"До–Соль: чиста квінта, порожня й світла. Порівнюй з відомими піснями.",
+"C–G: a perfect fifth, hollow and bright. Compare it with songs you know."
+],
+[
+"Мажорний і мінорний тризвук: різниця — лише в терції.",
+"Major and minor triads: the difference is only in the third."
+],
+[
+"Пунктир: довгий звук із крапкою і короткий. Рахуй долі, а не звуки.",
+"Dotted rhythm: a long dotted note and a short one. Count the beats, not the notes."
+],
+[
+"D7 → T: напруга й повернення додому.",
+"V7 → T: tension and the return home."
+],
+[
+"Паспорт фрази: шар за шаром.",
+"Phrase passport: layer by layer."
+],
+[
+"Кожна кнопка відкриває один рядок паспорта. Послухай усі чотири.",
+"Each button opens one row of the passport. Listen to all four."
+],
+[
+"Яку ознаку перевіряєш зараз?",
+"Which feature are you checking now?"
+],
+[
+"Коротке повторення.",
+"A short review."
+],
+[
+"Обери навичку, яку хочеш освіжити перед місією. Одного прикладу досить.",
+"Choose a skill you want to refresh before the mission. One example is enough."
+],
+[
+"Що повторимо?",
+"What shall we review?"
+],
+[
+"Обери навичку",
+"Choose a skill"
+],
+[
+"Перевіряєш лад. Ноти видно — шукай терцію від тоніки.",
+"You are checking the mode. The notes are visible: look for the third from the tonic."
+],
+[
+"Перевіряєш розмір. Сильні долі позначено.",
+"You are checking the metre. The strong beats are marked."
+],
+[
+"Перевіряєш закінчення. Лише слух; відповідь — потім.",
+"You are checking the ending. Only by ear; the answer comes later."
+],
+[
+"Яку ознаку перевіряєш? ${ROW_UK[k]}.",
+"Which feature are you checking? {1}."
+],
+[
+"Нова фраза. Зараховується перша відповідь.",
+"A new phrase. The first answer counts."
+],
+[
+"Аналіз: лад нової фрази.",
+"Analysis: the mode of the new phrase."
+],
+[
+"Стан 1 із 4 — аналіз. Послухай цілком, потім визнач лад.",
+"Stage 1 of 4: analysis. Listen to the whole, then find the mode."
+],
+[
+"Аналіз: розмір тієї самої фрази.",
+"Analysis: the metre of the same phrase."
+],
+[
+"Та сама фраза. Тепер лише розмір.",
+"The same phrase. Now only the metre."
+],
+[
+"Диктант: перші чотири звуки.",
+"Dictation: the first four notes."
+],
+[
+"Стан 2 із 4 — диктант. Дано перший звук і ритм. Запиши ще три.",
+"Stage 2 of 4: dictation. The first note and the rhythm are given. Write down three more."
+],
+[
+"Яку ознаку перевіряєш зараз? Лише висоти: куди рухається мелодія від першого звука.",
+"Which feature are you checking now? Only the pitches: where the melody moves from the first note."
+],
+[
+"Початок записано правильно.",
+"The beginning is written correctly."
+],
+[
+"Порівняй два рядки й послухай різницю.",
+"Compare the two rows and listen to the difference."
+],
+[
+"Пульс: тримай долі під мелодією.",
+"Pulse: keep the beats under the melody."
+],
+[
+"Стан 3 із 4 — пульс. Після відліку звучить лише мелодія. Натискай на кожну долю (${P.beats}/4).",
+"Stage 3 of 4: pulse. After the count-in only the melody sounds. Tap on every beat ({1}/4)."
+],
+[
+"Пульс рівний під усією фразою.",
+"The pulse is even under the whole phrase."
+],
+[
+"Рахуй долі, а не звуки: довгий звук займає кілька доль.",
+"Count the beats, not the notes: a long note takes several beats."
+],
+[
+"Відлік: 1 · 2 · 3 · 4",
+"Count-in: 1 · 2 · 3 · 4"
+],
+[
+"${beats} доль · ${P.beats}/4",
+"{1} beats · {2}/4"
+],
+[
+"Натискай на кожну долю",
+"Tap on every beat"
+],
+[
+"Творча відповідь.",
+"A creative answer."
+],
+[
+"Стан 4 із 4 — творчість. Додай до фрази чотири власні звуки. Без балів: важливо створити й послухати.",
+"Stage 4 of 4: creativity. Add four notes of your own to the phrase. No points: what matters is creating and listening."
+],
+[
+"Твоя відповідь: ${notes.filter(Boolean).length} із 4 звуків",
+"Your answer: {1} of 4 notes"
+],
+[
+"Паспорт заповнено — тепер твоя відповідь",
+"The passport is filled in: now your answer"
+],
+[
+"Відповідь спочиває на тоніці — фраза завершена.",
+"The answer rests on the tonic: the phrase is complete."
+],
+[
+"Відповідь лишилася відкритою — як нове запитання.",
+"The answer stayed open: like a new question."
+],
+[
+"Фінальна галерея",
+"Final gallery"
+],
+[
+"Бетховен · Бах · Саті",
+"Beethoven · Bach · Satie"
+],
+[
+"Скласти паспорт фрази шар за шаром і освіжити одну навичку.",
+"Make a phrase passport layer by layer and refresh one skill."
+],
+[
+"Перевіряти по одній ознаці: лад, розмір, закінчення.",
+"Check one feature at a time: mode, metre, ending."
+],
+[
+"Шість змішаних питань на нових фразах.",
+"Six mixed questions on new phrases."
+],
+[
+"Аналіз, диктант, пульс і творча відповідь на одній фразі.",
+"Analysis, dictation, pulse and a creative answer on one phrase."
+],
+[
+"Фінальна галерея творів курсу.",
+"The final gallery of the course's works."
+],
+[
+"Яку ознаку перевіряєш зараз? Слухай лише її: лад, розмір, інтервал чи закінчення.",
+"Which feature are you checking now? Listen only to it: mode, metre, interval or ending."
+],
+[
+"Яку ознаку перевіряєш зараз? Один стан — одна ознака.",
+"Which feature are you checking now? One stage, one feature."
+],
+[
+"Курс завершено: ти чуєш музику цілком і перевіряєш її шар за шаром.",
+"The course is complete: you hear music whole and check it layer by layer."
+],
+[
+"Порада: повтори в тренажері ту ознаку, де помилок було найбільше.",
+"Tip: repeat in the trainer the feature where you made the most mistakes."
+],
+[
+"Такти 1–2: запитання · такти 3–4: твоя відповідь",
+"Bars 1–2: the question · bars 3–4: your answer"
+],
+[
+"Відповідь закінчується на ${UK[last]} — тоніці: фраза завершена.",
+"The answer ends on {1}, the tonic: the phrase is complete."
+],
+[
+"Відповідь закінчується на ${UK[last]} — стійкому звуці, але не на тоніці.",
+"The answer ends on {1}, a stable note, but not the tonic."
+],
+[
+"Відповідь закінчується на ${UK[last]}: фраза лишилася відкритою, як нове запитання.",
+"The answer ends on {1}: the phrase stayed open, like a new question."
+],
+[
+"Початок повторює запитання — це розвиток почутого задуму.",
+"The beginning repeats the question: this develops the idea you heard."
+],
+[
+"Перший крок іде в тому самому напрямку, що й у запитанні.",
+"The first step goes in the same direction as in the question."
+],
+[
+"Акомпанемент: До — Фа — Соль — До. Тоніка, рух, напруга, дім.",
+"Accompaniment: C, F, G, C. Tonic, movement, tension, home."
+],
+[
+"Чотири такти опори",
+"Four bars of support"
+],
+[
+"Над ним звучить запитання — два такти.",
+"Above it a question sounds: two bars."
+],
+[
+"Відповідь — чотири звуки над Соль і До. Закінчи на опорному звуці.",
+"The answer is four notes over G and C. End on a home note."
+],
+[
+"Приклад відповіді: Соль — Фа — Мі — До",
+"An example answer: G, F, E, C"
+],
+[
+"Моя відповідь",
+"My answer"
+],
+[
+"Приклад відповіді",
+"An example answer"
+],
+[
+"твоя імпровізація",
+"your improvisation"
+],
+[
+"Твоя відповідь. Послухай запитання й відповідь цілком.",
+"Your answer. Listen to the question and the answer as a whole."
+],
+[
+"Приклад відповіді. Послухай запитання й відповідь цілком.",
+"An example answer. Listen to the question and the answer as a whole."
+],
+[
+"Почуй ще раз: запитання, відповідь і опора під ними.",
+"Hear it again: the question, the answer and the support under them."
+],
+[
+"Послухати запитання",
+"Listen to the question"
+],
+[
+"Відповідь із чотирьох звуків.",
+"An answer of four notes."
+],
+[
+"Послухай запитання. Обери чотири звуки — правильної відповіді немає.",
+"Listen to the question. Choose four notes: there is no right answer."
+],
+[
+"Опора під імпровізацією.",
+"The support under the improvisation."
+],
+[
+"Послухай акомпанемент, запитання й опорні звуки.",
+"Listen to the accompaniment, the question and the home notes."
+],
+[
+"Почни з акомпанементу.",
+"Start with the accompaniment."
+],
+[
+"Акомпанемент",
+"Accompaniment"
+],
+[
+"До — Фа — Соль — До: чотири такти, один акорд на такт.",
+"C, F, G, C: four bars, one chord per bar."
+],
+[
+"Два такти мелодії над До і Фа. Вона зупиняється на Фа — запитання відкрите.",
+"Two bars of melody over C and F. It stops on F: the question is open."
+],
+[
+"Опорні звуки",
+"Home notes"
+],
+[
+"До, Мі, Соль — звуки тонічного акорду. На них відповідь звучить завершено.",
+"C, E, G: the notes of the tonic chord. On them the answer sounds complete."
+]
+]

@@ -132,3 +132,6 @@ html[data-reduced-motion] .welcome-ring, html[data-reduced-motion] .welcome-note
 /* v7 welcome art: the piano with golden waves is the first screen's centre */
 .v5-onboarding .welcome-art { height: clamp(220px, 46vh, 480px); object-position: 50% 55%; border-radius: 32px; box-shadow: 0 22px 50px #5b2c8a33; }
 @media (max-width: 520px) { .v5-onboarding .welcome-art { height: clamp(200px, 36vh, 300px); object-position: 42% 55%; } }
+/* V15: the wink lives under every sheet and dialog, and steps aside while one is open. */
+.wink-bubble { z-index: 40; }
+body:has(.profile-sheet-backdrop, dialog[open], .tour-backdrop, [role="dialog"][aria-modal="true"]) .wink-bubble { display: none; }

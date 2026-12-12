@@ -95,3 +95,5 @@ html[data-theme="dark"] .about14-support p { color: #f3dfb0; }
 .profile-sheet .about14-hero { display: grid; justify-content: stretch; border-bottom: 0; padding: 18px; height: auto; }
 @media (max-width: 480px) { .profile-sheet .about14-hero { grid-template-columns: 1fr; padding: 16px; } }
 .about14-sources > .note, .about14-sources .music-sources > header, .about14-sources .music-sources > header p { text-align: left; }
+.about14-card .about14-status { padding: 8px 12px; border-radius: 12px; background: #f1e8ff; color: #3a1f6b; font-size: 14px; font-weight: 600; }
+html[data-theme="dark"] .about14-card .about14-status { background: #3a2760; color: #f3eaff; }

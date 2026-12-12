@@ -5,11 +5,10 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {t} from '../i18n/index.js';
 import {usePlayer} from '../explore/use-player.js';
-import {LAYER_NAMES, excerptOf} from '../explore/catalog.js';
+import {LAYER_NAMES} from '../explore/catalog.js';
 import {microscopeSvg, excerptAudio} from '../explore/score-view.js';
 
-export default function WorkMicroscope({piece, audio, onBeforePlay, onListened}) {
-  const excerpt = useMemo(() => excerptOf(piece), [piece]);
+export default function WorkMicroscope({excerpt, audio, onBeforePlay, onListened}) {
   const [hidden, setHidden] = useState([]);
   const {play, stop, playing} = usePlayer(audio);
   const paper = useRef(null);

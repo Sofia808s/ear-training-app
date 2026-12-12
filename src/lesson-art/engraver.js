@@ -38,6 +38,12 @@ export function keyAlterations(fifths) {
   return out;
 }
 
+/**
+ * How long an event really lasts on the beat grid. A tuplet note ({value: .5, tuplet: 3}: a triplet
+ * eighth) is written with its plain value and lasts value × 2 / 3.
+ */
+const realLength = e => (e.tuplet ? (e.value ?? .5) * 2 / e.tuplet : e.value ?? noteLength(e.duration));
+
 /** Splits a duration into engraveable values (no ties across beats are drawn here). */
 export function noteValue(d) {
   const table = [[4, 'whole', 0], [3, 'half', 1], [2, 'half', 0], [1.5, 'quarter', 1], [1, 'quarter', 0],
@@ -219,9 +225,11 @@ export function engrave(options) {
   let group = [];
   spelled.forEach(item => {
     const beamable = ['eighth', 'sixteenth'].includes(item.value.kind);
-    const g = Math.floor((item.e.at - (barStarts[Math.max(0, barOf(item.e.at))].start)) / beat + 1e-6) + ':' + barOf(item.e.at);
+    // Triplets beam in threes, one group for each quarter they fill.
+    const groupBeat = item.e.tuplet ? realLength(item.e) * item.e.tuplet : beat;
+    const g = Math.floor((item.e.at - (barStarts[Math.max(0, barOf(item.e.at))].start)) / groupBeat + 1e-6) + ':' + barOf(item.e.at) + (item.e.tuplet ? 't' : '');
     const prev = group.at(-1);
-    const contiguous = prev && Math.abs(prev.e.at + (prev.e.value ?? noteLength(prev.e.duration)) - item.e.at) < .05;
+    const contiguous = prev && Math.abs(prev.e.at + realLength(prev.e) - item.e.at) < .05;
     if (beamable && prev && prev.g === g && contiguous) group.push({...item, g});
     else {
       if (group.length > 1) beamGroups.push(group);
@@ -294,6 +302,11 @@ export function engrave(options) {
       return `<g class="note ${cls(it.i)}"><line class="stem" x1="${p.stem.x}" x2="${p.stem.x}" y1="${p.stem.from}" y2="${ty}"/></g>`;
     }).join('');
     out += `<path class="beam" d="M${first.stem.x} ${yAt(first.stem.x)} L${last.stem.x} ${yAt(last.stem.x)} l0 ${dir * thick} L${first.stem.x} ${yAt(first.stem.x) + dir * thick}Z"/>`;
+    // A triplet group carries its «3» beyond the beam, in the middle.
+    if (g.every(it => it.e.tuplet)) {
+      const mx = (first.stem.x + last.stem.x) / 2;
+      out += `<text class="tuplet" x="${mx}" y="${yAt(mx) - dir * space * .9 + (up ? 0 : space * .8)}" text-anchor="middle" font-size="${space * 1.25}" font-style="italic">${g[0].e.tuplet}</text>`;
+    }
     // Secondary beams for runs of sixteenths.
     for (let k = 0; k < g.length; k++) {
       if (g[k].value.kind !== 'sixteenth') continue;
@@ -314,7 +327,7 @@ export function engrave(options) {
       const inBar = events.filter(e => e.at >= b.start - .001 && e.at < b.start + b.length - .001).sort((p, q) => p.at - q.at);
       let t = b.start;
       const gaps = [];
-      inBar.forEach(e => { if (e.at - t > .2) gaps.push([t, e.at]); t = Math.max(t, Math.min(b.start + b.length, e.at + (e.value ?? noteLength(e.duration)))); });
+      inBar.forEach(e => { if (e.at - t > .2) gaps.push([t, e.at]); t = Math.max(t, Math.min(b.start + b.length, e.at + realLength(e))); });
       if (b.start + b.length - t > .2) gaps.push([t, b.start + b.length]);
       gaps.forEach(([from, to]) => {
         if (endAt !== null && from >= endAt - .01) return;

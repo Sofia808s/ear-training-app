@@ -72,7 +72,7 @@ function ResetCard({store, onReset}) {
     {message && <p role="status">{message}</p>}
     <dialog ref={dialog} className="settings-reset-dialog" aria-labelledby="reset-dialog-title" aria-describedby="reset-dialog-text" onClose={() => setOpen(false)} onCancel={() => setOpen(false)}>
       <h3 id="reset-dialog-title">Скинути прогрес?</h3>
-      <p id="reset-dialog-text">Ви впевнені, що хочете очистити прогрес уроків, серію днів та нагороди?</p>
+      <p id="reset-dialog-text">Ти впевнений(а), що хочеш очистити прогрес уроків, серію днів та нагороди?</p>
       <p className="settings-note">Повернути їх можна лише з резервної копії.</p>
       <div className="actions">
         <button type="button" className="quiet" autoFocus onClick={() => setOpen(false)}>Скасувати</button>

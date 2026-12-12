@@ -4,6 +4,12 @@ import {storyScene,storyText} from './story-scene.js';
 import {patchHTML} from '../core/dom-patch.js';
 import {liveScene} from '../core/live-scene.js';
 const clamp=n=>Math.max(0,Math.min(1,n));
+// V15: the story clock shows where the story is and exactly how much is left («0:12 / 0:40 · ще 28 с»).
+const mmss=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+export function storyClock(elapsed,duration){
+ const left=Math.max(0,Math.ceil(duration-elapsed-.05));
+ return `${mmss(Math.max(0,elapsed))} / ${mmss(Math.ceil(duration))}${left>0?` · ще ${left} с`:''}`;
+}
 export function trajectory(notes,{events=[],time=Infinity,reveal=true,neutral=false,motion=true,soundEnabled=true,focusPair=null,compact=false}={}){
  const xs=notes.map((_,i)=>70+i*660/Math.max(1,notes.length-1)),ys=notes.map(n=>190-(n-62)*(compact?9:12));
  const visibility=notes.map((_,i)=>reveal?(events.length?clamp((time-events[i].at)/.12):1):0);
@@ -29,7 +35,7 @@ export function mountStory({root,engine,kind,saved,onSave,onDone,onError=()=>{},
   const stage=root.querySelector('.pilot-story-stage');stage.setAttribute('data-composition',p.layout);stage.style?.setProperty('--scene-age',String(Math.min(1,(f.elapsed-p.start)/.6)));
   const image=root.querySelector('.pilot-editorial');image.hidden=!p.image;image.classList.toggle('is-live',Boolean(p.live));if(p.live)patchHTML(image.querySelector('[data-story-live]'),liveScene(p.live,{events:story.score.events.filter(e=>e.at>=p.start&&e.at<p.end),time:f.elapsed}));else if(p.image)image.querySelector('img').src=`/art/pitch-pilot/${p.image}.webp`;
   stage.classList.toggle('has-editorial',Boolean(p.image));patchHTML(graph,renderScene(p,f.elapsed,{motion,sounding:Boolean(f.active?.length)}));
-  const slider=root.querySelector('[data-story="seek"]');if(document.activeElement!==slider)slider.value=String(f.elapsed);const timeText=`${Math.floor(f.elapsed)} / ${Math.ceil(story.score.duration)} с`;if(root.querySelector('[data-time]').textContent!==timeText){root.querySelector('[data-time]').textContent=timeText;slider.setAttribute('aria-valuetext',`${Math.floor(f.elapsed)} із ${Math.ceil(story.score.duration)} секунд`);}update(transport?.snapshot(),false);
+  const slider=root.querySelector('[data-story="seek"]');if(document.activeElement!==slider)slider.value=String(f.elapsed);const timeText=storyClock(f.elapsed,story.score.duration);if(root.querySelector('[data-time]').textContent!==timeText){root.querySelector('[data-time]').textContent=timeText;slider.setAttribute('aria-valuetext',`${Math.floor(f.elapsed)} із ${Math.ceil(story.score.duration)} секунд`);}update(transport?.snapshot(),false);
  }
  function tryDone(){if(dead||doneSent||!ready||!canAdvance())return;doneSent=true;queueMicrotask(()=>{if(!dead&&canAdvance())onDone();else doneSent=false;});}
  function update(s,persist=true){if(!s||dead)return;ready=s.position>=story.score.duration&&s.heard.length===story.score.events.length;

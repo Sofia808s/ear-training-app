@@ -6,7 +6,7 @@
 import {courseMapState} from '../course-map/model.js';
 import {courseIdentity} from '../design/courses.js';
 import {rewards} from '../personal/rewards.js';
-import {formatNumber} from '../i18n/index.js';
+import {formatNumber, currentLanguage} from '../i18n/index.js';
 import {goalCourses, GOALS} from '../personal/profile.js';
 import {openLessons} from '../course-map/unlock.js';
 import {startTarget} from '../personal/start-target.js';
@@ -15,6 +15,15 @@ import FestivalCard from './FestivalCard.jsx';
 import DailyPlate from './DailyPlate.jsx';
 import LanguageSwitch from './LanguageSwitch.jsx';
 import '../course-map/course-home.css';
+
+/** Goal names in the nominative, for the recommendation line on the home page. */
+const GOAL_NAMES = {
+  ear: {uk: 'музичний слух', en: 'Musical ear'}, rhythm: {uk: 'ритм', en: 'Rhythm'},
+  memory: {uk: 'мелодична пам’ять', en: 'Melodic memory'}, harmony: {uk: 'гармонія', en: 'Harmony'},
+  school: {uk: 'підготовка до іспиту', en: 'Exam preparation'}, instrument: {uk: 'гра на інструменті', en: 'Playing an instrument'},
+  improv: {uk: 'імпровізація', en: 'Improvisation'}, discovery: {uk: 'загальний розвиток', en: 'General growth'},
+  pleasure: {uk: 'музика для себе', en: 'Music for yourself'}, explore: {uk: 'вільно досліджувати музику', en: 'Exploring music freely'}
+};
 
 const TEXT = {
   title: 'Курси',
@@ -127,7 +136,12 @@ export default function CourseHome({store, catalog, start, navigate, now}) {
   const recommendedCourse = showStart && target.kind === 'lesson' ? catalog.lessons.find(l => l.id === target.lesson)?.level ?? null : null;
   const goalTitle = wanted && view.courses.find(c => c.number === wanted)?.title;
   const onlyExplore = profile.goals.length === 1 && profile.goals[0] === 'explore';
-  const goalName = profile.goals.filter(g => GOALS[g]).map(g => GOALS[g].toLowerCase()).join(', ');
+  // V15: «Твоя мета: гармонія — тобі пасує Курс 4» / «Your focus: Harmony — Course 4 is your best match».
+  const english = currentLanguage() === 'en';
+  const goalIds = profile.goals.filter(g => GOAL_NAMES[g]);
+  const goalLine = english
+    ? `Your focus: ${goalIds.map(g => GOAL_NAMES[g].en).join(', ')} — Course ${goalCourse} is your best match:`
+    : `${goalIds.length > 1 ? 'Твої цілі' : 'Твоя мета'}: ${goalIds.map(g => GOAL_NAMES[g].uk).join(', ')} — ${goalIds.length > 1 ? 'їм' : 'тобі'} пасує Курс ${goalCourse}`;
   return <section className="courses-home" aria-labelledby="courses-title">
     <header className="courses-head">
       <div>
@@ -145,8 +159,8 @@ export default function CourseHome({store, catalog, start, navigate, now}) {
       <ContinueBand course={course} lesson={lesson} resuming={course.resuming && course.recommended === lesson.id} fresh={view.completed === 0} start={start}/>}
     {onlyExplore && <p className="goal-hint">Твоя мета: вільно досліджувати музику — зазирни у розділ «Відкриття» або почни з першого уроку. <button type="button" className="quiet" onClick={() => navigate('explore')}>До Відкриття</button></p>}
     {!onlyExplore && goalCourse && goalCourse !== course?.number && <p className="goal-hint">{wantedOpen
-      ? <>Ти хочеш розвинути: {goalName}. Їм пасує курс {goalCourse} «{goalTitle}». <button type="button" className="quiet" onClick={() => navigate('course', String(goalCourse))}>Відкрити курс</button></>
-      : <>Ти хочеш розвинути: {goalName}. Вони ведуть до курсу {goalCourse} «{goalTitle}». Туди ти дійдеш по порядку, а починати варто з поточного курсу.</>}</p>}
+      ? <>{goalLine} <strong>«{goalTitle}»</strong>. <button type="button" className="quiet" onClick={() => navigate('course', String(goalCourse))}>{english ? 'Open the course' : 'Відкрити курс'}</button></>
+      : <>{goalLine} <strong>«{goalTitle}»</strong>. {english ? 'You will reach it in order; start with your current course.' : 'Туди ти дійдеш по порядку, а починати варто з поточного курсу.'}</>}</p>}
     <ol className="course-corners" aria-label={TEXT.title}>
       {view.courses.map((c, i) => <CourseCorner key={c.number} course={c} index={i} navigate={navigate} recommended={recommendedCourse === c.number}/>)}
     </ol>

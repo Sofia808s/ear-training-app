@@ -65,3 +65,12 @@ html[data-profile-scene] .app-nav-item[aria-current=page] { background: #f3d58a2
 
 /* The rank stays a gold plaque in both themes. */
 html[data-profile-scene] .profile-rank { background: linear-gradient(180deg, #ffe08a, #e5b85c) !important; color: #4a2d00 !important; }
+
+/* V15: the support card in the brand gold instead of coral, on the velvet. */
+html[data-profile-scene] .support-card { background: radial-gradient(70% 140% at 100% 0%, #fff3cf, transparent 60%), linear-gradient(135deg, #ffe08a, #e5b85c 60%, #c99233); color: #3d2600; box-shadow: 0 16px 34px #12061f66, inset 0 1px 0 #ffffff80; border: 1px solid #f3d58a; }
+html[data-profile-scene] .support-card h2 { color: #3d2600; }
+html[data-profile-scene] .support-card p { color: #5c3d08; }
+html[data-profile-scene] .support-card-icon { background: #ffffff66; color: #8a4f00; }
+html[data-profile-scene] .support-card-link { background: linear-gradient(135deg, #8950db, #5b2c9e); color: #fff; }
+html[data-profile-scene] .support-card-link * { color: inherit; }
+html[data-profile-scene] .support-card-link:focus-visible { outline-color: #3a1f6b; }

@@ -13,7 +13,7 @@ import {JOURNEY} from '../festivals/journey.js';
 import {tx} from '../festival/lang.js';
 import {usePlayer} from '../explore/use-player.js';
 import {PATREON_URL, supportAvailable} from '../core/support.js';
-import {offlineStatus, offlineText} from '../personal/offline.js';
+import {offlineStatus, offlineText, OFFLINE_ABOUT} from '../personal/offline.js';
 import {WorksList} from './Workshops.jsx';
 import {PlayRecords, TrainerHistory} from './ProfileActivity.jsx';
 import '../theme/onboarding.css';
@@ -133,7 +133,8 @@ export function AboutPanel() {
       </article>
       <article className="about14-card">
         <h3><span aria-hidden="true">☁</span>Без інтернету</h3>
-        <p>{offline || 'Перевіряємо, що збережено на пристрої…'}</p>
+        <p>{OFFLINE_ABOUT}</p>
+        <p className="about14-status" role="status">{offline || 'Перевіряємо, що збережено на пристрої…'}</p>
       </article>
       <article className="about14-card">
         <h3><span aria-hidden="true">🔒</span>Приватність</h3>

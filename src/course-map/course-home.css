@@ -202,3 +202,11 @@ html[data-reduced-motion] .course-corner:hover { transform: none; }
 .start-band .courses-band-eyebrow { color: #ffe08a; font-weight: 800; }
 .start-band h2, .start-band p { color: #fff; } .start-band p { margin: 4px 0 0; }
 .start-band .courses-band-action { background: linear-gradient(180deg, #ffe08a, #e5b85c); color: #3d2600; box-shadow: 0 8px 18px #00000040; }
+/* V15: on a narrow card the badge wraps inside the card instead of running off its left edge. */
+.course-corner-recommended { max-width: calc(100% - 20px); white-space: normal; text-align: center; line-height: 1.25; overflow-wrap: break-word; }
+@media (max-width: 480px) {
+  /* The art is only 96 px wide here: the badge becomes a gold tab on the card's top edge instead. */
+  .course-corner.is-recommended { overflow: visible; margin-top: 14px; }
+  .course-corner.is-recommended .course-corner-art { position: static; }
+  .course-corner-recommended { top: -13px; left: 14px; right: auto; max-width: calc(100% - 28px); white-space: normal; text-align: left; font-size: 12px; padding: 5px 12px; }
+}

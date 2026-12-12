@@ -53,3 +53,10 @@
 .ink .note.graphite .dot { fill: #5f5866; }
 .ink .note.mark .dot { fill: #7a3fd0; }
 .ink .note.wrong .dot { fill: #b95146; }
+/* V15: a triplet number reads as text, not as a stroked glyph. */
+.ink .tuplet { stroke: none; font-family: 'Pilot Nunito', 'Nunito', system-ui, sans-serif; font-weight: 700; }
+/* V15: on a phone the score is drawn smaller than its own units; stems never get thinner than 1.6 px. */
+@media (max-width: 600px) {
+  .ink .stem { vector-effect: non-scaling-stroke; stroke-width: 1.6px; }
+  .ink .ledger, .ink line { vector-effect: non-scaling-stroke; stroke-width: 1.4px; }
+}

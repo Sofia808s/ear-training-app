@@ -17,7 +17,8 @@ import {hasExploration, loadExploration} from '../music/explorations/index.js';
 import {VoiceExploration, SpeedChoice} from './VoiceExploration.jsx';
 import SuggestWork from './SuggestWork.jsx';
 import WorkMicroscope from './WorkMicroscope.jsx';
-import {PUBLISHED as V5_PUBLISHED} from '../explore/catalog.js';
+import {WORK_EXCERPTS} from '../explore/work-excerpts.js';
+import {PUBLISHED as V5_PUBLISHED, excerptOf} from '../explore/catalog.js';
 
 /** Internal edition codes (R8 …) are for the registry, not for the reader. */
 const cleanCredit = text => String(text || '').replace(/\s*\bR\d+\b/g, '').trim();
@@ -218,7 +219,14 @@ export function WorkPage({id, explore, changed, services, go}) {
   // Generated one-line descriptions («… Дослідження цифрового музичного матеріалу V6 …») are service text, not a story.
   const story = guide?.about && !/Дослідження цифрового музичного матеріалу/.test(guide.about) ? guide.about : '';
   // «Нотний мікроскоп» opens inside the player card (WorkMicroscope), never on an older page.
-  const microscope = v5Piece ? {piece: v5Piece, audio: services.audio, onListened: layers => { explore.discover?.(v5Piece.id, 'microscope'); if (layers) explore.discover?.(v5Piece.id, 'layers'); changed(); }} : null;
+  // The excerpt comes from the older piece (same music) or from the library's own excerpts (V15).
+  const scoreExcerpt = v5Piece ? excerptOf(v5Piece) : WORK_EXCERPTS[work.id] ?? null;
+  const microscope = scoreExcerpt ? {excerpt: scoreExcerpt, audio: services.audio, onListened: layers => {
+    if (!v5Piece) return;
+    explore.discover?.(v5Piece.id, 'microscope');
+    if (layers) explore.discover?.(v5Piece.id, 'layers');
+    changed();
+  }} : null;
   const heading = <div className="work-heading">
     <h1>{work.title}</h1>
     <p className="work-composer">{cleanCredit(work.composer)}</p>
@@ -405,7 +413,7 @@ function Player({transport, state, work, registry, mode, onDetail, onWhole, comp
           : <h2>{t('explore.work.contour')}</h2>}
         <span className="contour-measure" ref={measureText} aria-live="off" hidden={lens !== 'contour'}/>
       </div>
-      {lens === 'microscope' && microscope && <WorkMicroscope piece={microscope.piece} audio={microscope.audio} onBeforePlay={() => transport.pause()} onListened={microscope.onListened}/>}
+      {lens === 'microscope' && microscope && <WorkMicroscope excerpt={microscope.excerpt} audio={microscope.audio} onBeforePlay={() => transport.pause()} onListened={microscope.onListened}/>}
       <div className="work-contour-body" hidden={lens !== 'contour'}>
       <div className="contour-strip" ref={strip}>
         <div className="contour-view" ref={view} dangerouslySetInnerHTML={{__html: picture?.svg || ''}}/>

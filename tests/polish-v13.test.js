@@ -25,7 +25,7 @@ test('v13: resetting days clears the streak but keeps the goal and reminder choi
 
 test('v13: settings ask before clearing progress, with the exact question', () => {
   const src = read('../src/components/Settings.jsx');
-  assert.match(src, /Ви впевнені, що хочете очистити прогрес уроків, серію днів та нагороди\?/);
+  assert.match(src, /Ти впевнений\(а\), що хочеш очистити прогрес уроків, серію днів та нагороди\?/);
   assert.match(src, /showModal/);
   assert.match(src, /resetProgress\(\{confirmed: ?true\}\)/);
 });

@@ -59,7 +59,7 @@ test('mute is an optional profile flag', () => {
 
 test('offline state is reported honestly', async () => {
   const none = await offlineStatus({cacheStorage: null, serviceWorker: null});
-  assert.match(offlineText(none), /ще не підготовлено/);
+  assert.match(offlineText(none), /ще не завершено/);
   const cache = urls => ({keys: async () => urls.map(url => ({url})), match: async () => ({})});
   const caches = {keys: async () => ['ear-training-shell-v1', 'ear-training-audio-v1'], open: async name => name === 'ear-training-shell-v1' ? cache(['/']) : cache(['http://x/audio/pianos/salamander/60-8-a.m4a'])};
   const some = await offlineStatus({cacheStorage: caches, serviceWorker: {getRegistration: async () => ({})}});

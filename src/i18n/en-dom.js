@@ -137,11 +137,17 @@ export function addContent(entries) {
     if (!content.has(uk)) content.set(uk, en);
     const low = uk.toLocaleLowerCase('uk');
     if (!lowered.has(low)) lowered.set(low, en);
-    if (NUM.test(uk)) { NUM.lastIndex = 0; numeric.set(uk.replace(NUM, '#'), en); }
-    NUM.lastIndex = 0;
+    addNumeric(uk, en);
   }
   templates.sort((a, b) => b.weight - a.weight);
 }
+// «Нагадувати про 5 хвилин музики» also serves 10 and 15: the numbers are put back in order. Only
+// pairs with the same count of numbers on both sides qualify, so a number never lands in a wrong place.
+function addNumeric(uk, en) {
+  const a = uk.match(NUM), b = en.match(NUM);
+  if (a && b && a.length === b.length && !numeric.has(uk.replace(NUM, '#'))) numeric.set(uk.replace(NUM, '#'), en);
+}
+for (const [uk, en] of exact) addNumeric(squash(uk), en);
 let depth = 0;
 function fromContent(s) {
   if (content.has(s)) return content.get(s);
@@ -280,8 +286,14 @@ function translateJoined(el, node) {
   const joined = parts.join('');
   if (!CYR.test(joined)) return false;
   const v = translate(joined);
-  if (v === null) return false;
-  nodes.forEach((n, i) => write(n, i === 0 ? v : '', parts[i]));
+  if (v === null) {
+    // No translation for the whole phrase. Its pieces are translated one by one only when every
+    // Ukrainian piece has its own translation; otherwise the run keeps its own text, so the page
+    // never shows a half-English phrase or an earlier English version next to a new number («…music10»).
+    const each = parts.map(p => (CYR.test(p) ? translate(p) : p));
+    const whole = each.every(x => x !== null);
+    nodes.forEach((n, i) => write(n, whole ? each[i] : parts[i], parts[i]));
+  } else nodes.forEach((n, i) => write(n, i === 0 ? v : '', parts[i]));
   return true;
 }
 
@@ -346,5 +358,16 @@ export function storedLanguage() {
 /** Changes the language and reloads, so every screen is drawn in it from the start. */
 export function chooseLanguage(lang) {
   try { localStorage.setItem(LANGUAGE_KEY, lang === 'en' ? 'en' : 'uk'); } catch { /* private mode */ }
-  location.reload();
+  // A ?lang= left in the address would choose the language again on reload and win over the
+  // button (the «stuck in English» bug), so the reload goes to the address without it.
+  // The same address with a #hash would be only a jump inside the page, not a reload.
+  const target = addressWithoutLang();
+  if (target === location.pathname + location.search + location.hash) location.reload();
+  else location.replace(target);
+}
+/** The current address without the one-time ?lang= choice. */
+export function addressWithoutLang(href = location.href) {
+  const url = new URL(href);
+  url.searchParams.delete('lang');
+  return url.pathname + url.search + url.hash;
 }

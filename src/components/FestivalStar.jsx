@@ -5,6 +5,8 @@ const POINTS = 8;
 // Long cardinal rays and shorter diagonal rays, each a two-faced (lit / shaded) bipyramid.
 const rayShape = i => ({len: i % 2 === 0 ? 52 : 38, half: i % 2 === 0 ? 11 : 9});
 
+import {tx} from '../festival/lang.js';
+
 export default function FestivalStar({done = 0, total = 7, size = 110, id = 'fs'}) {
   const crown = done >= total;
   const rays = Array.from({length: POINTS}, (_, i) => {
@@ -17,7 +19,7 @@ export default function FestivalStar({done = 0, total = 7, size = 110, id = 'fs'
       <path d={`M60 ${tip} L${60 + half} ${base} L60 60 Z`} fill={lit ? `url(#${id}-shade)` : '#c2b2d6'} stroke={lit ? '#a9741d' : '#b9a8cf'} strokeWidth="1.2" strokeLinejoin="round" opacity={lit ? 1 : .65}/>
     </g>;
   });
-  return <svg className="festival-star" width={size} height={size} viewBox="0 0 120 120" role="img" aria-label={`Різдвяна зірка: засвічено променів ${Math.min(done, total)} із ${total}${crown ? ', вінець засвітився' : ''}`}>
+  return <svg className="festival-star" width={size} height={size} viewBox="0 0 120 120" role="img" aria-label={tx({uk: 'Різдвяна зірка: засвічено променів {n} із {t}{c}', en: 'Christmas star: {n} of {t} rays lit{c}'}, {n: Math.min(done, total), t: total, c: crown ? tx({uk: ', вінець засвітився', en: ', the crown is lit'}) : ''})}>
     <defs>
       <radialGradient id={`${id}-glow`} cx="50%" cy="50%" r="50%"><stop offset="0" stopColor="#ffe9a8" stopOpacity={.3 + .7 * Math.min(done, total) / total}/><stop offset="1" stopColor="#ffe9a8" stopOpacity="0"/></radialGradient>
       <linearGradient id={`${id}-lit`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff2b8"/><stop offset="1" stopColor="#f0c04e"/></linearGradient>

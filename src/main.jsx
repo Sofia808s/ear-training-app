@@ -4,7 +4,7 @@ import App from './App.jsx';
 import { announceBuild, allowsBuildTools } from './core/build-info.js';
 import { playbackLog } from './core/playback-status.js';
 import { registerEnglish, setLanguage } from './i18n/index.js';
-import { startEnglish, storedLanguage, LANGUAGE_KEY, addContent, retranslate } from './i18n/en-dom.js';
+import { startEnglish, storedLanguage, LANGUAGE_KEY, addContent, retranslate, addressWithoutLang } from './i18n/en-dom.js';
 import './components/lesson-base.css';
 import './styles.css';
 /* global __MUSIC_CHANNEL__ */
@@ -14,7 +14,11 @@ announceBuild(document, {dev: import.meta.env.DEV, channel: typeof __MUSIC_CHANN
 {
   registerEnglish(Object.values(import.meta.glob('./i18n/en/*.json', {eager: true, import: 'default'})));
   const asked = new URLSearchParams(location.search).get('lang');
-  if (asked === 'en' || asked === 'uk') try { localStorage.setItem(LANGUAGE_KEY, asked); } catch { /* private mode */ }
+  if (asked === 'en' || asked === 'uk') {
+    try { localStorage.setItem(LANGUAGE_KEY, asked); } catch { /* private mode */ }
+    // ?lang= is a one-time choice: it is stored and removed, so the switch keeps working afterwards.
+    history.replaceState(history.state, '', addressWithoutLang());
+  }
   const lang = storedLanguage();
   setLanguage(lang, {allowed: true});
   if (lang === 'en') {

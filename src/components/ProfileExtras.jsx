@@ -10,6 +10,7 @@ import {motifScore} from '../explore/games.js';
 import {giftScore} from '../festivals/activities.js';
 import {soloScore} from '../festivals/acts-music.js';
 import {JOURNEY} from '../festivals/journey.js';
+import {tx} from '../festival/lang.js';
 import {usePlayer} from '../explore/use-player.js';
 import {PATREON_URL, supportAvailable} from '../core/support.js';
 import {offlineStatus, offlineText} from '../personal/offline.js';
@@ -75,10 +76,10 @@ export function CollectionPanel({data, audio, navigate, practice = null}) {
             <button type="button" className="secondary" onClick={() => play('l' + m.id, melodyScore(m))}>{playLabel('l' + m.id)}</button>
           </div>
         </li>)}
-        {solo && <li>
-          <div><strong>Соло на БІС «Щедрика» · {solo.notes.length} звуків</strong><small>Фестиваль «{JOURNEY.title}» · {new Date(solo.at).toLocaleDateString('uk-UA')}</small></div>
+        {solo && <li data-no-translate>
+          <div><strong>{tx({uk: 'Фестивальне соло · {n} звуків', en: 'Festival solo · {n} notes'}, {n: solo.notes.length})}</strong><small>{tx({uk: 'Різдвяна мандрівка Україною', en: 'A Christmas journey through Ukraine'})} · {new Date(solo.at).toLocaleDateString(tx({uk: 'uk-UA', en: 'en-GB'}))}</small></div>
           <div className="profile-work-actions">
-            <button type="button" className="secondary" onClick={() => play('solo', soloScore(solo))}>{playLabel('solo')}</button>
+            <button type="button" className="secondary" onClick={() => play('solo', soloScore(solo))}>{playingId === 'solo' && player.playing ? tx({uk: '◼ Зупинити', en: '◼ Stop'}) : tx({uk: '▶ Послухати', en: '▶ Listen'})}</button>
           </div>
         </li>}
         {gift && <li>

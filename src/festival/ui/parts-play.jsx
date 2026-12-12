@@ -15,6 +15,8 @@ function present(p, ids) {
   return (ids ?? []).map(id => (id === 'drum' ? 'drum' : p.voices.find(v => v.id === id || v.role === id || (id === 'soprano' && v.role === 'melody'))?.id)).filter(Boolean);
 }
 const drumTrack = p => ({id: 'drum', events: drumFor(p.bar, p.length), loop: p.length});
+/** How many times a phrase repeats while the visitor is still choosing, before it closes on the tonic. */
+const MAX_ROUNDS = 6;
 
 // ───────── echo: the choir sings, the visitor answers ─────────
 
@@ -529,6 +531,11 @@ export function RebuildPart({stage, piece: p, cfg, role, onDone}) {
   useEffect(() => { if (phase === 'playing') stage.add({id: 'melody', events: melody, loop: length}); }, [raised]); // eslint-disable-line react-hooks/exhaustive-deps
   // Once every colour note is raised, the major version plays on to the phrase end and closes on the tonic.
   useEffect(() => { if (done && phase === 'playing') { stage.finish(tonicEnding({...p, mode: 'major'}), {bar: length, bars: 0}); setPhase('closing'); } }, [done]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Not for ever: after six rounds the ensemble rests on the tonic and waits for «listen again».
+  useWhen(stage, phase === 'playing' && !done ? length * MAX_ROUNDS : null, () => {
+    setPhase('resting');
+    stage.finish(tonicEnding({...p, mode: 'major'}), {bar: length, bars: 0});
+  });
   async function start() {
     await stage.start({tempo, keys: [...notes.map(n => n.midi), ...notes.map(n => toMajor(n.midi, p.tonic))], tracks: [{id: 'accomp', events: accomp, loop: length, gain: 0.8}, {id: 'melody', events: melody, loop: length}]});
     setPhase('playing');
@@ -544,6 +551,10 @@ export function RebuildPart({stage, piece: p, cfg, role, onDone}) {
     <p className="f10-prompt">{tx({uk: 'Супровід грає мажор. Торкайся ліхтариків нот, що звучать фальшиво, і піднімай їх.', en: 'The accompaniment plays in major. Tap the lanterns of the notes that clash and raise them.'})}</p>
     <Lanterns notes={melody} heights marks={marks} onPick={phase === 'playing' && !done ? pick : null}/>
     {phase === 'ready' && <button type="button" className="f10-primary" onClick={start}>{tx(W.start)}</button>}
+    {phase === 'resting' && <>
+      <Note>{tx({uk: 'Ансамбль зупинився на тоніці. Послухай ще раз і підніми ноти, що лишилися.', en: 'The ensemble came to rest on the tonic. Listen again and raise the notes that are left.'})}</Note>
+      <ListenButton label={W.listenAgain} onClick={start}/>
+    </>}
     {message && !done && <Note tone={message.tone}>{tx(message.text)}</Note>}
     {done && <>
       <Note tone="good">{tx({uk: 'Лад перебудовано: мелодія й супровід звучать в одному світлому мажорі.', en: 'The mode is rebuilt: melody and accompaniment sound in one bright major.'})}</Note>
@@ -572,6 +583,11 @@ export function AccompPart({stage, piece: base, cfg, role, seed, timelines, onDo
   // Listening only: the answer opens once the phrase has sounded through one time.
   const firstLen = items[index] ? items[index].w[1] - items[index].w[0] : 0;
   useWhen(stage, cfg.listenOnly && playing && !heardOnce ? firstLen : null, () => setHeardOnce(true));
+  // Choosing live: the melody waits six rounds at most, then closes on its tonic and stops.
+  useWhen(stage, !cfg.listenOnly && playing && !picked ? firstLen * MAX_ROUNDS : null, () => {
+    const kind = items[index].kind;
+    stage.finish(tonicEnding({...p, mode: kind}), {bar: firstLen, bars: 0}).then(ok => { if (ok) setPlaying(false); });
+  });
   if (index >= items.length) return <PartDone text={{uk: 'Мелодія й супровід звучать в одному ладі — ти чуєш, коли вони пасують.', en: 'Melody and accompaniment sound in one mode: you hear when they fit.'}} onNext={() => onDone()}/>;
   const it = items[index];
   const len = it.w[1] - it.w[0];
@@ -593,10 +609,16 @@ export function AccompPart({stage, piece: base, cfg, role, seed, timelines, onDo
     if (picked) return;
     setPicked(kind);
     if (!cfg.listenOnly) stage.add({id: 'acc', events: accOf(kind), loop: len, gain: 0.85});
-    if (kind === it.kind && !cfg.listenOnly) closeOn(it.kind);
+    // Right: the phrase closes on its tonic. Wrong: the rub is heard for one more phrase, then it
+    // closes too; «the right accompaniment» plays the phrase again as it should sound.
+    if (!cfg.listenOnly) stage.finish(tonicEnding({...p, mode: it.kind}), {bar: len, bars: kind === it.kind ? 0 : 1});
   }
-  /** After the answer the phrase plays to its end and closes on the tonic of its mode. */
-  function closeOn(kind) { stage.finish(tonicEnding({...p, mode: kind === 'major' ? 'major' : 'minor'}), {bar: len, bars: 0}); }
+  /** The phrase twice with the accompaniment that fits, then the close on its tonic. */
+  function playRight() {
+    stage.start({tempo, keys: [], tracks: [{id: 'melody', events: melodyOf(it.kind), loop: len, until: len * 2},
+      {id: 'acc', events: accOf(it.kind), loop: len, until: len * 2, gain: 0.85},
+      {id: 'ending', events: tonicEnding({...p, mode: it.kind}).events, from: len * 2}]});
+  }
   const good = picked === it.kind;
   return <div className="f10-round">
     <Rounds current={index} total={items.length}/>
@@ -607,7 +629,7 @@ export function AccompPart({stage, piece: base, cfg, role, seed, timelines, onDo
     {playing && cfg.listenOnly && !heardOnce && !picked && <p className="f10-wait">{tx({uk: 'Дослухай фразу до кінця — потім обирай.', en: 'Hear the phrase to its end, then choose.'})}</p>}
     {picked && <>
       <Note tone={good ? 'good' : 'try'}>{tx(good ? {uk: 'Пасує! Мелодія й гармонія в одному ладі.', en: 'It fits! Melody and harmony share one mode.'} : {uk: 'Чуєш тертя? Мелодія в іншому ладі. Послухай, як звучав би правильний супровід.', en: 'Do you hear the rub? The melody is in the other mode. Hear how the right accompaniment would sound.'})}</Note>
-      {!good && !cfg.listenOnly && <ListenButton label={{uk: 'Правильний супровід', en: 'The right accompaniment'}} onClick={() => { stage.add({id: 'acc', events: accOf(it.kind), loop: len, gain: 0.85}); closeOn(it.kind); }}/>}
+      {!good && !cfg.listenOnly && <ListenButton label={{uk: 'Правильний супровід', en: 'The right accompaniment'}} onClick={playRight}/>}
       <button type="button" className="f10-primary" onClick={() => { stage.stop(); setPlaying(false); setHeardOnce(false); setIndex(i => i + 1); setPicked(null); }}>{tx(W.next)}</button>
     </>}
   </div>;

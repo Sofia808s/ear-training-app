@@ -569,3 +569,18 @@ html[data-reduced-motion] .pulse-orb i, html[data-reduced-motion] .pulse-orb spa
   .workshop .piano-key.black-key span { font-size: 10px; line-height: 1.1; max-width: 100%; text-align: center; white-space: normal; }
   .workshop .piano-key.white-key { justify-content: flex-end; padding-top: calc(52% + 10px); }
 }
+
+/* V18: the approved covers on the public music list and on the piece page (art only). */
+.piece-list .has-cover .piece-card { padding: 14px 14px 16px; }
+.piece-card .piece-art { display: grid; width: 100%; margin: 0 0 6px; border-radius: 14px; overflow: hidden; aspect-ratio: 3 / 2;
+  background: radial-gradient(120% 90% at 30% 20%, #fdf9ff 0%, #f1e8fd 55%, #e4d6f7 100%); box-shadow: 0 0 0 3px #fffdf9, 0 0 0 4px #e2cfa8; }
+.piece-list .region-world .piece-art { background: radial-gradient(120% 90% at 30% 20%, #fffdf6 0%, #f6efe2 55%, #eadfcb 100%); }
+.piece-list .region-ua .piece-art img { width: 100%; height: 100%; object-fit: cover; }
+.piece-list .region-world .piece-art img { height: 86%; width: auto; max-width: 100%; place-self: center; object-fit: contain; border-radius: 10px; }
+.piece-list .no-cover .piece-art { aspect-ratio: auto; height: 10px; box-shadow: none; margin-bottom: 2px; background: linear-gradient(90deg, #e9d9ff, #f7f2ff); }
+.piece-list .favorite-toggle { top: 22px; right: 22px; background: #fffdf9e6; border-radius: 50%; }
+.piece-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; background: none; border: 0; box-shadow: none; padding: 0; }
+@media (min-width: 900px) { .piece-stage:has(.piece-banner) { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; } }
+.piece-banner { aspect-ratio: 4 / 3; }
+.piece-banner img { object-position: 50% 50%; }
+.piece-player h2 { margin-top: 0; }

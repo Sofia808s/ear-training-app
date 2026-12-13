@@ -9,6 +9,7 @@ import {usePlayer} from '../explore/use-player.js';
 import {t, messages} from '../i18n/index.js';
 import {COLLECTIONS, RIGHTS, LAYER_NAMES, ABOUT, QUESTIONS as PIECE_QUESTIONS, searchPieces, pieceById, excerptOf} from '../explore/catalog.js';
 import {microscopeSvg, excerptAudio} from '../explore/score-view.js';
+import {pieceCover} from '../explore/piece-covers.js';
 import {createExploreStore} from '../explore/state.js';
 import {exploreVignette} from '../design/vignettes.js';
 import ExploreGames from './ExploreGames.jsx';
@@ -111,14 +112,17 @@ function MusicSpace({explore, changed, go, known = 0}) {
     </div>
     {collection !== 'all' && collection !== 'favorites' && <p className="collection-text">{COLLECTIONS.find(c => c.id === collection).text}</p>}
     <ul className="piece-list">
-      {list.map(p => <li key={p.id}>
+      {list.map(p => { const cover = pieceCover(p.id); return <li key={p.id} className={cover ? `has-cover region-${cover.region}` : 'no-cover'}>
         <button className="piece-card" onClick={() => go(`piece:${p.id}`)}>
+          <span className="work-art piece-art" aria-hidden="true">
+            {cover && <img src={cover.src} alt="" width={cover.width} height={cover.height} loading="lazy" decoding="async"/>}
+          </span>
           <strong>{p.title}</strong>
           <span>{p.author}</span>
           <small className={p.excerpt ? 'is-ready' : 'is-preparing'}>{p.excerpt ? t('explore.music.ready') : t('explore.music.preparing')}</small>
         </button>
         <button className="favorite-toggle" aria-pressed={favorites.includes(p.id)} aria-label={`${favorites.includes(p.id) ? t('explore.music.unfavorite') : t('explore.music.favorite')}: ${p.title}`} onClick={() => { explore.toggleFavorite(p.id); changed(); }}>{favorites.includes(p.id) ? '♥' : '♡'}</button>
-      </li>)}
+      </li>; })}
     </ul>
     {!list.length && <p className="explore-empty">{collection === 'favorites' && !query ? t('explore.music.noFavorites') : t('explore.music.empty')}</p>}
   </>;
@@ -201,10 +205,13 @@ function PiecePage({catalog, piece, explore, changed, services, navigate, go}) {
     </section>}
     {excerpt ? <>
       {piece.warning && <p className="piece-warning" role="note">{piece.warning}</p>}
-      <section className="piece-section">
-        <h2>{t('explore.music.listenFor')}</h2>
-        <p>{piece.listenFor}</p>
-        <button className="primary" onClick={listen}>{playing ? t('explore.music.stop') : '▶ ' + t('explore.music.listen')}</button>
+      <section className="piece-section piece-stage">
+        {pieceCover(piece.id) && <div className="work-banner piece-banner"><img src={pieceCover(piece.id).src} alt="" width={pieceCover(piece.id).width} height={pieceCover(piece.id).height}/></div>}
+        <div className="work-player piece-player">
+          <h2>{t('explore.music.listenFor')}</h2>
+          <p>{piece.listenFor}</p>
+          <button className="primary" onClick={listen}>{playing ? t('explore.music.stop') : '▶ ' + t('explore.music.listen')}</button>
+        </div>
       </section>
       <section className="piece-section">
         <h2>{t('explore.music.microscope')}</h2>

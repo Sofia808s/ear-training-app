@@ -14,7 +14,11 @@ export const PIECE_COVER = Object.freeze({
   'pachelbel-canon': 'W06',
   'satie-gymnopedie-1': 'W07',
   'joplin-entertainer': 'W08',
-  'frere-jacques': 'W12'
+  'frere-jacques': 'W12',
+  // No cover of their own among the 24: the approved cover of the same composer's piece
+  // (Bach's Prelude BWV 846, Chopin's Prelude op. 28 №4 of the same cycle).
+  'bach-invention-1': 'W04',
+  'chopin-prelude-20': 'W09'
 });
 
 const BY_ID = new Map(art.covers.map(c => [c.id, c]));

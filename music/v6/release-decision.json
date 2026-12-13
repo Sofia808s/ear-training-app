@@ -1,0 +1,157 @@
+{
+  "schema": "eartraining.music.release-decision.v1",
+  "date": "2026-12-13",
+  "decidedBy": "owner (product author), message of 13.12.2026",
+  "decision": "Release ready: every work whose composition is in the public domain, played by the app's own sound engine from its own note data. HOLD is lifted for these works. Closed: UA01, UA05, UA07, UA08. A notBefore date still applies (UA04: the 1956 edition used for checking enters the EU public domain on 2027-01-01).",
+  "closed": [
+    "UA01",
+    "UA05",
+    "UA07",
+    "UA08"
+  ],
+  "works": {
+    "EXT-BEETHOVEN5": {
+      "title": "Симфонія №5, op. 67",
+      "composer": "Людвіг ван Бетховен",
+      "license": "Суспільне надбання",
+      "credit": "Людвіг ван Бетховен. Цифровий набір: Magnus Lewis-Smith, Mutopia Project"
+    },
+    "EXT-BRAHMS5": {
+      "composer": "Йоганнес Брамс",
+      "license": "Суспільне надбання",
+      "credit": "Йоганнес Брамс, перекладення для фортепіано Моріца Мошковського (1854–1925). Нотний витяг набрано для застосунку"
+    },
+    "EXT-BWV775": {
+      "title": "Інвенція №4 ре мінор, BWV 775",
+      "composer": "Йоганн Себастьян Бах",
+      "license": "Суспільне надбання",
+      "credit": "Йоганн Себастьян Бах. Цифровий набір: Allen Garvin, Mutopia Project"
+    },
+    "EXT-CHOPIN10-1": {
+      "title": "Етюд op. 10 №1",
+      "composer": "Фридерик Шопен",
+      "license": "CC BY-SA 3.0 DE",
+      "credit": "Фридерик Шопен. Цифровий запис: Bernd Krueger, piano-midi.de; ноти адаптовано для застосунку"
+    },
+    "EXT-CHOPIN28-7": {
+      "title": "Прелюдія op. 28 №7",
+      "composer": "Фридерик Шопен",
+      "license": "Суспільне надбання",
+      "credit": "Фридерик Шопен. Цифровий набір: Magnus Lewis-Smith, Mutopia Project"
+    },
+    "EXT-K331": {
+      "title": "Соната ля мажор, K. 331",
+      "composer": "Вольфганг Амадей Моцарт",
+      "license": "Суспільне надбання",
+      "credit": "Вольфганг Амадей Моцарт. Цифровий набір: Stelios Samelis, Mutopia Project"
+    },
+    "EXT-MESSIAH": {
+      "title": "«Месія»",
+      "composer": "Георг Фрідріх Гендель",
+      "license": "CC BY 3.0",
+      "credit": "Георг Фрідріх Гендель. Цифровий набір: Nicolas Sceaux, Mutopia Project; ноти адаптовано для застосунку"
+    },
+    "EXT-MYBONNIE": {
+      "title": "My Bonnie Lies over the Ocean",
+      "composer": "традиційна шотландська пісня",
+      "license": "Суспільне надбання",
+      "credit": "Традиційна шотландська мелодія за виданням Songs of Service (Нью-Йорк, 1918). Транскрипція застосунку"
+    },
+    "EXT-SAINTSAENS": {
+      "composer": "Каміль Сен-Санс",
+      "license": "Суспільне надбання",
+      "credit": "Каміль Сен-Санс, перекладення для фортепіано Теодора Ріттера (1840–1886). Нотний витяг набрано для застосунку"
+    },
+    "EXT-SCARBOROUGH": {
+      "title": "Scarborough Fair",
+      "composer": "традиційна англійська балада",
+      "license": "CC0 1.0",
+      "credit": "Традиційна англійська балада. Гармонізація: Rabanus Flavus (Peter Gerloff)"
+    },
+    "EXT-WAGNER": {
+      "composer": "Ріхард Вагнер",
+      "license": "Суспільне надбання",
+      "credit": "Ріхард Вагнер, історичне фортепіанне видання 1891 року. Нотний витяг набрано для застосунку"
+    },
+    "UA02": {
+      "license": "Суспільне надбання",
+      "credit": "Микола Леонтович (1877–1921), обробка народної пісні. Ноти набрано для застосунку"
+    },
+    "UA03": {
+      "license": "Суспільне надбання",
+      "credit": "Микола Леонтович (1877–1921), обробка народної пісні-гри. Ноти набрано для застосунку"
+    },
+    "UA04": {
+      "license": "Суспільне надбання",
+      "credit": "Микола Лисенко (1842–1912). Ноти набрано для застосунку"
+    },
+    "UA06": {
+      "license": "CC0 1.0",
+      "credit": "Українська народна колискова. Гармонізація: Rabanus Flavus (Peter Gerloff)"
+    },
+    "UA09": {
+      "license": "Суспільне надбання",
+      "credit": "Українська народна пісня-гра. Ноти набрано для застосунку"
+    },
+    "UA10": {
+      "license": "Суспільне надбання",
+      "credit": "Українська народна пісня. Навчальна гармонізація застосунку"
+    },
+    "UA11": {
+      "license": "Суспільне надбання",
+      "credit": "Українська народна пісня. Ноти набрано для застосунку"
+    },
+    "UA12": {
+      "license": "CC0 1.0",
+      "credit": "Українська народна пісня, пов'язана із Семеном Климовським. Гармонізація: Rabanus Flavus (Peter Gerloff)"
+    },
+    "W01": {
+      "license": "Суспільне надбання",
+      "credit": "Людвіг ван Бетховен. Цифровий набір: Stelios Samelis, Mutopia Project"
+    },
+    "W02": {
+      "license": "Суспільне надбання",
+      "credit": "Людвіг ван Бетховен. Цифровий набір: Peter Chubb, Mutopia Project"
+    },
+    "W03": {
+      "license": "CC BY-SA 2.5",
+      "credit": "Людвіг ван Бетховен. Цифровий набір: Stewart Holmes, Mutopia Project; ноти адаптовано для застосунку"
+    },
+    "W04": {
+      "license": "Суспільне надбання",
+      "credit": "Йоганн Себастьян Бах. Цифровий набір: Tobias Erbsland, Mutopia Project"
+    },
+    "W05": {
+      "license": "CC BY 4.0",
+      "credit": "Вольфганг Амадей Моцарт. Редакція Noctave за набором MuseScore 시읽어주는 남자 (CC0) і набором даних PDMX; повтори розгорнуто для застосунку"
+    },
+    "W06": {
+      "license": "CC BY 4.0",
+      "credit": "Йоганн Пахельбель. Цифровий набір: Michael Fischer v. Mollard, Mutopia Project; ноти адаптовано для застосунку"
+    },
+    "W07": {
+      "license": "Суспільне надбання",
+      "credit": "Ерік Саті. Цифровий набір: Evin Robertson, Mutopia Project"
+    },
+    "W08": {
+      "license": "Суспільне надбання",
+      "credit": "Скотт Джоплін. Цифровий набір: Chris Sawer, Mutopia Project"
+    },
+    "W09": {
+      "license": "Суспільне надбання",
+      "credit": "Фридерик Шопен. Цифровий набір: Roland Goretzki, Mutopia Project"
+    },
+    "W10": {
+      "license": "CC0 1.0",
+      "credit": "Едвард Ґріґ, фортепіанна версія (G. Schirmer, 1900). Набір: Noctave"
+    },
+    "W11": {
+      "license": "Суспільне надбання",
+      "credit": "Роберт Шуман. Цифровий набір: Ying-Chun Liu, Mutopia Project"
+    },
+    "W12": {
+      "license": "CC BY-SA 4.0",
+      "credit": "Традиційна французька мелодія. Нотне джерело: Hyacinth, Wikimedia Commons; транскрипція й транспозиція застосунку"
+    }
+  }
+}

@@ -38,15 +38,35 @@ export function isAvailable(work, {channel, today = todayISO()} = {}) {
 /** The registry as one channel may see it: blocked works are removed, not hidden. */
 export function registryForChannel(registry, {channel, today = todayISO()}) {
   if (!CHANNELS.includes(channel)) throw Error(`Невідомий канал музики: ${channel}`);
-  const works = registry.works.filter(work => isAvailable(work, {channel, today}));
-  const allowed = new Set(works.map(w => w.id));
+  const open = registry.works.filter(work => isAvailable(work, {channel, today}));
+  const allowed = new Set(open.map(w => w.id));
+  const isPublic = channel === 'public';
   return {
     schema: registry.schema,
     channel,
-    editorialRevisions: channel === 'preview' ? registry.editorialRevisions : {},
+    editorialRevisions: isPublic ? {} : registry.editorialRevisions,
     libraryOrder: registry.libraryOrder.filter(id => allowed.has(id)),
-    works,
-    bindings: registry.bindings.filter(b => allowed.has(b.workId))
+    works: isPublic ? open.map(publicWork) : open,
+    // The lesson-binding table is an internal QA register: it never leaves the preview channel.
+    bindings: isPublic ? [] : registry.bindings.filter(b => allowed.has(b.workId))
+  };
+}
+
+/**
+ * A work as the public build carries it: what a listener needs (title, author, licence, credit,
+ * source, cover, timelines), without the editorial and rights working notes of the registry
+ * (review statuses, «звірити», HOLD history, check descriptions).
+ */
+export function publicWork(work) {
+  const pub = work.rights?.public || {};
+  const {description, editorialRevision, edition, contentStatus, quality, scoreVerified, technicalReady, rights, release, ...rest} = work;
+  return {
+    ...rest,
+    full: {...work.full, windows: (work.full?.windows || []).map(({status, ...w}) => w)},
+    focus: work.focus && (({requiresReview, ...f}) => f)(work.focus),
+    origin: work.origin && {melody: work.origin.melody, arrangement: work.origin.arrangement},
+    rights: {hold: false, license: pub.license || '', credit: pub.credit || '', source: rights?.r5?.source || work.sourceUrl || ''},
+    release: {releaseReady: true, rightsClearedForPublicRelease: true, notBefore: release?.notBefore || null}
   };
 }
 

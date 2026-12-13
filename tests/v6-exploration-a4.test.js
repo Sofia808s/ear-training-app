@@ -62,9 +62,9 @@ test('W12 derived score follows the release gate of its parent', async () => {
   await assert.rejects(studyTimelineFor(CONFIG, W12, {loadDerived, isAllowed: async () => false}), /недоступна/);
   const study = await studyTimelineFor(CONFIG, W12, {loadDerived, isAllowed: async id => id === 'W12'});
   assert.equal(study.events.length, 96);
-  // Only the preview loader knows derived files; the public bundle has no loader at all.
+  // Derived files come from the music plugin's table, which follows the parent's release gate.
   const index = readFileSync(new URL('src/music/explorations/index.js', ROOT), 'utf8');
-  assert.match(index, /const DERIVED = PREVIEW \? import\.meta\.glob\('\.\/derived\/\*\.timeline\.json'/);
+  assert.match(index, /import \{LOADERS, DERIVED\} from 'virtual:music-explorations'/);
   assert.ok(!readdirSync(new URL('music/v6/package/content/', ROOT)).includes('W12-canon-lab'), 'no new library work');
 });
 

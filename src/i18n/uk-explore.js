@@ -119,7 +119,7 @@ export const exploreText = {
   // V6.1 music library (internal preview) and the universal work player.
   library: {
     title: 'Музична бібліотека',
-    intro: 'Двадцять чотири твори: послухай уривок, стеж за звуковим контуром, повертайся до улюбленого.',
+    intro: 'Справжні твори зблизька: послухай уривок, стеж за звуковим контуром, повертайся до улюбленого.',
     search: 'Твір, автор або навичка',
     segments: {all: 'Усі', ua: 'Українські', world: 'Світові', folk: 'Народні', favorites: 'Обране'},
     count: 'Творів: {n}',
@@ -303,6 +303,7 @@ export const exploreText = {
     library: 'Твори бібліотеки',
     training: 'Навчальні матеріали уроків',
     edition: 'Редакція',
+    credit: 'Автор і ноти',
     editor: 'Цифрова редакція',
     license: 'Ліцензія',
     status: 'Стан прав',

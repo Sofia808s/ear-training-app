@@ -16,7 +16,6 @@ import ExploreGames from './ExploreGames.jsx';
 import TrainerSpace from './TrainerSpace.jsx';
 import {MusicLibrary, WorkPage, MusicSources} from './MusicLibrary.jsx';
 import {musicRegistry} from '../music/registry.js';
-import {MUSIC_CHANNEL} from '../music/registry.js';
 import {KnowledgeLibrary, MusicStory} from './ExperienceSpaces.jsx';
 import {ExperimentsHub, Workshop, ToolSwitch, TOOLS} from './Workshops.jsx';
 import {OneTimeHint} from './Settings.jsx';
@@ -24,8 +23,9 @@ import '../explore/explore.css';
 
 // Where the back button of each inner page leads.
 const PARENT = {audition: 'music', piece: 'music', work: 'music', sources: 'music', knowledge: 'music', stories: 'music', game: 'games', lab: 'experiments'};
-// V6.1: the 24-work library is an internal preview; the public build keeps the V5 library.
-const V6_LIBRARY = MUSIC_CHANNEL === 'preview';
+// V18: the work library is the music space of every build. The public build lists only the works
+// its release gate opened (owner's release decision 13.12.2026); the preview channel lists all.
+const V6_LIBRARY = true;
 // Owner's listening of V6 candidates: preview channel only; the public build drops the chunk.
 /* global __MUSIC_CHANNEL__ */
 // A literal check, so the public build folds it to false and emits no audition chunk.

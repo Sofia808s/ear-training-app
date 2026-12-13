@@ -196,6 +196,8 @@ function build() {
   const libraryIds = catalog.map(c => c.id);
   // Melody origin, kept apart from the arranger (Package 02.A.2 §7): music/v6/work-origins.json.
   const origins = JSON.parse(readFileSync(path.join(ROOT, 'music/v6/work-origins.json'), 'utf8')).works;
+  // The owner's release decision (13.12.2026): music/v6/release-decision.json.
+  const decision = JSON.parse(readFileSync(path.join(ROOT, 'music/v6/release-decision.json'), 'utf8'));
   const contentIds = readdirSync(path.join(PACKAGE, 'content')).sort();
   const lessonsByWork = {};
   for (const entry of lessonMap) for (const ref of entry.references) (lessonsByWork[ref.id] ||= []).push(entry.lesson);
@@ -220,13 +222,13 @@ function build() {
     const cover = art.find(c => c.id === id) || null;
     const meaningfulLayers = p.layers.every(l => !/^Доріжка\s/.test(l.label));
     const releaseNotBefore = finalStatus.releaseNotBefore?.[id] || null;
-    const rights = mergeRights(id, rightsV6[id], r5[id]);
+    const rights = openRights(mergeRights(id, rightsV6[id], r5[id]), decision.works[id], decision);
     const extra = additional[id];
     return {
       id,
       kind: card ? 'library' : 'training',
-      title: card?.title || extra?.title || full.title || id,
-      composer: card?.composer || full.composer || '',
+      title: card?.title || extra?.title || decision.works[id]?.title || full.title || id,
+      composer: card?.composer || full.composer || decision.works[id]?.composer || '',
       region: card?.region || (id.startsWith('UA') ? 'UA' : 'WORLD'),
       skills: card?.skills || [],
       engine: card?.engine || null,
@@ -250,18 +252,7 @@ function build() {
       voiceControl: meaningfulLayers && p.layers.length > 1,
       pianoAdaptation: /хор|SATB|Сопрано|Скрипка|оркестр/i.test(`${p.layers.map(l => l.label).join(' ')} ${full.edition}`),
       rights,
-      release: {
-        releaseReady: false,
-        rightsClearedForPublicRelease: false,
-        notBefore: releaseNotBefore,
-        blockers: [
-          'releaseReady=false у пакеті V6',
-          'rightsClearedForPublicRelease=false',
-          ...(rights.hold ? ['правовий статус HOLD'] : []),
-          ...(releaseNotBefore ? [`не раніше ${releaseNotBefore}`] : []),
-          'слухове приймання авторкою не проведено'
-        ]
-      },
+      release: releaseOf(decision.works[id], rights, releaseNotBefore, decision),
       origin: origins[id] ? {melody: origins[id].melody, melodyNote: origins[id].melodyNote || '', arrangement: origins[id].arrangement || null, ...(origins[id].source ? {source: origins[id].source} : {})} : null,
       aliases: V5_ALIASES[id] || [],
       lessons: lessonsByWork[id] || []
@@ -340,7 +331,7 @@ function build() {
     },
     editorialRevisions: finalStatus.editorialRevisions,
     releasePolicy: {
-      rightsClearedForPublicRelease: false,
+      decision: {date: decision.date, decidedBy: decision.decidedBy, closed: decision.closed},
       releaseNotBefore: finalStatus.releaseNotBefore,
       rule: 'A work reaches the public build only with releaseReady=true set by a person after rights, score and listening acceptance, and after its notBefore date.'
     },
@@ -349,6 +340,36 @@ function build() {
     bindings
   };
   return registry;
+}
+
+/** An opened work: HOLD lifted by the owner's decision, the public licence and credit attached. */
+function openRights(rights, opened, decision) {
+  if (!opened) return rights;
+  return {...rights, hold: false, heldBefore: rights.hold, public: {license: opened.license, credit: opened.credit}, decision: decision.date};
+}
+
+function releaseOf(opened, rights, notBefore, decision) {
+  if (!opened) {
+    return {
+      releaseReady: false,
+      rightsClearedForPublicRelease: false,
+      notBefore,
+      blockers: [
+        decision.closed ? 'закрито рішенням авторки' : 'releaseReady=false у пакеті V6',
+        'rightsClearedForPublicRelease=false',
+        ...(rights.hold ? ['правовий статус HOLD'] : []),
+        ...(notBefore ? [`не раніше ${notBefore}`] : [])
+      ]
+    };
+  }
+  return {
+    releaseReady: true,
+    rightsClearedForPublicRelease: true,
+    notBefore,
+    decidedBy: decision.decidedBy,
+    decidedOn: decision.date,
+    blockers: notBefore ? [`не раніше ${notBefore}`] : []
+  };
 }
 
 function round(value) {

@@ -330,5 +330,5 @@ test('explorations exist only for the ordered works; release gates unchanged; no
     + readFileSync(new URL('../src/components/VoiceExploration.jsx', import.meta.url), 'utf8');
   assert.doesNotMatch(source, /awardXp|addXp|\.xp\s*[+=]|store\.record|completeLesson/);
   const loader = readFileSync(new URL('../src/music/explorations/index.js', import.meta.url), 'utf8');
-  assert.match(loader, /__MUSIC_CHANNEL__ === 'preview'/);
+  assert.match(loader, /from 'virtual:music-explorations'/);
 });

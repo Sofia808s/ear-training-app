@@ -487,6 +487,15 @@ export function MusicSources() {
   const works = loaded.value.works;
   const group = kind => works.filter(w => w.kind === kind);
   const row = work => {
+    // A public index carries only the clean licence and credit (release-gate.js publicWork).
+    if (work.rights.license !== undefined) return <li key={work.id} className="source-entry">
+      <h3>{work.title} <span>· {cleanCredit(work.composer) || t('explore.sources.unknown')}</span></h3>
+      <dl>
+        <dt>{t('explore.sources.credit')}</dt><dd>{work.rights.credit || t('explore.sources.unknown')}</dd>
+        <dt>{t('explore.sources.license')}</dt><dd>{work.rights.license || t('explore.sources.unknown')}</dd>
+        {work.rights.source && <><dt>{t('explore.sources.source')}</dt><dd><a href={work.rights.source} target="_blank" rel="noreferrer noopener">{readableUrl(work.rights.source)}</a></dd></>}
+      </dl>
+    </li>;
     const r5 = work.rights.r5 || {};
     return <li key={work.id} className="source-entry">
       <h3>{work.title} <span>· {cleanCredit(work.composer) || t('explore.sources.unknown')}</span></h3>

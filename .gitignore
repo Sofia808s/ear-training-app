@@ -18,3 +18,6 @@ dist-preview
 
 # Owner art handover (originals; imported copies live in public/art, see docs/FINAL/ART_INTAKE.json)
 incoming_art/
+
+# Service archives (specs, music packages): local only, never committed.
+*.zip

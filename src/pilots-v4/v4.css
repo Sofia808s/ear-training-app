@@ -271,3 +271,14 @@ html[data-reduced-motion] .v4-knowledge-card { display: none; }
 .v4-lesson .pilot-task-progress { box-sizing: border-box; padding-inline: max(4px, env(safe-area-inset-left)) max(4px, env(safe-area-inset-right)); min-width: 0; }
 .v4-lesson .task-stage, .v4-lesson .task-position strong { overflow-wrap: anywhere; white-space: normal; }
 .v4-lesson .task-position { flex-wrap: wrap; min-width: 0; }
+
+/* V16: the working area always ends well above the fixed help rail (hints, note names, the
+   last row of keys), and anything scrolled into view by focus stops above it too. */
+.v4-lesson.production-pilot > .pilot-body:has(.v4-rail) { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+html:has(.v4-rail) { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+.v4-lesson .v4-feedback:not(:empty) { margin-bottom: 12px; }
+/* V16: on a phone the dictation keyboard uses the full width of the screen, so its eight white keys
+   are at least 44 px wide at 375 px. */
+@media (max-width: 420px) {
+  .v4-lesson .v4-piano { width: calc(100% + 24px); margin-inline: -12px; padding: 6px 4px; border-radius: 12px; }
+}

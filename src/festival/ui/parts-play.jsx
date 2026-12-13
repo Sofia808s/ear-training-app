@@ -2,12 +2,13 @@
 // wood-and-gold keys, taps the pulse, cues the choir, follows the tempo, rebuilds the mode and
 // improvises. The ensemble keeps playing on one clock; mistakes are explained, never punished.
 import {useEffect, useMemo, useRef, useState} from 'react';
-import {tx, W} from '../lang.js';
+import {tx, W, spellingFor} from '../lang.js';
 import {piece as pieceOf, phraseNotes, windowEvents, tracksOf, keysFor, majorVersion, isColour, toMajor, drumFor, ev, voiceName, QUALITY, tonicEnding} from '../material.js';
 import {tempoRamp} from '../stage-audio.js';
 import {scoreTaps} from '../../core/tap-scoring.js';
 import {Rounds, Note, Choice, ListenButton, PartDone, Hint, GoldKeys, useFlash, VoiceDesk, PulseLamps, Lanterns, useBeat, useWhen, playOnce, seeded, useSounding} from './kit.jsx';
 import {phraseOf} from './parts-listen.jsx';
+import {echoKeys} from './cadence-rules.js';
 
 const choirIds = p => p.voices.filter(v => !['bells', 'drum'].includes(v.role)).map(v => v.id);
 /** Voice ids named in a config that this piece really has («soprano» is the melody of a tune). */
@@ -33,8 +34,9 @@ export function EchoPart({stage, piece: p, cfg, role, onDone}) {
   }), [p, cfg, role]);
   const keys = useMemo(() => {
     const all = new Set([...keysFor(p), ...rounds.flatMap(r => r.target.map(n => n.midi))]);
-    return [...all].sort((a, b) => a - b).slice(0, 12);
+    return echoKeys([...all], rounds.flatMap(r => r.target.map(n => n.midi)));
   }, [p, rounds]);
+  const spelling = useMemo(() => spellingFor(p.tonic, p.mode), [p]);
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState('ready');
   const [played, setPlayed] = useState([]);
@@ -88,7 +90,7 @@ export function EchoPart({stage, piece: p, cfg, role, onDone}) {
     <div className="f10-echo-steps" aria-hidden="true">{r.target.map((n, i) => <i key={i} className={i < played.length ? 'is-sung' : ''}/>)}</div>
     {(phase === 'ready' || phase === 'answer') && <div className="f10-listen-row"><ListenButton label={phase === 'ready' ? {uk: 'Слухати хор', en: 'Hear the choir'} : W.listenAgain} onClick={listen}/></div>}
     {phase === 'listening' && <Note>{tx({uk: 'Хор співає…', en: 'The choir is singing…'})}</Note>}
-    <GoldKeys keys={keys} onPlay={press} disabled={phase !== 'answer'} lit={phase === 'listening' && !cfg.hidden ? singing : lit} hint={hint}/>
+    <GoldKeys keys={keys} onPlay={press} disabled={phase !== 'answer'} lit={phase === 'listening' && !cfg.hidden ? singing : lit} hint={hint} flats={spelling}/>
     {message && <Note tone={message.tone}>{tx(message.text)}</Note>}
     {phase === 'sung' && <Note tone="good">{tx({uk: 'Так! Хор співає разом із тобою.', en: 'Yes! The choir sings along with you.'})}</Note>}
     {phase === 'done' && <button type="button" className="f10-primary" onClick={() => { setIndex(i => i + 1); setPhase('ready'); setPlayed([]); }}>{tx(W.next)}</button>}
@@ -97,6 +99,18 @@ export function EchoPart({stage, piece: p, cfg, role, onDone}) {
 }
 
 // ───────── pulse: tap the strong beats with the drum ─────────
+
+/** Why the pulse earned no star: the hits, then what was extra or missing, in plain words. */
+export function pulseCountText(result, total) {
+  const hits = result?.matched?.length ?? 0, extras = result?.extras ?? 0, missed = result?.missed ?? Math.max(0, total - hits);
+  const extraUk = n => (n === 1 ? 'був зайвий удар' : `було ${n} зайвих ударів`);
+  const extraEn = n => (n === 1 ? 'there was an extra tap' : `there were ${n} extra taps`);
+  const missUk = n => (n === 1 ? 'один такт без удару' : `${n} тактів без удару`);
+  const missEn = n => (n === 1 ? 'one bar had no tap' : `${n} bars had no tap`);
+  if (extras && !missed) return {uk: `Влучних ударів: ${hits} із ${total}, але ${extraUk(extras)} — зірку не зараховано. Бий лише на «раз» кожного такту.`, en: `Hits: ${hits} of ${total}, but ${extraEn(extras)}, so no star this time. Tap only on the “one” of each bar.`};
+  if (missed && !extras) return {uk: `Влучних ударів: ${hits} із ${total}: ${missUk(missed)} — зірку не зараховано. Лічи «раз» на кожен такт.`, en: `Hits: ${hits} of ${total}: ${missEn(missed)}, so no star this time. Count “one” in every bar.`};
+  return {uk: `Влучних ударів: ${hits} із ${total}; ${missUk(missed)} і ${extraUk(extras)} — зірку не зараховано. Лічи «раз» на кожен такт.`, en: `Hits: ${hits} of ${total}; ${missEn(missed)} and ${extraEn(extras)}, so no star this time. Count “one” in every bar.`};
+}
 
 export function PulsePart({stage, piece: p, cfg, role, onDone}) {
   const bars = cfg.bars ?? 8, bar = p.bar;
@@ -138,7 +152,7 @@ export function PulsePart({stage, piece: p, cfg, role, onDone}) {
   const pass = result && (result.verdict === 'pass' || result.verdict === 'pass-unsteady');
   const VERDICT = {
     none: {uk: 'Ударів не було. Торкайся великої кнопки на кожну першу долю.', en: 'There were no taps. Tap the big button on every first beat.'},
-    count: {uk: `Влучних ударів: ${result?.matched.length ?? 0} із ${targets.length}. Пропущені й зайві удари не зараховуються — лічи «раз» на кожен такт.`, en: `Hits: ${result?.matched.length ?? 0} of ${targets.length}. Missed and extra taps do not count: count “one” on every bar.`},
+    count: pulseCountText(result, targets.length),
     slow: {uk: 'Удари відставали: тримайся бубона, він веде.', en: 'The taps dragged behind: hold on to the drum, it leads.'},
     fast: {uk: 'Удари поспішали: дочекайся важкої долі.', en: 'The taps rushed ahead: wait for the heavy beat.'},
     uneven: {uk: 'Проміжки між ударами різні: рахуй долі подумки.', en: 'The gaps between the taps were uneven: count the beats in your head.'}
@@ -181,7 +195,8 @@ export function CuePart({stage, piece: p, cfg, role, onDone}) {
     setPhase('playing');
   }
   function cue(id) {
-    if (phase !== 'playing' || entered.includes(id)) return;
+    // Once every voice is in (or the closing bars run), another tap on a lane changes nothing.
+    if (phase !== 'playing' || finale || entered.includes(id) || entered.length >= order.length || !order.includes(id)) return;
     const next = order[entered.length];
     if (id !== next) { setMessage({tone: 'try', text: {uk: `Зачекай: спершу вступає «${voiceName(next)}».`, en: `Wait: “${voiceName(next)}” comes in first.`}}); return; }
     const b = stage.beatNow();
@@ -458,7 +473,7 @@ export function ModeFindPart({stage, piece: p, cfg, role, onDone}) {
       <ListenButton label={{uk: 'Звичайний мінор', en: 'Ordinary minor'}} onClick={() => listen(natural)}/>
       <ListenButton label={mode === 'ukrainian' ? {uk: 'Український лад', en: 'Ukrainian mode'} : {uk: 'Гармонічний мінор', en: 'Harmonic minor'}} onClick={() => listen(scale)}/>
     </div>
-    <GoldKeys keys={keys} onPlay={press} disabled={!ready} lit={lit} marks={Object.fromEntries(played.map(m => [m, 'sung']))} flats={false}/>
+    <GoldKeys keys={keys} onPlay={press} disabled={!ready} lit={lit} marks={Object.fromEntries(played.map(m => [m, 'sung']))} flats={spellingFor(tonic)}/>
     {!ready && <Note>{tx({uk: 'Спершу послухай звукоряди — тоді клавіші оживуть.', en: 'Hear the scales first, then the keys come alive.'})}</Note>}
     {message && <Note tone={message.tone}>{tx(message.text)}</Note>}
   </div>;
@@ -501,7 +516,7 @@ export function SoloPart({stage, piece: p, cfg, role, onDone}) {
     <p className="f10-prompt">{tx({uk: 'Ансамбль грає три кола. Клавіші налаштовані на лад — грай що завгодно, фальші не буде.', en: 'The ensemble plays three rounds. The keys are tuned to the mode: play anything, nothing will be false.'})}</p>
     <div className="f10-progress" aria-hidden="true"><i style={{width: `${(progress * 100).toFixed(1)}%`}}/></div>
     <PulseLamps beat={beat} bar={bar}/>
-    <GoldKeys keys={keys} onPlay={press} disabled={phase !== 'playing'} lit={lit} flats={false}/>
+    <GoldKeys keys={keys} onPlay={press} disabled={phase !== 'playing'} lit={lit} flats={spellingFor(tonic)}/>
     {phase === 'ready' && <button type="button" className="f10-primary" onClick={start}>{tx({uk: 'Вийти на соло', en: 'Step out for the solo'})}</button>}
     {phase === 'playing' && <Note>{tx({uk: `Твоїх нот: ${notes.length}`, en: `Your notes: ${notes.length}`})}</Note>}
     {phase === 'done' && <>

@@ -135,3 +135,10 @@ html[data-reduced-motion] .welcome-ring, html[data-reduced-motion] .welcome-note
 /* V15: the wink lives under every sheet and dialog, and steps aside while one is open. */
 .wink-bubble { z-index: 40; }
 body:has(.profile-sheet-backdrop, dialog[open], .tour-backdrop, [role="dialog"][aria-modal="true"]) .wink-bubble { display: none; }
+
+/* V16: on a phone the «new musical discovery» notice drops in from the top, so it never covers the
+   lesson summary below (the close-up card, the link to the piece, +40 XP). */
+@media (max-width: 600px) {
+  body .achievement-toast { top: calc(env(safe-area-inset-top) + 10px); bottom: auto; left: 12px; right: 12px; width: auto; max-width: none; z-index: 45; animation-name: achievement-drop; }
+}
+@keyframes achievement-drop { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }

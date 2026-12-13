@@ -415,3 +415,9 @@ html[data-festival-scene] .app-nav-item.is-temporary { color: #f1c869; }
 /* V15: the constellation line keeps a safe distance from the buttons below it. */
 .f10 .f10-finale > p { margin: 4px 0 22px; line-height: 1.5; }
 .f10 .f10-finale .f10-actions { margin-top: 6px; row-gap: 12px; flex-wrap: wrap; }
+/* V16: on phones the festival screens end well above the bottom navigation, and a hint scrolled into
+   view stops above it (scroll-margin), never under it. */
+@media (max-width: 899.98px) {
+  .f10 { padding-bottom: calc(var(--nav-bar, 68px) + 40px + env(safe-area-inset-bottom)); }
+  .f10 .f10-note { scroll-margin-bottom: calc(var(--nav-bar, 68px) + 24px + env(safe-area-inset-bottom)); }
+}

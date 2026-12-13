@@ -70,7 +70,18 @@ export function Rounds({current, total}) {
   </div>;
 }
 export function Note({tone = 'info', children}) {
-  return <p className={`f10-note is-${tone}`} role="status" aria-live="polite">{children}</p>;
+  // A new hint that appears under the bottom navigation (phones) scrolls up just enough to be read.
+  const ref = useRef(null);
+  const text = typeof children === 'string' ? children : null;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof window === 'undefined') return;
+    const nav = document.querySelector('.app-nav');
+    const cover = nav && getComputedStyle(nav).bottom === '0px' ? nav.getBoundingClientRect().height : 0;
+    const box = el.getBoundingClientRect();
+    if (box.bottom > window.innerHeight - cover - 8 && box.top > 0) el.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+  }, [text, tone]);
+  return <p ref={ref} className={`f10-note is-${tone}`} role="status" aria-live="polite">{children}</p>;
 }
 export function Choice({options, onPick, disabled = false, picked = null, answer = null, wide = false}) {
   return <div className={`f10-choices${wide ? ' is-wide' : ''}`} role="group">

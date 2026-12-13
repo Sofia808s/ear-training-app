@@ -64,7 +64,19 @@ export function tonicPicture({events, frame = null, tonic = null, named = false,
     const home = melody.some(e => e.notes.includes(tonic) && sounding(e)) || candidates.some(e => e.notes.includes(tonic) && sounding(e));
     const y = Y(tonic);
     out += `<rect x="${x0 - 20}" y="${y - 16}" width="${x1 - x0 + 30}" height="32" rx="16" fill="${home ? '#f6d48a' : soft ? '#f8ecd2' : '#f3e0b5'}" opacity="${soft ? 0.7 : 0.95}"/>`;
-    if (named) out += `<text x="${x1 - 10}" y="${y - 24}" text-anchor="end" font-size="${narrow ? 24 : 19}" font-weight="800" fill="#7a5418">${noteName(tonic, {octave: false})} — опора</text>`;
+    if (named) {
+      // The label goes where no melody dot crosses it: above or below the band, right or left end.
+      const text = `${noteName(tonic, {octave: false})} — опора`, size = narrow ? 24 : 19;
+      const width = text.length * size * 0.62, dotsAt = melody.map((e, i) => ({x: X(i), y: Y(e.notes[0])}));
+      const spots = [[x1 - 10, y - 24, 'end'], [x0 - 10, y - 24, 'start'], [x1 - 10, y + 16 + size + 6, 'end'], [x0 - 10, y + 16 + size + 6, 'start']];
+      const clear = ([x, baseline, anchor]) => {
+        const left = anchor === 'end' ? x - width : x, right = anchor === 'end' ? x : x + width;
+        if (baseline > 340 || baseline - size < 40) return false;
+        return dotsAt.every(d => d.x + 20 < left || d.x - 20 > right || d.y + 20 < baseline - size || d.y - 20 > baseline + 6);
+      };
+      const [lx, ly, anchor] = spots.find(clear) ?? spots[0];
+      out += `<text x="${f(lx)}" y="${f(ly)}" text-anchor="${anchor}" font-size="${size}" font-weight="800" fill="#7a5418" paint-order="stroke" stroke="#fffaf0" stroke-width="5">${text}</text>`;
+    }
   }
 
   // Melody line and notes.

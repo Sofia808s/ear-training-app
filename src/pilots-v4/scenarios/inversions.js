@@ -46,7 +46,8 @@ const LAB_VIEWS = [
 
 const LAB = [{
   id: 'H08', kind: 'listen',
-  title: api => LAB_VIEWS[api.local.view ?? 0].title,
+  // The titles are instructions, so each one names the action of the button under it (the next one).
+  title: api => LAB_VIEWS[Math.min(api.local.done ?? 0, LAB_VIEWS.length - 1)].title,
   lead: 'Бас — найнижчий звук. Розкладено — ноти одна за одною.',
   actions: LAB_VIEWS.map(v => ({label: v.label, build: v.build, after: v.after})),
   art(api, frame, stage) {

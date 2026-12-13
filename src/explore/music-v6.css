@@ -558,3 +558,30 @@ html[data-theme="dark"] .work-page::before { background: repeating-linear-gradie
   .work-player { border-width: 6px; border-radius: 22px; padding: 12px; }
 }
 .contour-head { flex-wrap: wrap; }
+/* V16: the sheet always fits the paper (no sideways scroll); the part switches are 36 px boxes. */
+.work-microscope-frame .microscope-paper { overflow-x: hidden; }
+.microscope-paper.is-fit svg { width: 100%; max-width: 100%; height: auto; }
+.work-microscope-layers label { gap: 10px; cursor: pointer; }
+.work-microscope-layers input { appearance: none; -webkit-appearance: none; flex: none; width: 36px; height: 36px; margin: 0; border-radius: 10px; border: 2px solid #8950db; background: #fff center / 22px no-repeat; cursor: pointer; transition: background-color .15s; }
+.work-microscope-layers input:checked { background-color: #8950db; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.work-microscope-layers input:focus-visible { outline: 3px solid #b08af7; outline-offset: 3px; }
+html[data-theme="dark"] .work-microscope-layers input { background-color: #2a1c40; border-color: #c9a8ff; }
+html[data-theme="dark"] .work-microscope-layers input:checked { background-color: #8950db; }
+/* V16: on a phone the frames around the score are thinner, so the paper gets the width. */
+@media (max-width: 480px) {
+  .explore:has(> .work-page) { padding-inline: 0; }
+  .work-page { padding-inline: 6px; }
+  .work-page .work-player { padding-inline: 8px; border-width: 4px; }
+  .work-microscope-frame { padding: 4px; }
+  .work-microscope-frame .microscope-paper { padding: 6px 4px; }
+}
+
+/* V16: the «i» note of the sound lanes opens in the flow, under its caption, never as a floating
+   bubble over the picture or the work heading (the «♡ До обраного» button). */
+.ve-lanes figcaption { flex-wrap: wrap; }
+.ve-lanes figcaption .ve-info[open] { display: contents; }
+.ve-lanes figcaption .ve-info[open] summary { order: 0; }
+.ve-lanes figcaption .ve-info p { position: static; flex: 1 0 100%; order: 1; margin-top: 8px; box-shadow: 0 6px 16px rgba(36, 22, 59, .08); }
+.ve-scene-note { flex-wrap: wrap; }
+.ve-scene-note .ve-info[open] { display: contents; }
+.ve-scene-note .ve-info p { position: static; flex: 1 0 100%; margin-top: 6px; }

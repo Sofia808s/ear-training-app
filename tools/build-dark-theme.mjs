@@ -160,6 +160,9 @@ function darkSelector(selector) {
     const s = part.trim();
     if (/^:root\b/.test(s)) return DARK + s.slice(5);
     if (/^html\b/.test(s)) return DARK + s.slice(4);
+    // The bare button reset keeps the weight of an element selector in the dark theme too, so a
+    // button's own class (the gold festival buttons, untouched by this tool) still wins over it.
+    if (/^button$/.test(s)) return `:where(${DARK}) ${s}`;
     return `${DARK} ${s}`;
   }).join(', ');
 }

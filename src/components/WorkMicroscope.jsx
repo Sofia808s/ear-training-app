@@ -2,7 +2,7 @@
 // piece pages drew, now in place of the sound contour: listen with the sounding notes lit, switch
 // the parts on and off. No page change, no second copy of the sources and licences (those live
 // once, in «Про застосунок і права»).
-import {useEffect, useMemo, useRef, useState} from 'react';
+import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {t} from '../i18n/index.js';
 import {usePlayer} from '../explore/use-player.js';
 import {LAYER_NAMES} from '../explore/catalog.js';
@@ -13,17 +13,22 @@ export default function WorkMicroscope({excerpt, audio, onBeforePlay, onListened
   const {play, stop, playing} = usePlayer(audio);
   const paper = useRef(null);
   // The score is engraved for the room the paper really has, so short notes keep their spacing.
-  const [room, setRoom] = useState(760);
-  useEffect(() => {
+  // The room is measured before the first paint (no first draw at a guessed width), then followed.
+  const [room, setRoom] = useState(null);
+  useLayoutEffect(() => {
     const host = paper.current;
-    if (!host || typeof ResizeObserver === 'undefined') return undefined;
-    const observer = new ResizeObserver(([entry]) => setRoom(Math.max(280, Math.floor(entry.contentRect.width))));
+    if (!host) return undefined;
+    const measure = width => setRoom(Math.max(200, Math.floor(width)));
+    const style = getComputedStyle(host);
+    measure(host.clientWidth - parseFloat(style.paddingLeft || 0) - parseFloat(style.paddingRight || 0));
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(([entry]) => measure(entry.contentRect.width));
     observer.observe(host);
     return () => observer.disconnect();
   }, [excerpt]);
-  const view = useMemo(() => excerpt && microscopeSvg(excerpt, {hidden, width: room}), [excerpt, hidden, room]);
+  const view = useMemo(() => (excerpt && room ? microscopeSvg(excerpt, {hidden, width: room, fit: true}) : null), [excerpt, hidden, room]);
   useEffect(() => () => stop(), [stop]);
-  if (!excerpt || !view) return <p className="section-note">{t('explore.music.preparingText')}</p>;
+  if (!excerpt) return <p className="section-note">{t('explore.music.preparingText')}</p>;
 
   async function listen() {
     if (playing) { stop(); return; }
@@ -51,7 +56,7 @@ export default function WorkMicroscope({excerpt, audio, onBeforePlay, onListened
   return <div className="work-microscope">
     <p className="section-note">{t('explore.music.microscopeText')}</p>
     <div className="work-microscope-frame">
-      <div className="microscope-paper" ref={paper} dangerouslySetInnerHTML={{__html: view.svg}}/>
+      <div className={`microscope-paper${view && !view.fits ? ' is-fit' : ''}`} ref={paper} dangerouslySetInnerHTML={{__html: view ? view.svg : ''}}/>
     </div>
     <div className="transport-row">
       <button type="button" className="play-button" aria-pressed={playing} onClick={listen}>

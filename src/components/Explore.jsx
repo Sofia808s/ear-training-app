@@ -157,7 +157,7 @@ function PiecePage({catalog, piece, explore, changed, services, navigate, go}) {
     observer.observe(host);
     return () => observer.disconnect();
   }, [excerpt]);
-  const view = useMemo(() => excerpt && microscopeSvg(excerpt, {hidden, width: room}), [excerpt, hidden, room]);
+  const view = useMemo(() => excerpt && microscopeSvg(excerpt, {hidden, width: room, fit: true}), [excerpt, hidden, room]);
   if (!piece) return <p className="explore-empty">{t('explore.music.empty')}</p>;
   const favorite = explore.read().favorites.includes(piece.id);
   const found = explore.read().discovered[piece.id] || [];
@@ -207,7 +207,7 @@ function PiecePage({catalog, piece, explore, changed, services, navigate, go}) {
       <section className="piece-section">
         <h2>{t('explore.music.microscope')}</h2>
         <p className="section-note">{t('explore.music.microscopeText')}</p>
-        <div className="microscope-paper" ref={graph} dangerouslySetInnerHTML={{__html: view.svg}}/>
+        <div className={`microscope-paper${view.fits ? '' : ' is-fit'}`} ref={graph} dangerouslySetInnerHTML={{__html: view.svg}}/>
       </section>
       <section className="piece-section">
         <h2>{t('explore.music.layers')}</h2>

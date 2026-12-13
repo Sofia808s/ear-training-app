@@ -32,20 +32,20 @@ function barSpan(b, barLength, pickup) {
 }
 
 /** Pixel width each bar needs so that every onset keeps MIN_STEP. */
-export function barNeeds(excerpt) {
+export function barNeeds(excerpt, step = MIN_STEP) {
   const barLength = excerpt.meter[0] * 4 / excerpt.meter[1], pickup = excerpt.pickup || 0;
   const all = Object.values(excerpt.staves).flat();
   const needs = Array.from({length: barsOf(excerpt)}, (_, b) => {
     const {start, length} = barSpan(b, barLength, pickup);
     const onsets = new Set(all.filter(e => e.at >= start - 1e-6 && e.at < start + length - 1e-6).map(e => Math.round((e.at - start) * 1000)));
-    return Math.max(onsets.size, 1) * MIN_STEP * 1.25 + BAR_PAD;
+    return Math.max(onsets.size, 1) * step * 1.25 + BAR_PAD;
   });
   return needs;
 }
 
 /** Bars grouped into systems that fit `width` (each system repeats clef and key). */
-export function systemsOf(excerpt, width) {
-  const needs = barNeeds(excerpt), room = width - 2 * MARGIN - HEADER;
+export function systemsOf(excerpt, width, step = MIN_STEP) {
+  const needs = barNeeds(excerpt, step), room = width - 2 * MARGIN - HEADER;
   const systems = [];
   let current = [], used = 0;
   needs.forEach((need, b) => {
@@ -75,11 +75,14 @@ function extentOf(out) {
  * Every note keeps its index in its staff, so the player lights the right note on any line.
  * Returns {svg, width, height, systems}.
  */
-export function microscopeSvg(excerpt, {hidden = [], width = 900} = {}) {
+export function microscopeSvg(excerpt, {hidden = [], width = 900, fit = false} = {}) {
   const staves = Object.keys(excerpt.staves), pickup = excerpt.pickup || 0;
   const barLength = excerpt.meter[0] * 4 / excerpt.meter[1];
   const bars = barsOf(excerpt);
-  const systems = systemsOf(excerpt, width), needs = barNeeds(excerpt);
+  // On a phone (fit) the notes stand closer, and a bar that still does not fit is drawn smaller
+  // (fits: false → the page scales the sheet to its width) instead of scrolling sideways.
+  const step = fit && width < 560 ? MIN_STEP * .75 : MIN_STEP;
+  const systems = systemsOf(excerpt, width, step), needs = barNeeds(excerpt, step);
   const scoreWidth = Math.max(width, ...systems.map(s => s.need + HEADER + 2 * MARGIN));
   let y = 8, body = '', braces = '', labels = '';
   systems.forEach((system, sysIndex) => {
@@ -127,7 +130,7 @@ export function microscopeSvg(excerpt, {hidden = [], width = 900} = {}) {
   const height = Math.ceil(y);
   return {
     svg: `<svg class="lesson-svg microscope" width="${scoreWidth}" height="${height}" viewBox="0 0 ${scoreWidth} ${height}" role="img" aria-label="${excerpt.title}: нотний запис фрагмента">${braces}${labels}${body}</svg>`,
-    width: scoreWidth, height, systems: systems.map(s => s.bars)
+    width: scoreWidth, height, systems: systems.map(s => s.bars), fits: scoreWidth <= width
   };
 }
 

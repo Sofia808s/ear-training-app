@@ -11,7 +11,7 @@
 //       Guest: a calmer tempo, three notes, the first key glows gold. Soloist: five notes, by ear.
 // After every act a short success line and one large button lead to the next unfinished act.
 import {useEffect, useMemo, useState} from 'react';
-import {tx, fill, W} from '../lang.js';
+import {tx, fill, W, spellingFor} from '../lang.js';
 import {phraseNotes, windowEvents, drumFor, bellsFrom, bassFrom, ev, voiceName, tonicEnding} from '../material.js';
 import {SPACES} from '../stage-audio.js';
 import {cadenceKeys, cadenceCount} from './cadence-rules.js';
@@ -352,7 +352,7 @@ function CadenceAct({stage, p, role, onDone, onReached, nextLabel}) {
     <p className="f10-role-line">{tx(soloist ? {uk: 'Роль «Соліст»: довша фраза, жодних підсвічених клавіш — лише слух.', en: 'Role “Soloist”: a longer phrase, no glowing keys, only your ear.'} : {uk: 'Роль «Гість свята»: спокійніший темп, коротка фраза, перша клавіша світиться золотом.', en: 'Role “Festival guest”: a calmer tempo, a short phrase, the first key glows gold.'})}</p>
     <div className="f10-echo-steps" aria-hidden="true">{target.map((n, i) => <i key={i} className={i < played.length ? 'is-sung' : ''}/>)}</div>
     {(phase === 'ready' || phase === 'answer') && <div className="f10-listen-row"><ListenButton label={phase === 'ready' ? {uk: 'Слухати ансамбль', en: 'Hear the ensemble'} : W.listenAgain} onClick={listen}/></div>}
-    <GoldKeys keys={keys} onPlay={press} disabled={phase !== 'answer'} lit={lit} hint={hint}/>
+    <GoldKeys keys={keys} onPlay={press} disabled={phase !== 'answer'} lit={lit} hint={hint} flats={spellingFor(p.tonic, p.mode)}/>
     {message && <Note tone={message.tone}>{tx(message.text)}</Note>}
     {(phase === 'resolved' || phase === 'done') && <Note tone="good">{tx({uk: 'Розв’язання! Ансамбль підхоплює фінальний акорд.', en: 'Resolution! The ensemble takes up the final chord.'})}</Note>}
     {phase === 'done' && <button type="button" className="f10-primary f10-next-act" onClick={onDone}>{tx(nextLabel)}</button>}

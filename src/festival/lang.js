@@ -33,12 +33,36 @@ const NOTE_EN = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'G♯', 'A', '
 export function noteName(midi, {flats = null} = {}) {
   const pc = ((midi % 12) + 12) % 12;
   const black = [1, 3, 6, 8, 10].includes(pc);
+  // `flats` is a yes/no for every black key, or a map pc → yes/no from spellingFor (one key, one spelling).
   if (black && flats !== null) {
+    const useFlat = typeof flats === 'object' ? Boolean(flats[pc]) : flats;
     const flat = {1: ['Ре♭', 'D♭'], 3: ['Мі♭', 'E♭'], 6: ['Соль♭', 'G♭'], 8: ['Ля♭', 'A♭'], 10: ['Сі♭', 'B♭']}[pc];
     const sharp = {1: ['До♯', 'C♯'], 3: ['Ре♯', 'D♯'], 6: ['Фа♯', 'F♯'], 8: ['Соль♯', 'G♯'], 10: ['Ля♯', 'A♯']}[pc];
-    return (flats ? flat : sharp)[lang() === 'en' ? 1 : 0];
+    return (useFlat ? flat : sharp)[lang() === 'en' ? 1 : 0];
   }
   return (lang() === 'en' ? NOTE_EN : NOTE_UK)[pc];
+}
+
+const LETTER_PC = [0, 2, 4, 5, 7, 9, 11];
+// The tonic's letter: white keys are themselves; black tonics take the usual key of their mode.
+const TONIC_LETTER = {minor: {1: [0, 1], 3: [2, -1], 6: [3, 1], 8: [4, 1], 10: [6, -1]}, major: {1: [1, -1], 3: [2, -1], 6: [3, 1], 8: [5, -1], 10: [6, -1]}};
+// Semitones above the tonic → scale degree (0-based): b2, b3, #4 (the Ukrainian and Lydian fourth), b6, b7.
+const DEGREE = [0, 1, 1, 2, 2, 3, 3, 4, 5, 5, 6, 6];
+/**
+ * How each black key is spelled in a key: a map pc → true (flat) / false (sharp), from the degree it
+ * plays over the tonic. C minor gives E♭ A♭ B♭; E minor D♯; the Ukrainian mode on D gives G♯ and B♭.
+ */
+export function spellingFor(tonic, mode = 'minor') {
+  const t = ((tonic % 12) + 12) % 12;
+  const letter = LETTER_PC.indexOf(t) >= 0 ? LETTER_PC.indexOf(t) : (TONIC_LETTER[mode === 'major' ? 'major' : 'minor'][t] ?? [0, 0])[0];
+  const out = {};
+  for (const pc of [1, 3, 6, 8, 10]) {
+    const d = ((pc - t) % 12 + 12) % 12;
+    const natural = LETTER_PC[(letter + DEGREE[d]) % 7];
+    const acc = ((pc - natural + 18) % 12) - 6;
+    out[pc] = acc === -1 ? true : acc === 1 ? false : [1, 3, 8, 10].includes(d);
+  }
+  return out;
 }
 
 /** Common words of the festival screens. */

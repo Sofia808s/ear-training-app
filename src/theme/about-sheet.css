@@ -97,3 +97,6 @@ html[data-theme="dark"] .about14-support p { color: #f3dfb0; }
 .about14-sources > .note, .about14-sources .music-sources > header, .about14-sources .music-sources > header p { text-align: left; }
 .about14-card .about14-status { padding: 8px 12px; border-radius: 12px; background: #f1e8ff; color: #3a1f6b; font-size: 14px; font-weight: 600; }
 html[data-theme="dark"] .about14-card .about14-status { background: #3a2760; color: #f3eaff; }
+/* V16: comfortable touch zones: the close button keeps its 48 px circle, every source address is a 44 px line. */
+.profile-sheet .profile-sheet-close { flex: none; min-width: 48px; min-height: 48px; }
+.about14-sources .source-entry a { display: inline-flex; align-items: center; min-height: 44px; padding-block: 4px; }

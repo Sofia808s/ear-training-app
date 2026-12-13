@@ -16,3 +16,20 @@ export function cadenceCount(notesInPhrase, roleId) {
   const want = roleId === 'soloist' ? 5 : 3;
   return Math.max(2, Math.min(notesInPhrase - 1, want));
 }
+
+/**
+ * The answer keyboard: every note of every phrase the visitor must play, then the piece's other keys
+ * nearest to them, up to twelve keys in all (more only when the phrases themselves need more).
+ */
+export function echoKeys(all, needed, size = 12) {
+  const sorted = [...new Set(all)].sort((a, b) => a - b);
+  if (!needed.length) return sorted.slice(0, size);
+  const lo = Math.min(...needed), hi = Math.max(...needed);
+  const keep = sorted.filter(m => m >= lo && m <= hi);
+  const below = sorted.filter(m => m < lo).reverse(), above = sorted.filter(m => m > hi);
+  while (keep.length < size && (below.length || above.length)) {
+    if (above.length && (keep.length % 2 === 0 || !below.length)) keep.push(above.shift());
+    else keep.unshift(below.shift());
+  }
+  return keep.sort((a, b) => a - b);
+}

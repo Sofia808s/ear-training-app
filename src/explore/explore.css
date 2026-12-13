@@ -560,3 +560,12 @@ html[data-reduced-motion] .pulse-orb i, html[data-reduced-motion] .pulse-orb spa
 
 /* FINAL V8: level buttons wrap on narrow screens (longer English labels) */
 .trainer-level { flex-wrap: wrap; max-width: 100%; }
+/* V16: workshop switches with a comfortable target; on phones the key names keep clear rows:
+   black-key names in the upper part of the key, white-key names well below the black keys. */
+.workshop .check-label input { width: 28px; height: 28px; }
+@media (max-width: 480px) {
+  .workshop .studio-piano { height: 200px; }
+  .workshop .piano-key.black-key { height: 52%; justify-content: flex-end; padding: 6px 0 8px; }
+  .workshop .piano-key.black-key span { font-size: 10px; line-height: 1.1; max-width: 100%; text-align: center; white-space: normal; }
+  .workshop .piano-key.white-key { justify-content: flex-end; padding-top: calc(52% + 10px); }
+}

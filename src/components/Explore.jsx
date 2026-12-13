@@ -191,7 +191,9 @@ function PiecePage({catalog, piece, explore, changed, services, navigate, go}) {
       <span className="eyebrow">{piece.collections.map(c => COLLECTIONS.find(x => x.id === c).title).join(' · ')}</span>
       <h1>{piece.title}</h1>
       <p>{piece.author}</p>
-      <button className="favorite-toggle big" aria-pressed={favorite} onClick={() => { explore.toggleFavorite(piece.id); changed(); }}>{favorite ? '♥ ' + t('explore.music.unfavorite') : '♡ ' + t('explore.music.favorite')}</button>
+      <button className="favorite-toggle big" aria-pressed={favorite} onClick={() => { explore.toggleFavorite(piece.id); changed(); }}>
+        <span aria-hidden="true">{favorite ? '♥' : '♡'}</span> {favorite ? t('explore.music.unfavorite') : t('explore.music.favorite')}
+      </button>
     </header>
     {ABOUT[piece.id] && <section className="piece-section piece-about">
       <h2>{t('explore.music.about')}</h2>

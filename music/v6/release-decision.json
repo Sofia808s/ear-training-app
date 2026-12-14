@@ -1,14 +1,9 @@
 {
   "schema": "eartraining.music.release-decision.v1",
-  "date": "2026-12-13",
-  "decidedBy": "owner (product author), message of 13.12.2026",
-  "decision": "Release ready: every work whose composition is in the public domain, played by the app's own sound engine from its own note data. HOLD is lifted for these works. Closed: UA01, UA05, UA07, UA08. A notBefore date still applies (UA04: the 1956 edition used for checking enters the EU public domain on 2027-01-01).",
-  "closed": [
-    "UA01",
-    "UA05",
-    "UA07",
-    "UA08"
-  ],
+  "date": "2026-12-14",
+  "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+  "decision": "Release ready: every work of the library and every training material, played by the app's own sound engine from its own note data. HOLD is lifted. On 14.12.2026 the owner opened all 24 library works, including UA01, UA05, UA07, UA08, and lifted the 2027-01-01 date of UA04 and UA05 (notBefore: null below; the 1956 edition used for checking enters the EU public domain on 2027-01-01).",
+  "closed": [],
   "works": {
     "EXT-BEETHOVEN5": {
       "title": "Симфонія №5, op. 67",
@@ -73,6 +68,10 @@
       "license": "Суспільне надбання",
       "credit": "Ріхард Вагнер, історичне фортепіанне видання 1891 року. Нотний витяг набрано для застосунку"
     },
+    "UA01": {
+      "license": "Суспільне надбання",
+      "credit": "Микола Леонтович (1877–1921), хорова обробка народної щедрівки. Ноти набрано для застосунку"
+    },
     "UA02": {
       "license": "Суспільне надбання",
       "credit": "Микола Леонтович (1877–1921), обробка народної пісні. Ноти набрано для застосунку"
@@ -83,11 +82,25 @@
     },
     "UA04": {
       "license": "Суспільне надбання",
-      "credit": "Микола Лисенко (1842–1912). Ноти набрано для застосунку"
+      "credit": "Микола Лисенко (1842–1912). Ноти набрано для застосунку",
+      "notBefore": null
+    },
+    "UA05": {
+      "license": "Суспільне надбання",
+      "credit": "Микола Лисенко (1842–1912). Ноти набрано для застосунку",
+      "notBefore": null
     },
     "UA06": {
       "license": "CC0 1.0",
       "credit": "Українська народна колискова. Гармонізація: Rabanus Flavus (Peter Gerloff)"
+    },
+    "UA07": {
+      "license": "CC0 1.0",
+      "credit": "Українська народна коляда. Гармонізація: Rabanus Flavus (Peter Gerloff)"
+    },
+    "UA08": {
+      "license": "CC0 1.0",
+      "credit": "Українська народна коляда. Нотне джерело: Wikimedia Commons; ноти набрано для застосунку"
     },
     "UA09": {
       "license": "Суспільне надбання",

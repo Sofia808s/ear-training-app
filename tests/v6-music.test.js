@@ -162,20 +162,16 @@ test('tempo map: measures from meter changes (UA10 3/4 → 2/4 → 3/4)', () => 
 
 // ------------------------------------------------------------------ release gate
 
-// Owner's release decision 13.12.2026 (music/v6/release-decision.json): every public-domain
-// work played by the app's own engine is open; UA01, UA05, UA07, UA08 stay closed; UA04 keeps
-// its date (the 1956 edition used for checking enters the EU public domain on 2027-01-01).
-const CLOSED = ['UA01', 'UA05', 'UA07', 'UA08'];
-
-test('release gate: the public build opens the decided works only, with no working notes', () => {
-  const pub = registryForChannel(REGISTRY, {channel: 'public', today: '2026-12-13'});
-  const ids = pub.works.map(w => w.id);
-  assert.equal(pub.works.length, 30);
-  for (const id of [...CLOSED, 'UA04']) assert.ok(!ids.includes(id), id);
-  assert.equal(pub.libraryOrder.length, 19);
+// Owner's release decisions 13–14.12.2026 (music/v6/release-decision.json): every work of the
+// library and every training material is open in the public build, the 2027-01-01 date of the
+// Lysenko pieces lifted by the owner. The gate itself still holds any work a person has not opened.
+test('release gate: the public build opens all 24 library works and 11 materials, with no working notes', () => {
+  const pub = registryForChannel(REGISTRY, {channel: 'public', today: '2026-12-14'});
+  assert.equal(pub.works.length, 35);
+  assert.equal(pub.libraryOrder.length, 24);
   assert.deepEqual(pub.bindings, [], 'the lesson-binding QA table stays internal');
   assert.deepEqual(pub.editorialRevisions, {});
-  assert.equal(servedFiles(pub).length, 30 + 19 + 19);
+  assert.equal(servedFiles(pub).length, 35 + 24 + 24);
   assert.ok(servedFiles(pub).every(p => /timeline\.json$|\.webp$/.test(p)), 'no MIDI, WAV or docs are ever served');
   const text = JSON.stringify(pub);
   assert.doesNotMatch(text, /звір|перевір|\breview|pending|приймання|verify|releaseReady=false|не підтверджено/i);
@@ -186,27 +182,21 @@ test('release gate: the public build opens the decided works only, with no worki
     assert.ok(!('description' in w) && !('contentStatus' in w) && !('edition' in w), w.id);
     assert.ok(!/^EXT-/.test(w.title), `${w.id}: a readable title`);
   }
-  const later = registryForChannel(REGISTRY, {channel: 'public', today: '2027-01-01'});
-  assert.ok(later.works.some(w => w.id === 'UA04'), 'Lysenko\'s Elegy opens on 2027-01-01');
-  assert.ok(!later.works.some(w => CLOSED.includes(w.id)));
-  const preview = registryForChannel(REGISTRY, {channel: 'preview'});
-  assert.equal(preview.works.length, 35);
-  assert.equal(servedFiles(preview).length, 35 + 24 + 24);
 });
 
-test('release gate: only a person opens a work; closed works and dates hold', () => {
+test('release gate: only a person opens a work; a closed work and a date still hold', () => {
   for (const w of REGISTRY.works) {
-    const opened = !CLOSED.includes(w.id);
-    assert.equal(w.release.releaseReady, opened, w.id);
-    assert.equal(w.rights.hold, opened ? false : w.rights.hold, w.id);
-    if (opened) assert.match(w.release.decidedBy, /owner/);
-    else assert.ok(publicBlockers(w, '2030-01-01').length > 0, w.id);
+    assert.equal(w.release.releaseReady, true, w.id);
+    assert.match(w.release.decidedBy, /owner/);
+    assert.equal(w.release.notBefore, null, w.id);
   }
-  const cleared = id => ({...work(id), rights: {...work(id).rights, hold: false}, release: {...work(id).release, releaseReady: true, rightsClearedForPublicRelease: true}});
-  assert.equal(isAvailable(cleared('UA04'), {channel: 'public', today: '2026-12-31'}), false);
-  assert.equal(isAvailable(cleared('UA04'), {channel: 'public', today: '2027-01-01'}), true);
-  assert.equal(isAvailable(work('UA05'), {channel: 'public', today: '2030-01-01'}), false);
-  assert.equal(isAvailable({...cleared('W01'), rights: {hold: true}}, {channel: 'public', today: '2027-06-01'}), false);
+  const closed = id => ({...work(id), release: {...work(id).release, releaseReady: false}});
+  assert.equal(isAvailable(closed('W01'), {channel: 'public', today: '2030-01-01'}), false);
+  assert.ok(publicBlockers(closed('W01'), '2030-01-01').length > 0);
+  const dated = id => ({...work(id), release: {...work(id).release, notBefore: '2027-01-01'}});
+  assert.equal(isAvailable(dated('UA04'), {channel: 'public', today: '2026-12-31'}), false);
+  assert.equal(isAvailable(dated('UA04'), {channel: 'public', today: '2027-01-01'}), true);
+  assert.equal(isAvailable({...work('W01'), rights: {hold: true}}, {channel: 'public', today: '2027-06-01'}), false);
   assert.match(todayISO(new Date('2026-12-31T23:30:00Z')), /^2027-01-01$/, 'Kyiv calendar day');
 });
 
@@ -220,10 +210,9 @@ test('release gate: the Vite plugin emits the gated index and only open works in
   assert.equal(emitted[0].fileName, 'music/v6/index.json');
   assert.equal(JSON.parse(emitted[0].source).works.length, expected.works.length);
   assert.equal(emitted.length, 1 + servedFiles(expected).length);
-  for (const id of CLOSED) assert.ok(!emitted.some(a => a.fileName.includes(`/${id}`)), id);
-  // Exploration configs: a closed work leaves no chunk in the public bundle.
+  // Exploration configs of every open work reach the public bundle.
   const table = explorationModule('public');
-  for (const id of CLOSED) assert.ok(!table.includes(`${id}.json`), id);
+  for (let i = 1; i <= 12; i++) for (const r of ['UA', 'W']) assert.ok(table.includes(`${r}${String(i).padStart(2, '0')}.json`), `${r}${i}`);
   assert.match(table, /W12-canon-lab\.timeline\.json/);
   assert.match(explorationModule('preview'), /UA01\.json/);
 
@@ -286,7 +275,7 @@ test('registry: a public index lists the open works; a channel mismatch is an er
   const pub = createMusicRegistry({fetcher: fakeFetcher('public').fetcher, channel: 'public'});
   const open = registryForChannel(REGISTRY, {channel: 'public'}).libraryOrder.length;
   assert.equal((await pub.library()).length, open);
-  assert.ok(open >= 19);
+  assert.equal(open, 24);
   const wrong = createMusicRegistry({fetcher: fakeFetcher('preview').fetcher, channel: 'public'});
   await assert.rejects(wrong.load(), /Не вдалося відкрити музичну бібліотеку/);
 });

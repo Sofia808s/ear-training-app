@@ -221,7 +221,9 @@ function build() {
     }
     const cover = art.find(c => c.id === id) || null;
     const meaningfulLayers = p.layers.every(l => !/^Доріжка\s/.test(l.label));
-    const releaseNotBefore = finalStatus.releaseNotBefore?.[id] || null;
+    // The owner may lift a date in the release decision (notBefore: null), as for UA04/UA05 on 14.12.2026.
+    const opened = decision.works[id];
+    const releaseNotBefore = opened && 'notBefore' in opened ? opened.notBefore : finalStatus.releaseNotBefore?.[id] || null;
     const rights = openRights(mergeRights(id, rightsV6[id], r5[id]), decision.works[id], decision);
     const extra = additional[id];
     return {

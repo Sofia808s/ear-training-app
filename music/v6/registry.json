@@ -16,14 +16,9 @@
  },
  "releasePolicy": {
   "decision": {
-   "date": "2026-12-13",
-   "decidedBy": "owner (product author), message of 13.12.2026",
-   "closed": [
-    "UA01",
-    "UA05",
-    "UA07",
-    "UA08"
-   ]
+   "date": "2026-12-14",
+   "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+   "closed": []
   },
   "releaseNotBefore": {
    "UA04": "2027-01-01",
@@ -131,14 +126,14 @@
      "license": "Суспільне надбання",
      "credit": "Людвіг ван Бетховен. Цифровий набір: Magnus Lewis-Smith, Mutopia Project"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": null,
@@ -238,14 +233,14 @@
      "license": "Суспільне надбання",
      "credit": "Йоганнес Брамс, перекладення для фортепіано Моріца Мошковського (1854–1925). Нотний витяг набрано для застосунку"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": null,
@@ -347,14 +342,14 @@
      "license": "Суспільне надбання",
      "credit": "Йоганн Себастьян Бах. Цифровий набір: Allen Garvin, Mutopia Project"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": null,
@@ -437,14 +432,14 @@
      "license": "CC BY-SA 3.0 DE",
      "credit": "Фридерик Шопен. Цифровий запис: Bernd Krueger, piano-midi.de; ноти адаптовано для застосунку"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": null,
@@ -526,14 +521,14 @@
      "license": "Суспільне надбання",
      "credit": "Фридерик Шопен. Цифровий набір: Magnus Lewis-Smith, Mutopia Project"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": null,
@@ -615,14 +610,14 @@
      "license": "Суспільне надбання",
      "credit": "Вольфганг Амадей Моцарт. Цифровий набір: Stelios Samelis, Mutopia Project"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": null,
@@ -717,14 +712,14 @@
      "license": "CC BY 3.0",
      "credit": "Георг Фрідріх Гендель. Цифровий набір: Nicolas Sceaux, Mutopia Project; ноти адаптовано для застосунку"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": null,
@@ -814,14 +809,14 @@
      "license": "Суспільне надбання",
      "credit": "Традиційна шотландська мелодія за виданням Songs of Service (Нью-Йорк, 1918). Транскрипція застосунку"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": null,
@@ -921,14 +916,14 @@
      "license": "Суспільне надбання",
      "credit": "Каміль Сен-Санс, перекладення для фортепіано Теодора Ріттера (1840–1886). Нотний витяг набрано для застосунку"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": null,
@@ -1018,14 +1013,14 @@
      "license": "CC0 1.0",
      "credit": "Традиційна англійська балада. Гармонізація: Rabanus Flavus (Peter Gerloff)"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": null,
@@ -1125,14 +1120,14 @@
      "license": "Суспільне надбання",
      "credit": "Ріхард Вагнер, історичне фортепіанне видання 1891 року. Нотний витяг набрано для застосунку"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": null,
@@ -1279,7 +1274,7 @@
    "pianoAdaptation": true,
    "rights": {
     "status": "HOLD: edition/arrangement not cleared",
-    "hold": true,
+    "hold": false,
     "latest": "Commons PD declaration; editorial status of 1970 edition not resolved.",
     "evidenceUrl": "",
     "editorialAction": "Keep previous status; no new clearance",
@@ -1292,17 +1287,21 @@
      "source": "https://commons.wikimedia.org/wiki/File:%D0%A9%D0%B5%D0%B4%D1%80%D0%B8%D0%BA.pdf",
      "conditions": "PD позначка Commons; джерело 1970, редакторські внески не встановлені."
     },
-    "notes": []
+    "notes": [],
+    "heldBefore": true,
+    "public": {
+     "license": "Суспільне надбання",
+     "credit": "Микола Леонтович (1877–1921), хорова обробка народної щедрівки. Ноти набрано для застосунку"
+    },
+    "decision": "2026-12-14"
    },
    "release": {
-    "releaseReady": false,
-    "rightsClearedForPublicRelease": false,
+    "releaseReady": true,
+    "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "blockers": [
-     "закрито рішенням авторки",
-     "rightsClearedForPublicRelease=false",
-     "правовий статус HOLD"
-    ]
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
+    "blockers": []
    },
    "origin": {
     "melody": "folk",
@@ -1465,14 +1464,14 @@
      "license": "Суспільне надбання",
      "credit": "Микола Леонтович (1877–1921), обробка народної пісні. Ноти набрано для застосунку"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
@@ -1632,14 +1631,14 @@
      "license": "Суспільне надбання",
      "credit": "Микола Леонтович (1877–1921), обробка народної пісні-гри. Ноти набрано для застосунку"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
@@ -1783,17 +1782,15 @@
      "license": "Суспільне надбання",
      "credit": "Микола Лисенко (1842–1912). Ноти набрано для застосунку"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
-    "notBefore": "2027-01-01",
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
-    "blockers": [
-     "не раніше 2027-01-01"
-    ]
+    "notBefore": null,
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
+    "blockers": []
    },
    "origin": {
     "melody": "composed",
@@ -1925,7 +1922,7 @@
    "pianoAdaptation": false,
    "rights": {
     "status": "HOLD: edition/arrangement not cleared",
-    "hold": true,
+    "hold": false,
     "latest": "IMSLP 1952 edition; hold for rights review.",
     "evidenceUrl": "",
     "editorialAction": "Keep R13; release no earlier than 2027-01-01; verify territorial status and edition rights",
@@ -1938,18 +1935,21 @@
      "source": "https://imslp.org/wiki/Barcarolle%2C_Op.15_(Lysenko,_Mykola)",
      "conditions": "Ред. М. Вілінський (1956), IMSLP EU 2027; перевірити територію та строк."
     },
-    "notes": []
+    "notes": [],
+    "heldBefore": true,
+    "public": {
+     "license": "Суспільне надбання",
+     "credit": "Микола Лисенко (1842–1912). Ноти набрано для застосунку"
+    },
+    "decision": "2026-12-14"
    },
    "release": {
-    "releaseReady": false,
-    "rightsClearedForPublicRelease": false,
-    "notBefore": "2027-01-01",
-    "blockers": [
-     "закрито рішенням авторки",
-     "rightsClearedForPublicRelease=false",
-     "правовий статус HOLD",
-     "не раніше 2027-01-01"
-    ]
+    "releaseReady": true,
+    "rightsClearedForPublicRelease": true,
+    "notBefore": null,
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
+    "blockers": []
    },
    "origin": {
     "melody": "composed",
@@ -2066,14 +2066,14 @@
      "license": "CC0 1.0",
      "credit": "Українська народна колискова. Гармонізація: Rabanus Flavus (Peter Gerloff)"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
@@ -2190,16 +2190,21 @@
      "source": "https://commons.wikimedia.org/wiki/File:Nova_radist_stala.mid",
      "conditions": "Вказати традиційне походження та автора цифрової гармонізації; публікувати тільки конкретну CC0 версію."
     },
-    "notes": []
+    "notes": [],
+    "heldBefore": false,
+    "public": {
+     "license": "CC0 1.0",
+     "credit": "Українська народна коляда. Гармонізація: Rabanus Flavus (Peter Gerloff)"
+    },
+    "decision": "2026-12-14"
    },
    "release": {
-    "releaseReady": false,
-    "rightsClearedForPublicRelease": false,
+    "releaseReady": true,
+    "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "blockers": [
-     "закрито рішенням авторки",
-     "rightsClearedForPublicRelease=false"
-    ]
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
+    "blockers": []
    },
    "origin": {
     "melody": "folk",
@@ -2303,7 +2308,7 @@
    "pianoAdaptation": false,
    "rights": {
     "status": "HOLD: edition/arrangement not cleared",
-    "hold": true,
+    "hold": false,
     "latest": "Commons source license must be confirmed against metadata; do not publish before acceptance.",
     "evidenceUrl": "",
     "editorialAction": "Keep previous status; no new clearance",
@@ -2318,17 +2323,21 @@
     },
     "notes": [
      "V6 повернув статус HOLD; R5 мав documented_conditions. Діє V6."
-    ]
+    ],
+    "heldBefore": true,
+    "public": {
+     "license": "CC0 1.0",
+     "credit": "Українська народна коляда. Нотне джерело: Wikimedia Commons; ноти набрано для застосунку"
+    },
+    "decision": "2026-12-14"
    },
    "release": {
-    "releaseReady": false,
-    "rightsClearedForPublicRelease": false,
+    "releaseReady": true,
+    "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "blockers": [
-     "закрито рішенням авторки",
-     "rightsClearedForPublicRelease=false",
-     "правовий статус HOLD"
-    ]
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
+    "blockers": []
    },
    "origin": {
     "melody": "folk",
@@ -2447,14 +2456,14 @@
      "license": "Суспільне надбання",
      "credit": "Українська народна пісня-гра. Ноти набрано для застосунку"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
@@ -2596,14 +2605,14 @@
      "license": "Суспільне надбання",
      "credit": "Українська народна пісня. Навчальна гармонізація застосунку"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
@@ -2733,14 +2742,14 @@
      "license": "Суспільне надбання",
      "credit": "Українська народна пісня. Ноти набрано для застосунку"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
@@ -2858,14 +2867,14 @@
      "license": "CC0 1.0",
      "credit": "Українська народна пісня, пов'язана із Семеном Климовським. Гармонізація: Rabanus Flavus (Peter Gerloff)"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
@@ -2989,14 +2998,14 @@
      "license": "Суспільне надбання",
      "credit": "Людвіг ван Бетховен. Цифровий набір: Stelios Samelis, Mutopia Project"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
@@ -3125,14 +3134,14 @@
      "license": "Суспільне надбання",
      "credit": "Людвіг ван Бетховен. Цифровий набір: Peter Chubb, Mutopia Project"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
@@ -3259,14 +3268,14 @@
      "license": "CC BY-SA 2.5",
      "credit": "Людвіг ван Бетховен. Цифровий набір: Stewart Holmes, Mutopia Project; ноти адаптовано для застосунку"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
@@ -3398,14 +3407,14 @@
      "license": "Суспільне надбання",
      "credit": "Йоганн Себастьян Бах. Цифровий набір: Tobias Erbsland, Mutopia Project"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
@@ -3542,14 +3551,14 @@
      "license": "CC BY 4.0",
      "credit": "Вольфганг Амадей Моцарт. Редакція Noctave за набором MuseScore 시읽어주는 남자 (CC0) і набором даних PDMX; повтори розгорнуто для застосунку"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
@@ -3687,14 +3696,14 @@
      "license": "CC BY 4.0",
      "credit": "Йоганн Пахельбель. Цифровий набір: Michael Fischer v. Mollard, Mutopia Project; ноти адаптовано для застосунку"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
@@ -3821,14 +3830,14 @@
      "license": "Суспільне надбання",
      "credit": "Ерік Саті. Цифровий набір: Evin Robertson, Mutopia Project"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
@@ -3954,14 +3963,14 @@
      "license": "Суспільне надбання",
      "credit": "Скотт Джоплін. Цифровий набір: Chris Sawer, Mutopia Project"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
@@ -4088,14 +4097,14 @@
      "license": "Суспільне надбання",
      "credit": "Фридерик Шопен. Цифровий набір: Roland Goretzki, Mutopia Project"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
@@ -4237,14 +4246,14 @@
      "license": "CC0 1.0",
      "credit": "Едвард Ґріґ, фортепіанна версія (G. Schirmer, 1900). Набір: Noctave"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
@@ -4361,14 +4370,14 @@
      "license": "Суспільне надбання",
      "credit": "Роберт Шуман. Цифровий набір: Ying-Chun Liu, Mutopia Project"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
@@ -4496,14 +4505,14 @@
      "license": "CC BY-SA 4.0",
      "credit": "Традиційна французька мелодія. Нотне джерело: Hyacinth, Wikimedia Commons; транскрипція й транспозиція застосунку"
     },
-    "decision": "2026-12-13"
+    "decision": "2026-12-14"
    },
    "release": {
     "releaseReady": true,
     "rightsClearedForPublicRelease": true,
     "notBefore": null,
-    "decidedBy": "owner (product author), message of 13.12.2026",
-    "decidedOn": "2026-12-13",
+    "decidedBy": "owner (product author), messages of 13.12.2026 and 14.12.2026 (all 24 library works opened)",
+    "decidedOn": "2026-12-14",
     "blockers": []
    },
    "origin": {
